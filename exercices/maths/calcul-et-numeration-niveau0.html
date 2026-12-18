@@ -1,0 +1,5064 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcul et numération — Niveau 0 guidé | SEITZ FORMATION (prototype)</title>
+<meta name="description" content="Prototype niveau 0 guidé au style du site : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="maths">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
+    <p class="eyebrow">Mathématiques · hors du livre</p>
+    <h1>Calcul et numération</h1>
+    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="maths" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="maths"></div>
+    <div class="carte bilan" id="bilan" data-mat="maths">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="maths">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Prototype niveau 0 guidé, non publié. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+  "chapitre": "Calcul et numération",
+  "niveau": "Niveau 0 guidé",
+  "tolerance_relative": 0.01,
+  "exercices": [
+    {
+      "id": "n0-pourcentage-remise",
+      "titre": "Une remise en pourcentage",
+      "notion": "Pourcentage d'une quantité",
+      "niveau": "Niveau 0 guidé",
+      "jeux": [
+        {
+          "jeu": 1,
+          "donnees": {
+            "prix_eur": 40,
+            "remise_pct": 5
+          },
+          "enonce": "Un outil coûte 40 €. Le magasin fait une remise de 5 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 2.0,
+              "indices": [
+                "« 5 % de 40 » veut dire 5 pour 100.",
+                "Calcule 40 × 5 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 40 × 5 ÷ 100 = 2 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 40 × 5 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 38.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 40 − 2."
+              ],
+              "corrige": [
+                "Prix final = 40 − 2 = 38 €."
+              ],
+              "calculatrice": "Tape 40 − 2 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 2,
+          "donnees": {
+            "prix_eur": 40,
+            "remise_pct": 10
+          },
+          "enonce": "Un outil coûte 40 €. Le magasin fait une remise de 10 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 4.0,
+              "indices": [
+                "« 10 % de 40 » veut dire 10 pour 100.",
+                "Calcule 40 × 10 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 40 × 10 ÷ 100 = 4 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 40 × 10 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 36.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 40 − 4."
+              ],
+              "corrige": [
+                "Prix final = 40 − 4 = 36 €."
+              ],
+              "calculatrice": "Tape 40 − 4 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 3,
+          "donnees": {
+            "prix_eur": 40,
+            "remise_pct": 20
+          },
+          "enonce": "Un outil coûte 40 €. Le magasin fait une remise de 20 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 8.0,
+              "indices": [
+                "« 20 % de 40 » veut dire 20 pour 100.",
+                "Calcule 40 × 20 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 40 × 20 ÷ 100 = 8 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 40 × 20 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 32.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 40 − 8."
+              ],
+              "corrige": [
+                "Prix final = 40 − 8 = 32 €."
+              ],
+              "calculatrice": "Tape 40 − 8 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 4,
+          "donnees": {
+            "prix_eur": 40,
+            "remise_pct": 25
+          },
+          "enonce": "Un outil coûte 40 €. Le magasin fait une remise de 25 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 10.0,
+              "indices": [
+                "« 25 % de 40 » veut dire 25 pour 100.",
+                "Calcule 40 × 25 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 40 × 25 ÷ 100 = 10 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 40 × 25 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 30.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 40 − 10."
+              ],
+              "corrige": [
+                "Prix final = 40 − 10 = 30 €."
+              ],
+              "calculatrice": "Tape 40 − 10 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 5,
+          "donnees": {
+            "prix_eur": 40,
+            "remise_pct": 30
+          },
+          "enonce": "Un outil coûte 40 €. Le magasin fait une remise de 30 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 12.0,
+              "indices": [
+                "« 30 % de 40 » veut dire 30 pour 100.",
+                "Calcule 40 × 30 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 40 × 30 ÷ 100 = 12 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 40 × 30 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 28.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 40 − 12."
+              ],
+              "corrige": [
+                "Prix final = 40 − 12 = 28 €."
+              ],
+              "calculatrice": "Tape 40 − 12 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 6,
+          "donnees": {
+            "prix_eur": 40,
+            "remise_pct": 50
+          },
+          "enonce": "Un outil coûte 40 €. Le magasin fait une remise de 50 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 20.0,
+              "indices": [
+                "« 50 % de 40 » veut dire 50 pour 100.",
+                "Calcule 40 × 50 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 40 × 50 ÷ 100 = 20 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 40 × 50 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 20.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 40 − 20."
+              ],
+              "corrige": [
+                "Prix final = 40 − 20 = 20 €."
+              ],
+              "calculatrice": "Tape 40 − 20 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 7,
+          "donnees": {
+            "prix_eur": 50,
+            "remise_pct": 5
+          },
+          "enonce": "Un outil coûte 50 €. Le magasin fait une remise de 5 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 2.5,
+              "indices": [
+                "« 5 % de 50 » veut dire 5 pour 100.",
+                "Calcule 50 × 5 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 50 × 5 ÷ 100 = 2,5 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 50 × 5 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 47.5,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 50 − 2,5."
+              ],
+              "corrige": [
+                "Prix final = 50 − 2,5 = 47,5 €."
+              ],
+              "calculatrice": "Tape 50 − 2.5 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 8,
+          "donnees": {
+            "prix_eur": 50,
+            "remise_pct": 10
+          },
+          "enonce": "Un outil coûte 50 €. Le magasin fait une remise de 10 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 5.0,
+              "indices": [
+                "« 10 % de 50 » veut dire 10 pour 100.",
+                "Calcule 50 × 10 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 50 × 10 ÷ 100 = 5 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 50 × 10 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 45.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 50 − 5."
+              ],
+              "corrige": [
+                "Prix final = 50 − 5 = 45 €."
+              ],
+              "calculatrice": "Tape 50 − 5 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 9,
+          "donnees": {
+            "prix_eur": 50,
+            "remise_pct": 20
+          },
+          "enonce": "Un outil coûte 50 €. Le magasin fait une remise de 20 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 10.0,
+              "indices": [
+                "« 20 % de 50 » veut dire 20 pour 100.",
+                "Calcule 50 × 20 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 50 × 20 ÷ 100 = 10 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 50 × 20 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 40.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 50 − 10."
+              ],
+              "corrige": [
+                "Prix final = 50 − 10 = 40 €."
+              ],
+              "calculatrice": "Tape 50 − 10 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 10,
+          "donnees": {
+            "prix_eur": 50,
+            "remise_pct": 25
+          },
+          "enonce": "Un outil coûte 50 €. Le magasin fait une remise de 25 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 12.5,
+              "indices": [
+                "« 25 % de 50 » veut dire 25 pour 100.",
+                "Calcule 50 × 25 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 50 × 25 ÷ 100 = 12,5 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 50 × 25 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 37.5,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 50 − 12,5."
+              ],
+              "corrige": [
+                "Prix final = 50 − 12,5 = 37,5 €."
+              ],
+              "calculatrice": "Tape 50 − 12.5 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 11,
+          "donnees": {
+            "prix_eur": 50,
+            "remise_pct": 30
+          },
+          "enonce": "Un outil coûte 50 €. Le magasin fait une remise de 30 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 15.0,
+              "indices": [
+                "« 30 % de 50 » veut dire 30 pour 100.",
+                "Calcule 50 × 30 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 50 × 30 ÷ 100 = 15 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 50 × 30 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 35.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 50 − 15."
+              ],
+              "corrige": [
+                "Prix final = 50 − 15 = 35 €."
+              ],
+              "calculatrice": "Tape 50 − 15 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 12,
+          "donnees": {
+            "prix_eur": 50,
+            "remise_pct": 50
+          },
+          "enonce": "Un outil coûte 50 €. Le magasin fait une remise de 50 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 25.0,
+              "indices": [
+                "« 50 % de 50 » veut dire 50 pour 100.",
+                "Calcule 50 × 50 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 50 × 50 ÷ 100 = 25 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 50 × 50 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 25.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 50 − 25."
+              ],
+              "corrige": [
+                "Prix final = 50 − 25 = 25 €."
+              ],
+              "calculatrice": "Tape 50 − 25 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 13,
+          "donnees": {
+            "prix_eur": 60,
+            "remise_pct": 5
+          },
+          "enonce": "Un outil coûte 60 €. Le magasin fait une remise de 5 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 3.0,
+              "indices": [
+                "« 5 % de 60 » veut dire 5 pour 100.",
+                "Calcule 60 × 5 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 60 × 5 ÷ 100 = 3 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 × 5 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 57.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 60 − 3."
+              ],
+              "corrige": [
+                "Prix final = 60 − 3 = 57 €."
+              ],
+              "calculatrice": "Tape 60 − 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 14,
+          "donnees": {
+            "prix_eur": 60,
+            "remise_pct": 10
+          },
+          "enonce": "Un outil coûte 60 €. Le magasin fait une remise de 10 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 6.0,
+              "indices": [
+                "« 10 % de 60 » veut dire 10 pour 100.",
+                "Calcule 60 × 10 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 60 × 10 ÷ 100 = 6 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 × 10 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 54.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 60 − 6."
+              ],
+              "corrige": [
+                "Prix final = 60 − 6 = 54 €."
+              ],
+              "calculatrice": "Tape 60 − 6 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 15,
+          "donnees": {
+            "prix_eur": 60,
+            "remise_pct": 20
+          },
+          "enonce": "Un outil coûte 60 €. Le magasin fait une remise de 20 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 12.0,
+              "indices": [
+                "« 20 % de 60 » veut dire 20 pour 100.",
+                "Calcule 60 × 20 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 60 × 20 ÷ 100 = 12 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 × 20 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 48.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 60 − 12."
+              ],
+              "corrige": [
+                "Prix final = 60 − 12 = 48 €."
+              ],
+              "calculatrice": "Tape 60 − 12 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 16,
+          "donnees": {
+            "prix_eur": 60,
+            "remise_pct": 25
+          },
+          "enonce": "Un outil coûte 60 €. Le magasin fait une remise de 25 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 15.0,
+              "indices": [
+                "« 25 % de 60 » veut dire 25 pour 100.",
+                "Calcule 60 × 25 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 60 × 25 ÷ 100 = 15 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 × 25 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 45.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 60 − 15."
+              ],
+              "corrige": [
+                "Prix final = 60 − 15 = 45 €."
+              ],
+              "calculatrice": "Tape 60 − 15 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 17,
+          "donnees": {
+            "prix_eur": 60,
+            "remise_pct": 30
+          },
+          "enonce": "Un outil coûte 60 €. Le magasin fait une remise de 30 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 18.0,
+              "indices": [
+                "« 30 % de 60 » veut dire 30 pour 100.",
+                "Calcule 60 × 30 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 60 × 30 ÷ 100 = 18 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 × 30 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 42.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 60 − 18."
+              ],
+              "corrige": [
+                "Prix final = 60 − 18 = 42 €."
+              ],
+              "calculatrice": "Tape 60 − 18 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 18,
+          "donnees": {
+            "prix_eur": 60,
+            "remise_pct": 50
+          },
+          "enonce": "Un outil coûte 60 €. Le magasin fait une remise de 50 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 30.0,
+              "indices": [
+                "« 50 % de 60 » veut dire 50 pour 100.",
+                "Calcule 60 × 50 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 60 × 50 ÷ 100 = 30 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 × 50 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 30.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 60 − 30."
+              ],
+              "corrige": [
+                "Prix final = 60 − 30 = 30 €."
+              ],
+              "calculatrice": "Tape 60 − 30 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 19,
+          "donnees": {
+            "prix_eur": 80,
+            "remise_pct": 5
+          },
+          "enonce": "Un outil coûte 80 €. Le magasin fait une remise de 5 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 4.0,
+              "indices": [
+                "« 5 % de 80 » veut dire 5 pour 100.",
+                "Calcule 80 × 5 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 80 × 5 ÷ 100 = 4 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 × 5 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 76.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 80 − 4."
+              ],
+              "corrige": [
+                "Prix final = 80 − 4 = 76 €."
+              ],
+              "calculatrice": "Tape 80 − 4 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 20,
+          "donnees": {
+            "prix_eur": 80,
+            "remise_pct": 10
+          },
+          "enonce": "Un outil coûte 80 €. Le magasin fait une remise de 10 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 8.0,
+              "indices": [
+                "« 10 % de 80 » veut dire 10 pour 100.",
+                "Calcule 80 × 10 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 80 × 10 ÷ 100 = 8 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 × 10 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 72.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 80 − 8."
+              ],
+              "corrige": [
+                "Prix final = 80 − 8 = 72 €."
+              ],
+              "calculatrice": "Tape 80 − 8 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 21,
+          "donnees": {
+            "prix_eur": 80,
+            "remise_pct": 20
+          },
+          "enonce": "Un outil coûte 80 €. Le magasin fait une remise de 20 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 16.0,
+              "indices": [
+                "« 20 % de 80 » veut dire 20 pour 100.",
+                "Calcule 80 × 20 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 80 × 20 ÷ 100 = 16 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 × 20 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 64.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 80 − 16."
+              ],
+              "corrige": [
+                "Prix final = 80 − 16 = 64 €."
+              ],
+              "calculatrice": "Tape 80 − 16 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 22,
+          "donnees": {
+            "prix_eur": 80,
+            "remise_pct": 25
+          },
+          "enonce": "Un outil coûte 80 €. Le magasin fait une remise de 25 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 20.0,
+              "indices": [
+                "« 25 % de 80 » veut dire 25 pour 100.",
+                "Calcule 80 × 25 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 80 × 25 ÷ 100 = 20 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 × 25 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 60.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 80 − 20."
+              ],
+              "corrige": [
+                "Prix final = 80 − 20 = 60 €."
+              ],
+              "calculatrice": "Tape 80 − 20 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 23,
+          "donnees": {
+            "prix_eur": 80,
+            "remise_pct": 30
+          },
+          "enonce": "Un outil coûte 80 €. Le magasin fait une remise de 30 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 24.0,
+              "indices": [
+                "« 30 % de 80 » veut dire 30 pour 100.",
+                "Calcule 80 × 30 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 80 × 30 ÷ 100 = 24 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 × 30 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 56.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 80 − 24."
+              ],
+              "corrige": [
+                "Prix final = 80 − 24 = 56 €."
+              ],
+              "calculatrice": "Tape 80 − 24 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 24,
+          "donnees": {
+            "prix_eur": 80,
+            "remise_pct": 50
+          },
+          "enonce": "Un outil coûte 80 €. Le magasin fait une remise de 50 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 40.0,
+              "indices": [
+                "« 50 % de 80 » veut dire 50 pour 100.",
+                "Calcule 80 × 50 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 80 × 50 ÷ 100 = 40 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 × 50 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 40.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 80 − 40."
+              ],
+              "corrige": [
+                "Prix final = 80 − 40 = 40 €."
+              ],
+              "calculatrice": "Tape 80 − 40 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 25,
+          "donnees": {
+            "prix_eur": 100,
+            "remise_pct": 5
+          },
+          "enonce": "Un outil coûte 100 €. Le magasin fait une remise de 5 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 5.0,
+              "indices": [
+                "« 5 % de 100 » veut dire 5 pour 100.",
+                "Calcule 100 × 5 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 100 × 5 ÷ 100 = 5 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 × 5 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 95.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 100 − 5."
+              ],
+              "corrige": [
+                "Prix final = 100 − 5 = 95 €."
+              ],
+              "calculatrice": "Tape 100 − 5 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 26,
+          "donnees": {
+            "prix_eur": 100,
+            "remise_pct": 10
+          },
+          "enonce": "Un outil coûte 100 €. Le magasin fait une remise de 10 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 10.0,
+              "indices": [
+                "« 10 % de 100 » veut dire 10 pour 100.",
+                "Calcule 100 × 10 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 100 × 10 ÷ 100 = 10 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 × 10 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 90.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 100 − 10."
+              ],
+              "corrige": [
+                "Prix final = 100 − 10 = 90 €."
+              ],
+              "calculatrice": "Tape 100 − 10 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 27,
+          "donnees": {
+            "prix_eur": 100,
+            "remise_pct": 20
+          },
+          "enonce": "Un outil coûte 100 €. Le magasin fait une remise de 20 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 20.0,
+              "indices": [
+                "« 20 % de 100 » veut dire 20 pour 100.",
+                "Calcule 100 × 20 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 100 × 20 ÷ 100 = 20 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 × 20 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 80.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 100 − 20."
+              ],
+              "corrige": [
+                "Prix final = 100 − 20 = 80 €."
+              ],
+              "calculatrice": "Tape 100 − 20 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 28,
+          "donnees": {
+            "prix_eur": 100,
+            "remise_pct": 25
+          },
+          "enonce": "Un outil coûte 100 €. Le magasin fait une remise de 25 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 25.0,
+              "indices": [
+                "« 25 % de 100 » veut dire 25 pour 100.",
+                "Calcule 100 × 25 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 100 × 25 ÷ 100 = 25 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 × 25 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 75.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 100 − 25."
+              ],
+              "corrige": [
+                "Prix final = 100 − 25 = 75 €."
+              ],
+              "calculatrice": "Tape 100 − 25 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 29,
+          "donnees": {
+            "prix_eur": 100,
+            "remise_pct": 30
+          },
+          "enonce": "Un outil coûte 100 €. Le magasin fait une remise de 30 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 30.0,
+              "indices": [
+                "« 30 % de 100 » veut dire 30 pour 100.",
+                "Calcule 100 × 30 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 100 × 30 ÷ 100 = 30 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 × 30 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 70.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 100 − 30."
+              ],
+              "corrige": [
+                "Prix final = 100 − 30 = 70 €."
+              ],
+              "calculatrice": "Tape 100 − 30 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 30,
+          "donnees": {
+            "prix_eur": 100,
+            "remise_pct": 50
+          },
+          "enonce": "Un outil coûte 100 €. Le magasin fait une remise de 50 %.",
+          "questions": [
+            {
+              "texte": "Montant de la remise",
+              "unite": "€",
+              "reponse": 50.0,
+              "indices": [
+                "« 50 % de 100 » veut dire 50 pour 100.",
+                "Calcule 100 × 50 ÷ 100."
+              ],
+              "corrige": [
+                "Remise = 100 × 50 ÷ 100 = 50 €."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 × 50 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix après remise",
+              "unite": "€",
+              "reponse": 50.0,
+              "indices": [
+                "On enlève la remise du prix de départ.",
+                "Calcule 100 − 50."
+              ],
+              "corrige": [
+                "Prix final = 100 − 50 = 50 €."
+              ],
+              "calculatrice": "Tape 100 − 50 puis EXE/Entrée."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n0-fraction-longueur",
+      "titre": "Une fraction d'une longueur",
+      "notion": "Fraction d'une quantité",
+      "niveau": "Niveau 0 guidé",
+      "jeux": [
+        {
+          "jeu": 1,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 1,
+            "denominateur": 2
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 1/2.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 30.0,
+              "indices": [
+                "Partager en 2 parts égales, puis en prendre 1.",
+                "Calcule 60 ÷ 2 × 1."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 2 = 30 cm.",
+                "1 parts = 30 × 1 = 30 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 2 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 2,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 1,
+            "denominateur": 3
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 1/3.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 20.0,
+              "indices": [
+                "Partager en 3 parts égales, puis en prendre 1.",
+                "Calcule 60 ÷ 3 × 1."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 3 = 20 cm.",
+                "1 parts = 20 × 1 = 20 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 3 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 3,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 1,
+            "denominateur": 4
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 1/4.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 15.0,
+              "indices": [
+                "Partager en 4 parts égales, puis en prendre 1.",
+                "Calcule 60 ÷ 4 × 1."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 4 = 15 cm.",
+                "1 parts = 15 × 1 = 15 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 4 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 4,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 1,
+            "denominateur": 5
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 1/5.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 12.0,
+              "indices": [
+                "Partager en 5 parts égales, puis en prendre 1.",
+                "Calcule 60 ÷ 5 × 1."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 5 = 12 cm.",
+                "1 parts = 12 × 1 = 12 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 5 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 5,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 1,
+            "denominateur": 6
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 1/6.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 10.0,
+              "indices": [
+                "Partager en 6 parts égales, puis en prendre 1.",
+                "Calcule 60 ÷ 6 × 1."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 6 = 10 cm.",
+                "1 parts = 10 × 1 = 10 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 6 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 6,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 2,
+            "denominateur": 3
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 2/3.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 40.0,
+              "indices": [
+                "Partager en 3 parts égales, puis en prendre 2.",
+                "Calcule 60 ÷ 3 × 2."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 3 = 20 cm.",
+                "2 parts = 20 × 2 = 40 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 3 × 2 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 7,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 2,
+            "denominateur": 4
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 2/4.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 30.0,
+              "indices": [
+                "Partager en 4 parts égales, puis en prendre 2.",
+                "Calcule 60 ÷ 4 × 2."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 4 = 15 cm.",
+                "2 parts = 15 × 2 = 30 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 4 × 2 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 8,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 2,
+            "denominateur": 5
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 2/5.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 24.0,
+              "indices": [
+                "Partager en 5 parts égales, puis en prendre 2.",
+                "Calcule 60 ÷ 5 × 2."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 5 = 12 cm.",
+                "2 parts = 12 × 2 = 24 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 5 × 2 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 9,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 2,
+            "denominateur": 6
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 2/6.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 20.0,
+              "indices": [
+                "Partager en 6 parts égales, puis en prendre 2.",
+                "Calcule 60 ÷ 6 × 2."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 6 = 10 cm.",
+                "2 parts = 10 × 2 = 20 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 6 × 2 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 10,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 3,
+            "denominateur": 4
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 3/4.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 45.0,
+              "indices": [
+                "Partager en 4 parts égales, puis en prendre 3.",
+                "Calcule 60 ÷ 4 × 3."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 4 = 15 cm.",
+                "3 parts = 15 × 3 = 45 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 4 × 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 11,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 3,
+            "denominateur": 5
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 3/5.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 36.0,
+              "indices": [
+                "Partager en 5 parts égales, puis en prendre 3.",
+                "Calcule 60 ÷ 5 × 3."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 5 = 12 cm.",
+                "3 parts = 12 × 3 = 36 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 5 × 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 12,
+          "donnees": {
+            "longueur_cm": 60,
+            "numerateur": 3,
+            "denominateur": 6
+          },
+          "enonce": "Une barre mesure 60 cm. On en coupe les 3/6.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 30.0,
+              "indices": [
+                "Partager en 6 parts égales, puis en prendre 3.",
+                "Calcule 60 ÷ 6 × 3."
+              ],
+              "corrige": [
+                "Une part = 60 ÷ 6 = 10 cm.",
+                "3 parts = 10 × 3 = 30 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 60 ÷ 6 × 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 13,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 1,
+            "denominateur": 2
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 1/2.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 40.0,
+              "indices": [
+                "Partager en 2 parts égales, puis en prendre 1.",
+                "Calcule 80 ÷ 2 × 1."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 2 = 40 cm.",
+                "1 parts = 40 × 1 = 40 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 2 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 14,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 1,
+            "denominateur": 3
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 1/3.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 26.666666666666668,
+              "indices": [
+                "Partager en 3 parts égales, puis en prendre 1.",
+                "Calcule 80 ÷ 3 × 1."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 3 = 26,6667 cm.",
+                "1 parts = 26,6667 × 1 = 26,6667 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 3 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 15,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 1,
+            "denominateur": 4
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 1/4.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 20.0,
+              "indices": [
+                "Partager en 4 parts égales, puis en prendre 1.",
+                "Calcule 80 ÷ 4 × 1."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 4 = 20 cm.",
+                "1 parts = 20 × 1 = 20 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 4 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 16,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 1,
+            "denominateur": 5
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 1/5.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 16.0,
+              "indices": [
+                "Partager en 5 parts égales, puis en prendre 1.",
+                "Calcule 80 ÷ 5 × 1."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 5 = 16 cm.",
+                "1 parts = 16 × 1 = 16 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 5 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 17,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 1,
+            "denominateur": 6
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 1/6.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 13.333333333333334,
+              "indices": [
+                "Partager en 6 parts égales, puis en prendre 1.",
+                "Calcule 80 ÷ 6 × 1."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 6 = 13,3333 cm.",
+                "1 parts = 13,3333 × 1 = 13,3333 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 6 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 18,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 2,
+            "denominateur": 3
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 2/3.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 53.333333333333336,
+              "indices": [
+                "Partager en 3 parts égales, puis en prendre 2.",
+                "Calcule 80 ÷ 3 × 2."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 3 = 26,6667 cm.",
+                "2 parts = 26,6667 × 2 = 53,3333 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 3 × 2 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 19,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 2,
+            "denominateur": 4
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 2/4.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 40.0,
+              "indices": [
+                "Partager en 4 parts égales, puis en prendre 2.",
+                "Calcule 80 ÷ 4 × 2."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 4 = 20 cm.",
+                "2 parts = 20 × 2 = 40 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 4 × 2 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 20,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 2,
+            "denominateur": 5
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 2/5.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 32.0,
+              "indices": [
+                "Partager en 5 parts égales, puis en prendre 2.",
+                "Calcule 80 ÷ 5 × 2."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 5 = 16 cm.",
+                "2 parts = 16 × 2 = 32 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 5 × 2 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 21,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 2,
+            "denominateur": 6
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 2/6.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 26.666666666666668,
+              "indices": [
+                "Partager en 6 parts égales, puis en prendre 2.",
+                "Calcule 80 ÷ 6 × 2."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 6 = 13,3333 cm.",
+                "2 parts = 13,3333 × 2 = 26,6667 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 6 × 2 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 22,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 3,
+            "denominateur": 4
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 3/4.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 60.0,
+              "indices": [
+                "Partager en 4 parts égales, puis en prendre 3.",
+                "Calcule 80 ÷ 4 × 3."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 4 = 20 cm.",
+                "3 parts = 20 × 3 = 60 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 4 × 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 23,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 3,
+            "denominateur": 5
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 3/5.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 48.0,
+              "indices": [
+                "Partager en 5 parts égales, puis en prendre 3.",
+                "Calcule 80 ÷ 5 × 3."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 5 = 16 cm.",
+                "3 parts = 16 × 3 = 48 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 5 × 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 24,
+          "donnees": {
+            "longueur_cm": 80,
+            "numerateur": 3,
+            "denominateur": 6
+          },
+          "enonce": "Une barre mesure 80 cm. On en coupe les 3/6.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 40.0,
+              "indices": [
+                "Partager en 6 parts égales, puis en prendre 3.",
+                "Calcule 80 ÷ 6 × 3."
+              ],
+              "corrige": [
+                "Une part = 80 ÷ 6 = 13,3333 cm.",
+                "3 parts = 13,3333 × 3 = 40 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 80 ÷ 6 × 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 25,
+          "donnees": {
+            "longueur_cm": 100,
+            "numerateur": 1,
+            "denominateur": 2
+          },
+          "enonce": "Une barre mesure 100 cm. On en coupe les 1/2.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 50.0,
+              "indices": [
+                "Partager en 2 parts égales, puis en prendre 1.",
+                "Calcule 100 ÷ 2 × 1."
+              ],
+              "corrige": [
+                "Une part = 100 ÷ 2 = 50 cm.",
+                "1 parts = 50 × 1 = 50 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 ÷ 2 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 26,
+          "donnees": {
+            "longueur_cm": 100,
+            "numerateur": 1,
+            "denominateur": 3
+          },
+          "enonce": "Une barre mesure 100 cm. On en coupe les 1/3.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 33.333333333333336,
+              "indices": [
+                "Partager en 3 parts égales, puis en prendre 1.",
+                "Calcule 100 ÷ 3 × 1."
+              ],
+              "corrige": [
+                "Une part = 100 ÷ 3 = 33,3333 cm.",
+                "1 parts = 33,3333 × 1 = 33,3333 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 ÷ 3 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 27,
+          "donnees": {
+            "longueur_cm": 100,
+            "numerateur": 1,
+            "denominateur": 4
+          },
+          "enonce": "Une barre mesure 100 cm. On en coupe les 1/4.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 25.0,
+              "indices": [
+                "Partager en 4 parts égales, puis en prendre 1.",
+                "Calcule 100 ÷ 4 × 1."
+              ],
+              "corrige": [
+                "Une part = 100 ÷ 4 = 25 cm.",
+                "1 parts = 25 × 1 = 25 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 ÷ 4 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 28,
+          "donnees": {
+            "longueur_cm": 100,
+            "numerateur": 1,
+            "denominateur": 5
+          },
+          "enonce": "Une barre mesure 100 cm. On en coupe les 1/5.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 20.0,
+              "indices": [
+                "Partager en 5 parts égales, puis en prendre 1.",
+                "Calcule 100 ÷ 5 × 1."
+              ],
+              "corrige": [
+                "Une part = 100 ÷ 5 = 20 cm.",
+                "1 parts = 20 × 1 = 20 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 ÷ 5 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 29,
+          "donnees": {
+            "longueur_cm": 100,
+            "numerateur": 1,
+            "denominateur": 6
+          },
+          "enonce": "Une barre mesure 100 cm. On en coupe les 1/6.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 16.666666666666668,
+              "indices": [
+                "Partager en 6 parts égales, puis en prendre 1.",
+                "Calcule 100 ÷ 6 × 1."
+              ],
+              "corrige": [
+                "Une part = 100 ÷ 6 = 16,6667 cm.",
+                "1 parts = 16,6667 × 1 = 16,6667 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 ÷ 6 × 1 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 30,
+          "donnees": {
+            "longueur_cm": 100,
+            "numerateur": 2,
+            "denominateur": 3
+          },
+          "enonce": "Une barre mesure 100 cm. On en coupe les 2/3.",
+          "questions": [
+            {
+              "texte": "Longueur du morceau coupé",
+              "unite": "cm",
+              "reponse": 66.66666666666667,
+              "indices": [
+                "Partager en 3 parts égales, puis en prendre 2.",
+                "Calcule 100 ÷ 3 × 2."
+              ],
+              "corrige": [
+                "Une part = 100 ÷ 3 = 33,3333 cm.",
+                "2 parts = 33,3333 × 2 = 66,6667 cm."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 100 ÷ 3 × 2 puis EXE/Entrée."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n0-proportion-vis",
+      "titre": "Le prix de vis, en proportion",
+      "notion": "Proportionnalité, retour à l'unité",
+      "niveau": "Niveau 0 guidé",
+      "jeux": [
+        {
+          "jeu": 1,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 6,
+            "quantite_voulue": 3
+          },
+          "enonce": "2 vis coûtent 6 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 3.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 6 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 6 ÷ 2 = 3 €."
+              ],
+              "calculatrice": "Tape 6 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 3 vis",
+              "unite": "€",
+              "reponse": 9.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 3.",
+                "Calcule 3 × 3."
+              ],
+              "corrige": [
+                "Prix = 3 × 3 = 9 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 2,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 6,
+            "quantite_voulue": 6
+          },
+          "enonce": "2 vis coûtent 6 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 3.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 6 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 6 ÷ 2 = 3 €."
+              ],
+              "calculatrice": "Tape 6 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 6 vis",
+              "unite": "€",
+              "reponse": 18.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 6.",
+                "Calcule 3 × 6."
+              ],
+              "corrige": [
+                "Prix = 3 × 6 = 18 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 6 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 3,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 6,
+            "quantite_voulue": 8
+          },
+          "enonce": "2 vis coûtent 6 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 3.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 6 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 6 ÷ 2 = 3 €."
+              ],
+              "calculatrice": "Tape 6 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 8 vis",
+              "unite": "€",
+              "reponse": 24.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 8.",
+                "Calcule 3 × 8."
+              ],
+              "corrige": [
+                "Prix = 3 × 8 = 24 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 8 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 4,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 6,
+            "quantite_voulue": 15
+          },
+          "enonce": "2 vis coûtent 6 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 3.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 6 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 6 ÷ 2 = 3 €."
+              ],
+              "calculatrice": "Tape 6 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 15 vis",
+              "unite": "€",
+              "reponse": 45.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 15.",
+                "Calcule 3 × 15."
+              ],
+              "corrige": [
+                "Prix = 3 × 15 = 45 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 15 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 5,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 6,
+            "quantite_voulue": 25
+          },
+          "enonce": "2 vis coûtent 6 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 3.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 6 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 6 ÷ 2 = 3 €."
+              ],
+              "calculatrice": "Tape 6 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 25 vis",
+              "unite": "€",
+              "reponse": 75.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 25.",
+                "Calcule 3 × 25."
+              ],
+              "corrige": [
+                "Prix = 3 × 25 = 75 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 25 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 6,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 6,
+            "quantite_voulue": 30
+          },
+          "enonce": "2 vis coûtent 6 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 3.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 6 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 6 ÷ 2 = 3 €."
+              ],
+              "calculatrice": "Tape 6 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 30 vis",
+              "unite": "€",
+              "reponse": 90.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 30.",
+                "Calcule 3 × 30."
+              ],
+              "corrige": [
+                "Prix = 3 × 30 = 90 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 30 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 7,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 10,
+            "quantite_voulue": 3
+          },
+          "enonce": "2 vis coûtent 10 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 5.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 10 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 10 ÷ 2 = 5 €."
+              ],
+              "calculatrice": "Tape 10 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 3 vis",
+              "unite": "€",
+              "reponse": 15.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 3.",
+                "Calcule 5 × 3."
+              ],
+              "corrige": [
+                "Prix = 5 × 3 = 15 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 8,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 10,
+            "quantite_voulue": 6
+          },
+          "enonce": "2 vis coûtent 10 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 5.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 10 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 10 ÷ 2 = 5 €."
+              ],
+              "calculatrice": "Tape 10 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 6 vis",
+              "unite": "€",
+              "reponse": 30.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 6.",
+                "Calcule 5 × 6."
+              ],
+              "corrige": [
+                "Prix = 5 × 6 = 30 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 6 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 9,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 10,
+            "quantite_voulue": 8
+          },
+          "enonce": "2 vis coûtent 10 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 5.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 10 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 10 ÷ 2 = 5 €."
+              ],
+              "calculatrice": "Tape 10 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 8 vis",
+              "unite": "€",
+              "reponse": 40.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 8.",
+                "Calcule 5 × 8."
+              ],
+              "corrige": [
+                "Prix = 5 × 8 = 40 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 8 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 10,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 10,
+            "quantite_voulue": 15
+          },
+          "enonce": "2 vis coûtent 10 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 5.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 10 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 10 ÷ 2 = 5 €."
+              ],
+              "calculatrice": "Tape 10 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 15 vis",
+              "unite": "€",
+              "reponse": 75.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 15.",
+                "Calcule 5 × 15."
+              ],
+              "corrige": [
+                "Prix = 5 × 15 = 75 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 15 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 11,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 10,
+            "quantite_voulue": 25
+          },
+          "enonce": "2 vis coûtent 10 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 5.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 10 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 10 ÷ 2 = 5 €."
+              ],
+              "calculatrice": "Tape 10 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 25 vis",
+              "unite": "€",
+              "reponse": 125.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 25.",
+                "Calcule 5 × 25."
+              ],
+              "corrige": [
+                "Prix = 5 × 25 = 125 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 25 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 12,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 10,
+            "quantite_voulue": 30
+          },
+          "enonce": "2 vis coûtent 10 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 5.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 10 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 10 ÷ 2 = 5 €."
+              ],
+              "calculatrice": "Tape 10 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 30 vis",
+              "unite": "€",
+              "reponse": 150.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 30.",
+                "Calcule 5 × 30."
+              ],
+              "corrige": [
+                "Prix = 5 × 30 = 150 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 30 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 13,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 15,
+            "quantite_voulue": 3
+          },
+          "enonce": "2 vis coûtent 15 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 7.5,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 15 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 15 ÷ 2 = 7,5 €."
+              ],
+              "calculatrice": "Tape 15 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 3 vis",
+              "unite": "€",
+              "reponse": 22.5,
+              "indices": [
+                "Multiplie le prix d'une vis par 3.",
+                "Calcule 7,5 × 3."
+              ],
+              "corrige": [
+                "Prix = 7,5 × 3 = 22,5 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 14,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 15,
+            "quantite_voulue": 6
+          },
+          "enonce": "2 vis coûtent 15 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 7.5,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 15 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 15 ÷ 2 = 7,5 €."
+              ],
+              "calculatrice": "Tape 15 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 6 vis",
+              "unite": "€",
+              "reponse": 45.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 6.",
+                "Calcule 7,5 × 6."
+              ],
+              "corrige": [
+                "Prix = 7,5 × 6 = 45 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 6 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 15,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 15,
+            "quantite_voulue": 8
+          },
+          "enonce": "2 vis coûtent 15 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 7.5,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 15 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 15 ÷ 2 = 7,5 €."
+              ],
+              "calculatrice": "Tape 15 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 8 vis",
+              "unite": "€",
+              "reponse": 60.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 8.",
+                "Calcule 7,5 × 8."
+              ],
+              "corrige": [
+                "Prix = 7,5 × 8 = 60 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 8 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 16,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 15,
+            "quantite_voulue": 15
+          },
+          "enonce": "2 vis coûtent 15 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 7.5,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 15 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 15 ÷ 2 = 7,5 €."
+              ],
+              "calculatrice": "Tape 15 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 15 vis",
+              "unite": "€",
+              "reponse": 112.5,
+              "indices": [
+                "Multiplie le prix d'une vis par 15.",
+                "Calcule 7,5 × 15."
+              ],
+              "corrige": [
+                "Prix = 7,5 × 15 = 112,5 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 15 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 17,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 15,
+            "quantite_voulue": 25
+          },
+          "enonce": "2 vis coûtent 15 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 7.5,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 15 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 15 ÷ 2 = 7,5 €."
+              ],
+              "calculatrice": "Tape 15 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 25 vis",
+              "unite": "€",
+              "reponse": 187.5,
+              "indices": [
+                "Multiplie le prix d'une vis par 25.",
+                "Calcule 7,5 × 25."
+              ],
+              "corrige": [
+                "Prix = 7,5 × 25 = 187,5 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 25 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 18,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 15,
+            "quantite_voulue": 30
+          },
+          "enonce": "2 vis coûtent 15 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 7.5,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 15 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 15 ÷ 2 = 7,5 €."
+              ],
+              "calculatrice": "Tape 15 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 30 vis",
+              "unite": "€",
+              "reponse": 225.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 30.",
+                "Calcule 7,5 × 30."
+              ],
+              "corrige": [
+                "Prix = 7,5 × 30 = 225 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 30 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 19,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 20,
+            "quantite_voulue": 3
+          },
+          "enonce": "2 vis coûtent 20 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 10.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 20 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 20 ÷ 2 = 10 €."
+              ],
+              "calculatrice": "Tape 20 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 3 vis",
+              "unite": "€",
+              "reponse": 30.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 3.",
+                "Calcule 10 × 3."
+              ],
+              "corrige": [
+                "Prix = 10 × 3 = 30 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 20,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 20,
+            "quantite_voulue": 6
+          },
+          "enonce": "2 vis coûtent 20 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 10.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 20 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 20 ÷ 2 = 10 €."
+              ],
+              "calculatrice": "Tape 20 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 6 vis",
+              "unite": "€",
+              "reponse": 60.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 6.",
+                "Calcule 10 × 6."
+              ],
+              "corrige": [
+                "Prix = 10 × 6 = 60 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 6 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 21,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 20,
+            "quantite_voulue": 8
+          },
+          "enonce": "2 vis coûtent 20 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 10.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 20 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 20 ÷ 2 = 10 €."
+              ],
+              "calculatrice": "Tape 20 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 8 vis",
+              "unite": "€",
+              "reponse": 80.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 8.",
+                "Calcule 10 × 8."
+              ],
+              "corrige": [
+                "Prix = 10 × 8 = 80 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 8 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 22,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 20,
+            "quantite_voulue": 15
+          },
+          "enonce": "2 vis coûtent 20 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 10.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 20 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 20 ÷ 2 = 10 €."
+              ],
+              "calculatrice": "Tape 20 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 15 vis",
+              "unite": "€",
+              "reponse": 150.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 15.",
+                "Calcule 10 × 15."
+              ],
+              "corrige": [
+                "Prix = 10 × 15 = 150 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 15 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 23,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 20,
+            "quantite_voulue": 25
+          },
+          "enonce": "2 vis coûtent 20 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 10.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 20 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 20 ÷ 2 = 10 €."
+              ],
+              "calculatrice": "Tape 20 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 25 vis",
+              "unite": "€",
+              "reponse": 250.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 25.",
+                "Calcule 10 × 25."
+              ],
+              "corrige": [
+                "Prix = 10 × 25 = 250 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 25 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 24,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 20,
+            "quantite_voulue": 30
+          },
+          "enonce": "2 vis coûtent 20 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 10.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 20 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 20 ÷ 2 = 10 €."
+              ],
+              "calculatrice": "Tape 20 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 30 vis",
+              "unite": "€",
+              "reponse": 300.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 30.",
+                "Calcule 10 × 30."
+              ],
+              "corrige": [
+                "Prix = 10 × 30 = 300 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 30 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 25,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 30,
+            "quantite_voulue": 3
+          },
+          "enonce": "2 vis coûtent 30 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 15.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 30 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 30 ÷ 2 = 15 €."
+              ],
+              "calculatrice": "Tape 30 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 3 vis",
+              "unite": "€",
+              "reponse": 45.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 3.",
+                "Calcule 15 × 3."
+              ],
+              "corrige": [
+                "Prix = 15 × 3 = 45 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 3 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 26,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 30,
+            "quantite_voulue": 6
+          },
+          "enonce": "2 vis coûtent 30 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 15.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 30 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 30 ÷ 2 = 15 €."
+              ],
+              "calculatrice": "Tape 30 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 6 vis",
+              "unite": "€",
+              "reponse": 90.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 6.",
+                "Calcule 15 × 6."
+              ],
+              "corrige": [
+                "Prix = 15 × 6 = 90 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 6 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 27,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 30,
+            "quantite_voulue": 8
+          },
+          "enonce": "2 vis coûtent 30 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 15.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 30 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 30 ÷ 2 = 15 €."
+              ],
+              "calculatrice": "Tape 30 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 8 vis",
+              "unite": "€",
+              "reponse": 120.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 8.",
+                "Calcule 15 × 8."
+              ],
+              "corrige": [
+                "Prix = 15 × 8 = 120 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 8 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 28,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 30,
+            "quantite_voulue": 15
+          },
+          "enonce": "2 vis coûtent 30 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 15.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 30 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 30 ÷ 2 = 15 €."
+              ],
+              "calculatrice": "Tape 30 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 15 vis",
+              "unite": "€",
+              "reponse": 225.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 15.",
+                "Calcule 15 × 15."
+              ],
+              "corrige": [
+                "Prix = 15 × 15 = 225 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 15 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 29,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 30,
+            "quantite_voulue": 25
+          },
+          "enonce": "2 vis coûtent 30 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 15.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 30 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 30 ÷ 2 = 15 €."
+              ],
+              "calculatrice": "Tape 30 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 25 vis",
+              "unite": "€",
+              "reponse": 375.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 25.",
+                "Calcule 15 × 25."
+              ],
+              "corrige": [
+                "Prix = 15 × 25 = 375 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 25 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 30,
+          "donnees": {
+            "quantite_depart": 2,
+            "prix_depart_eur": 30,
+            "quantite_voulue": 30
+          },
+          "enonce": "2 vis coûtent 30 €. Le prix est proportionnel au nombre de vis.",
+          "questions": [
+            {
+              "texte": "Prix d'une seule vis",
+              "unite": "€",
+              "reponse": 15.0,
+              "indices": [
+                "On revient d'abord à 1 vis.",
+                "Calcule 30 ÷ 2."
+              ],
+              "corrige": [
+                "Prix d'une vis = 30 ÷ 2 = 15 €."
+              ],
+              "calculatrice": "Tape 30 ÷ 2 puis EXE/Entrée."
+            },
+            {
+              "texte": "Prix de 30 vis",
+              "unite": "€",
+              "reponse": 450.0,
+              "indices": [
+                "Multiplie le prix d'une vis par 30.",
+                "Calcule 15 × 30."
+              ],
+              "corrige": [
+                "Prix = 15 × 30 = 450 €."
+              ],
+              "calculatrice": "Garde le résultat précédent à l'écran, tape × 30 puis EXE/Entrée."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n0-conversion-mm-m",
+      "titre": "Des millimètres aux mètres",
+      "notion": "Conversion, puissance de 10",
+      "niveau": "Niveau 0 guidé",
+      "jeux": [
+        {
+          "jeu": 1,
+          "donnees": {
+            "longueur_mm": 250
+          },
+          "enonce": "Un profilé mesure 250 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 0.25,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "250 mm = 250 ÷ 1 000 = 0,25 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 250 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 2,
+          "donnees": {
+            "longueur_mm": 400
+          },
+          "enonce": "Un profilé mesure 400 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 0.4,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "400 mm = 400 ÷ 1 000 = 0,4 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 400 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 3,
+          "donnees": {
+            "longueur_mm": 500
+          },
+          "enonce": "Un profilé mesure 500 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 0.5,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "500 mm = 500 ÷ 1 000 = 0,5 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 500 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 4,
+          "donnees": {
+            "longueur_mm": 750
+          },
+          "enonce": "Un profilé mesure 750 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 0.75,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "750 mm = 750 ÷ 1 000 = 0,75 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 750 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 5,
+          "donnees": {
+            "longueur_mm": 1000
+          },
+          "enonce": "Un profilé mesure 1000 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 1.0,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "1000 mm = 1000 ÷ 1 000 = 1 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 1000 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 6,
+          "donnees": {
+            "longueur_mm": 1250
+          },
+          "enonce": "Un profilé mesure 1250 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 1.25,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "1250 mm = 1250 ÷ 1 000 = 1,25 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 1250 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 7,
+          "donnees": {
+            "longueur_mm": 1500
+          },
+          "enonce": "Un profilé mesure 1500 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 1.5,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "1500 mm = 1500 ÷ 1 000 = 1,5 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 1500 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 8,
+          "donnees": {
+            "longueur_mm": 2000
+          },
+          "enonce": "Un profilé mesure 2000 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 2.0,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "2000 mm = 2000 ÷ 1 000 = 2 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 2000 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 9,
+          "donnees": {
+            "longueur_mm": 2500
+          },
+          "enonce": "Un profilé mesure 2500 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 2.5,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "2500 mm = 2500 ÷ 1 000 = 2,5 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 2500 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 10,
+          "donnees": {
+            "longueur_mm": 3000
+          },
+          "enonce": "Un profilé mesure 3000 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 3.0,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "3000 mm = 3000 ÷ 1 000 = 3 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 3000 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 11,
+          "donnees": {
+            "longueur_mm": 3500
+          },
+          "enonce": "Un profilé mesure 3500 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 3.5,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "3500 mm = 3500 ÷ 1 000 = 3,5 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 3500 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 12,
+          "donnees": {
+            "longueur_mm": 4000
+          },
+          "enonce": "Un profilé mesure 4000 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 4.0,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "4000 mm = 4000 ÷ 1 000 = 4 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 4000 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 13,
+          "donnees": {
+            "longueur_mm": 4500
+          },
+          "enonce": "Un profilé mesure 4500 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 4.5,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "4500 mm = 4500 ÷ 1 000 = 4,5 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 4500 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 14,
+          "donnees": {
+            "longueur_mm": 5000
+          },
+          "enonce": "Un profilé mesure 5000 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 5.0,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "5000 mm = 5000 ÷ 1 000 = 5 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 5000 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 15,
+          "donnees": {
+            "longueur_mm": 6000
+          },
+          "enonce": "Un profilé mesure 6000 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 6.0,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "6000 mm = 6000 ÷ 1 000 = 6 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 6000 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 16,
+          "donnees": {
+            "longueur_mm": 7000
+          },
+          "enonce": "Un profilé mesure 7000 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 7.0,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "7000 mm = 7000 ÷ 1 000 = 7 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 7000 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 17,
+          "donnees": {
+            "longueur_mm": 8000
+          },
+          "enonce": "Un profilé mesure 8000 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 8.0,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "8000 mm = 8000 ÷ 1 000 = 8 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 8000 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 18,
+          "donnees": {
+            "longueur_mm": 9000
+          },
+          "enonce": "Un profilé mesure 9000 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 9.0,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "9000 mm = 9000 ÷ 1 000 = 9 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 9000 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 19,
+          "donnees": {
+            "longueur_mm": 10000
+          },
+          "enonce": "Un profilé mesure 10000 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 10.0,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "10000 mm = 10000 ÷ 1 000 = 10 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 10000 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 20,
+          "donnees": {
+            "longueur_mm": 120
+          },
+          "enonce": "Un profilé mesure 120 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 0.12,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "120 mm = 120 ÷ 1 000 = 0,12 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 120 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 21,
+          "donnees": {
+            "longueur_mm": 200
+          },
+          "enonce": "Un profilé mesure 200 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 0.2,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "200 mm = 200 ÷ 1 000 = 0,2 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 200 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 22,
+          "donnees": {
+            "longueur_mm": 300
+          },
+          "enonce": "Un profilé mesure 300 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 0.3,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "300 mm = 300 ÷ 1 000 = 0,3 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 300 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 23,
+          "donnees": {
+            "longueur_mm": 600
+          },
+          "enonce": "Un profilé mesure 600 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 0.6,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "600 mm = 600 ÷ 1 000 = 0,6 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 600 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 24,
+          "donnees": {
+            "longueur_mm": 800
+          },
+          "enonce": "Un profilé mesure 800 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 0.8,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "800 mm = 800 ÷ 1 000 = 0,8 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 800 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 25,
+          "donnees": {
+            "longueur_mm": 900
+          },
+          "enonce": "Un profilé mesure 900 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 0.9,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "900 mm = 900 ÷ 1 000 = 0,9 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 900 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 26,
+          "donnees": {
+            "longueur_mm": 1100
+          },
+          "enonce": "Un profilé mesure 1100 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 1.1,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "1100 mm = 1100 ÷ 1 000 = 1,1 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 1100 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 27,
+          "donnees": {
+            "longueur_mm": 2200
+          },
+          "enonce": "Un profilé mesure 2200 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 2.2,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "2200 mm = 2200 ÷ 1 000 = 2,2 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 2200 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 28,
+          "donnees": {
+            "longueur_mm": 3300
+          },
+          "enonce": "Un profilé mesure 3300 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 3.3,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "3300 mm = 3300 ÷ 1 000 = 3,3 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 3300 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 29,
+          "donnees": {
+            "longueur_mm": 5500
+          },
+          "enonce": "Un profilé mesure 5500 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 5.5,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "5500 mm = 5500 ÷ 1 000 = 5,5 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 5500 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 30,
+          "donnees": {
+            "longueur_mm": 6500
+          },
+          "enonce": "Un profilé mesure 6500 mm.",
+          "questions": [
+            {
+              "texte": "Cette longueur en mètres",
+              "unite": "m",
+              "reponse": 6.5,
+              "indices": [
+                "1 m = 1 000 mm, donc on divise par 1 000.",
+                "La virgule se déplace de 3 rangs vers la gauche."
+              ],
+              "corrige": [
+                "6500 mm = 6500 ÷ 1 000 = 6,5 m."
+              ],
+              "calculatrice": "NumWorks/Casio : tape 6500 ÷ 1000 puis EXE/Entrée."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n0-augmentation-prix",
+      "titre": "Une augmentation en pourcentage",
+      "notion": "Évolution en pourcentage",
+      "niveau": "Niveau 0 guidé",
+      "jeux": [
+        {
+          "jeu": 1,
+          "donnees": {
+            "prix_eur": 50,
+            "hausse_pct": 2
+          },
+          "enonce": "Un matériau coûte 50 €. Son prix augmente de 2 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 1.0,
+              "indices": [
+                "« 2 % de 50 » : on multiplie puis on divise par 100.",
+                "Calcule 50 × 2 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 50 × 2 ÷ 100 = 1 €."
+              ],
+              "calculatrice": "Tape 50 × 2 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 51.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 50 + 1."
+              ],
+              "corrige": [
+                "Nouveau prix = 50 + 1 = 51 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 50 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 2,
+          "donnees": {
+            "prix_eur": 50,
+            "hausse_pct": 5
+          },
+          "enonce": "Un matériau coûte 50 €. Son prix augmente de 5 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 2.5,
+              "indices": [
+                "« 5 % de 50 » : on multiplie puis on divise par 100.",
+                "Calcule 50 × 5 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 50 × 5 ÷ 100 = 2,5 €."
+              ],
+              "calculatrice": "Tape 50 × 5 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 52.5,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 50 + 2,5."
+              ],
+              "corrige": [
+                "Nouveau prix = 50 + 2,5 = 52,5 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 50 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 3,
+          "donnees": {
+            "prix_eur": 50,
+            "hausse_pct": 10
+          },
+          "enonce": "Un matériau coûte 50 €. Son prix augmente de 10 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 5.0,
+              "indices": [
+                "« 10 % de 50 » : on multiplie puis on divise par 100.",
+                "Calcule 50 × 10 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 50 × 10 ÷ 100 = 5 €."
+              ],
+              "calculatrice": "Tape 50 × 10 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 55.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 50 + 5."
+              ],
+              "corrige": [
+                "Nouveau prix = 50 + 5 = 55 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 50 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 4,
+          "donnees": {
+            "prix_eur": 50,
+            "hausse_pct": 20
+          },
+          "enonce": "Un matériau coûte 50 €. Son prix augmente de 20 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 10.0,
+              "indices": [
+                "« 20 % de 50 » : on multiplie puis on divise par 100.",
+                "Calcule 50 × 20 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 50 × 20 ÷ 100 = 10 €."
+              ],
+              "calculatrice": "Tape 50 × 20 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 60.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 50 + 10."
+              ],
+              "corrige": [
+                "Nouveau prix = 50 + 10 = 60 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 50 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 5,
+          "donnees": {
+            "prix_eur": 50,
+            "hausse_pct": 25
+          },
+          "enonce": "Un matériau coûte 50 €. Son prix augmente de 25 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 12.5,
+              "indices": [
+                "« 25 % de 50 » : on multiplie puis on divise par 100.",
+                "Calcule 50 × 25 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 50 × 25 ÷ 100 = 12,5 €."
+              ],
+              "calculatrice": "Tape 50 × 25 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 62.5,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 50 + 12,5."
+              ],
+              "corrige": [
+                "Nouveau prix = 50 + 12,5 = 62,5 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 50 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 6,
+          "donnees": {
+            "prix_eur": 50,
+            "hausse_pct": 50
+          },
+          "enonce": "Un matériau coûte 50 €. Son prix augmente de 50 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 25.0,
+              "indices": [
+                "« 50 % de 50 » : on multiplie puis on divise par 100.",
+                "Calcule 50 × 50 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 50 × 50 ÷ 100 = 25 €."
+              ],
+              "calculatrice": "Tape 50 × 50 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 75.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 50 + 25."
+              ],
+              "corrige": [
+                "Nouveau prix = 50 + 25 = 75 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 50 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 7,
+          "donnees": {
+            "prix_eur": 80,
+            "hausse_pct": 2
+          },
+          "enonce": "Un matériau coûte 80 €. Son prix augmente de 2 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 1.6,
+              "indices": [
+                "« 2 % de 80 » : on multiplie puis on divise par 100.",
+                "Calcule 80 × 2 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 80 × 2 ÷ 100 = 1,6 €."
+              ],
+              "calculatrice": "Tape 80 × 2 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 81.6,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 80 + 1,6."
+              ],
+              "corrige": [
+                "Nouveau prix = 80 + 1,6 = 81,6 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 80 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 8,
+          "donnees": {
+            "prix_eur": 80,
+            "hausse_pct": 5
+          },
+          "enonce": "Un matériau coûte 80 €. Son prix augmente de 5 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 4.0,
+              "indices": [
+                "« 5 % de 80 » : on multiplie puis on divise par 100.",
+                "Calcule 80 × 5 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 80 × 5 ÷ 100 = 4 €."
+              ],
+              "calculatrice": "Tape 80 × 5 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 84.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 80 + 4."
+              ],
+              "corrige": [
+                "Nouveau prix = 80 + 4 = 84 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 80 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 9,
+          "donnees": {
+            "prix_eur": 80,
+            "hausse_pct": 10
+          },
+          "enonce": "Un matériau coûte 80 €. Son prix augmente de 10 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 8.0,
+              "indices": [
+                "« 10 % de 80 » : on multiplie puis on divise par 100.",
+                "Calcule 80 × 10 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 80 × 10 ÷ 100 = 8 €."
+              ],
+              "calculatrice": "Tape 80 × 10 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 88.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 80 + 8."
+              ],
+              "corrige": [
+                "Nouveau prix = 80 + 8 = 88 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 80 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 10,
+          "donnees": {
+            "prix_eur": 80,
+            "hausse_pct": 20
+          },
+          "enonce": "Un matériau coûte 80 €. Son prix augmente de 20 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 16.0,
+              "indices": [
+                "« 20 % de 80 » : on multiplie puis on divise par 100.",
+                "Calcule 80 × 20 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 80 × 20 ÷ 100 = 16 €."
+              ],
+              "calculatrice": "Tape 80 × 20 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 96.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 80 + 16."
+              ],
+              "corrige": [
+                "Nouveau prix = 80 + 16 = 96 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 80 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 11,
+          "donnees": {
+            "prix_eur": 80,
+            "hausse_pct": 25
+          },
+          "enonce": "Un matériau coûte 80 €. Son prix augmente de 25 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 20.0,
+              "indices": [
+                "« 25 % de 80 » : on multiplie puis on divise par 100.",
+                "Calcule 80 × 25 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 80 × 25 ÷ 100 = 20 €."
+              ],
+              "calculatrice": "Tape 80 × 25 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 100.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 80 + 20."
+              ],
+              "corrige": [
+                "Nouveau prix = 80 + 20 = 100 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 80 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 12,
+          "donnees": {
+            "prix_eur": 80,
+            "hausse_pct": 50
+          },
+          "enonce": "Un matériau coûte 80 €. Son prix augmente de 50 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 40.0,
+              "indices": [
+                "« 50 % de 80 » : on multiplie puis on divise par 100.",
+                "Calcule 80 × 50 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 80 × 50 ÷ 100 = 40 €."
+              ],
+              "calculatrice": "Tape 80 × 50 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 120.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 80 + 40."
+              ],
+              "corrige": [
+                "Nouveau prix = 80 + 40 = 120 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 80 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 13,
+          "donnees": {
+            "prix_eur": 100,
+            "hausse_pct": 2
+          },
+          "enonce": "Un matériau coûte 100 €. Son prix augmente de 2 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 2.0,
+              "indices": [
+                "« 2 % de 100 » : on multiplie puis on divise par 100.",
+                "Calcule 100 × 2 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 100 × 2 ÷ 100 = 2 €."
+              ],
+              "calculatrice": "Tape 100 × 2 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 102.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 100 + 2."
+              ],
+              "corrige": [
+                "Nouveau prix = 100 + 2 = 102 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 100 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 14,
+          "donnees": {
+            "prix_eur": 100,
+            "hausse_pct": 5
+          },
+          "enonce": "Un matériau coûte 100 €. Son prix augmente de 5 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 5.0,
+              "indices": [
+                "« 5 % de 100 » : on multiplie puis on divise par 100.",
+                "Calcule 100 × 5 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 100 × 5 ÷ 100 = 5 €."
+              ],
+              "calculatrice": "Tape 100 × 5 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 105.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 100 + 5."
+              ],
+              "corrige": [
+                "Nouveau prix = 100 + 5 = 105 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 100 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 15,
+          "donnees": {
+            "prix_eur": 100,
+            "hausse_pct": 10
+          },
+          "enonce": "Un matériau coûte 100 €. Son prix augmente de 10 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 10.0,
+              "indices": [
+                "« 10 % de 100 » : on multiplie puis on divise par 100.",
+                "Calcule 100 × 10 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 100 × 10 ÷ 100 = 10 €."
+              ],
+              "calculatrice": "Tape 100 × 10 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 110.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 100 + 10."
+              ],
+              "corrige": [
+                "Nouveau prix = 100 + 10 = 110 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 100 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 16,
+          "donnees": {
+            "prix_eur": 100,
+            "hausse_pct": 20
+          },
+          "enonce": "Un matériau coûte 100 €. Son prix augmente de 20 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 20.0,
+              "indices": [
+                "« 20 % de 100 » : on multiplie puis on divise par 100.",
+                "Calcule 100 × 20 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 100 × 20 ÷ 100 = 20 €."
+              ],
+              "calculatrice": "Tape 100 × 20 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 120.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 100 + 20."
+              ],
+              "corrige": [
+                "Nouveau prix = 100 + 20 = 120 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 100 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 17,
+          "donnees": {
+            "prix_eur": 100,
+            "hausse_pct": 25
+          },
+          "enonce": "Un matériau coûte 100 €. Son prix augmente de 25 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 25.0,
+              "indices": [
+                "« 25 % de 100 » : on multiplie puis on divise par 100.",
+                "Calcule 100 × 25 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 100 × 25 ÷ 100 = 25 €."
+              ],
+              "calculatrice": "Tape 100 × 25 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 125.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 100 + 25."
+              ],
+              "corrige": [
+                "Nouveau prix = 100 + 25 = 125 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 100 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 18,
+          "donnees": {
+            "prix_eur": 100,
+            "hausse_pct": 50
+          },
+          "enonce": "Un matériau coûte 100 €. Son prix augmente de 50 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 50.0,
+              "indices": [
+                "« 50 % de 100 » : on multiplie puis on divise par 100.",
+                "Calcule 100 × 50 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 100 × 50 ÷ 100 = 50 €."
+              ],
+              "calculatrice": "Tape 100 × 50 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 150.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 100 + 50."
+              ],
+              "corrige": [
+                "Nouveau prix = 100 + 50 = 150 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 100 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 19,
+          "donnees": {
+            "prix_eur": 120,
+            "hausse_pct": 2
+          },
+          "enonce": "Un matériau coûte 120 €. Son prix augmente de 2 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 2.4,
+              "indices": [
+                "« 2 % de 120 » : on multiplie puis on divise par 100.",
+                "Calcule 120 × 2 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 120 × 2 ÷ 100 = 2,4 €."
+              ],
+              "calculatrice": "Tape 120 × 2 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 122.4,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 120 + 2,4."
+              ],
+              "corrige": [
+                "Nouveau prix = 120 + 2,4 = 122,4 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 120 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 20,
+          "donnees": {
+            "prix_eur": 120,
+            "hausse_pct": 5
+          },
+          "enonce": "Un matériau coûte 120 €. Son prix augmente de 5 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 6.0,
+              "indices": [
+                "« 5 % de 120 » : on multiplie puis on divise par 100.",
+                "Calcule 120 × 5 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 120 × 5 ÷ 100 = 6 €."
+              ],
+              "calculatrice": "Tape 120 × 5 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 126.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 120 + 6."
+              ],
+              "corrige": [
+                "Nouveau prix = 120 + 6 = 126 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 120 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 21,
+          "donnees": {
+            "prix_eur": 120,
+            "hausse_pct": 10
+          },
+          "enonce": "Un matériau coûte 120 €. Son prix augmente de 10 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 12.0,
+              "indices": [
+                "« 10 % de 120 » : on multiplie puis on divise par 100.",
+                "Calcule 120 × 10 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 120 × 10 ÷ 100 = 12 €."
+              ],
+              "calculatrice": "Tape 120 × 10 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 132.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 120 + 12."
+              ],
+              "corrige": [
+                "Nouveau prix = 120 + 12 = 132 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 120 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 22,
+          "donnees": {
+            "prix_eur": 120,
+            "hausse_pct": 20
+          },
+          "enonce": "Un matériau coûte 120 €. Son prix augmente de 20 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 24.0,
+              "indices": [
+                "« 20 % de 120 » : on multiplie puis on divise par 100.",
+                "Calcule 120 × 20 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 120 × 20 ÷ 100 = 24 €."
+              ],
+              "calculatrice": "Tape 120 × 20 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 144.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 120 + 24."
+              ],
+              "corrige": [
+                "Nouveau prix = 120 + 24 = 144 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 120 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 23,
+          "donnees": {
+            "prix_eur": 120,
+            "hausse_pct": 25
+          },
+          "enonce": "Un matériau coûte 120 €. Son prix augmente de 25 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 30.0,
+              "indices": [
+                "« 25 % de 120 » : on multiplie puis on divise par 100.",
+                "Calcule 120 × 25 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 120 × 25 ÷ 100 = 30 €."
+              ],
+              "calculatrice": "Tape 120 × 25 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 150.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 120 + 30."
+              ],
+              "corrige": [
+                "Nouveau prix = 120 + 30 = 150 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 120 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 24,
+          "donnees": {
+            "prix_eur": 120,
+            "hausse_pct": 50
+          },
+          "enonce": "Un matériau coûte 120 €. Son prix augmente de 50 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 60.0,
+              "indices": [
+                "« 50 % de 120 » : on multiplie puis on divise par 100.",
+                "Calcule 120 × 50 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 120 × 50 ÷ 100 = 60 €."
+              ],
+              "calculatrice": "Tape 120 × 50 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 180.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 120 + 60."
+              ],
+              "corrige": [
+                "Nouveau prix = 120 + 60 = 180 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 120 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 25,
+          "donnees": {
+            "prix_eur": 150,
+            "hausse_pct": 2
+          },
+          "enonce": "Un matériau coûte 150 €. Son prix augmente de 2 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 3.0,
+              "indices": [
+                "« 2 % de 150 » : on multiplie puis on divise par 100.",
+                "Calcule 150 × 2 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 150 × 2 ÷ 100 = 3 €."
+              ],
+              "calculatrice": "Tape 150 × 2 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 153.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 150 + 3."
+              ],
+              "corrige": [
+                "Nouveau prix = 150 + 3 = 153 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 150 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 26,
+          "donnees": {
+            "prix_eur": 150,
+            "hausse_pct": 5
+          },
+          "enonce": "Un matériau coûte 150 €. Son prix augmente de 5 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 7.5,
+              "indices": [
+                "« 5 % de 150 » : on multiplie puis on divise par 100.",
+                "Calcule 150 × 5 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 150 × 5 ÷ 100 = 7,5 €."
+              ],
+              "calculatrice": "Tape 150 × 5 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 157.5,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 150 + 7,5."
+              ],
+              "corrige": [
+                "Nouveau prix = 150 + 7,5 = 157,5 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 150 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 27,
+          "donnees": {
+            "prix_eur": 150,
+            "hausse_pct": 10
+          },
+          "enonce": "Un matériau coûte 150 €. Son prix augmente de 10 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 15.0,
+              "indices": [
+                "« 10 % de 150 » : on multiplie puis on divise par 100.",
+                "Calcule 150 × 10 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 150 × 10 ÷ 100 = 15 €."
+              ],
+              "calculatrice": "Tape 150 × 10 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 165.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 150 + 15."
+              ],
+              "corrige": [
+                "Nouveau prix = 150 + 15 = 165 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 150 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 28,
+          "donnees": {
+            "prix_eur": 150,
+            "hausse_pct": 20
+          },
+          "enonce": "Un matériau coûte 150 €. Son prix augmente de 20 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 30.0,
+              "indices": [
+                "« 20 % de 150 » : on multiplie puis on divise par 100.",
+                "Calcule 150 × 20 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 150 × 20 ÷ 100 = 30 €."
+              ],
+              "calculatrice": "Tape 150 × 20 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 180.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 150 + 30."
+              ],
+              "corrige": [
+                "Nouveau prix = 150 + 30 = 180 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 150 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 29,
+          "donnees": {
+            "prix_eur": 150,
+            "hausse_pct": 25
+          },
+          "enonce": "Un matériau coûte 150 €. Son prix augmente de 25 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 37.5,
+              "indices": [
+                "« 25 % de 150 » : on multiplie puis on divise par 100.",
+                "Calcule 150 × 25 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 150 × 25 ÷ 100 = 37,5 €."
+              ],
+              "calculatrice": "Tape 150 × 25 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 187.5,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 150 + 37,5."
+              ],
+              "corrige": [
+                "Nouveau prix = 150 + 37,5 = 187,5 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 150 puis EXE/Entrée."
+            }
+          ]
+        },
+        {
+          "jeu": 30,
+          "donnees": {
+            "prix_eur": 150,
+            "hausse_pct": 50
+          },
+          "enonce": "Un matériau coûte 150 €. Son prix augmente de 50 %.",
+          "questions": [
+            {
+              "texte": "Montant de l'augmentation",
+              "unite": "€",
+              "reponse": 75.0,
+              "indices": [
+                "« 50 % de 150 » : on multiplie puis on divise par 100.",
+                "Calcule 150 × 50 ÷ 100."
+              ],
+              "corrige": [
+                "Augmentation = 150 × 50 ÷ 100 = 75 €."
+              ],
+              "calculatrice": "Tape 150 × 50 ÷ 100 puis EXE/Entrée."
+            },
+            {
+              "texte": "Nouveau prix",
+              "unite": "€",
+              "reponse": 225.0,
+              "indices": [
+                "On ajoute l'augmentation au prix de départ.",
+                "Calcule 150 + 75."
+              ],
+              "corrige": [
+                "Nouveau prix = 150 + 75 = 225 €."
+              ],
+              "calculatrice": "Garde le résultat précédent, tape + 150 puis EXE/Entrée."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-maths';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>
