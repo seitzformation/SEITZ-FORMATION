@@ -1,0 +1,5062 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partie 1 · Atome et liaisons — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
+    <p class="eyebrow">Physique-chimie</p>
+    <h1>Partie 1 · Atome et liaisons</h1>
+    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Partie 1 · Atome et liaisons",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-pc-atome-protons-neutrons",
+   "titre": "Protons et neutrons d'un atome",
+   "notion": "Z, A et N = A − Z",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un atome de hydrogène-1 a pour symbole H, avec Z = 1 et A = 1. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 1.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 1."
+       ],
+       "corrige": [
+        "Protons = Z = 1."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 0.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 1 − 1."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 1 − 1 = 0.",
+        "Contrôle : 1 protons + 0 neutrons = 1 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 − 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un atome de hydrogène-2 (deutérium) a pour symbole H, avec Z = 1 et A = 2. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 1.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 1."
+       ],
+       "corrige": [
+        "Protons = Z = 1."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 1.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 2 − 1."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 2 − 1 = 1.",
+        "Contrôle : 1 protons + 1 neutrons = 2 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 − 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un atome de hélium-4 a pour symbole He, avec Z = 2 et A = 4. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 2.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 2."
+       ],
+       "corrige": [
+        "Protons = Z = 2."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 4 − 2."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 4 − 2 = 2.",
+        "Contrôle : 2 protons + 2 neutrons = 4 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 − 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un atome de lithium-7 a pour symbole Li, avec Z = 3 et A = 7. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 3.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 3."
+       ],
+       "corrige": [
+        "Protons = Z = 3."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 4.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 7 − 3."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 7 − 3 = 4.",
+        "Contrôle : 3 protons + 4 neutrons = 7 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 − 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un atome de béryllium-9 a pour symbole Be, avec Z = 4 et A = 9. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 4.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 4."
+       ],
+       "corrige": [
+        "Protons = Z = 4."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 5.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 9 − 4."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 9 − 4 = 5.",
+        "Contrôle : 4 protons + 5 neutrons = 9 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 − 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un atome de bore-11 a pour symbole B, avec Z = 5 et A = 11. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 5.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 5."
+       ],
+       "corrige": [
+        "Protons = Z = 5."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 6.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 11 − 5."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 11 − 5 = 6.",
+        "Contrôle : 5 protons + 6 neutrons = 11 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 − 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un atome de carbone-12 a pour symbole C, avec Z = 6 et A = 12. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 6.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 6."
+       ],
+       "corrige": [
+        "Protons = Z = 6."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 6.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 12 − 6."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 12 − 6 = 6.",
+        "Contrôle : 6 protons + 6 neutrons = 12 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 − 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un atome de carbone-13 a pour symbole C, avec Z = 6 et A = 13. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 6.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 6."
+       ],
+       "corrige": [
+        "Protons = Z = 6."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 7.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 13 − 6."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 13 − 6 = 7.",
+        "Contrôle : 6 protons + 7 neutrons = 13 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 13 − 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un atome de azote-14 a pour symbole N, avec Z = 7 et A = 14. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 7.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 7."
+       ],
+       "corrige": [
+        "Protons = Z = 7."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 7.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 14 − 7."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 14 − 7 = 7.",
+        "Contrôle : 7 protons + 7 neutrons = 14 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 − 7 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un atome de oxygène-16 a pour symbole O, avec Z = 8 et A = 16. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 8.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 8."
+       ],
+       "corrige": [
+        "Protons = Z = 8."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 8.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 16 − 8."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 16 − 8 = 8.",
+        "Contrôle : 8 protons + 8 neutrons = 16 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un atome de oxygène-18 a pour symbole O, avec Z = 8 et A = 18. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 8.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 8."
+       ],
+       "corrige": [
+        "Protons = Z = 8."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 10.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 18 − 8."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 18 − 8 = 10.",
+        "Contrôle : 8 protons + 10 neutrons = 18 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un atome de fluor-19 a pour symbole F, avec Z = 9 et A = 19. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 9.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 9."
+       ],
+       "corrige": [
+        "Protons = Z = 9."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 10.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 19 − 9."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 19 − 9 = 10.",
+        "Contrôle : 9 protons + 10 neutrons = 19 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 19 − 9 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un atome de néon-20 a pour symbole Ne, avec Z = 10 et A = 20. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 10.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 10."
+       ],
+       "corrige": [
+        "Protons = Z = 10."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 10.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 20 − 10."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 20 − 10 = 10.",
+        "Contrôle : 10 protons + 10 neutrons = 20 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 − 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un atome de sodium-23 a pour symbole Na, avec Z = 11 et A = 23. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 11.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 11."
+       ],
+       "corrige": [
+        "Protons = Z = 11."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 12.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 23 − 11."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 23 − 11 = 12.",
+        "Contrôle : 11 protons + 12 neutrons = 23 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23 − 11 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un atome de magnésium-24 a pour symbole Mg, avec Z = 12 et A = 24. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 12.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 12."
+       ],
+       "corrige": [
+        "Protons = Z = 12."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 12.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 24 − 12."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 24 − 12 = 12.",
+        "Contrôle : 12 protons + 12 neutrons = 24 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 − 12 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un atome de aluminium-27 a pour symbole Al, avec Z = 13 et A = 27. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 13.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 13."
+       ],
+       "corrige": [
+        "Protons = Z = 13."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 14.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 27 − 13."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 27 − 13 = 14.",
+        "Contrôle : 13 protons + 14 neutrons = 27 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 27 − 13 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un atome de silicium-28 a pour symbole Si, avec Z = 14 et A = 28. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 14.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 14."
+       ],
+       "corrige": [
+        "Protons = Z = 14."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 14.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 28 − 14."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 28 − 14 = 14.",
+        "Contrôle : 14 protons + 14 neutrons = 28 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 28 − 14 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un atome de phosphore-31 a pour symbole P, avec Z = 15 et A = 31. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 15.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 15."
+       ],
+       "corrige": [
+        "Protons = Z = 15."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 16.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 31 − 15."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 31 − 15 = 16.",
+        "Contrôle : 15 protons + 16 neutrons = 31 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 31 − 15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un atome de soufre-32 a pour symbole S, avec Z = 16 et A = 32. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 16.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 16."
+       ],
+       "corrige": [
+        "Protons = Z = 16."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 16.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 32 − 16."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 32 − 16 = 16.",
+        "Contrôle : 16 protons + 16 neutrons = 32 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32 − 16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un atome de chlore-35 a pour symbole Cl, avec Z = 17 et A = 35. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 17.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 17."
+       ],
+       "corrige": [
+        "Protons = Z = 17."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 18.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 35 − 17."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 35 − 17 = 18.",
+        "Contrôle : 17 protons + 18 neutrons = 35 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 − 17 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un atome de potassium-39 a pour symbole K, avec Z = 19 et A = 39. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 19.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 19."
+       ],
+       "corrige": [
+        "Protons = Z = 19."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 20.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 39 − 19."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 39 − 19 = 20.",
+        "Contrôle : 19 protons + 20 neutrons = 39 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 39 − 19 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un atome de calcium-40 a pour symbole Ca, avec Z = 20 et A = 40. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 20.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 20."
+       ],
+       "corrige": [
+        "Protons = Z = 20."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 20.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 40 − 20."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 40 − 20 = 20.",
+        "Contrôle : 20 protons + 20 neutrons = 40 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 − 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un atome de fer-56 a pour symbole Fe, avec Z = 26 et A = 56. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 26.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 26."
+       ],
+       "corrige": [
+        "Protons = Z = 26."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 30.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 56 − 26."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 56 − 26 = 30.",
+        "Contrôle : 26 protons + 30 neutrons = 56 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56 − 26 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un atome de cuivre-63 a pour symbole Cu, avec Z = 29 et A = 63. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 29.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 29."
+       ],
+       "corrige": [
+        "Protons = Z = 29."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 34.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 63 − 29."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 63 − 29 = 34.",
+        "Contrôle : 29 protons + 34 neutrons = 63 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 63 − 29 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un atome de zinc-64 a pour symbole Zn, avec Z = 30 et A = 64. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 30.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 30."
+       ],
+       "corrige": [
+        "Protons = Z = 30."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 34.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 64 − 30."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 64 − 30 = 34.",
+        "Contrôle : 30 protons + 34 neutrons = 64 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 64 − 30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un atome de argent-107 a pour symbole Ag, avec Z = 47 et A = 107. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 47.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 47."
+       ],
+       "corrige": [
+        "Protons = Z = 47."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 60.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 107 − 47."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 107 − 47 = 60.",
+        "Contrôle : 47 protons + 60 neutrons = 107 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 107 − 47 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un atome de étain-120 a pour symbole Sn, avec Z = 50 et A = 120. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 50.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 50."
+       ],
+       "corrige": [
+        "Protons = Z = 50."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 70.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 120 − 50."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 120 − 50 = 70.",
+        "Contrôle : 50 protons + 70 neutrons = 120 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120 − 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un atome de iode-127 a pour symbole I, avec Z = 53 et A = 127. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 53.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 53."
+       ],
+       "corrige": [
+        "Protons = Z = 53."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 74.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 127 − 53."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 127 − 53 = 74.",
+        "Contrôle : 53 protons + 74 neutrons = 127 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 127 − 53 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un atome de baryum-138 a pour symbole Ba, avec Z = 56 et A = 138. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 56.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 56."
+       ],
+       "corrige": [
+        "Protons = Z = 56."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 82.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 138 − 56."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 138 − 56 = 82.",
+        "Contrôle : 56 protons + 82 neutrons = 138 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 138 − 56 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un atome de plomb-208 a pour symbole Pb, avec Z = 82 et A = 208. Rappel donné : Z est le nombre de protons et A le nombre total de nucléons.",
+     "questions": [
+      {
+       "texte": "Nombre de protons",
+       "unite": "proton(s)",
+       "reponse": 82.0,
+       "indices": [
+        "Z donne directement le nombre de protons, sans calcul.",
+        "Recopie Z = 82."
+       ],
+       "corrige": [
+        "Protons = Z = 82."
+       ],
+       "calculatrice": "Aucun calcul : lis Z dans l'énoncé."
+      },
+      {
+       "texte": "Nombre de neutrons",
+       "unite": "neutron(s)",
+       "reponse": 126.0,
+       "indices": [
+        "Les neutrons sont les nucléons qui ne sont pas des protons : on soustrait.",
+        "Calcule A − Z = 208 − 82."
+       ],
+       "corrige": [
+        "Neutrons N = A − Z = 208 − 82 = 126.",
+        "Contrôle : 82 protons + 126 neutrons = 208 nucléons."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 208 − 82 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-atome-electrons-ion",
+   "titre": "Les électrons d'un ion",
+   "notion": "Électrons = Z − charge",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "L'ion Na1+ vient d'un atome de numéro atomique Z = 11. Sa charge vaut 1 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 10.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 11 − (1)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 11 − (1) = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 − (1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "L'ion Mg2+ vient d'un atome de numéro atomique Z = 12. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 10.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 12 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 12 − (2) = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "L'ion Al3+ vient d'un atome de numéro atomique Z = 13. Sa charge vaut 3 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 10.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 13 − (3)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 13 − (3) = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 13 − (3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "L'ion Cl1− vient d'un atome de numéro atomique Z = 17. Sa charge vaut −1 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 18.0,
+       "indices": [
+        "Un anion a gagné des électrons : il en a plus que Z.",
+        "Calcule Z − charge = 17 − (−1)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 17 − (−1) = 18."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 17 − (-1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "L'ion O2− vient d'un atome de numéro atomique Z = 8. Sa charge vaut −2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 10.0,
+       "indices": [
+        "Un anion a gagné des électrons : il en a plus que Z.",
+        "Calcule Z − charge = 8 − (−2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 8 − (−2) = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 − (-2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "L'ion Fe2+ vient d'un atome de numéro atomique Z = 26. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 24.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 26 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 26 − (2) = 24."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 26 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "L'ion Fe3+ vient d'un atome de numéro atomique Z = 26. Sa charge vaut 3 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 23.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 26 − (3)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 26 − (3) = 23."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 26 − (3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "L'ion Cu2+ vient d'un atome de numéro atomique Z = 29. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 27.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 29 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 29 − (2) = 27."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 29 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "L'ion Zn2+ vient d'un atome de numéro atomique Z = 30. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 28.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 30 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 30 − (2) = 28."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "L'ion Ca2+ vient d'un atome de numéro atomique Z = 20. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 18.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 20 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 20 − (2) = 18."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "L'ion K1+ vient d'un atome de numéro atomique Z = 19. Sa charge vaut 1 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 18.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 19 − (1)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 19 − (1) = 18."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 19 − (1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "L'ion S2− vient d'un atome de numéro atomique Z = 16. Sa charge vaut −2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 18.0,
+       "indices": [
+        "Un anion a gagné des électrons : il en a plus que Z.",
+        "Calcule Z − charge = 16 − (−2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 16 − (−2) = 18."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 − (-2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "L'ion F1− vient d'un atome de numéro atomique Z = 9. Sa charge vaut −1 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 10.0,
+       "indices": [
+        "Un anion a gagné des électrons : il en a plus que Z.",
+        "Calcule Z − charge = 9 − (−1)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 9 − (−1) = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 − (-1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "L'ion N3− vient d'un atome de numéro atomique Z = 7. Sa charge vaut −3 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 10.0,
+       "indices": [
+        "Un anion a gagné des électrons : il en a plus que Z.",
+        "Calcule Z − charge = 7 − (−3)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 7 − (−3) = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 − (-3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "L'ion H1− vient d'un atome de numéro atomique Z = 1. Sa charge vaut −1 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "Un anion a gagné des électrons : il en a plus que Z.",
+        "Calcule Z − charge = 1 − (−1)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 1 − (−1) = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 − (-1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "L'ion Ag1+ vient d'un atome de numéro atomique Z = 47. Sa charge vaut 1 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 46.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 47 − (1)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 47 − (1) = 46."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 − (1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "L'ion Pb2+ vient d'un atome de numéro atomique Z = 82. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 80.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 82 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 82 − (2) = 80."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 82 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "L'ion Ba2+ vient d'un atome de numéro atomique Z = 56. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 54.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 56 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 56 − (2) = 54."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "L'ion Li1+ vient d'un atome de numéro atomique Z = 3. Sa charge vaut 1 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 3 − (1)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 3 − (1) = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 − (1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "L'ion Br1− vient d'un atome de numéro atomique Z = 35. Sa charge vaut −1 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 36.0,
+       "indices": [
+        "Un anion a gagné des électrons : il en a plus que Z.",
+        "Calcule Z − charge = 35 − (−1)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 35 − (−1) = 36."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 − (-1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "L'ion I1− vient d'un atome de numéro atomique Z = 53. Sa charge vaut −1 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 54.0,
+       "indices": [
+        "Un anion a gagné des électrons : il en a plus que Z.",
+        "Calcule Z − charge = 53 − (−1)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 53 − (−1) = 54."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 53 − (-1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "L'ion Cr3+ vient d'un atome de numéro atomique Z = 24. Sa charge vaut 3 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 21.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 24 − (3)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 24 − (3) = 21."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 − (3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "L'ion Ni2+ vient d'un atome de numéro atomique Z = 28. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 26.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 28 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 28 − (2) = 26."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 28 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "L'ion Mn2+ vient d'un atome de numéro atomique Z = 25. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 23.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 25 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 25 − (2) = 23."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "L'ion Co2+ vient d'un atome de numéro atomique Z = 27. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 25.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 27 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 27 − (2) = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 27 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "L'ion Sn2+ vient d'un atome de numéro atomique Z = 50. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 48.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 50 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 50 − (2) = 48."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "L'ion Sn4+ vient d'un atome de numéro atomique Z = 50. Sa charge vaut 4 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 46.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 50 − (4)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 50 − (4) = 46."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 − (4) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "L'ion P3− vient d'un atome de numéro atomique Z = 15. Sa charge vaut −3 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 18.0,
+       "indices": [
+        "Un anion a gagné des électrons : il en a plus que Z.",
+        "Calcule Z − charge = 15 − (−3)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 15 − (−3) = 18."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 − (-3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "L'ion Sr2+ vient d'un atome de numéro atomique Z = 38. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 36.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 38 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 38 − (2) = 36."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 38 − (2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "L'ion Cd2+ vient d'un atome de numéro atomique Z = 48. Sa charge vaut 2 (en charges élémentaires).",
+     "questions": [
+      {
+       "texte": "Nombre d'électrons de l'ion",
+       "unite": "électron(s)",
+       "reponse": 46.0,
+       "indices": [
+        "Un cation a perdu des électrons : il en a moins que Z.",
+        "Calcule Z − charge = 48 − (2)."
+       ],
+       "corrige": [
+        "Électrons = Z − charge = 48 − (2) = 46."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 − (2) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-atome-couches-klm",
+   "titre": "Remplir les couches K, L, M",
+   "notion": "Structure électronique (K : 2, L : 8)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un atome de hydrogène a Z = 1 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 1.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 1)."
+       ],
+       "corrige": [
+        "K = 1 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 1.0,
+       "indices": [
+        "La couche externe est ici la couche K, la dernière remplie.",
+        "Après K (1) et L (0), il reste 1 − 1 − 0 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 1, L = 0, M = 0 (total 1).",
+        "Couche externe (K) : 1 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 − 1 − 0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un atome de hélium a Z = 2 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 2)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "La couche externe est ici la couche K, la dernière remplie.",
+        "Après K (2) et L (0), il reste 2 − 2 − 0 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 0, M = 0 (total 2).",
+        "Couche externe (K) : 2 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 − 2 − 0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un atome de lithium a Z = 3 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 3)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 1.0,
+       "indices": [
+        "La couche externe est ici la couche L, la dernière remplie.",
+        "Après K (2) et L (1), il reste 3 − 2 − 1 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 1, M = 0 (total 3).",
+        "Couche externe (L) : 1 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 − 2 − 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un atome de béryllium a Z = 4 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 4)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "La couche externe est ici la couche L, la dernière remplie.",
+        "Après K (2) et L (2), il reste 4 − 2 − 2 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 2, M = 0 (total 4).",
+        "Couche externe (L) : 2 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 − 2 − 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un atome de bore a Z = 5 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 5)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 3.0,
+       "indices": [
+        "La couche externe est ici la couche L, la dernière remplie.",
+        "Après K (2) et L (3), il reste 5 − 2 − 3 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 3, M = 0 (total 5).",
+        "Couche externe (L) : 3 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 − 2 − 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un atome de carbone a Z = 6 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 6)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 4.0,
+       "indices": [
+        "La couche externe est ici la couche L, la dernière remplie.",
+        "Après K (2) et L (4), il reste 6 − 2 − 4 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 4, M = 0 (total 6).",
+        "Couche externe (L) : 4 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 − 2 − 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un atome de azote a Z = 7 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 7)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 5.0,
+       "indices": [
+        "La couche externe est ici la couche L, la dernière remplie.",
+        "Après K (2) et L (5), il reste 7 − 2 − 5 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 5, M = 0 (total 7).",
+        "Couche externe (L) : 5 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 − 2 − 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un atome de oxygène a Z = 8 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 8)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 6.0,
+       "indices": [
+        "La couche externe est ici la couche L, la dernière remplie.",
+        "Après K (2) et L (6), il reste 8 − 2 − 6 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 6, M = 0 (total 8).",
+        "Couche externe (L) : 6 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 − 2 − 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un atome de fluor a Z = 9 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 9)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 7.0,
+       "indices": [
+        "La couche externe est ici la couche L, la dernière remplie.",
+        "Après K (2) et L (7), il reste 9 − 2 − 7 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 7, M = 0 (total 9).",
+        "Couche externe (L) : 7 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 − 2 − 7 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un atome de néon a Z = 10 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 10)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 8.0,
+       "indices": [
+        "La couche externe est ici la couche L, la dernière remplie.",
+        "Après K (2) et L (8), il reste 10 − 2 − 8 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 8, M = 0 (total 10).",
+        "Couche externe (L) : 8 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un atome de sodium a Z = 11 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 11)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 1.0,
+       "indices": [
+        "La couche externe est ici la couche M, la dernière remplie.",
+        "Après K (2) et L (8), il reste 11 − 2 − 8 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 8, M = 1 (total 11).",
+        "Couche externe (M) : 1 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un atome de magnésium a Z = 12 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 12)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "La couche externe est ici la couche M, la dernière remplie.",
+        "Après K (2) et L (8), il reste 12 − 2 − 8 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 8, M = 2 (total 12).",
+        "Couche externe (M) : 2 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un atome de aluminium a Z = 13 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 13)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 3.0,
+       "indices": [
+        "La couche externe est ici la couche M, la dernière remplie.",
+        "Après K (2) et L (8), il reste 13 − 2 − 8 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 8, M = 3 (total 13).",
+        "Couche externe (M) : 3 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 13 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un atome de silicium a Z = 14 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 14)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 4.0,
+       "indices": [
+        "La couche externe est ici la couche M, la dernière remplie.",
+        "Après K (2) et L (8), il reste 14 − 2 − 8 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 8, M = 4 (total 14).",
+        "Couche externe (M) : 4 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un atome de phosphore a Z = 15 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 15)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 5.0,
+       "indices": [
+        "La couche externe est ici la couche M, la dernière remplie.",
+        "Après K (2) et L (8), il reste 15 − 2 − 8 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 8, M = 5 (total 15).",
+        "Couche externe (M) : 5 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un atome de soufre a Z = 16 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 16)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 6.0,
+       "indices": [
+        "La couche externe est ici la couche M, la dernière remplie.",
+        "Après K (2) et L (8), il reste 16 − 2 − 8 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 8, M = 6 (total 16).",
+        "Couche externe (M) : 6 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un atome de chlore a Z = 17 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 17)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 7.0,
+       "indices": [
+        "La couche externe est ici la couche M, la dernière remplie.",
+        "Après K (2) et L (8), il reste 17 − 2 − 8 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 8, M = 7 (total 17).",
+        "Couche externe (M) : 7 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 17 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un atome de argon a Z = 18 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 18)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 8.0,
+       "indices": [
+        "La couche externe est ici la couche M, la dernière remplie.",
+        "Après K (2) et L (8), il reste 18 − 2 − 8 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 8, M = 8 (total 18).",
+        "Couche externe (M) : 8 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un atome de potassium a Z = 19 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 19)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 9.0,
+       "indices": [
+        "La couche externe est ici la couche M, la dernière remplie.",
+        "Après K (2) et L (8), il reste 19 − 2 − 8 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 8, M = 9 (total 19).",
+        "Couche externe (M) : 9 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 19 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un atome de calcium a Z = 20 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche K",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "On remplit K en premier, jusqu'à 2 électrons.",
+        "K reçoit min(2 ; 20)."
+       ],
+       "corrige": [
+        "K = 2 électron(s)."
+       ],
+       "calculatrice": "Aucun calcul : K se remplit en premier, max 2."
+      },
+      {
+       "texte": "Électrons sur la couche externe",
+       "unite": "électron(s)",
+       "reponse": 10.0,
+       "indices": [
+        "La couche externe est ici la couche M, la dernière remplie.",
+        "Après K (2) et L (8), il reste 20 − 2 − 8 sur M."
+       ],
+       "corrige": [
+        "Répartition : K = 2, L = 8, M = 10 (total 20).",
+        "Couche externe (M) : 10 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un atome de lithium a Z = 3 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M. On s'intéresse ici aux couches L et M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche L",
+       "unite": "électron(s)",
+       "reponse": 1.0,
+       "indices": [
+        "L se remplit après K, jusqu'à 8 électrons.",
+        "Après les 2 électrons de K, il en reste 3 − 2 pour L (max 8)."
+       ],
+       "corrige": [
+        "L = 1 électron(s) (répartition K = 2, L = 1, M = 0)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 − 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Électrons sur la couche M",
+       "unite": "électron(s)",
+       "reponse": 0.0,
+       "indices": [
+        "M ne reçoit que ce qui reste après K et L pleines.",
+        "Calcule 3 − 2 − 8, sans descendre sous 0."
+       ],
+       "corrige": [
+        "M = 3 − 2 − 1 = 0 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 − 2 − 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un atome de carbone a Z = 6 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M. On s'intéresse ici aux couches L et M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche L",
+       "unite": "électron(s)",
+       "reponse": 4.0,
+       "indices": [
+        "L se remplit après K, jusqu'à 8 électrons.",
+        "Après les 2 électrons de K, il en reste 6 − 2 pour L (max 8)."
+       ],
+       "corrige": [
+        "L = 4 électron(s) (répartition K = 2, L = 4, M = 0)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 − 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Électrons sur la couche M",
+       "unite": "électron(s)",
+       "reponse": 0.0,
+       "indices": [
+        "M ne reçoit que ce qui reste après K et L pleines.",
+        "Calcule 6 − 2 − 8, sans descendre sous 0."
+       ],
+       "corrige": [
+        "M = 6 − 2 − 4 = 0 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 − 2 − 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un atome de oxygène a Z = 8 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M. On s'intéresse ici aux couches L et M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche L",
+       "unite": "électron(s)",
+       "reponse": 6.0,
+       "indices": [
+        "L se remplit après K, jusqu'à 8 électrons.",
+        "Après les 2 électrons de K, il en reste 8 − 2 pour L (max 8)."
+       ],
+       "corrige": [
+        "L = 6 électron(s) (répartition K = 2, L = 6, M = 0)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 − 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Électrons sur la couche M",
+       "unite": "électron(s)",
+       "reponse": 0.0,
+       "indices": [
+        "M ne reçoit que ce qui reste après K et L pleines.",
+        "Calcule 8 − 2 − 8, sans descendre sous 0."
+       ],
+       "corrige": [
+        "M = 8 − 2 − 6 = 0 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 − 2 − 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un atome de sodium a Z = 11 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M. On s'intéresse ici aux couches L et M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche L",
+       "unite": "électron(s)",
+       "reponse": 8.0,
+       "indices": [
+        "L se remplit après K, jusqu'à 8 électrons.",
+        "Après les 2 électrons de K, il en reste 11 − 2 pour L (max 8)."
+       ],
+       "corrige": [
+        "L = 8 électron(s) (répartition K = 2, L = 8, M = 1)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 − 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Électrons sur la couche M",
+       "unite": "électron(s)",
+       "reponse": 1.0,
+       "indices": [
+        "M ne reçoit que ce qui reste après K et L pleines.",
+        "Calcule 11 − 2 − 8, sans descendre sous 0."
+       ],
+       "corrige": [
+        "M = 11 − 2 − 8 = 1 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un atome de aluminium a Z = 13 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M. On s'intéresse ici aux couches L et M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche L",
+       "unite": "électron(s)",
+       "reponse": 8.0,
+       "indices": [
+        "L se remplit après K, jusqu'à 8 électrons.",
+        "Après les 2 électrons de K, il en reste 13 − 2 pour L (max 8)."
+       ],
+       "corrige": [
+        "L = 8 électron(s) (répartition K = 2, L = 8, M = 3)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 13 − 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Électrons sur la couche M",
+       "unite": "électron(s)",
+       "reponse": 3.0,
+       "indices": [
+        "M ne reçoit que ce qui reste après K et L pleines.",
+        "Calcule 13 − 2 − 8, sans descendre sous 0."
+       ],
+       "corrige": [
+        "M = 13 − 2 − 8 = 3 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 13 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un atome de phosphore a Z = 15 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M. On s'intéresse ici aux couches L et M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche L",
+       "unite": "électron(s)",
+       "reponse": 8.0,
+       "indices": [
+        "L se remplit après K, jusqu'à 8 électrons.",
+        "Après les 2 électrons de K, il en reste 15 − 2 pour L (max 8)."
+       ],
+       "corrige": [
+        "L = 8 électron(s) (répartition K = 2, L = 8, M = 5)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 − 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Électrons sur la couche M",
+       "unite": "électron(s)",
+       "reponse": 5.0,
+       "indices": [
+        "M ne reçoit que ce qui reste après K et L pleines.",
+        "Calcule 15 − 2 − 8, sans descendre sous 0."
+       ],
+       "corrige": [
+        "M = 15 − 2 − 8 = 5 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un atome de chlore a Z = 17 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M. On s'intéresse ici aux couches L et M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche L",
+       "unite": "électron(s)",
+       "reponse": 8.0,
+       "indices": [
+        "L se remplit après K, jusqu'à 8 électrons.",
+        "Après les 2 électrons de K, il en reste 17 − 2 pour L (max 8)."
+       ],
+       "corrige": [
+        "L = 8 électron(s) (répartition K = 2, L = 8, M = 7)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 17 − 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Électrons sur la couche M",
+       "unite": "électron(s)",
+       "reponse": 7.0,
+       "indices": [
+        "M ne reçoit que ce qui reste après K et L pleines.",
+        "Calcule 17 − 2 − 8, sans descendre sous 0."
+       ],
+       "corrige": [
+        "M = 17 − 2 − 8 = 7 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 17 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un atome de potassium a Z = 19 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M. On s'intéresse ici aux couches L et M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche L",
+       "unite": "électron(s)",
+       "reponse": 8.0,
+       "indices": [
+        "L se remplit après K, jusqu'à 8 électrons.",
+        "Après les 2 électrons de K, il en reste 19 − 2 pour L (max 8)."
+       ],
+       "corrige": [
+        "L = 8 électron(s) (répartition K = 2, L = 8, M = 9)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 19 − 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Électrons sur la couche M",
+       "unite": "électron(s)",
+       "reponse": 9.0,
+       "indices": [
+        "M ne reçoit que ce qui reste après K et L pleines.",
+        "Calcule 19 − 2 − 8, sans descendre sous 0."
+       ],
+       "corrige": [
+        "M = 19 − 2 − 8 = 9 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 19 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un atome de magnésium a Z = 12 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M. On s'intéresse ici aux couches L et M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche L",
+       "unite": "électron(s)",
+       "reponse": 8.0,
+       "indices": [
+        "L se remplit après K, jusqu'à 8 électrons.",
+        "Après les 2 électrons de K, il en reste 12 − 2 pour L (max 8)."
+       ],
+       "corrige": [
+        "L = 8 électron(s) (répartition K = 2, L = 8, M = 2)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 − 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Électrons sur la couche M",
+       "unite": "électron(s)",
+       "reponse": 2.0,
+       "indices": [
+        "M ne reçoit que ce qui reste après K et L pleines.",
+        "Calcule 12 − 2 − 8, sans descendre sous 0."
+       ],
+       "corrige": [
+        "M = 12 − 2 − 8 = 2 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un atome de soufre a Z = 16 électrons. On remplit d'abord la couche K (2 électrons max), puis L (8 max), puis M. On s'intéresse ici aux couches L et M.",
+     "questions": [
+      {
+       "texte": "Électrons sur la couche L",
+       "unite": "électron(s)",
+       "reponse": 8.0,
+       "indices": [
+        "L se remplit après K, jusqu'à 8 électrons.",
+        "Après les 2 électrons de K, il en reste 16 − 2 pour L (max 8)."
+       ],
+       "corrige": [
+        "L = 8 électron(s) (répartition K = 2, L = 8, M = 6)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 − 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Électrons sur la couche M",
+       "unite": "électron(s)",
+       "reponse": 6.0,
+       "indices": [
+        "M ne reçoit que ce qui reste après K et L pleines.",
+        "Calcule 16 − 2 − 8, sans descendre sous 0."
+       ],
+       "corrige": [
+        "M = 16 − 2 − 8 = 6 électron(s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 − 2 − 8 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-atome-masse-molaire",
+   "titre": "Masse molaire d'une molécule",
+   "notion": "M = somme des masses atomiques ; m = n × M",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Molécule : l'eau, de formule H₂O. Masses molaires données : M(H) = 1 g/mol, M(O) = 16 g/mol. On en prend n = 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 18.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×1 + 16."
+       ],
+       "corrige": [
+        "M = 2×1 + 16 = 18 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×1 + 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 9.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 0,5 × 18."
+       ],
+       "corrige": [
+        "m = 0,5 × 18 = 9 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 18 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Molécule : l'eau, de formule H₂O. Masses molaires données : M(H) = 1 g/mol, M(O) = 16 g/mol. On en prend n = 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 18.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×1 + 16."
+       ],
+       "corrige": [
+        "M = 2×1 + 16 = 18 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×1 + 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 18.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 1 × 18."
+       ],
+       "corrige": [
+        "m = 1 × 18 = 18 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 18 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Molécule : l'eau, de formule H₂O. Masses molaires données : M(H) = 1 g/mol, M(O) = 16 g/mol. On en prend n = 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 18.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×1 + 16."
+       ],
+       "corrige": [
+        "M = 2×1 + 16 = 18 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×1 + 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 36.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 2 × 18."
+       ],
+       "corrige": [
+        "m = 2 × 18 = 36 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 18 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Molécule : le dioxyde de carbone, de formule CO₂. Masses molaires données : M(C) = 12 g/mol, M(O) = 16 g/mol. On en prend n = 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 44.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 12 + 2×16."
+       ],
+       "corrige": [
+        "M = 12 + 2×16 = 44 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 2×16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 22.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 0,5 × 44."
+       ],
+       "corrige": [
+        "m = 0,5 × 44 = 22 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Molécule : le dioxyde de carbone, de formule CO₂. Masses molaires données : M(C) = 12 g/mol, M(O) = 16 g/mol. On en prend n = 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 44.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 12 + 2×16."
+       ],
+       "corrige": [
+        "M = 12 + 2×16 = 44 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 2×16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 44.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 1 × 44."
+       ],
+       "corrige": [
+        "m = 1 × 44 = 44 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Molécule : le dioxyde de carbone, de formule CO₂. Masses molaires données : M(C) = 12 g/mol, M(O) = 16 g/mol. On en prend n = 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 44.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 12 + 2×16."
+       ],
+       "corrige": [
+        "M = 12 + 2×16 = 44 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 2×16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 88.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 2 × 44."
+       ],
+       "corrige": [
+        "m = 2 × 44 = 88 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Molécule : le méthane, de formule CH₄. Masses molaires données : M(C) = 12 g/mol, M(H) = 1 g/mol. On en prend n = 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 16.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 12 + 4×1."
+       ],
+       "corrige": [
+        "M = 12 + 4×1 = 16 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 4×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 8.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 0,5 × 16."
+       ],
+       "corrige": [
+        "m = 0,5 × 16 = 8 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Molécule : le méthane, de formule CH₄. Masses molaires données : M(C) = 12 g/mol, M(H) = 1 g/mol. On en prend n = 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 16.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 12 + 4×1."
+       ],
+       "corrige": [
+        "M = 12 + 4×1 = 16 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 4×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 16.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 1 × 16."
+       ],
+       "corrige": [
+        "m = 1 × 16 = 16 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Molécule : le méthane, de formule CH₄. Masses molaires données : M(C) = 12 g/mol, M(H) = 1 g/mol. On en prend n = 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 16.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 12 + 4×1."
+       ],
+       "corrige": [
+        "M = 12 + 4×1 = 16 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 4×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 32.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 2 × 16."
+       ],
+       "corrige": [
+        "m = 2 × 16 = 32 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Molécule : l'ammoniac, de formule NH₃. Masses molaires données : M(N) = 14 g/mol, M(H) = 1 g/mol. On en prend n = 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 17.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 14 + 3×1."
+       ],
+       "corrige": [
+        "M = 14 + 3×1 = 17 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 + 3×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 8.5,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 0,5 × 17."
+       ],
+       "corrige": [
+        "m = 0,5 × 17 = 8,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 17 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Molécule : l'ammoniac, de formule NH₃. Masses molaires données : M(N) = 14 g/mol, M(H) = 1 g/mol. On en prend n = 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 17.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 14 + 3×1."
+       ],
+       "corrige": [
+        "M = 14 + 3×1 = 17 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 + 3×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 17.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 1 × 17."
+       ],
+       "corrige": [
+        "m = 1 × 17 = 17 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 17 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Molécule : l'ammoniac, de formule NH₃. Masses molaires données : M(N) = 14 g/mol, M(H) = 1 g/mol. On en prend n = 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 17.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 14 + 3×1."
+       ],
+       "corrige": [
+        "M = 14 + 3×1 = 17 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 + 3×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 34.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 2 × 17."
+       ],
+       "corrige": [
+        "m = 2 × 17 = 34 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 17 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Molécule : le dioxygène, de formule O₂. Masses molaires données : M(O) = 16 g/mol. On en prend n = 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 32.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×16."
+       ],
+       "corrige": [
+        "M = 2×16 = 32 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 16.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 0,5 × 32."
+       ],
+       "corrige": [
+        "m = 0,5 × 32 = 16 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 32 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Molécule : le dioxygène, de formule O₂. Masses molaires données : M(O) = 16 g/mol. On en prend n = 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 32.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×16."
+       ],
+       "corrige": [
+        "M = 2×16 = 32 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 32.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 1 × 32."
+       ],
+       "corrige": [
+        "m = 1 × 32 = 32 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 32 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Molécule : le dioxygène, de formule O₂. Masses molaires données : M(O) = 16 g/mol. On en prend n = 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 32.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×16."
+       ],
+       "corrige": [
+        "M = 2×16 = 32 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 64.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 2 × 32."
+       ],
+       "corrige": [
+        "m = 2 × 32 = 64 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 32 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Molécule : le dihydrogène, de formule H₂. Masses molaires données : M(H) = 1 g/mol. On en prend n = 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 2.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×1."
+       ],
+       "corrige": [
+        "M = 2×1 = 2 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 1.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 0,5 × 2."
+       ],
+       "corrige": [
+        "m = 0,5 × 2 = 1 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Molécule : le dihydrogène, de formule H₂. Masses molaires données : M(H) = 1 g/mol. On en prend n = 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 2.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×1."
+       ],
+       "corrige": [
+        "M = 2×1 = 2 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 2.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 1 × 2."
+       ],
+       "corrige": [
+        "m = 1 × 2 = 2 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Molécule : le dihydrogène, de formule H₂. Masses molaires données : M(H) = 1 g/mol. On en prend n = 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 2.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×1."
+       ],
+       "corrige": [
+        "M = 2×1 = 2 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 4.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 2 × 2."
+       ],
+       "corrige": [
+        "m = 2 × 2 = 4 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Molécule : le diazote, de formule N₂. Masses molaires données : M(N) = 14 g/mol. On en prend n = 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 28.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×14."
+       ],
+       "corrige": [
+        "M = 2×14 = 28 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×14 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 14.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 0,5 × 28."
+       ],
+       "corrige": [
+        "m = 0,5 × 28 = 14 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Molécule : le diazote, de formule N₂. Masses molaires données : M(N) = 14 g/mol. On en prend n = 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 28.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×14."
+       ],
+       "corrige": [
+        "M = 2×14 = 28 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×14 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 28.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 1 × 28."
+       ],
+       "corrige": [
+        "m = 1 × 28 = 28 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Molécule : le diazote, de formule N₂. Masses molaires données : M(N) = 14 g/mol. On en prend n = 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 28.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×14."
+       ],
+       "corrige": [
+        "M = 2×14 = 28 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×14 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 56.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 2 × 28."
+       ],
+       "corrige": [
+        "m = 2 × 28 = 56 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Molécule : le monoxyde de carbone, de formule CO. Masses molaires données : M(C) = 12 g/mol, M(O) = 16 g/mol. On en prend n = 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 28.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 12 + 16."
+       ],
+       "corrige": [
+        "M = 12 + 16 = 28 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 14.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 0,5 × 28."
+       ],
+       "corrige": [
+        "m = 0,5 × 28 = 14 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Molécule : le monoxyde de carbone, de formule CO. Masses molaires données : M(C) = 12 g/mol, M(O) = 16 g/mol. On en prend n = 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 28.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 12 + 16."
+       ],
+       "corrige": [
+        "M = 12 + 16 = 28 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 28.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 1 × 28."
+       ],
+       "corrige": [
+        "m = 1 × 28 = 28 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Molécule : le monoxyde de carbone, de formule CO. Masses molaires données : M(C) = 12 g/mol, M(O) = 16 g/mol. On en prend n = 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 28.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 12 + 16."
+       ],
+       "corrige": [
+        "M = 12 + 16 = 28 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 56.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 2 × 28."
+       ],
+       "corrige": [
+        "m = 2 × 28 = 56 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Molécule : l'éthanol, de formule C₂H₆O. Masses molaires données : M(C) = 12 g/mol, M(H) = 1 g/mol, M(O) = 16 g/mol. On en prend n = 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 46.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×12 + 6×1 + 16."
+       ],
+       "corrige": [
+        "M = 2×12 + 6×1 + 16 = 46 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12 + 6×1 + 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 23.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 0,5 × 46."
+       ],
+       "corrige": [
+        "m = 0,5 × 46 = 23 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 46 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Molécule : l'éthanol, de formule C₂H₆O. Masses molaires données : M(C) = 12 g/mol, M(H) = 1 g/mol, M(O) = 16 g/mol. On en prend n = 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 46.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×12 + 6×1 + 16."
+       ],
+       "corrige": [
+        "M = 2×12 + 6×1 + 16 = 46 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12 + 6×1 + 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 46.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 1 × 46."
+       ],
+       "corrige": [
+        "m = 1 × 46 = 46 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 46 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Molécule : l'éthanol, de formule C₂H₆O. Masses molaires données : M(C) = 12 g/mol, M(H) = 1 g/mol, M(O) = 16 g/mol. On en prend n = 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 46.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 2×12 + 6×1 + 16."
+       ],
+       "corrige": [
+        "M = 2×12 + 6×1 + 16 = 46 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12 + 6×1 + 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 92.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 2 × 46."
+       ],
+       "corrige": [
+        "m = 2 × 46 = 92 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 46 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Molécule : le glucose, de formule C₆H₁₂O₆. Masses molaires données : M(C) = 12 g/mol, M(H) = 1 g/mol, M(O) = 16 g/mol. On en prend n = 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 180.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 6×12 + 12×1 + 6×16."
+       ],
+       "corrige": [
+        "M = 6×12 + 12×1 + 6×16 = 180 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12 + 12×1 + 6×16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 90.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 0,5 × 180."
+       ],
+       "corrige": [
+        "m = 0,5 × 180 = 90 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Molécule : le glucose, de formule C₆H₁₂O₆. Masses molaires données : M(C) = 12 g/mol, M(H) = 1 g/mol, M(O) = 16 g/mol. On en prend n = 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 180.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 6×12 + 12×1 + 6×16."
+       ],
+       "corrige": [
+        "M = 6×12 + 12×1 + 6×16 = 180 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12 + 12×1 + 6×16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 180.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 1 × 180."
+       ],
+       "corrige": [
+        "m = 1 × 180 = 180 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Molécule : le glucose, de formule C₆H₁₂O₆. Masses molaires données : M(C) = 12 g/mol, M(H) = 1 g/mol, M(O) = 16 g/mol. On en prend n = 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de la molécule",
+       "unite": "g/mol",
+       "reponse": 180.0,
+       "indices": [
+        "On additionne la masse de chaque atome, compté autant de fois qu'il apparaît.",
+        "Calcule 6×12 + 12×1 + 6×16."
+       ],
+       "corrige": [
+        "M = 6×12 + 12×1 + 6×16 = 180 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12 + 12×1 + 6×16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 360.0,
+       "indices": [
+        "Chaque mole pèse M grammes : on multiplie par le nombre de moles.",
+        "Calcule m = n × M = 2 × 180."
+       ],
+       "corrige": [
+        "m = 2 × 180 = 360 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 180 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-atome-quantite-matiere",
+   "titre": "Quantité de matière n = m / M",
+   "notion": "n = m / M",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "On pèse m = 4,5 g d'une substance de masse molaire M = 18 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 0.25,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 4,5 ÷ 18."
+       ],
+       "corrige": [
+        "n = 4,5 ÷ 18 = 0,25 mol.",
+        "Contrôle : 0,25 × 18 = 4,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.5 ÷ 18 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "On pèse m = 9 g d'une substance de masse molaire M = 18 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 0.5,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 9 ÷ 18."
+       ],
+       "corrige": [
+        "n = 9 ÷ 18 = 0,5 mol.",
+        "Contrôle : 0,5 × 18 = 9 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 ÷ 18 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "On pèse m = 18 g d'une substance de masse molaire M = 18 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 1.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 18 ÷ 18."
+       ],
+       "corrige": [
+        "n = 18 ÷ 18 = 1 mol.",
+        "Contrôle : 1 × 18 = 18 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 ÷ 18 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "On pèse m = 36 g d'une substance de masse molaire M = 18 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 2.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 36 ÷ 18."
+       ],
+       "corrige": [
+        "n = 36 ÷ 18 = 2 mol.",
+        "Contrôle : 2 × 18 = 36 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 18 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "On pèse m = 54 g d'une substance de masse molaire M = 18 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 3.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 54 ÷ 18."
+       ],
+       "corrige": [
+        "n = 54 ÷ 18 = 3 mol.",
+        "Contrôle : 3 × 18 = 54 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 54 ÷ 18 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "On pèse m = 90 g d'une substance de masse molaire M = 18 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 5.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 90 ÷ 18."
+       ],
+       "corrige": [
+        "n = 90 ÷ 18 = 5 mol.",
+        "Contrôle : 5 × 18 = 90 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90 ÷ 18 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "On pèse m = 7 g d'une substance de masse molaire M = 28 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 0.25,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 7 ÷ 28."
+       ],
+       "corrige": [
+        "n = 7 ÷ 28 = 0,25 mol.",
+        "Contrôle : 0,25 × 28 = 7 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 ÷ 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "On pèse m = 14 g d'une substance de masse molaire M = 28 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 0.5,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 14 ÷ 28."
+       ],
+       "corrige": [
+        "n = 14 ÷ 28 = 0,5 mol.",
+        "Contrôle : 0,5 × 28 = 14 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 ÷ 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "On pèse m = 28 g d'une substance de masse molaire M = 28 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 1.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 28 ÷ 28."
+       ],
+       "corrige": [
+        "n = 28 ÷ 28 = 1 mol.",
+        "Contrôle : 1 × 28 = 28 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 28 ÷ 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "On pèse m = 56 g d'une substance de masse molaire M = 28 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 2.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 56 ÷ 28."
+       ],
+       "corrige": [
+        "n = 56 ÷ 28 = 2 mol.",
+        "Contrôle : 2 × 28 = 56 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56 ÷ 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "On pèse m = 84 g d'une substance de masse molaire M = 28 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 3.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 84 ÷ 28."
+       ],
+       "corrige": [
+        "n = 84 ÷ 28 = 3 mol.",
+        "Contrôle : 3 × 28 = 84 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 84 ÷ 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "On pèse m = 140 g d'une substance de masse molaire M = 28 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 5.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 140 ÷ 28."
+       ],
+       "corrige": [
+        "n = 140 ÷ 28 = 5 mol.",
+        "Contrôle : 5 × 28 = 140 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 140 ÷ 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "On pèse m = 8 g d'une substance de masse molaire M = 32 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 0.25,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 8 ÷ 32."
+       ],
+       "corrige": [
+        "n = 8 ÷ 32 = 0,25 mol.",
+        "Contrôle : 0,25 × 32 = 8 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 32 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "On pèse m = 16 g d'une substance de masse molaire M = 32 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 0.5,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 16 ÷ 32."
+       ],
+       "corrige": [
+        "n = 16 ÷ 32 = 0,5 mol.",
+        "Contrôle : 0,5 × 32 = 16 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 ÷ 32 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "On pèse m = 32 g d'une substance de masse molaire M = 32 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 1.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 32 ÷ 32."
+       ],
+       "corrige": [
+        "n = 32 ÷ 32 = 1 mol.",
+        "Contrôle : 1 × 32 = 32 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32 ÷ 32 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "On pèse m = 64 g d'une substance de masse molaire M = 32 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 2.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 64 ÷ 32."
+       ],
+       "corrige": [
+        "n = 64 ÷ 32 = 2 mol.",
+        "Contrôle : 2 × 32 = 64 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 64 ÷ 32 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "On pèse m = 96 g d'une substance de masse molaire M = 32 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 3.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 96 ÷ 32."
+       ],
+       "corrige": [
+        "n = 96 ÷ 32 = 3 mol.",
+        "Contrôle : 3 × 32 = 96 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 96 ÷ 32 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "On pèse m = 160 g d'une substance de masse molaire M = 32 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 5.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 160 ÷ 32."
+       ],
+       "corrige": [
+        "n = 160 ÷ 32 = 5 mol.",
+        "Contrôle : 5 × 32 = 160 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160 ÷ 32 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "On pèse m = 11 g d'une substance de masse molaire M = 44 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 0.25,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 11 ÷ 44."
+       ],
+       "corrige": [
+        "n = 11 ÷ 44 = 0,25 mol.",
+        "Contrôle : 0,25 × 44 = 11 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 ÷ 44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "On pèse m = 22 g d'une substance de masse molaire M = 44 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 0.5,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 22 ÷ 44."
+       ],
+       "corrige": [
+        "n = 22 ÷ 44 = 0,5 mol.",
+        "Contrôle : 0,5 × 44 = 22 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 22 ÷ 44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "On pèse m = 44 g d'une substance de masse molaire M = 44 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 1.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 44 ÷ 44."
+       ],
+       "corrige": [
+        "n = 44 ÷ 44 = 1 mol.",
+        "Contrôle : 1 × 44 = 44 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 44 ÷ 44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "On pèse m = 88 g d'une substance de masse molaire M = 44 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 2.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 88 ÷ 44."
+       ],
+       "corrige": [
+        "n = 88 ÷ 44 = 2 mol.",
+        "Contrôle : 2 × 44 = 88 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 88 ÷ 44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "On pèse m = 132 g d'une substance de masse molaire M = 44 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 3.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 132 ÷ 44."
+       ],
+       "corrige": [
+        "n = 132 ÷ 44 = 3 mol.",
+        "Contrôle : 3 × 44 = 132 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 132 ÷ 44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "On pèse m = 220 g d'une substance de masse molaire M = 44 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 5.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 220 ÷ 44."
+       ],
+       "corrige": [
+        "n = 220 ÷ 44 = 5 mol.",
+        "Contrôle : 5 × 44 = 220 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 220 ÷ 44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "On pèse m = 14 g d'une substance de masse molaire M = 56 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 0.25,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 14 ÷ 56."
+       ],
+       "corrige": [
+        "n = 14 ÷ 56 = 0,25 mol.",
+        "Contrôle : 0,25 × 56 = 14 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 ÷ 56 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "On pèse m = 28 g d'une substance de masse molaire M = 56 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 0.5,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 28 ÷ 56."
+       ],
+       "corrige": [
+        "n = 28 ÷ 56 = 0,5 mol.",
+        "Contrôle : 0,5 × 56 = 28 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 28 ÷ 56 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "On pèse m = 56 g d'une substance de masse molaire M = 56 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 1.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 56 ÷ 56."
+       ],
+       "corrige": [
+        "n = 56 ÷ 56 = 1 mol.",
+        "Contrôle : 1 × 56 = 56 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56 ÷ 56 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "On pèse m = 112 g d'une substance de masse molaire M = 56 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 2.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 112 ÷ 56."
+       ],
+       "corrige": [
+        "n = 112 ÷ 56 = 2 mol.",
+        "Contrôle : 2 × 56 = 112 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 112 ÷ 56 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "On pèse m = 168 g d'une substance de masse molaire M = 56 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 3.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 168 ÷ 56."
+       ],
+       "corrige": [
+        "n = 168 ÷ 56 = 3 mol.",
+        "Contrôle : 3 × 56 = 168 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 168 ÷ 56 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "On pèse m = 280 g d'une substance de masse molaire M = 56 g/mol.",
+     "questions": [
+      {
+       "texte": "Quantité de matière",
+       "unite": "mol",
+       "reponse": 5.0,
+       "indices": [
+        "La masse molaire dit combien pèse 1 mol : on partage la masse par M.",
+        "Calcule n = m ÷ M = 280 ÷ 56."
+       ],
+       "corrige": [
+        "n = 280 ÷ 56 = 5 mol.",
+        "Contrôle : 5 × 56 = 280 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 280 ÷ 56 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-atome-nombre-entites",
+   "titre": "Compter les atomes avec Avogadro",
+   "notion": "N = n × N_A",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "On a n = 0,1 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 6.020000000000001e+22,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 0,1 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 0,1 × 6,02×10^23 = 6,02×10^22 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "On a n = 0,2 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 1.2040000000000001e+23,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 0,2 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 0,2 × 6,02×10^23 = 1,204×10^23 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "On a n = 0,25 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 1.505e+23,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 0,25 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 0,25 × 6,02×10^23 = 1,505×10^23 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "On a n = 0,5 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 3.01e+23,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 0,5 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 0,5 × 6,02×10^23 = 3,01×10^23 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "On a n = 1 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 6.02e+23,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 1 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 1 × 6,02×10^23 = 6,02×10^23 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "On a n = 1,5 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 9.03e+23,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 1,5 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 1,5 × 6,02×10^23 = 9,03×10^23 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "On a n = 2 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 1.204e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 2 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 2 × 6,02×10^23 = 1,204×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "On a n = 2,5 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 1.505e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 2,5 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 2,5 × 6,02×10^23 = 1,505×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "On a n = 3 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 1.806e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 3 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 3 × 6,02×10^23 = 1,806×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "On a n = 4 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 2.408e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 4 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 4 × 6,02×10^23 = 2,408×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "On a n = 5 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 3.01e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 5 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 5 × 6,02×10^23 = 3,01×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "On a n = 6 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 3.612e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 6 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 6 × 6,02×10^23 = 3,612×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "On a n = 8 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 4.816e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 8 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 8 × 6,02×10^23 = 4,816×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "On a n = 10 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 6.02e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 10 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 10 × 6,02×10^23 = 6,02×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "On a n = 0,05 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 3.0100000000000003e+22,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 0,05 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 0,05 × 6,02×10^23 = 3,01×10^22 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "On a n = 0,4 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 2.4080000000000003e+23,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 0,4 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 0,4 × 6,02×10^23 = 2,408×10^23 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.4 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "On a n = 0,75 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 4.515e+23,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 0,75 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 0,75 × 6,02×10^23 = 4,515×10^23 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.75 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "On a n = 1,2 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 7.224e+23,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 1,2 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 1,2 × 6,02×10^23 = 7,224×10^23 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.2 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "On a n = 1,25 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 7.525e+23,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 1,25 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 1,25 × 6,02×10^23 = 7,525×10^23 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.25 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "On a n = 2,25 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 1.3545e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 2,25 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 2,25 × 6,02×10^23 = 1,355×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.25 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "On a n = 3,5 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 2.107e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 3,5 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 3,5 × 6,02×10^23 = 2,107×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.5 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "On a n = 4,5 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 2.709e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 4,5 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 4,5 × 6,02×10^23 = 2,709×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.5 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "On a n = 7 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 4.214e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 7 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 7 × 6,02×10^23 = 4,214×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "On a n = 9 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 5.418e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 9 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 9 × 6,02×10^23 = 5,418×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "On a n = 12 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 7.224e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 12 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 12 × 6,02×10^23 = 7,224×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "On a n = 15 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 9.03e+24,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 15 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 15 × 6,02×10^23 = 9,03×10^24 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "On a n = 20 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 1.204e+25,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 20 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 20 × 6,02×10^23 = 1,204×10^25 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "On a n = 25 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 1.505e+25,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 25 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 25 × 6,02×10^23 = 1,505×10^25 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "On a n = 50 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 3.01e+25,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 50 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 50 × 6,02×10^23 = 3,01×10^25 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "On a n = 100 mol d'atomes. Constante donnée : nombre d'Avogadro N_A = 6,02×10^23 entités par mole.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes",
+       "unite": "atome(s)",
+       "reponse": 6.02e+25,
+       "indices": [
+        "Chaque mole contient 6,02×10^23 atomes : on multiplie.",
+        "Calcule N = 100 × 6,02×10^23."
+       ],
+       "corrige": [
+        "N = 100 × 6,02×10^23 = 6,02×10^25 atomes."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 6.02 ×10^ 23 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

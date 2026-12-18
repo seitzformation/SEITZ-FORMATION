@@ -1,0 +1,4292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partie 8 · Optique — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
+    <p class="eyebrow">Physique-chimie</p>
+    <h1>Partie 8 · Optique</h1>
+    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Partie 8 · Optique",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-pc-optique-vergence",
+   "titre": "Vergence d'une lentille C = 1 / f'",
+   "notion": "Vergence (dioptries)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une lentille convergente a une distance focale f' = 10 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.1,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 10 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 10 cm = 0,1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 10.0,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,1."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,1 = 10 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une lentille convergente a une distance focale f' = 20 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.2,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 20 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 20 cm = 0,2 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 5.0,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,2."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,2 = 5 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une lentille convergente a une distance focale f' = 25 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.25,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 25 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 25 cm = 0,25 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 4.0,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,25."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,25 = 4 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une lentille convergente a une distance focale f' = 40 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.4,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 40 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 40 cm = 0,4 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 2.5,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,4."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,4 = 2,5 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une lentille convergente a une distance focale f' = 50 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.5,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 50 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 50 cm = 0,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 2.0,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,5."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,5 = 2 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une lentille convergente a une distance focale f' = 100 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 1.0,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 100 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 100 cm = 1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 1.0,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 1."
+       ],
+       "corrige": [
+        "C = 1 ÷ 1 = 1 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une lentille convergente a une distance focale f' = 5 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.05,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 5 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 5 cm = 0,05 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 20.0,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,05."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,05 = 20 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une lentille convergente a une distance focale f' = 12,5 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.125,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 12,5 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 12,5 cm = 0,125 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12.5 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 8.0,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,125."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,125 = 8 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une lentille convergente a une distance focale f' = 16 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.16,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 16 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 16 cm = 0,16 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 6.25,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,16."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,16 = 6,25 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une lentille convergente a une distance focale f' = 80 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.8,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 80 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 80 cm = 0,8 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 1.25,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,8."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,8 = 1,25 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une lentille convergente a une distance focale f' = 200 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 2.0,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 200 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 200 cm = 2 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 0.5,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 2."
+       ],
+       "corrige": [
+        "C = 1 ÷ 2 = 0,5 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une lentille convergente a une distance focale f' = 8 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.08,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 8 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 8 cm = 0,08 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 12.5,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,08."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,08 = 12,5 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.08 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une lentille convergente a une distance focale f' = 32 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.32,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 32 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 32 cm = 0,32 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 3.125,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,32."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,32 = 3,125 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.32 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une lentille convergente a une distance focale f' = 64 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.64,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 64 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 64 cm = 0,64 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 64 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 1.562,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,64."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,64 = 1,562 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.64 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une lentille convergente a une distance focale f' = 125 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 1.25,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 125 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 125 cm = 1,25 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 125 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 0.8,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 1,25."
+       ],
+       "corrige": [
+        "C = 1 ÷ 1,25 = 0,8 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 1.25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une lentille convergente a une distance focale f' = 15 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.15,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 15 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 15 cm = 0,15 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 6.667,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,15."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,15 = 6,667 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une lentille convergente a une distance focale f' = 30 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.3,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 30 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 30 cm = 0,3 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 3.333,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,3."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,3 = 3,333 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une lentille convergente a une distance focale f' = 60 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.6,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 60 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 60 cm = 0,6 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 1.667,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,6."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,6 = 1,667 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une lentille convergente a une distance focale f' = 75 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.75,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 75 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 75 cm = 0,75 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 75 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 1.333,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,75."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,75 = 1,333 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.75 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une lentille convergente a une distance focale f' = 150 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 1.5,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 150 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 150 cm = 1,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 0.667,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 1,5."
+       ],
+       "corrige": [
+        "C = 1 ÷ 1,5 = 0,667 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une lentille convergente a une distance focale f' = 2,5 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.025,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 2,5 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 2,5 cm = 0,025 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 40.0,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,025."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,025 = 40 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.025 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une lentille convergente a une distance focale f' = 4 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.04,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 4 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 4 cm = 0,04 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 25.0,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,04."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,04 = 25 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.04 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une lentille convergente a une distance focale f' = 6,25 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.0625,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 6,25 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 6,25 cm = 0,0625 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6.25 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 16.0,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,0625."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,0625 = 16 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.0625 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une lentille convergente a une distance focale f' = 20,5 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.205,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 20,5 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 20,5 cm = 0,205 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20.5 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 4.878,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,205."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,205 = 4,878 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.205 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une lentille convergente a une distance focale f' = 33 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.33,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 33 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 33 cm = 0,33 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 33 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 3.03,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,33."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,33 = 3,03 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.33 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une lentille convergente a une distance focale f' = 45 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.45,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 45 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 45 cm = 0,45 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 2.222,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,45."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,45 = 2,222 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.45 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une lentille convergente a une distance focale f' = 90 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 0.9,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 90 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 90 cm = 0,9 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 1.111,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 0,9."
+       ],
+       "corrige": [
+        "C = 1 ÷ 0,9 = 1,111 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 0.9 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une lentille convergente a une distance focale f' = 110 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 1.1,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 110 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 110 cm = 1,1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 0.909,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 1,1."
+       ],
+       "corrige": [
+        "C = 1 ÷ 1,1 = 0,909 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 1.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une lentille convergente a une distance focale f' = 250 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 2.5,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 250 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 250 cm = 2,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 0.4,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 2,5."
+       ],
+       "corrige": [
+        "C = 1 ÷ 2,5 = 0,4 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 2.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une lentille convergente a une distance focale f' = 500 cm. Vergence donnée : C = 1 ÷ f', avec f' en mètres.",
+     "questions": [
+      {
+       "texte": "Distance focale en mètres",
+       "unite": "m",
+       "reponse": 5.0,
+       "indices": [
+        "La vergence se calcule avec f' en mètres : on convertit d'abord.",
+        "Calcule 500 ÷ 100."
+       ],
+       "corrige": [
+        "f' = 500 cm = 5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Vergence C",
+       "unite": "dioptrie(s)",
+       "reponse": 0.2,
+       "indices": [
+        "Une lentille à courte focale converge fort : la vergence est l'inverse de f'.",
+        "Calcule C = 1 ÷ 5."
+       ],
+       "corrige": [
+        "C = 1 ÷ 5 = 0,2 dioptries."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-optique-grandissement",
+   "titre": "Grandissement γ = A'B' / AB",
+   "notion": "Grandissement transversal",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un objet de hauteur AB = 1 cm donne, à travers une lentille, une image de grandissement γ = 0,5 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 0.5,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 0,5 × 1."
+       ],
+       "corrige": [
+        "A'B' = 0,5 × 1 = 0,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un objet de hauteur AB = 1 cm donne, à travers une lentille, une image de grandissement γ = 2 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 2.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 2 × 1."
+       ],
+       "corrige": [
+        "A'B' = 2 × 1 = 2 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un objet de hauteur AB = 1 cm donne, à travers une lentille, une image de grandissement γ = 3 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 3.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 3 × 1."
+       ],
+       "corrige": [
+        "A'B' = 3 × 1 = 3 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un objet de hauteur AB = 1 cm donne, à travers une lentille, une image de grandissement γ = 4 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 4.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 4 × 1."
+       ],
+       "corrige": [
+        "A'B' = 4 × 1 = 4 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un objet de hauteur AB = 1 cm donne, à travers une lentille, une image de grandissement γ = 0,25 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 0.25,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 0,25 × 1."
+       ],
+       "corrige": [
+        "A'B' = 0,25 × 1 = 0,25 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un objet de hauteur AB = 1 cm donne, à travers une lentille, une image de grandissement γ = 1,5 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 1.5,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 1,5 × 1."
+       ],
+       "corrige": [
+        "A'B' = 1,5 × 1 = 1,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un objet de hauteur AB = 2 cm donne, à travers une lentille, une image de grandissement γ = 0,5 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 1.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 0,5 × 2."
+       ],
+       "corrige": [
+        "A'B' = 0,5 × 2 = 1 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un objet de hauteur AB = 2 cm donne, à travers une lentille, une image de grandissement γ = 2 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 4.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 2 × 2."
+       ],
+       "corrige": [
+        "A'B' = 2 × 2 = 4 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un objet de hauteur AB = 2 cm donne, à travers une lentille, une image de grandissement γ = 3 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 6.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 3 × 2."
+       ],
+       "corrige": [
+        "A'B' = 3 × 2 = 6 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un objet de hauteur AB = 2 cm donne, à travers une lentille, une image de grandissement γ = 4 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 8.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 4 × 2."
+       ],
+       "corrige": [
+        "A'B' = 4 × 2 = 8 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un objet de hauteur AB = 2 cm donne, à travers une lentille, une image de grandissement γ = 0,25 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 0.5,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 0,25 × 2."
+       ],
+       "corrige": [
+        "A'B' = 0,25 × 2 = 0,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un objet de hauteur AB = 2 cm donne, à travers une lentille, une image de grandissement γ = 1,5 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 3.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 1,5 × 2."
+       ],
+       "corrige": [
+        "A'B' = 1,5 × 2 = 3 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un objet de hauteur AB = 4 cm donne, à travers une lentille, une image de grandissement γ = 0,5 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 2.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 0,5 × 4."
+       ],
+       "corrige": [
+        "A'B' = 0,5 × 4 = 2 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un objet de hauteur AB = 4 cm donne, à travers une lentille, une image de grandissement γ = 2 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 8.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 2 × 4."
+       ],
+       "corrige": [
+        "A'B' = 2 × 4 = 8 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un objet de hauteur AB = 4 cm donne, à travers une lentille, une image de grandissement γ = 3 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 12.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 3 × 4."
+       ],
+       "corrige": [
+        "A'B' = 3 × 4 = 12 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un objet de hauteur AB = 4 cm donne, à travers une lentille, une image de grandissement γ = 4 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 16.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 4 × 4."
+       ],
+       "corrige": [
+        "A'B' = 4 × 4 = 16 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un objet de hauteur AB = 4 cm donne, à travers une lentille, une image de grandissement γ = 0,25 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 1.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 0,25 × 4."
+       ],
+       "corrige": [
+        "A'B' = 0,25 × 4 = 1 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un objet de hauteur AB = 4 cm donne, à travers une lentille, une image de grandissement γ = 1,5 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 6.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 1,5 × 4."
+       ],
+       "corrige": [
+        "A'B' = 1,5 × 4 = 6 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un objet de hauteur AB = 5 cm donne, à travers une lentille, une image de grandissement γ = 0,5 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 2.5,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 0,5 × 5."
+       ],
+       "corrige": [
+        "A'B' = 0,5 × 5 = 2,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un objet de hauteur AB = 5 cm donne, à travers une lentille, une image de grandissement γ = 2 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 10.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 2 × 5."
+       ],
+       "corrige": [
+        "A'B' = 2 × 5 = 10 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un objet de hauteur AB = 5 cm donne, à travers une lentille, une image de grandissement γ = 3 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 15.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 3 × 5."
+       ],
+       "corrige": [
+        "A'B' = 3 × 5 = 15 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un objet de hauteur AB = 5 cm donne, à travers une lentille, une image de grandissement γ = 4 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 20.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 4 × 5."
+       ],
+       "corrige": [
+        "A'B' = 4 × 5 = 20 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un objet de hauteur AB = 5 cm donne, à travers une lentille, une image de grandissement γ = 0,25 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 1.25,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 0,25 × 5."
+       ],
+       "corrige": [
+        "A'B' = 0,25 × 5 = 1,25 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un objet de hauteur AB = 5 cm donne, à travers une lentille, une image de grandissement γ = 1,5 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 7.5,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 1,5 × 5."
+       ],
+       "corrige": [
+        "A'B' = 1,5 × 5 = 7,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 × 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un objet de hauteur AB = 10 cm donne, à travers une lentille, une image de grandissement γ = 0,5 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 5.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 0,5 × 10."
+       ],
+       "corrige": [
+        "A'B' = 0,5 × 10 = 5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un objet de hauteur AB = 10 cm donne, à travers une lentille, une image de grandissement γ = 2 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 20.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 2 × 10."
+       ],
+       "corrige": [
+        "A'B' = 2 × 10 = 20 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un objet de hauteur AB = 10 cm donne, à travers une lentille, une image de grandissement γ = 3 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 30.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 3 × 10."
+       ],
+       "corrige": [
+        "A'B' = 3 × 10 = 30 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un objet de hauteur AB = 10 cm donne, à travers une lentille, une image de grandissement γ = 4 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 40.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 4 × 10."
+       ],
+       "corrige": [
+        "A'B' = 4 × 10 = 40 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un objet de hauteur AB = 10 cm donne, à travers une lentille, une image de grandissement γ = 0,25 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 2.5,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 0,25 × 10."
+       ],
+       "corrige": [
+        "A'B' = 0,25 × 10 = 2,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un objet de hauteur AB = 10 cm donne, à travers une lentille, une image de grandissement γ = 1,5 (valeur absolue donnée, γ = A'B' ÷ AB).",
+     "questions": [
+      {
+       "texte": "Hauteur de l'image A'B'",
+       "unite": "cm",
+       "reponse": 15.0,
+       "indices": [
+        "Le grandissement dit combien de fois l'image est plus grande que l'objet.",
+        "Calcule A'B' = γ × AB = 1,5 × 10."
+       ],
+       "corrige": [
+        "A'B' = 1,5 × 10 = 15 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 × 10 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-optique-indice-vitesse",
+   "titre": "Indice et vitesse de la lumière v = c / n",
+   "notion": "n = c / v",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Dans un milieu transparent n°1 d'indice n = 1,5, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 200000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,5."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,5 ≈ 2×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Dans un milieu transparent n°2 d'indice n = 1,5, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 200000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,5."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,5 ≈ 2×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Dans un milieu transparent n°3 d'indice n = 1,5, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 200000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,5."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,5 ≈ 2×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Dans un milieu transparent n°4 d'indice n = 1,5, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 200000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,5."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,5 ≈ 2×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Dans un milieu transparent n°5 d'indice n = 1,5, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 200000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,5."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,5 ≈ 2×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Dans un milieu transparent n°6 d'indice n = 1,5, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 200000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,5."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,5 ≈ 2×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Dans un milieu transparent n°7 d'indice n = 1,33, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 225563909.77,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,33."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,33 ≈ 2,256×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.33 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Dans un milieu transparent n°8 d'indice n = 1,33, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 225563909.77,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,33."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,33 ≈ 2,256×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.33 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Dans un milieu transparent n°9 d'indice n = 1,33, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 225563909.77,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,33."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,33 ≈ 2,256×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.33 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Dans un milieu transparent n°10 d'indice n = 1,33, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 225563909.77,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,33."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,33 ≈ 2,256×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.33 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Dans un milieu transparent n°11 d'indice n = 1,33, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 225563909.77,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,33."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,33 ≈ 2,256×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.33 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Dans un milieu transparent n°12 d'indice n = 1,33, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 225563909.77,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,33."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,33 ≈ 2,256×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.33 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Dans un milieu transparent n°13 d'indice n = 2, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 150000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2 ≈ 1,5×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Dans un milieu transparent n°14 d'indice n = 2, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 150000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2 ≈ 1,5×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Dans un milieu transparent n°15 d'indice n = 2, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 150000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2 ≈ 1,5×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Dans un milieu transparent n°16 d'indice n = 2, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 150000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2 ≈ 1,5×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Dans un milieu transparent n°17 d'indice n = 2, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 150000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2 ≈ 1,5×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Dans un milieu transparent n°18 d'indice n = 2, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 150000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2 ≈ 1,5×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Dans un milieu transparent n°19 d'indice n = 2,42, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 123966942.15,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2,42."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2,42 ≈ 1,24×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2.42 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Dans un milieu transparent n°20 d'indice n = 2,42, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 123966942.15,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2,42."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2,42 ≈ 1,24×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2.42 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Dans un milieu transparent n°21 d'indice n = 2,42, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 123966942.15,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2,42."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2,42 ≈ 1,24×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2.42 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Dans un milieu transparent n°22 d'indice n = 2,42, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 123966942.15,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2,42."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2,42 ≈ 1,24×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2.42 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Dans un milieu transparent n°23 d'indice n = 2,42, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 123966942.15,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2,42."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2,42 ≈ 1,24×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2.42 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Dans un milieu transparent n°24 d'indice n = 2,42, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 123966942.15,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 2,42."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 2,42 ≈ 1,24×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 2.42 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Dans un milieu transparent n°25 d'indice n = 1,25, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 240000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,25."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,25 ≈ 2,4×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Dans un milieu transparent n°26 d'indice n = 1,25, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 240000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,25."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,25 ≈ 2,4×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Dans un milieu transparent n°27 d'indice n = 1,25, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 240000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,25."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,25 ≈ 2,4×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Dans un milieu transparent n°28 d'indice n = 1,25, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 240000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,25."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,25 ≈ 2,4×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Dans un milieu transparent n°29 d'indice n = 1,25, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 240000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,25."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,25 ≈ 2,4×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Dans un milieu transparent n°30 d'indice n = 1,25, la lumière se propage à la vitesse v = c ÷ n. On donne c = 3,00×10^8 m/s (vitesse dans le vide).",
+     "questions": [
+      {
+       "texte": "Vitesse de la lumière dans ce milieu",
+       "unite": "m/s",
+       "reponse": 240000000.0,
+       "indices": [
+        "Plus l'indice est grand, plus la lumière est ralentie : on divise c par n.",
+        "Calcule v = 3,00×10^8 ÷ 1,25."
+       ],
+       "corrige": [
+        "v = 3,00×10^8 ÷ 1,25 ≈ 2,4×10^8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ 1.25 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-optique-snell",
+   "titre": "Réfraction : loi de Snell-Descartes",
+   "notion": "n₁·sin(i) = n₂·sin(r)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Mesure n°1 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,5. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.333,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 1,5."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 1,5 ≈ 0,333.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Mesure n°2 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,5. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.333,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 1,5."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 1,5 ≈ 0,333.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Mesure n°3 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,5. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.333,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 1,5."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 1,5 ≈ 0,333.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Mesure n°1 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,5. L'angle d'incidence vaut i = 90°, avec sin(i) = 1 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.667,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 1 ÷ 1,5."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 1 ÷ 1,5 ≈ 0,667.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 1 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Mesure n°2 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,5. L'angle d'incidence vaut i = 90°, avec sin(i) = 1 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.667,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 1 ÷ 1,5."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 1 ÷ 1,5 ≈ 0,667.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 1 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Mesure n°3 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,5. L'angle d'incidence vaut i = 90°, avec sin(i) = 1 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.667,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 1 ÷ 1,5."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 1 ÷ 1,5 ≈ 0,667.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 1 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Mesure n°1 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 2. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.25,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 2."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 2 ≈ 0,25.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Mesure n°2 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 2. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.25,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 2."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 2 ≈ 0,25.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Mesure n°3 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 2. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.25,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 2."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 2 ≈ 0,25.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Mesure n°1 : un rayon passe d'un milieu d'indice n₁ = 1,5 à un milieu d'indice n₂ = 1. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.75,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1,5 × 0,5 ÷ 1."
+       ],
+       "corrige": [
+        "sin(r) = 1,5 × 0,5 ÷ 1 ≈ 0,75.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 × 0.5 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Mesure n°2 : un rayon passe d'un milieu d'indice n₁ = 1,5 à un milieu d'indice n₂ = 1. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.75,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1,5 × 0,5 ÷ 1."
+       ],
+       "corrige": [
+        "sin(r) = 1,5 × 0,5 ÷ 1 ≈ 0,75.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 × 0.5 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Mesure n°3 : un rayon passe d'un milieu d'indice n₁ = 1,5 à un milieu d'indice n₂ = 1. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.75,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1,5 × 0,5 ÷ 1."
+       ],
+       "corrige": [
+        "sin(r) = 1,5 × 0,5 ÷ 1 ≈ 0,75.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 × 0.5 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Mesure n°1 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,33. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.376,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 1,33."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 1,33 ≈ 0,376.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 1.33 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Mesure n°2 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,33. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.376,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 1,33."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 1,33 ≈ 0,376.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 1.33 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Mesure n°3 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,33. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.376,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 1,33."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 1,33 ≈ 0,376.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 1.33 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Mesure n°1 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,5. L'angle d'incidence vaut i = 45°, avec sin(i) = 0,707 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.471,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,707 ÷ 1,5."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,707 ÷ 1,5 ≈ 0,471.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.707 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Mesure n°2 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,5. L'angle d'incidence vaut i = 45°, avec sin(i) = 0,707 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.471,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,707 ÷ 1,5."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,707 ÷ 1,5 ≈ 0,471.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.707 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Mesure n°3 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,5. L'angle d'incidence vaut i = 45°, avec sin(i) = 0,707 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.471,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,707 ÷ 1,5."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,707 ÷ 1,5 ≈ 0,471.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.707 ÷ 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Mesure n°1 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 2. L'angle d'incidence vaut i = 45°, avec sin(i) = 0,707 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.353,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,707 ÷ 2."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,707 ÷ 2 ≈ 0,353.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.707 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Mesure n°2 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 2. L'angle d'incidence vaut i = 45°, avec sin(i) = 0,707 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.353,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,707 ÷ 2."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,707 ÷ 2 ≈ 0,353.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.707 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Mesure n°3 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 2. L'angle d'incidence vaut i = 45°, avec sin(i) = 0,707 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.353,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,707 ÷ 2."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,707 ÷ 2 ≈ 0,353.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.707 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Mesure n°1 : un rayon passe d'un milieu d'indice n₁ = 1,33 à un milieu d'indice n₂ = 1. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.665,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1,33 × 0,5 ÷ 1."
+       ],
+       "corrige": [
+        "sin(r) = 1,33 × 0,5 ÷ 1 ≈ 0,665.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.33 × 0.5 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Mesure n°2 : un rayon passe d'un milieu d'indice n₁ = 1,33 à un milieu d'indice n₂ = 1. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.665,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1,33 × 0,5 ÷ 1."
+       ],
+       "corrige": [
+        "sin(r) = 1,33 × 0,5 ÷ 1 ≈ 0,665.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.33 × 0.5 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Mesure n°3 : un rayon passe d'un milieu d'indice n₁ = 1,33 à un milieu d'indice n₂ = 1. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.665,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1,33 × 0,5 ÷ 1."
+       ],
+       "corrige": [
+        "sin(r) = 1,33 × 0,5 ÷ 1 ≈ 0,665.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.33 × 0.5 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Mesure n°1 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,25. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.4,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 1,25."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 1,25 ≈ 0,4.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 1.25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Mesure n°2 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,25. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.4,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 1,25."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 1,25 ≈ 0,4.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 1.25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Mesure n°3 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 1,25. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.4,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 1,25."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 1,25 ≈ 0,4.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 1.25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Mesure n°1 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 2,42. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.207,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 2,42."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 2,42 ≈ 0,207.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 2.42 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Mesure n°2 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 2,42. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.207,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 2,42."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 2,42 ≈ 0,207.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 2.42 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Mesure n°3 : un rayon passe d'un milieu d'indice n₁ = 1 à un milieu d'indice n₂ = 2,42. L'angle d'incidence vaut i = 30°, avec sin(i) = 0,5 (donné). Loi de Snell-Descartes donnée : n₁ × sin(i) = n₂ × sin(r).",
+     "questions": [
+      {
+       "texte": "Sinus de l'angle de réfraction sin(r)",
+       "unite": "sans unité",
+       "reponse": 0.207,
+       "indices": [
+        "Le produit n × sin(angle) se conserve en traversant la surface.",
+        "Calcule sin(r) = n₁ × sin(i) ÷ n₂ = 1 × 0,5 ÷ 2,42."
+       ],
+       "corrige": [
+        "sin(r) = 1 × 0,5 ÷ 2,42 ≈ 0,207.",
+        "On en déduirait r avec la touche sin⁻¹ (mode degrés)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 ÷ 2.42 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-optique-longueur-onde",
+   "titre": "Longueur d'onde et fréquence f = c / λ",
+   "notion": "λ = c / f",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 400 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 749999999999999.9,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 400×10^-9 m, puis calcule f = 3,00×10^8 ÷ (400×10^-9)."
+       ],
+       "corrige": [
+        "λ = 4×10^-7 m.",
+        "f = 3,00×10^8 ÷ 4×10^-7 ≈ 7,5×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (400 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 450 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 666666666666666.6,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 450×10^-9 m, puis calcule f = 3,00×10^8 ÷ (450×10^-9)."
+       ],
+       "corrige": [
+        "λ = 4,5×10^-7 m.",
+        "f = 3,00×10^8 ÷ 4,5×10^-7 ≈ 6,667×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (450 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 500 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 599999999999999.9,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 500×10^-9 m, puis calcule f = 3,00×10^8 ÷ (500×10^-9)."
+       ],
+       "corrige": [
+        "λ = 5×10^-7 m.",
+        "f = 3,00×10^8 ÷ 5×10^-7 ≈ 6×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (500 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 550 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 545454545454545.44,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 550×10^-9 m, puis calcule f = 3,00×10^8 ÷ (550×10^-9)."
+       ],
+       "corrige": [
+        "λ = 5,5×10^-7 m.",
+        "f = 3,00×10^8 ÷ 5,5×10^-7 ≈ 5,455×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (550 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 600 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 499999999999999.94,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 600×10^-9 m, puis calcule f = 3,00×10^8 ÷ (600×10^-9)."
+       ],
+       "corrige": [
+        "λ = 6×10^-7 m.",
+        "f = 3,00×10^8 ÷ 6×10^-7 ≈ 5×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (600 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 650 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 461538461538461.5,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 650×10^-9 m, puis calcule f = 3,00×10^8 ÷ (650×10^-9)."
+       ],
+       "corrige": [
+        "λ = 6,5×10^-7 m.",
+        "f = 3,00×10^8 ÷ 6,5×10^-7 ≈ 4,615×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (650 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 700 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 428571428571428.5,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 700×10^-9 m, puis calcule f = 3,00×10^8 ÷ (700×10^-9)."
+       ],
+       "corrige": [
+        "λ = 7×10^-7 m.",
+        "f = 3,00×10^8 ÷ 7×10^-7 ≈ 4,286×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (700 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 380 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 789473684210526.2,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 380×10^-9 m, puis calcule f = 3,00×10^8 ÷ (380×10^-9)."
+       ],
+       "corrige": [
+        "λ = 3,8×10^-7 m.",
+        "f = 3,00×10^8 ÷ 3,8×10^-7 ≈ 7,895×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (380 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 420 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 714285714285714.2,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 420×10^-9 m, puis calcule f = 3,00×10^8 ÷ (420×10^-9)."
+       ],
+       "corrige": [
+        "λ = 4,2×10^-7 m.",
+        "f = 3,00×10^8 ÷ 4,2×10^-7 ≈ 7,143×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (420 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 480 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 624999999999999.9,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 480×10^-9 m, puis calcule f = 3,00×10^8 ÷ (480×10^-9)."
+       ],
+       "corrige": [
+        "λ = 4,8×10^-7 m.",
+        "f = 3,00×10^8 ÷ 4,8×10^-7 ≈ 6,25×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (480 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 520 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 576923076923076.9,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 520×10^-9 m, puis calcule f = 3,00×10^8 ÷ (520×10^-9)."
+       ],
+       "corrige": [
+        "λ = 5,2×10^-7 m.",
+        "f = 3,00×10^8 ÷ 5,2×10^-7 ≈ 5,769×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (520 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 580 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 517241379310344.75,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 580×10^-9 m, puis calcule f = 3,00×10^8 ÷ (580×10^-9)."
+       ],
+       "corrige": [
+        "λ = 5,8×10^-7 m.",
+        "f = 3,00×10^8 ÷ 5,8×10^-7 ≈ 5,172×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (580 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 620 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 483870967741935.5,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 620×10^-9 m, puis calcule f = 3,00×10^8 ÷ (620×10^-9)."
+       ],
+       "corrige": [
+        "λ = 6,2×10^-7 m.",
+        "f = 3,00×10^8 ÷ 6,2×10^-7 ≈ 4,839×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (620 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 680 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 441176470588235.25,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 680×10^-9 m, puis calcule f = 3,00×10^8 ÷ (680×10^-9)."
+       ],
+       "corrige": [
+        "λ = 6,8×10^-7 m.",
+        "f = 3,00×10^8 ÷ 6,8×10^-7 ≈ 4,412×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (680 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 750 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 400000000000000.0,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 750×10^-9 m, puis calcule f = 3,00×10^8 ÷ (750×10^-9)."
+       ],
+       "corrige": [
+        "λ = 7,5×10^-7 m.",
+        "f = 3,00×10^8 ÷ 7,5×10^-7 ≈ 4×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (750 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 300 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 999999999999999.9,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 300×10^-9 m, puis calcule f = 3,00×10^8 ÷ (300×10^-9)."
+       ],
+       "corrige": [
+        "λ = 3×10^-7 m.",
+        "f = 3,00×10^8 ÷ 3×10^-7 ≈ 1×10^15 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (300 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 350 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 857142857142857.0,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 350×10^-9 m, puis calcule f = 3,00×10^8 ÷ (350×10^-9)."
+       ],
+       "corrige": [
+        "λ = 3,5×10^-7 m.",
+        "f = 3,00×10^8 ÷ 3,5×10^-7 ≈ 8,571×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (350 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 800 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 374999999999999.94,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 800×10^-9 m, puis calcule f = 3,00×10^8 ÷ (800×10^-9)."
+       ],
+       "corrige": [
+        "λ = 8×10^-7 m.",
+        "f = 3,00×10^8 ÷ 8×10^-7 ≈ 3,75×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (800 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 900 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 333333333333333.3,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 900×10^-9 m, puis calcule f = 3,00×10^8 ÷ (900×10^-9)."
+       ],
+       "corrige": [
+        "λ = 9×10^-7 m.",
+        "f = 3,00×10^8 ÷ 9×10^-7 ≈ 3,333×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (900 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 1000 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 299999999999999.94,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 1000×10^-9 m, puis calcule f = 3,00×10^8 ÷ (1000×10^-9)."
+       ],
+       "corrige": [
+        "λ = 1×10^-6 m.",
+        "f = 3,00×10^8 ÷ 1×10^-6 ≈ 3×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (1000 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 250 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 1199999999999999.8,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 250×10^-9 m, puis calcule f = 3,00×10^8 ÷ (250×10^-9)."
+       ],
+       "corrige": [
+        "λ = 2,5×10^-7 m.",
+        "f = 3,00×10^8 ÷ 2,5×10^-7 ≈ 1,2×10^15 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (250 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 200 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 1499999999999999.8,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 200×10^-9 m, puis calcule f = 3,00×10^8 ÷ (200×10^-9)."
+       ],
+       "corrige": [
+        "λ = 2×10^-7 m.",
+        "f = 3,00×10^8 ÷ 2×10^-7 ≈ 1,5×10^15 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (200 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 150 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 1999999999999999.8,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 150×10^-9 m, puis calcule f = 3,00×10^8 ÷ (150×10^-9)."
+       ],
+       "corrige": [
+        "λ = 1,5×10^-7 m.",
+        "f = 3,00×10^8 ÷ 1,5×10^-7 ≈ 2×10^15 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (150 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 100 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 2999999999999999.5,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 100×10^-9 m, puis calcule f = 3,00×10^8 ÷ (100×10^-9)."
+       ],
+       "corrige": [
+        "λ = 1×10^-7 m.",
+        "f = 3,00×10^8 ÷ 1×10^-7 ≈ 3×10^15 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (100 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 1200 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 249999999999999.97,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 1200×10^-9 m, puis calcule f = 3,00×10^8 ÷ (1200×10^-9)."
+       ],
+       "corrige": [
+        "λ = 1,2×10^-6 m.",
+        "f = 3,00×10^8 ÷ 1,2×10^-6 ≈ 2,5×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (1200 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 1500 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 200000000000000.0,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 1500×10^-9 m, puis calcule f = 3,00×10^8 ÷ (1500×10^-9)."
+       ],
+       "corrige": [
+        "λ = 1,5×10^-6 m.",
+        "f = 3,00×10^8 ÷ 1,5×10^-6 ≈ 2×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (1500 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 2000 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 149999999999999.97,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 2000×10^-9 m, puis calcule f = 3,00×10^8 ÷ (2000×10^-9)."
+       ],
+       "corrige": [
+        "λ = 2×10^-6 m.",
+        "f = 3,00×10^8 ÷ 2×10^-6 ≈ 1,5×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (2000 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 10000 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 30000000000000.0,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 10000×10^-9 m, puis calcule f = 3,00×10^8 ÷ (10000×10^-9)."
+       ],
+       "corrige": [
+        "λ = 1×10^-5 m.",
+        "f = 3,00×10^8 ÷ 1×10^-5 ≈ 3×10^13 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (10000 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 5000 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 59999999999999.99,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 5000×10^-9 m, puis calcule f = 3,00×10^8 ÷ (5000×10^-9)."
+       ],
+       "corrige": [
+        "λ = 5×10^-6 m.",
+        "f = 3,00×10^8 ÷ 5×10^-6 ≈ 6×10^13 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (5000 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une onde lumineuse a une longueur d'onde dans le vide λ = 2500 nm (1 nm = 10^-9 m). On donne c = 3,00×10^8 m/s et f = c ÷ λ.",
+     "questions": [
+      {
+       "texte": "Fréquence f de l'onde",
+       "unite": "Hz",
+       "reponse": 119999999999999.98,
+       "indices": [
+        "Plus la longueur d'onde est courte, plus la fréquence est élevée : on divise c par λ.",
+        "Convertis λ = 2500×10^-9 m, puis calcule f = 3,00×10^8 ÷ (2500×10^-9)."
+       ],
+       "corrige": [
+        "λ = 2,5×10^-6 m.",
+        "f = 3,00×10^8 ÷ 2,5×10^-6 ≈ 1,2×10^14 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.00 ×10^ 8 ÷ (2500 ×10^ -9) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-optique-conjugaison",
+   "titre": "Position de l'image (relation de conjugaison)",
+   "notion": "1/f' = 1/d + 1/d' (distances positives)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une lentille convergente de focale f' = 5 cm reçoit un objet placé à d = 7,5 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 15.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 5 − 1 ÷ 7,5, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/5 − 1/7,5 = 0,06667 cm⁻¹.",
+        "d' = 15 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 5 − 1 ÷ 7.5) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une lentille convergente de focale f' = 5 cm reçoit un objet placé à d = 10 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 10.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 5 − 1 ÷ 10, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/5 − 1/10 = 0,1 cm⁻¹.",
+        "d' = 10 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 5 − 1 ÷ 10) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une lentille convergente de focale f' = 5 cm reçoit un objet placé à d = 15 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 7.5,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 5 − 1 ÷ 15, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/5 − 1/15 = 0,13333 cm⁻¹.",
+        "d' = 7,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 5 − 1 ÷ 15) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une lentille convergente de focale f' = 5 cm reçoit un objet placé à d = 20 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 6.67,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 5 − 1 ÷ 20, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/5 − 1/20 = 0,15 cm⁻¹.",
+        "d' = 6,67 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 5 − 1 ÷ 20) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une lentille convergente de focale f' = 5 cm reçoit un objet placé à d = 25 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 6.25,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 5 − 1 ÷ 25, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/5 − 1/25 = 0,16 cm⁻¹.",
+        "d' = 6,25 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 5 − 1 ÷ 25) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une lentille convergente de focale f' = 5 cm reçoit un objet placé à d = 30 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 6.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 5 − 1 ÷ 30, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/5 − 1/30 = 0,16667 cm⁻¹.",
+        "d' = 6 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 5 − 1 ÷ 30) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une lentille convergente de focale f' = 10 cm reçoit un objet placé à d = 15 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 30.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 10 − 1 ÷ 15, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/10 − 1/15 = 0,03333 cm⁻¹.",
+        "d' = 30 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 10 − 1 ÷ 15) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une lentille convergente de focale f' = 10 cm reçoit un objet placé à d = 20 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 20.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 10 − 1 ÷ 20, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/10 − 1/20 = 0,05 cm⁻¹.",
+        "d' = 20 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 10 − 1 ÷ 20) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une lentille convergente de focale f' = 10 cm reçoit un objet placé à d = 30 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 15.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 10 − 1 ÷ 30, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/10 − 1/30 = 0,06667 cm⁻¹.",
+        "d' = 15 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 10 − 1 ÷ 30) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une lentille convergente de focale f' = 10 cm reçoit un objet placé à d = 40 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 13.33,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 10 − 1 ÷ 40, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/10 − 1/40 = 0,075 cm⁻¹.",
+        "d' = 13,33 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 10 − 1 ÷ 40) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une lentille convergente de focale f' = 10 cm reçoit un objet placé à d = 50 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 12.5,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 10 − 1 ÷ 50, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/10 − 1/50 = 0,08 cm⁻¹.",
+        "d' = 12,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 10 − 1 ÷ 50) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une lentille convergente de focale f' = 10 cm reçoit un objet placé à d = 60 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 12.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 10 − 1 ÷ 60, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/10 − 1/60 = 0,08333 cm⁻¹.",
+        "d' = 12 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 10 − 1 ÷ 60) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une lentille convergente de focale f' = 20 cm reçoit un objet placé à d = 30 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 60.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 20 − 1 ÷ 30, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/20 − 1/30 = 0,01667 cm⁻¹.",
+        "d' = 60 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 20 − 1 ÷ 30) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une lentille convergente de focale f' = 20 cm reçoit un objet placé à d = 40 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 40.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 20 − 1 ÷ 40, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/20 − 1/40 = 0,025 cm⁻¹.",
+        "d' = 40 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 20 − 1 ÷ 40) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une lentille convergente de focale f' = 20 cm reçoit un objet placé à d = 60 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 30.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 20 − 1 ÷ 60, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/20 − 1/60 = 0,03333 cm⁻¹.",
+        "d' = 30 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 20 − 1 ÷ 60) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une lentille convergente de focale f' = 20 cm reçoit un objet placé à d = 80 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 26.67,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 20 − 1 ÷ 80, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/20 − 1/80 = 0,0375 cm⁻¹.",
+        "d' = 26,67 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 20 − 1 ÷ 80) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une lentille convergente de focale f' = 20 cm reçoit un objet placé à d = 100 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 25.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 20 − 1 ÷ 100, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/20 − 1/100 = 0,04 cm⁻¹.",
+        "d' = 25 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 20 − 1 ÷ 100) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une lentille convergente de focale f' = 20 cm reçoit un objet placé à d = 120 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 24.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 20 − 1 ÷ 120, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/20 − 1/120 = 0,04167 cm⁻¹.",
+        "d' = 24 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 20 − 1 ÷ 120) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une lentille convergente de focale f' = 25 cm reçoit un objet placé à d = 37,5 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 75.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 25 − 1 ÷ 37,5, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/25 − 1/37,5 = 0,01333 cm⁻¹.",
+        "d' = 75 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 25 − 1 ÷ 37.5) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une lentille convergente de focale f' = 25 cm reçoit un objet placé à d = 50 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 50.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 25 − 1 ÷ 50, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/25 − 1/50 = 0,02 cm⁻¹.",
+        "d' = 50 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 25 − 1 ÷ 50) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une lentille convergente de focale f' = 25 cm reçoit un objet placé à d = 75 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 37.5,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 25 − 1 ÷ 75, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/25 − 1/75 = 0,02667 cm⁻¹.",
+        "d' = 37,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 25 − 1 ÷ 75) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une lentille convergente de focale f' = 25 cm reçoit un objet placé à d = 100 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 33.33,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 25 − 1 ÷ 100, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/25 − 1/100 = 0,03 cm⁻¹.",
+        "d' = 33,33 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 25 − 1 ÷ 100) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une lentille convergente de focale f' = 25 cm reçoit un objet placé à d = 125 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 31.25,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 25 − 1 ÷ 125, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/25 − 1/125 = 0,032 cm⁻¹.",
+        "d' = 31,25 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 25 − 1 ÷ 125) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une lentille convergente de focale f' = 25 cm reçoit un objet placé à d = 150 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 30.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 25 − 1 ÷ 150, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/25 − 1/150 = 0,03333 cm⁻¹.",
+        "d' = 30 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 25 − 1 ÷ 150) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une lentille convergente de focale f' = 50 cm reçoit un objet placé à d = 75 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 150.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 50 − 1 ÷ 75, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/50 − 1/75 = 0,00667 cm⁻¹.",
+        "d' = 150 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 50 − 1 ÷ 75) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une lentille convergente de focale f' = 50 cm reçoit un objet placé à d = 100 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 100.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 50 − 1 ÷ 100, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/50 − 1/100 = 0,01 cm⁻¹.",
+        "d' = 100 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 50 − 1 ÷ 100) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une lentille convergente de focale f' = 50 cm reçoit un objet placé à d = 150 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 75.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 50 − 1 ÷ 150, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/50 − 1/150 = 0,01333 cm⁻¹.",
+        "d' = 75 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 50 − 1 ÷ 150) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une lentille convergente de focale f' = 50 cm reçoit un objet placé à d = 200 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 66.67,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 50 − 1 ÷ 200, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/50 − 1/200 = 0,015 cm⁻¹.",
+        "d' = 66,67 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 50 − 1 ÷ 200) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une lentille convergente de focale f' = 50 cm reçoit un objet placé à d = 250 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 62.5,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 50 − 1 ÷ 250, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/50 − 1/250 = 0,016 cm⁻¹.",
+        "d' = 62,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 50 − 1 ÷ 250) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une lentille convergente de focale f' = 50 cm reçoit un objet placé à d = 300 cm devant elle. Relation donnée (distances positives) : 1 ÷ f' = 1 ÷ d + 1 ÷ d', où d' est la distance lentille-image.",
+     "questions": [
+      {
+       "texte": "Distance lentille-image d'",
+       "unite": "cm",
+       "reponse": 60.0,
+       "indices": [
+        "On isole 1/d' en soustrayant 1/d, puis on inverse le résultat.",
+        "Calcule 1 ÷ 50 − 1 ÷ 300, puis l'inverse (touche x⁻¹)."
+       ],
+       "corrige": [
+        "1/d' = 1/50 − 1/300 = 0,01667 cm⁻¹.",
+        "d' = 60 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1 ÷ 50 − 1 ÷ 300) x⁻¹ puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,5372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nombres complexes — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="maths">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
+    <p class="eyebrow">Mathématiques</p>
+    <h1>Nombres complexes</h1>
+    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="maths" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="maths"></div>
+    <div class="carte bilan" id="bilan" data-mat="maths">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="maths">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Nombres complexes",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-cplx-somme",
+   "titre": "Additionner deux nombres complexes",
+   "notion": "Somme de complexes, parties réelle et imaginaire",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "z₁ = 3 − i et z₂ = 2 + 2i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 3 + 2."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 3 + 2 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule −1 + 2."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = −1 + 2 = 1. Donc z₁ + z₂ = 5 + i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -1 + 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "z₁ = 1 + 3i et z₂ = 2 − 3i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 1 + 2."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 1 + 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 + 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 0.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 3 + (−3)."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 3 + (−3) = 0. Donc z₁ + z₂ = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + (-3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "z₁ = 1 − i et z₂ = 4 + 2i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 1 + 4."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 1 + 4 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 + 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule −1 + 2."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = −1 + 2 = 1. Donc z₁ + z₂ = 5 + i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -1 + 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "z₁ = 3 + 4i et z₂ = 2 + 5i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 3 + 2."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 3 + 2 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 4 + 5."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 4 + 5 = 9. Donc z₁ + z₂ = 5 + 9i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 + 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "z₁ = 1 + 4i et z₂ = 4 + 5i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 1 + 4."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 1 + 4 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 + 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 4 + 5."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 4 + 5 = 9. Donc z₁ + z₂ = 5 + 9i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 + 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "z₁ = 2 + 4i et z₂ = −1 + 5i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 2 + (−1)."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 2 + (−1) = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + (-1) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 4 + 5."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 4 + 5 = 9. Donc z₁ + z₂ = 1 + 9i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 + 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "z₁ = 2 + 2i et z₂ = −1 + i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 2 + (−1)."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 2 + (−1) = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + (-1) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 2 + 1 = 3. Donc z₁ + z₂ = 1 + 3i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "z₁ = 3 − i et z₂ = 4 + 2i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 7.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 3 + 4."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 3 + 4 = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule −1 + 2."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = −1 + 2 = 1. Donc z₁ + z₂ = 7 + i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -1 + 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "z₁ = −2 + 2i et z₂ = −1 + i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": -3.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule −2 + (−1)."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = −2 + (−1) = −3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2 + (-1) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 2 + 1 = 3. Donc z₁ + z₂ = −3 + 3i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "z₁ = 1 + 4i et z₂ = 2 + 5i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 1 + 2."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 1 + 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 + 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 4 + 5."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 4 + 5 = 9. Donc z₁ + z₂ = 3 + 9i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 + 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "z₁ = 2 − i et z₂ = 1 + 2i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule −1 + 2."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = −1 + 2 = 1. Donc z₁ + z₂ = 3 + i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -1 + 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "z₁ = 2 + 3i et z₂ = −1 − 3i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 2 + (−1)."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 2 + (−1) = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + (-1) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 0.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 3 + (−3)."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 3 + (−3) = 0. Donc z₁ + z₂ = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + (-3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "z₁ = 2 + 3i et z₂ = 1 − 3i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 0.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 3 + (−3)."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 3 + (−3) = 0. Donc z₁ + z₂ = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + (-3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "z₁ = −2 + 3i et z₂ = −1 − 3i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": -3.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule −2 + (−1)."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = −2 + (−1) = −3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2 + (-1) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 0.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 3 + (−3)."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 3 + (−3) = 0. Donc z₁ + z₂ = −3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + (-3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "z₁ = 3 + 2i et z₂ = 2 + i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 3 + 2."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 3 + 2 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 2 + 1 = 3. Donc z₁ + z₂ = 5 + 3i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "z₁ = −2 − i et z₂ = −1 + 2i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": -3.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule −2 + (−1)."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = −2 + (−1) = −3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2 + (-1) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule −1 + 2."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = −1 + 2 = 1. Donc z₁ + z₂ = −3 + i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -1 + 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "z₁ = −2 + 4i et z₂ = −1 + 5i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": -3.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule −2 + (−1)."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = −2 + (−1) = −3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2 + (-1) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 4 + 5."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 4 + 5 = 9. Donc z₁ + z₂ = −3 + 9i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 + 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "z₁ = −2 + 2i et z₂ = 1 + i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": -1.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule −2 + 1."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = −2 + 1 = −1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2 + 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 2 + 1 = 3. Donc z₁ + z₂ = −1 + 3i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "z₁ = 1 + 2i et z₂ = 2 + i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 1 + 2."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 1 + 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 + 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 2 + 1 = 3. Donc z₁ + z₂ = 3 + 3i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "z₁ = 1 + 3i et z₂ = 4 − 3i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 1 + 4."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 1 + 4 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 + 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 0.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 3 + (−3)."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 3 + (−3) = 0. Donc z₁ + z₂ = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + (-3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "z₁ = 3 + 3i et z₂ = 2 − 3i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 3 + 2."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 3 + 2 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 0.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 3 + (−3)."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 3 + (−3) = 0. Donc z₁ + z₂ = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + (-3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "z₁ = 3 + 2i et z₂ = 4 + i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 7.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 3 + 4."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 3 + 4 = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 2 + 1 = 3. Donc z₁ + z₂ = 7 + 3i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "z₁ = −2 + 3i et z₂ = 1 − 3i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": -1.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule −2 + 1."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = −2 + 1 = −1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2 + 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 0.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 3 + (−3)."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 3 + (−3) = 0. Donc z₁ + z₂ = −1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + (-3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "z₁ = 1 + 2i et z₂ = 4 + i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 1 + 4."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 1 + 4 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 + 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 2 + 1 = 3. Donc z₁ + z₂ = 5 + 3i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "z₁ = −2 − i et z₂ = 1 + 2i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": -1.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule −2 + 1."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = −2 + 1 = −1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2 + 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule −1 + 2."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = −1 + 2 = 1. Donc z₁ + z₂ = −1 + i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -1 + 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "z₁ = 2 − i et z₂ = −1 + 2i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 2 + (−1)."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 2 + (−1) = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + (-1) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule −1 + 2."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = −1 + 2 = 1. Donc z₁ + z₂ = 1 + i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -1 + 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "z₁ = 2 + 2i et z₂ = 1 + i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 2 + 1 = 3. Donc z₁ + z₂ = 3 + 3i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 + 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "z₁ = 3 + 4i et z₂ = 4 + 5i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 7.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 3 + 4."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 3 + 4 = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 4 + 5."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 4 + 5 = 9. Donc z₁ + z₂ = 7 + 9i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 + 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "z₁ = 1 − i et z₂ = 2 + 2i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 1 + 2."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 1 + 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 + 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule −1 + 2."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = −1 + 2 = 1. Donc z₁ + z₂ = 3 + i."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -1 + 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "z₁ = 3 + 3i et z₂ = 4 − 3i.",
+     "questions": [
+      {
+       "texte": "Partie réelle de z₁ + z₂",
+       "unite": "",
+       "reponse": 7.0,
+       "indices": [
+        "On additionne les parties réelles entre elles, les parties imaginaires entre elles.",
+        "Calcule 3 + 4."
+       ],
+       "corrige": [
+        "Re(z₁+z₂) = 3 + 4 = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de z₁ + z₂",
+       "unite": "",
+       "reponse": 0.0,
+       "indices": [
+        "Même règle pour les coefficients de i.",
+        "Calcule 3 + (−3)."
+       ],
+       "corrige": [
+        "Im(z₁+z₂) = 3 + (−3) = 0. Donc z₁ + z₂ = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 + (-3) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-cplx-module",
+   "titre": "Le module d'un nombre complexe",
+   "notion": "Module : √(a² + b²)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "z = 5 − 12i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 13.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(5² + (−12)²)."
+       ],
+       "corrige": [
+        "|z| = √(25 + 144) = √169 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(5^2 + (-12)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "z = −3 + 4i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−3)² + 4²)."
+       ],
+       "corrige": [
+        "|z| = √(9 + 16) = √25 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-3)^2 + 4^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "z = 12 + 16i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(12² + 16²)."
+       ],
+       "corrige": [
+        "|z| = √(144 + 256) = √400 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(12^2 + 16^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "z = −8 + 15i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 17.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−8)² + 15²)."
+       ],
+       "corrige": [
+        "|z| = √(64 + 225) = √289 = 17."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-8)^2 + 15^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "z = −7 + 24i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−7)² + 24²)."
+       ],
+       "corrige": [
+        "|z| = √(49 + 576) = √625 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-7)^2 + 24^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "z = −5 + 12i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 13.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−5)² + 12²)."
+       ],
+       "corrige": [
+        "|z| = √(25 + 144) = √169 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-5)^2 + 12^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "z = 3 + 4i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(3² + 4²)."
+       ],
+       "corrige": [
+        "|z| = √(9 + 16) = √25 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(3^2 + 4^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "z = 8 − 15i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 17.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(8² + (−15)²)."
+       ],
+       "corrige": [
+        "|z| = √(64 + 225) = √289 = 17."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(8^2 + (-15)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "z = −12 − 16i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−12)² + (−16)²)."
+       ],
+       "corrige": [
+        "|z| = √(144 + 256) = √400 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-12)^2 + (-16)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "z = 7 − 24i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(7² + (−24)²)."
+       ],
+       "corrige": [
+        "|z| = √(49 + 576) = √625 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(7^2 + (-24)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "z = −6 + 8i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−6)² + 8²)."
+       ],
+       "corrige": [
+        "|z| = √(36 + 64) = √100 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-6)^2 + 8^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "z = −9 − 12i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 15.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−9)² + (−12)²)."
+       ],
+       "corrige": [
+        "|z| = √(81 + 144) = √225 = 15."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-9)^2 + (-12)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "z = −3 − 4i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−3)² + (−4)²)."
+       ],
+       "corrige": [
+        "|z| = √(9 + 16) = √25 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-3)^2 + (-4)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "z = −20 + 21i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 29.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−20)² + 21²)."
+       ],
+       "corrige": [
+        "|z| = √(400 + 441) = √841 = 29."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-20)^2 + 21^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "z = 6 − 8i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(6² + (−8)²)."
+       ],
+       "corrige": [
+        "|z| = √(36 + 64) = √100 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(6^2 + (-8)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "z = 8 + 15i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 17.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(8² + 15²)."
+       ],
+       "corrige": [
+        "|z| = √(64 + 225) = √289 = 17."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(8^2 + 15^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "z = 6 + 8i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(6² + 8²)."
+       ],
+       "corrige": [
+        "|z| = √(36 + 64) = √100 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(6^2 + 8^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "z = 20 + 21i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 29.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(20² + 21²)."
+       ],
+       "corrige": [
+        "|z| = √(400 + 441) = √841 = 29."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(20^2 + 21^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "z = −9 + 12i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 15.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−9)² + 12²)."
+       ],
+       "corrige": [
+        "|z| = √(81 + 144) = √225 = 15."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-9)^2 + 12^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "z = −7 − 24i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−7)² + (−24)²)."
+       ],
+       "corrige": [
+        "|z| = √(49 + 576) = √625 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-7)^2 + (-24)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "z = 9 − 12i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 15.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(9² + (−12)²)."
+       ],
+       "corrige": [
+        "|z| = √(81 + 144) = √225 = 15."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(9^2 + (-12)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "z = 5 + 12i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 13.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(5² + 12²)."
+       ],
+       "corrige": [
+        "|z| = √(25 + 144) = √169 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(5^2 + 12^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "z = 12 − 16i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(12² + (−16)²)."
+       ],
+       "corrige": [
+        "|z| = √(144 + 256) = √400 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(12^2 + (-16)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "z = 20 − 21i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 29.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(20² + (−21)²)."
+       ],
+       "corrige": [
+        "|z| = √(400 + 441) = √841 = 29."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(20^2 + (-21)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "z = 7 + 24i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(7² + 24²)."
+       ],
+       "corrige": [
+        "|z| = √(49 + 576) = √625 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(7^2 + 24^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "z = −6 − 8i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−6)² + (−8)²)."
+       ],
+       "corrige": [
+        "|z| = √(36 + 64) = √100 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-6)^2 + (-8)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "z = 3 − 4i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(3² + (−4)²)."
+       ],
+       "corrige": [
+        "|z| = √(9 + 16) = √25 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(3^2 + (-4)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "z = −12 + 16i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−12)² + 16²)."
+       ],
+       "corrige": [
+        "|z| = √(144 + 256) = √400 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-12)^2 + 16^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "z = −5 − 12i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 13.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √((−5)² + (−12)²)."
+       ],
+       "corrige": [
+        "|z| = √(25 + 144) = √169 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-5)^2 + (-12)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "z = 9 + 12i.",
+     "questions": [
+      {
+       "texte": "Module de z, noté |z|",
+       "unite": "",
+       "reponse": 15.0,
+       "indices": [
+        "Module = √(a² + b²) : c'est la longueur du vecteur, Pythagore dans le plan complexe.",
+        "Calcule √(9² + 12²)."
+       ],
+       "corrige": [
+        "|z| = √(81 + 144) = √225 = 15."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(9^2 + 12^2) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-cplx-conjugue-produit",
+   "titre": "z fois son conjugué : un réel",
+   "notion": "Conjugué, z·z̄ = |z|²",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "z = −2 + 4i. Son conjugué est z̄ = −2 − 4i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule −2² + 4²."
+       ],
+       "corrige": [
+        "z × z̄ = 4 + 16 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2^2 + 4^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "z = 4 − 3i. Son conjugué est z̄ = 4 + 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 4² + (−3)²."
+       ],
+       "corrige": [
+        "z × z̄ = 16 + 9 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4^2 + (-3)^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "z = 2 + 2i. Son conjugué est z̄ = 2 − 2i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 8.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 2² + 2²."
+       ],
+       "corrige": [
+        "z × z̄ = 4 + 4 = 8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2^2 + 2^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "z = 1 − 3i. Son conjugué est z̄ = 1 + 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 1² + (−3)²."
+       ],
+       "corrige": [
+        "z × z̄ = 1 + 9 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1^2 + (-3)^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "z = 5 − 3i. Son conjugué est z̄ = 5 + 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 34.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 5² + (−3)²."
+       ],
+       "corrige": [
+        "z × z̄ = 25 + 9 = 34."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5^2 + (-3)^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "z = 5 + i. Son conjugué est z̄ = 5 − i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 26.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 5² + 1²."
+       ],
+       "corrige": [
+        "z × z̄ = 25 + 1 = 26."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5^2 + 1^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "z = −2 + i. Son conjugué est z̄ = −2 − i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule −2² + 1²."
+       ],
+       "corrige": [
+        "z × z̄ = 4 + 1 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2^2 + 1^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "z = 1 + 4i. Son conjugué est z̄ = 1 − 4i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 17.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 1² + 4²."
+       ],
+       "corrige": [
+        "z × z̄ = 1 + 16 = 17."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1^2 + 4^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "z = 2 + 4i. Son conjugué est z̄ = 2 − 4i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 2² + 4²."
+       ],
+       "corrige": [
+        "z × z̄ = 4 + 16 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2^2 + 4^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "z = 1 + 2i. Son conjugué est z̄ = 1 − 2i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 1² + 2²."
+       ],
+       "corrige": [
+        "z × z̄ = 1 + 4 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1^2 + 2^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "z = 2 − 3i. Son conjugué est z̄ = 2 + 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 13.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 2² + (−3)²."
+       ],
+       "corrige": [
+        "z × z̄ = 4 + 9 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2^2 + (-3)^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "z = −2 + 3i. Son conjugué est z̄ = −2 − 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 13.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule −2² + 3²."
+       ],
+       "corrige": [
+        "z × z̄ = 4 + 9 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2^2 + 3^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "z = 4 + i. Son conjugué est z̄ = 4 − i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 17.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 4² + 1²."
+       ],
+       "corrige": [
+        "z × z̄ = 16 + 1 = 17."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4^2 + 1^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "z = 5 + 3i. Son conjugué est z̄ = 5 − 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 34.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 5² + 3²."
+       ],
+       "corrige": [
+        "z × z̄ = 25 + 9 = 34."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5^2 + 3^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "z = 3 + i. Son conjugué est z̄ = 3 − i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 3² + 1²."
+       ],
+       "corrige": [
+        "z × z̄ = 9 + 1 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3^2 + 1^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "z = −2 + 2i. Son conjugué est z̄ = −2 − 2i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 8.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule −2² + 2²."
+       ],
+       "corrige": [
+        "z × z̄ = 4 + 4 = 8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2^2 + 2^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "z = 3 + 2i. Son conjugué est z̄ = 3 − 2i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 13.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 3² + 2²."
+       ],
+       "corrige": [
+        "z × z̄ = 9 + 4 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3^2 + 2^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "z = 3 + 4i. Son conjugué est z̄ = 3 − 4i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 3² + 4²."
+       ],
+       "corrige": [
+        "z × z̄ = 9 + 16 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3^2 + 4^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "z = 4 + 3i. Son conjugué est z̄ = 4 − 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 4² + 3²."
+       ],
+       "corrige": [
+        "z × z̄ = 16 + 9 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4^2 + 3^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "z = 3 + 3i. Son conjugué est z̄ = 3 − 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 18.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 3² + 3²."
+       ],
+       "corrige": [
+        "z × z̄ = 9 + 9 = 18."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3^2 + 3^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "z = 5 + 4i. Son conjugué est z̄ = 5 − 4i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 41.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 5² + 4²."
+       ],
+       "corrige": [
+        "z × z̄ = 25 + 16 = 41."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5^2 + 4^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "z = 2 + 3i. Son conjugué est z̄ = 2 − 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 13.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 2² + 3²."
+       ],
+       "corrige": [
+        "z × z̄ = 4 + 9 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2^2 + 3^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "z = 1 + 3i. Son conjugué est z̄ = 1 − 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 1² + 3²."
+       ],
+       "corrige": [
+        "z × z̄ = 1 + 9 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1^2 + 3^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "z = 5 + 2i. Son conjugué est z̄ = 5 − 2i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 29.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 5² + 2²."
+       ],
+       "corrige": [
+        "z × z̄ = 25 + 4 = 29."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5^2 + 2^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "z = 3 − 3i. Son conjugué est z̄ = 3 + 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 18.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 3² + (−3)²."
+       ],
+       "corrige": [
+        "z × z̄ = 9 + 9 = 18."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3^2 + (-3)^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "z = 2 + i. Son conjugué est z̄ = 2 − i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 2² + 1²."
+       ],
+       "corrige": [
+        "z × z̄ = 4 + 1 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2^2 + 1^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "z = −2 − 3i. Son conjugué est z̄ = −2 + 3i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 13.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule −2² + (−3)²."
+       ],
+       "corrige": [
+        "z × z̄ = 4 + 9 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : tape -2^2 + (-3)^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "z = 1 + i. Son conjugué est z̄ = 1 − i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 1² + 1²."
+       ],
+       "corrige": [
+        "z × z̄ = 1 + 1 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1^2 + 1^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "z = 4 + 2i. Son conjugué est z̄ = 4 − 2i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 4² + 2²."
+       ],
+       "corrige": [
+        "z × z̄ = 16 + 4 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4^2 + 2^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "z = 4 + 4i. Son conjugué est z̄ = 4 − 4i.",
+     "questions": [
+      {
+       "texte": "Produit z × z̄",
+       "unite": "",
+       "reponse": 32.0,
+       "indices": [
+        "z × z̄ donne toujours un réel : a² + b², c'est le carré du module.",
+        "Calcule 4² + 4²."
+       ],
+       "corrige": [
+        "z × z̄ = 16 + 16 = 32."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4^2 + 4^2 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-cplx-multiplier-par-i",
+   "titre": "Multiplier par i : un quart de tour",
+   "notion": "Produit par i, i² = −1",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "z = 3 − 4i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (3 − 4i) = 4 + 3i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 4 + 3i : partie réelle 4."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (3+-4i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "z = 1 + i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (1 + i) = −1 + i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −1 + i : partie réelle −1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (1+1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "z = −2 + i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (−2 + i) = −1 − 2i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −1 − 2i : partie réelle −1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (-2+1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": -2.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = −2."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "z = 3 + 3i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -3.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (3 + 3i) = −3 + 3i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −3 + 3i : partie réelle −3."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (3+3i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "z = −2 − 4i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (−2 − 4i) = 4 − 2i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 4 − 2i : partie réelle 4."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (-2+-4i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": -2.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = −2."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "z = 2 − i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (2 − i) = 1 + 2i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 1 + 2i : partie réelle 1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (2+-1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "z = −2 + 2i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -2.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (−2 + 2i) = −2 − 2i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −2 − 2i : partie réelle −2."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (-2+2i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": -2.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = −2."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "z = 5 + 3i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -3.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (5 + 3i) = −3 + 5i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −3 + 5i : partie réelle −3."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (5+3i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "z = 5 + 2i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -2.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (5 + 2i) = −2 + 5i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −2 + 5i : partie réelle −2."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (5+2i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "z = 3 + 2i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -2.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (3 + 2i) = −2 + 3i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −2 + 3i : partie réelle −2."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (3+2i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "z = 1 + 2i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -2.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (1 + 2i) = −2 + i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −2 + i : partie réelle −2."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (1+2i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "z = 4 + 2i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -2.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (4 + 2i) = −2 + 4i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −2 + 4i : partie réelle −2."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (4+2i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "z = 4 − 4i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (4 − 4i) = 4 + 4i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 4 + 4i : partie réelle 4."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (4+-4i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "z = 5 − 4i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (5 − 4i) = 4 + 5i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 4 + 5i : partie réelle 4."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (5+-4i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "z = −2 − i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (−2 − i) = 1 − 2i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 1 − 2i : partie réelle 1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (-2+-1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": -2.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = −2."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "z = 4 − i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (4 − i) = 1 + 4i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 1 + 4i : partie réelle 1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (4+-1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "z = 2 + 3i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -3.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (2 + 3i) = −3 + 2i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −3 + 2i : partie réelle −3."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (2+3i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "z = 4 + 3i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -3.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (4 + 3i) = −3 + 4i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −3 + 4i : partie réelle −3."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (4+3i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "z = −2 + 3i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -3.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (−2 + 3i) = −3 − 2i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −3 − 2i : partie réelle −3."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (-2+3i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": -2.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = −2."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "z = 2 + i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (2 + i) = −1 + 2i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −1 + 2i : partie réelle −1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (2+1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "z = 5 − i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (5 − i) = 1 + 5i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 1 + 5i : partie réelle 1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (5+-1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "z = 1 − i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (1 − i) = 1 + i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 1 + i : partie réelle 1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (1+-1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "z = 1 − 4i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (1 − 4i) = 4 + i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 4 + i : partie réelle 4."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (1+-4i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "z = 2 + 2i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -2.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (2 + 2i) = −2 + 2i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −2 + 2i : partie réelle −2."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (2+2i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "z = 5 + i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (5 + i) = −1 + 5i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −1 + 5i : partie réelle −1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (5+1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "z = 1 + 3i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -3.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (1 + 3i) = −3 + i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −3 + i : partie réelle −3."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (1+3i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "z = 3 + i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (3 + i) = −1 + 3i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −1 + 3i : partie réelle −1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (3+1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "z = 2 − 4i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (2 − 4i) = 4 + 2i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 4 + 2i : partie réelle 4."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (2+-4i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "z = 3 − i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (3 − i) = 1 + 3i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = 1 + 3i : partie réelle 1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (3+-1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "z = 4 + i. On calcule i × z (sachant que i² = −1).",
+     "questions": [
+      {
+       "texte": "Partie réelle de i·z",
+       "unite": "",
+       "reponse": -1.0,
+       "indices": [
+        "Développe : i × (a + ib) = ia + i²b, et i² = −1 transforme le second terme en réel.",
+        "i × (4 + i) = −1 + 4i : lis la partie réelle."
+       ],
+       "corrige": [
+        "i·z = −1 + 4i : partie réelle −1."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, tape i × (4+1i) puis EXE/Entrée."
+      },
+      {
+       "texte": "Partie imaginaire de i·z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Multiplier par i fait tourner le point d'un quart de tour : les coordonnées s'échangent, avec un signe.",
+        "Le coefficient de i devient l'ancienne partie réelle."
+       ],
+       "corrige": [
+        "Im(i·z) = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : lis le coefficient de i dans le résultat précédent."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-cplx-argument-cas-simples",
+   "titre": "L'argument dans les cas simples (axes, diagonales)",
+   "notion": "Argument d'un complexe",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "z = 10 + 10i (point sur : diagonale a = b > 0).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 14.14,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(10² + 10²)."
+       ],
+       "corrige": [
+        "|z| = √200 ≈ 14,14."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(10^2 + 10^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "z = −3 (point sur : axe réel négatif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 180.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 180°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √((−3)² + 0²)."
+       ],
+       "corrige": [
+        "|z| = √9 ≈ 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-3)^2 + 0^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "z = −2 − 2i (point sur : diagonale a = b < 0).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": -135.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = -135°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 2.83,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √((−2)² + (−2)²)."
+       ],
+       "corrige": [
+        "|z| = √8 ≈ 2,83."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-2)^2 + (-2)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "z = 5 (point sur : axe réel positif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 0.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 0°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(5² + 0²)."
+       ],
+       "corrige": [
+        "|z| = √25 ≈ 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(5^2 + 0^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "z = −3 − 3i (point sur : diagonale a = b < 0).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": -135.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = -135°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 4.24,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √((−3)² + (−3)²)."
+       ],
+       "corrige": [
+        "|z| = √18 ≈ 4,24."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-3)^2 + (-3)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "z = −i (point sur : axe imaginaire négatif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": -90.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = -90°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(0² + (−1)²)."
+       ],
+       "corrige": [
+        "|z| = √1 ≈ 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(0^2 + (-1)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "z = 10i (point sur : axe imaginaire positif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 90.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 90°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(0² + 10²)."
+       ],
+       "corrige": [
+        "|z| = √100 ≈ 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(0^2 + 10^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "z = 10 (point sur : axe réel positif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 0.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 0°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(10² + 0²)."
+       ],
+       "corrige": [
+        "|z| = √100 ≈ 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(10^2 + 0^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "z = −5 − 5i (point sur : diagonale a = b < 0).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": -135.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = -135°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 7.07,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √((−5)² + (−5)²)."
+       ],
+       "corrige": [
+        "|z| = √50 ≈ 7,07."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-5)^2 + (-5)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "z = 3 + 3i (point sur : diagonale a = b > 0).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 4.24,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(3² + 3²)."
+       ],
+       "corrige": [
+        "|z| = √18 ≈ 4,24."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(3^2 + 3^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "z = 3 (point sur : axe réel positif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 0.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 0°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(3² + 0²)."
+       ],
+       "corrige": [
+        "|z| = √9 ≈ 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(3^2 + 0^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "z = −5 (point sur : axe réel négatif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 180.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 180°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √((−5)² + 0²)."
+       ],
+       "corrige": [
+        "|z| = √25 ≈ 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-5)^2 + 0^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "z = 2 (point sur : axe réel positif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 0.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 0°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(2² + 0²)."
+       ],
+       "corrige": [
+        "|z| = √4 ≈ 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(2^2 + 0^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "z = −2i (point sur : axe imaginaire négatif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": -90.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = -90°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(0² + (−2)²)."
+       ],
+       "corrige": [
+        "|z| = √4 ≈ 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(0^2 + (-2)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "z = 1 (point sur : axe réel positif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 0.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 0°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(1² + 0²)."
+       ],
+       "corrige": [
+        "|z| = √1 ≈ 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1^2 + 0^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "z = 5i (point sur : axe imaginaire positif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 90.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 90°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(0² + 5²)."
+       ],
+       "corrige": [
+        "|z| = √25 ≈ 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(0^2 + 5^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "z = −10i (point sur : axe imaginaire négatif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": -90.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = -90°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(0² + (−10)²)."
+       ],
+       "corrige": [
+        "|z| = √100 ≈ 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(0^2 + (-10)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "z = −10 (point sur : axe réel négatif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 180.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 180°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √((−10)² + 0²)."
+       ],
+       "corrige": [
+        "|z| = √100 ≈ 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-10)^2 + 0^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "z = 1 + i (point sur : diagonale a = b > 0).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 1.41,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(1² + 1²)."
+       ],
+       "corrige": [
+        "|z| = √2 ≈ 1,41."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1^2 + 1^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "z = −1 (point sur : axe réel négatif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 180.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 180°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √((−1)² + 0²)."
+       ],
+       "corrige": [
+        "|z| = √1 ≈ 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-1)^2 + 0^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "z = −3i (point sur : axe imaginaire négatif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": -90.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = -90°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(0² + (−3)²)."
+       ],
+       "corrige": [
+        "|z| = √9 ≈ 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(0^2 + (-3)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "z = 5 + 5i (point sur : diagonale a = b > 0).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 7.07,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(5² + 5²)."
+       ],
+       "corrige": [
+        "|z| = √50 ≈ 7,07."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(5^2 + 5^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "z = 3i (point sur : axe imaginaire positif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 90.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 90°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(0² + 3²)."
+       ],
+       "corrige": [
+        "|z| = √9 ≈ 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(0^2 + 3^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "z = −10 − 10i (point sur : diagonale a = b < 0).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": -135.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = -135°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 14.14,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √((−10)² + (−10)²)."
+       ],
+       "corrige": [
+        "|z| = √200 ≈ 14,14."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-10)^2 + (-10)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "z = −5i (point sur : axe imaginaire négatif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": -90.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = -90°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(0² + (−5)²)."
+       ],
+       "corrige": [
+        "|z| = √25 ≈ 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(0^2 + (-5)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "z = 2 + 2i (point sur : diagonale a = b > 0).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 2.83,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(2² + 2²)."
+       ],
+       "corrige": [
+        "|z| = √8 ≈ 2,83."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(2^2 + 2^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "z = −1 − i (point sur : diagonale a = b < 0).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": -135.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = -135°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 1.41,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √((−1)² + (−1)²)."
+       ],
+       "corrige": [
+        "|z| = √2 ≈ 1,41."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-1)^2 + (-1)^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "z = −2 (point sur : axe réel négatif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 180.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 180°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √((−2)² + 0²)."
+       ],
+       "corrige": [
+        "|z| = √4 ≈ 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √((-2)^2 + 0^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "z = i (point sur : axe imaginaire positif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 90.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 90°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(0² + 1²)."
+       ],
+       "corrige": [
+        "|z| = √1 ≈ 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(0^2 + 1^2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "z = 2i (point sur : axe imaginaire positif).",
+     "questions": [
+      {
+       "texte": "Argument de z",
+       "unite": "°",
+       "reponse": 90.0,
+       "indices": [
+        "L'argument est l'angle entre l'axe réel positif et le vecteur du point, mesuré dans le sens trigonométrique.",
+        "Place le point dans le plan : axes et diagonales donnent des angles connus."
+       ],
+       "corrige": [
+        "arg(z) = 90°."
+       ],
+       "calculatrice": "NumWorks/Casio : mode complexe, fonction arg(z) (résultat en degrés si la calculatrice est réglée en degrés)."
+      },
+      {
+       "texte": "Module de z (arrondi au centième si besoin)",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Module = √(a² + b²).",
+        "Calcule √(0² + 2²)."
+       ],
+       "corrige": [
+        "|z| = √4 ≈ 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(0^2 + 2^2) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-cplx-forme-exponentielle",
+   "titre": "Lire module et argument sous forme exponentielle",
+   "notion": "Forme exponentielle r·e^(iθ)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "z s'écrit sous forme exponentielle z = 2·e^(i·0).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 0.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0 × 180."
+       ],
+       "corrige": [
+        "arg(z) = 0 rad = 0°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "z s'écrit sous forme exponentielle z = 5·e^(i·π/6).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 30.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,1667 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/6 rad = 30°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1667 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "z s'écrit sous forme exponentielle z = 4·e^(i·π/4).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,25 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/4 rad = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "z s'écrit sous forme exponentielle z = 10·e^(i·π/6).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 30.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,1667 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/6 rad = 30°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1667 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "z s'écrit sous forme exponentielle z = 4·e^(i·π/6).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 30.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,1667 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/6 rad = 30°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1667 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "z s'écrit sous forme exponentielle z = 20·e^(i·π/3).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 60.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,3333 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/3 rad = 60°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.3333 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "z s'écrit sous forme exponentielle z = 5·e^(i·π/4).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,25 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/4 rad = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "z s'écrit sous forme exponentielle z = 4·e^(i·π/3).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 60.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,3333 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/3 rad = 60°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.3333 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "z s'écrit sous forme exponentielle z = 20·e^(i·π/2).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 90.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,5 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/2 rad = 90°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "z s'écrit sous forme exponentielle z = 2·e^(i·π/4).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,25 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/4 rad = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "z s'écrit sous forme exponentielle z = 5·e^(i·0).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 0.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0 × 180."
+       ],
+       "corrige": [
+        "arg(z) = 0 rad = 0°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "z s'écrit sous forme exponentielle z = 4·e^(i·0).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 0.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0 × 180."
+       ],
+       "corrige": [
+        "arg(z) = 0 rad = 0°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "z s'écrit sous forme exponentielle z = 4·e^(i·π/2).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 90.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,5 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/2 rad = 90°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "z s'écrit sous forme exponentielle z = 1·e^(i·π/6).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 30.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,1667 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/6 rad = 30°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1667 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "z s'écrit sous forme exponentielle z = 10·e^(i·π/4).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,25 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/4 rad = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "z s'écrit sous forme exponentielle z = 1·e^(i·π/3).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 60.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,3333 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/3 rad = 60°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.3333 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "z s'écrit sous forme exponentielle z = 5·e^(i·π/3).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 60.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,3333 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/3 rad = 60°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.3333 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "z s'écrit sous forme exponentielle z = 1·e^(i·π/2).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 90.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,5 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/2 rad = 90°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "z s'écrit sous forme exponentielle z = 10·e^(i·0).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 0.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0 × 180."
+       ],
+       "corrige": [
+        "arg(z) = 0 rad = 0°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "z s'écrit sous forme exponentielle z = 2·e^(i·π/2).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 90.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,5 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/2 rad = 90°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "z s'écrit sous forme exponentielle z = 2·e^(i·π/3).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 60.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,3333 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/3 rad = 60°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.3333 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "z s'écrit sous forme exponentielle z = 20·e^(i·0).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 0.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0 × 180."
+       ],
+       "corrige": [
+        "arg(z) = 0 rad = 0°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "z s'écrit sous forme exponentielle z = 20·e^(i·π/6).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 30.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,1667 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/6 rad = 30°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1667 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "z s'écrit sous forme exponentielle z = 20·e^(i·π/4).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,25 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/4 rad = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "z s'écrit sous forme exponentielle z = 1·e^(i·0).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 0.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0 × 180."
+       ],
+       "corrige": [
+        "arg(z) = 0 rad = 0°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "z s'écrit sous forme exponentielle z = 1·e^(i·π/4).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,25 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/4 rad = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "z s'écrit sous forme exponentielle z = 5·e^(i·π/2).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 90.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,5 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/2 rad = 90°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "z s'écrit sous forme exponentielle z = 10·e^(i·π/3).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 60.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,3333 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/3 rad = 60°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.3333 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "z s'écrit sous forme exponentielle z = 10·e^(i·π/2).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 90.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,5 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/2 rad = 90°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 180 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "z s'écrit sous forme exponentielle z = 2·e^(i·π/6).",
+     "questions": [
+      {
+       "texte": "Module de z",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Dans r·e^(iθ), le nombre r devant l'exponentielle est le module.",
+        "Lis le nombre écrit devant e^(iθ)."
+       ],
+       "corrige": [
+        "|z| = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : rien à taper, le module se lit devant l'exponentielle."
+      },
+      {
+       "texte": "Argument de z en degrés",
+       "unite": "°",
+       "reponse": 30.0,
+       "indices": [
+        "π radians = 180° : convertis la fraction de π en degrés.",
+        "Calcule 0,1667 × 180."
+       ],
+       "corrige": [
+        "arg(z) = π/6 rad = 30°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1667 × 180 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-maths';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

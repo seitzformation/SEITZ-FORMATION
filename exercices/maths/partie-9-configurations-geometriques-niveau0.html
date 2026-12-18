@@ -1,0 +1,4982 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partie 9 · Configurations géométriques — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="maths">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
+    <p class="eyebrow">Mathématiques</p>
+    <h1>Partie 9 · Configurations géométriques</h1>
+    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="maths" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="maths"></div>
+    <div class="carte bilan" id="bilan" data-mat="maths">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="maths">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Partie 9 · Configurations géométriques",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-geo-pythagore",
+   "titre": "Pythagore : trouver l'hypoténuse",
+   "notion": "Théorème de Pythagore",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 10 cm et 24 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 676.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 10² + 24²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 100 + 576 = 676 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^2 + 24^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 26.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √676."
+       ],
+       "corrige": [
+        "Hypoténuse = √676 = 26 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(676) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 20 cm et 21 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 841.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 20² + 21²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 400 + 441 = 841 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20^2 + 21^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 29.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √841."
+       ],
+       "corrige": [
+        "Hypoténuse = √841 = 29 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(841) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 10 cm et 10,5 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 210.25,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 10² + 10,5²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 100 + 110,25 = 210,25 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^2 + 10.5^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 14.5,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √210,25."
+       ],
+       "corrige": [
+        "Hypoténuse = √210,25 = 14,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(210.25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 24 cm et 45 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 2601.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 24² + 45²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 576 + 2025 = 2601 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24^2 + 45^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 51.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √2601."
+       ],
+       "corrige": [
+        "Hypoténuse = √2601 = 51 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(2601) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 200 cm et 210 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 84100.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 200² + 210²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 40000 + 44100 = 84100 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200^2 + 210^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 290.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √84100."
+       ],
+       "corrige": [
+        "Hypoténuse = √84100 = 290 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(84100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 40 cm et 42 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 3364.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 40² + 42²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 1600 + 1764 = 3364 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40^2 + 42^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 58.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √3364."
+       ],
+       "corrige": [
+        "Hypoténuse = √3364 = 58 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(3364) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 8 cm et 15 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 289.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 8² + 15²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 64 + 225 = 289 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8^2 + 15^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 17.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √289."
+       ],
+       "corrige": [
+        "Hypoténuse = √289 = 17 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(289) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 15 cm et 36 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 1521.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 15² + 36²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 225 + 1296 = 1521 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15^2 + 36^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 39.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √1521."
+       ],
+       "corrige": [
+        "Hypoténuse = √1521 = 39 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1521) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 7 cm et 24 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 625.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 7² + 24²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 49 + 576 = 625 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7^2 + 24^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 25.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √625."
+       ],
+       "corrige": [
+        "Hypoténuse = √625 = 25 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(625) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 4 cm et 7,5 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 72.25,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 4² + 7,5²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 16 + 56,25 = 72,25 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4^2 + 7.5^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 8.5,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √72,25."
+       ],
+       "corrige": [
+        "Hypoténuse = √72,25 = 8,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(72.25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 14 cm et 48 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 2500.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 14² + 48²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 196 + 2304 = 2500 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14^2 + 48^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 50.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √2500."
+       ],
+       "corrige": [
+        "Hypoténuse = √2500 = 50 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(2500) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 3 cm et 4 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 25.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 3² + 4²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 9 + 16 = 25 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3^2 + 4^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 5.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √25."
+       ],
+       "corrige": [
+        "Hypoténuse = √25 = 5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 2,5 cm et 6 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 42.25,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 2,5² + 6²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 6,25 + 36 = 42,25 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5^2 + 6^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 6.5,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √42,25."
+       ],
+       "corrige": [
+        "Hypoténuse = √42,25 = 6,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(42.25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 16 cm et 30 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 1156.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 16² + 30²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 256 + 900 = 1156 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16^2 + 30^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 34.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √1156."
+       ],
+       "corrige": [
+        "Hypoténuse = √1156 = 34 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1156) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 32 cm et 60 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 4624.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 32² + 60²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 1024 + 3600 = 4624 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32^2 + 60^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 68.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √4624."
+       ],
+       "corrige": [
+        "Hypoténuse = √4624 = 68 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(4624) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 6 cm et 8 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 100.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 6² + 8²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 36 + 64 = 100 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6^2 + 8^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 10.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √100."
+       ],
+       "corrige": [
+        "Hypoténuse = √100 = 10 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 60 cm et 63 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 7569.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 60² + 63²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 3600 + 3969 = 7569 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60^2 + 63^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 87.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √7569."
+       ],
+       "corrige": [
+        "Hypoténuse = √7569 = 87 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(7569) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 9 cm et 12 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 225.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 9² + 12²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 81 + 144 = 225 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9^2 + 12^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 15.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √225."
+       ],
+       "corrige": [
+        "Hypoténuse = √225 = 15 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(225) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 50 cm et 120 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 16900.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 50² + 120²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 2500 + 14400 = 16900 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50^2 + 120^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 130.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √16900."
+       ],
+       "corrige": [
+        "Hypoténuse = √16900 = 130 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(16900) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 80 cm et 150 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 28900.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 80² + 150²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 6400 + 22500 = 28900 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80^2 + 150^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 170.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √28900."
+       ],
+       "corrige": [
+        "Hypoténuse = √28900 = 170 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(28900) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 12 cm et 16 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 400.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 12² + 16²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 144 + 256 = 400 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12^2 + 16^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 20.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √400."
+       ],
+       "corrige": [
+        "Hypoténuse = √400 = 20 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(400) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 30 cm et 40 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 2500.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 30² + 40²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 900 + 1600 = 2500 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30^2 + 40^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 50.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √2500."
+       ],
+       "corrige": [
+        "Hypoténuse = √2500 = 50 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(2500) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 1,5 cm et 2 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 6.25,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 1,5² + 2²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 2,25 + 4 = 6,25 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5^2 + 2^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 2.5,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √6,25."
+       ],
+       "corrige": [
+        "Hypoténuse = √6,25 = 2,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(6.25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 80 cm et 84 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 13456.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 80² + 84²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 6400 + 7056 = 13456 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80^2 + 84^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 116.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √13456."
+       ],
+       "corrige": [
+        "Hypoténuse = √13456 = 116 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(13456) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 70 cm et 240 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 62500.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 70² + 240²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 4900 + 57600 = 62500 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70^2 + 240^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 250.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √62500."
+       ],
+       "corrige": [
+        "Hypoténuse = √62500 = 250 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(62500) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 5 cm et 12 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 169.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 5² + 12²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 25 + 144 = 169 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5^2 + 12^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 13.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √169."
+       ],
+       "corrige": [
+        "Hypoténuse = √169 = 13 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(169) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 21 cm et 72 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 5625.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 21² + 72²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 441 + 5184 = 5625 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 21^2 + 72^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 75.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √5625."
+       ],
+       "corrige": [
+        "Hypoténuse = √5625 = 75 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(5625) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 28 cm et 96 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 10000.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 28² + 96²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 784 + 9216 = 10000 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 28^2 + 96^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 100.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √10000."
+       ],
+       "corrige": [
+        "Hypoténuse = √10000 = 100 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(10000) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 3,5 cm et 12 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 156.25,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 3,5² + 12²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 12,25 + 144 = 156,25 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.5^2 + 12^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 12.5,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √156,25."
+       ],
+       "corrige": [
+        "Hypoténuse = √156,25 = 12,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(156.25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Triangle rectangle : les côtés de l'angle droit mesurent 20 cm et 48 cm.",
+     "questions": [
+      {
+       "texte": "Carré de l'hypoténuse",
+       "unite": "cm²",
+       "reponse": 2704.0,
+       "indices": [
+        "Pythagore : hypoténuse² = somme des carrés des deux autres côtés.",
+        "Calcule 20² + 48²."
+       ],
+       "corrige": [
+        "Hypoténuse² = 400 + 2304 = 2704 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20^2 + 48^2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Longueur de l'hypoténuse",
+       "unite": "cm",
+       "reponse": 52.0,
+       "indices": [
+        "On prend la racine carrée du résultat précédent.",
+        "Calcule √2704."
+       ],
+       "corrige": [
+        "Hypoténuse = √2704 = 52 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(2704) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-geo-trigo-cosinus",
+   "titre": "Trigonométrie : le côté adjacent avec le cosinus",
+   "notion": "Cosinus dans le triangle rectangle",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Triangle rectangle : hypoténuse 25 cm, un angle aigu de 45°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 17.68,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 25 × cos(45°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 25 × cos(45°) ≈ 17,68 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 25 × cos(45) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Triangle rectangle : hypoténuse 15 cm, un angle aigu de 30°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 12.99,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 15 × cos(30°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 15 × cos(30°) ≈ 12,99 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 15 × cos(30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Triangle rectangle : hypoténuse 10 cm, un angle aigu de 45°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 7.07,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 10 × cos(45°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 10 × cos(45°) ≈ 7,07 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 10 × cos(45) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Triangle rectangle : hypoténuse 25 cm, un angle aigu de 30°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 21.65,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 25 × cos(30°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 25 × cos(30°) ≈ 21,65 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 25 × cos(30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Triangle rectangle : hypoténuse 20 cm, un angle aigu de 30°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 17.32,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 20 × cos(30°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 20 × cos(30°) ≈ 17,32 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 20 × cos(30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Triangle rectangle : hypoténuse 8 cm, un angle aigu de 45°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 5.66,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 8 × cos(45°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 8 × cos(45°) ≈ 5,66 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 8 × cos(45) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Triangle rectangle : hypoténuse 50 cm, un angle aigu de 45°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 35.36,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 50 × cos(45°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 50 × cos(45°) ≈ 35,36 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 50 × cos(45) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Triangle rectangle : hypoténuse 5 cm, un angle aigu de 45°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 3.54,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 5 × cos(45°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 5 × cos(45°) ≈ 3,54 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 5 × cos(45) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Triangle rectangle : hypoténuse 12 cm, un angle aigu de 60°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 6.0,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 12 × cos(60°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 12 × cos(60°) ≈ 6 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 12 × cos(60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Triangle rectangle : hypoténuse 60 cm, un angle aigu de 30°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 51.96,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 60 × cos(30°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 60 × cos(30°) ≈ 51,96 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 60 × cos(30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Triangle rectangle : hypoténuse 30 cm, un angle aigu de 30°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 25.98,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 30 × cos(30°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 30 × cos(30°) ≈ 25,98 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 30 × cos(30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Triangle rectangle : hypoténuse 8 cm, un angle aigu de 60°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 4.0,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 8 × cos(60°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 8 × cos(60°) ≈ 4 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 8 × cos(60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Triangle rectangle : hypoténuse 200 cm, un angle aigu de 45°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 141.42,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 200 × cos(45°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 200 × cos(45°) ≈ 141,42 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 200 × cos(45) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Triangle rectangle : hypoténuse 60 cm, un angle aigu de 60°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 30.0,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 60 × cos(60°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 60 × cos(60°) ≈ 30 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 60 × cos(60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Triangle rectangle : hypoténuse 10 cm, un angle aigu de 60°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 5.0,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 10 × cos(60°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 10 × cos(60°) ≈ 5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 10 × cos(60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Triangle rectangle : hypoténuse 80 cm, un angle aigu de 60°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 40.0,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 80 × cos(60°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 80 × cos(60°) ≈ 40 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 80 × cos(60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Triangle rectangle : hypoténuse 30 cm, un angle aigu de 45°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 21.21,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 30 × cos(45°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 30 × cos(45°) ≈ 21,21 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 30 × cos(45) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Triangle rectangle : hypoténuse 12 cm, un angle aigu de 30°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 10.39,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 12 × cos(30°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 12 × cos(30°) ≈ 10,39 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 12 × cos(30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Triangle rectangle : hypoténuse 5 cm, un angle aigu de 60°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 2.5,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 5 × cos(60°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 5 × cos(60°) ≈ 2,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 5 × cos(60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Triangle rectangle : hypoténuse 50 cm, un angle aigu de 60°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 25.0,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 50 × cos(60°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 50 × cos(60°) ≈ 25 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 50 × cos(60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Triangle rectangle : hypoténuse 20 cm, un angle aigu de 45°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 14.14,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 20 × cos(45°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 20 × cos(45°) ≈ 14,14 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 20 × cos(45) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Triangle rectangle : hypoténuse 40 cm, un angle aigu de 45°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 28.28,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 40 × cos(45°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 40 × cos(45°) ≈ 28,28 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 40 × cos(45) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Triangle rectangle : hypoténuse 100 cm, un angle aigu de 30°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 86.6,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 100 × cos(30°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 100 × cos(30°) ≈ 86,6 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 100 × cos(30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Triangle rectangle : hypoténuse 15 cm, un angle aigu de 60°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 7.5,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 15 × cos(60°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 15 × cos(60°) ≈ 7,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 15 × cos(60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Triangle rectangle : hypoténuse 200 cm, un angle aigu de 30°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 173.21,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 200 × cos(30°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 200 × cos(30°) ≈ 173,21 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 200 × cos(30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Triangle rectangle : hypoténuse 5 cm, un angle aigu de 30°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 4.33,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 5 × cos(30°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 5 × cos(30°) ≈ 4,33 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 5 × cos(30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Triangle rectangle : hypoténuse 100 cm, un angle aigu de 45°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 70.71,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 100 × cos(45°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 100 × cos(45°) ≈ 70,71 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 100 × cos(45) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Triangle rectangle : hypoténuse 40 cm, un angle aigu de 60°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 20.0,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 40 × cos(60°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 40 × cos(60°) ≈ 20 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 40 × cos(60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Triangle rectangle : hypoténuse 30 cm, un angle aigu de 60°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 15.0,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 30 × cos(60°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 30 × cos(60°) ≈ 15 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 30 × cos(60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Triangle rectangle : hypoténuse 80 cm, un angle aigu de 30°.",
+     "questions": [
+      {
+       "texte": "Côté adjacent à l'angle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 69.28,
+       "indices": [
+        "CAH : Cosinus = Adjacent ÷ Hypoténuse. Donc Adjacent = Hypoténuse × cos(angle).",
+        "Calcule 80 × cos(30°), calculatrice en mode degrés."
+       ],
+       "corrige": [
+        "Adjacent = 80 × cos(30°) ≈ 69,28 cm."
+       ],
+       "calculatrice": "NumWorks/Casio en mode degrés : tape 80 × cos(30) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-geo-angles-triangle",
+   "titre": "Le troisième angle d'un triangle",
+   "notion": "Somme des angles : 180°",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Dans un triangle, deux angles mesurent 80° et 25°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 75.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 80 − 25."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 80 − 25 = 75°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 80 - 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Dans un triangle, deux angles mesurent 90° et 45°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 45.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 90 − 45."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 90 − 45 = 45°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 90 - 45 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Dans un triangle, deux angles mesurent 50° et 65°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 65.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 50 − 65."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 50 − 65 = 65°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 50 - 65 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Dans un triangle, deux angles mesurent 50° et 35°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 95.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 50 − 35."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 50 − 35 = 95°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 50 - 35 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Dans un triangle, deux angles mesurent 20° et 35°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 125.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 20 − 35."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 20 − 35 = 125°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 20 - 35 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Dans un triangle, deux angles mesurent 60° et 65°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 55.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 60 − 65."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 60 − 65 = 55°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 60 - 65 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Dans un triangle, deux angles mesurent 30° et 45°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 105.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 30 − 45."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 30 − 45 = 105°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 30 - 45 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Dans un triangle, deux angles mesurent 40° et 25°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 115.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 40 − 25."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 40 − 25 = 115°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 40 - 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Dans un triangle, deux angles mesurent 90° et 35°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 55.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 90 − 35."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 90 − 35 = 55°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 90 - 35 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Dans un triangle, deux angles mesurent 20° et 55°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 105.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 20 − 55."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 20 − 55 = 105°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 20 - 55 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Dans un triangle, deux angles mesurent 70° et 25°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 85.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 70 − 25."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 70 − 25 = 85°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 70 - 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Dans un triangle, deux angles mesurent 60° et 25°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 95.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 60 − 25."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 60 − 25 = 95°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 60 - 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Dans un triangle, deux angles mesurent 30° et 25°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 125.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 30 − 25."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 30 − 25 = 125°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 30 - 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Dans un triangle, deux angles mesurent 90° et 65°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 25.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 90 − 65."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 90 − 65 = 25°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 90 - 65 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Dans un triangle, deux angles mesurent 40° et 75°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 65.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 40 − 75."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 40 − 75 = 65°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 40 - 75 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Dans un triangle, deux angles mesurent 40° et 65°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 75.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 40 − 65."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 40 − 65 = 75°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 40 - 65 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Dans un triangle, deux angles mesurent 30° et 75°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 75.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 30 − 75."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 30 − 75 = 75°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 30 - 75 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Dans un triangle, deux angles mesurent 30° et 55°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 95.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 30 − 55."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 30 − 55 = 95°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 30 - 55 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Dans un triangle, deux angles mesurent 60° et 35°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 85.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 60 − 35."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 60 − 35 = 85°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 60 - 35 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Dans un triangle, deux angles mesurent 50° et 45°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 85.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 50 − 45."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 50 − 45 = 85°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 50 - 45 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Dans un triangle, deux angles mesurent 60° et 55°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 65.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 60 − 55."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 60 − 55 = 65°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 60 - 55 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Dans un triangle, deux angles mesurent 80° et 45°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 55.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 80 − 45."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 80 − 45 = 55°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 80 - 45 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Dans un triangle, deux angles mesurent 40° et 45°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 95.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 40 − 45."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 40 − 45 = 95°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 40 - 45 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Dans un triangle, deux angles mesurent 70° et 55°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 55.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 70 − 55."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 70 − 55 = 55°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 70 - 55 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Dans un triangle, deux angles mesurent 70° et 75°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 35.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 70 − 75."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 70 − 75 = 35°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 70 - 75 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Dans un triangle, deux angles mesurent 80° et 75°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 25.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 80 − 75."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 80 − 75 = 25°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 80 - 75 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Dans un triangle, deux angles mesurent 70° et 45°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 65.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 70 − 45."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 70 − 45 = 65°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 70 - 45 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Dans un triangle, deux angles mesurent 20° et 65°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 95.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 20 − 65."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 20 − 65 = 95°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 20 - 65 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Dans un triangle, deux angles mesurent 80° et 65°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 35.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 80 − 65."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 80 − 65 = 35°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 80 - 65 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Dans un triangle, deux angles mesurent 20° et 25°.",
+     "questions": [
+      {
+       "texte": "Mesure du troisième angle",
+       "unite": "°",
+       "reponse": 135.0,
+       "indices": [
+        "La somme des trois angles d'un triangle vaut toujours 180°.",
+        "Calcule 180 − 20 − 25."
+       ],
+       "corrige": [
+        "Troisième angle = 180 − 20 − 25 = 135°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180 - 20 - 25 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-geo-thales",
+   "titre": "Thalès : le rapport d'agrandissement",
+   "notion": "Théorème de Thalès, rapport",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 6 cm et 3 cm ; le grand triangle correspondant a un côté de 12 cm (correspondant au côté de 6 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 12 ÷ 6."
+       ],
+       "corrige": [
+        "k = 12 ÷ 6 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 ÷ 6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 3 cm",
+       "unite": "cm",
+       "reponse": 6.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 3 × 2."
+       ],
+       "corrige": [
+        "3 × 2 = 6 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 4 cm et 5 cm ; le grand triangle correspondant a un côté de 12 cm (correspondant au côté de 4 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 12 ÷ 4."
+       ],
+       "corrige": [
+        "k = 12 ÷ 4 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 ÷ 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 5 cm",
+       "unite": "cm",
+       "reponse": 15.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 5 × 3."
+       ],
+       "corrige": [
+        "5 × 3 = 15 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 2 cm et 7 cm ; le grand triangle correspondant a un côté de 8 cm (correspondant au côté de 2 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 8 ÷ 2."
+       ],
+       "corrige": [
+        "k = 8 ÷ 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 7 cm",
+       "unite": "cm",
+       "reponse": 28.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 7 × 4."
+       ],
+       "corrige": [
+        "7 × 4 = 28 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 3 cm et 7 cm ; le grand triangle correspondant a un côté de 12 cm (correspondant au côté de 3 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 12 ÷ 3."
+       ],
+       "corrige": [
+        "k = 12 ÷ 3 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 ÷ 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 7 cm",
+       "unite": "cm",
+       "reponse": 28.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 7 × 4."
+       ],
+       "corrige": [
+        "7 × 4 = 28 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 6 cm et 5 cm ; le grand triangle correspondant a un côté de 18 cm (correspondant au côté de 6 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 18 ÷ 6."
+       ],
+       "corrige": [
+        "k = 18 ÷ 6 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 ÷ 6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 5 cm",
+       "unite": "cm",
+       "reponse": 15.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 5 × 3."
+       ],
+       "corrige": [
+        "5 × 3 = 15 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 3 cm et 3 cm ; le grand triangle correspondant a un côté de 6 cm (correspondant au côté de 3 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 6 ÷ 3."
+       ],
+       "corrige": [
+        "k = 6 ÷ 3 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 ÷ 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 3 cm",
+       "unite": "cm",
+       "reponse": 6.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 3 × 2."
+       ],
+       "corrige": [
+        "3 × 2 = 6 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 3 cm et 5 cm ; le grand triangle correspondant a un côté de 4,5 cm (correspondant au côté de 3 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 1.5,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 4,5 ÷ 3."
+       ],
+       "corrige": [
+        "k = 4,5 ÷ 3 = 1,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.5 ÷ 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 5 cm",
+       "unite": "cm",
+       "reponse": 7.5,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 5 × 1,5."
+       ],
+       "corrige": [
+        "5 × 1,5 = 7,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 5 cm et 7 cm ; le grand triangle correspondant a un côté de 10 cm (correspondant au côté de 5 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 10 ÷ 5."
+       ],
+       "corrige": [
+        "k = 10 ÷ 5 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 7 cm",
+       "unite": "cm",
+       "reponse": 14.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 7 × 2."
+       ],
+       "corrige": [
+        "7 × 2 = 14 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 5 cm et 5 cm ; le grand triangle correspondant a un côté de 7,5 cm (correspondant au côté de 5 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 1.5,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 7,5 ÷ 5."
+       ],
+       "corrige": [
+        "k = 7,5 ÷ 5 = 1,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.5 ÷ 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 5 cm",
+       "unite": "cm",
+       "reponse": 7.5,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 5 × 1,5."
+       ],
+       "corrige": [
+        "5 × 1,5 = 7,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 4 cm et 3 cm ; le grand triangle correspondant a un côté de 16 cm (correspondant au côté de 4 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 16 ÷ 4."
+       ],
+       "corrige": [
+        "k = 16 ÷ 4 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 ÷ 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 3 cm",
+       "unite": "cm",
+       "reponse": 12.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 3 × 4."
+       ],
+       "corrige": [
+        "3 × 4 = 12 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 2 cm et 5 cm ; le grand triangle correspondant a un côté de 6 cm (correspondant au côté de 2 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 6 ÷ 2."
+       ],
+       "corrige": [
+        "k = 6 ÷ 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 5 cm",
+       "unite": "cm",
+       "reponse": 15.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 5 × 3."
+       ],
+       "corrige": [
+        "5 × 3 = 15 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 6 cm et 7 cm ; le grand triangle correspondant a un côté de 24 cm (correspondant au côté de 6 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 24 ÷ 6."
+       ],
+       "corrige": [
+        "k = 24 ÷ 6 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 ÷ 6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 7 cm",
+       "unite": "cm",
+       "reponse": 28.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 7 × 4."
+       ],
+       "corrige": [
+        "7 × 4 = 28 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 2 cm et 3 cm ; le grand triangle correspondant a un côté de 4 cm (correspondant au côté de 2 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 4 ÷ 2."
+       ],
+       "corrige": [
+        "k = 4 ÷ 2 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 3 cm",
+       "unite": "cm",
+       "reponse": 6.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 3 × 2."
+       ],
+       "corrige": [
+        "3 × 2 = 6 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 5 cm et 3 cm ; le grand triangle correspondant a un côté de 10 cm (correspondant au côté de 5 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 10 ÷ 5."
+       ],
+       "corrige": [
+        "k = 10 ÷ 5 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 3 cm",
+       "unite": "cm",
+       "reponse": 6.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 3 × 2."
+       ],
+       "corrige": [
+        "3 × 2 = 6 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 2 cm et 7 cm ; le grand triangle correspondant a un côté de 4 cm (correspondant au côté de 2 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 4 ÷ 2."
+       ],
+       "corrige": [
+        "k = 4 ÷ 2 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 7 cm",
+       "unite": "cm",
+       "reponse": 14.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 7 × 2."
+       ],
+       "corrige": [
+        "7 × 2 = 14 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 4 cm et 7 cm ; le grand triangle correspondant a un côté de 16 cm (correspondant au côté de 4 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 16 ÷ 4."
+       ],
+       "corrige": [
+        "k = 16 ÷ 4 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 ÷ 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 7 cm",
+       "unite": "cm",
+       "reponse": 28.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 7 × 4."
+       ],
+       "corrige": [
+        "7 × 4 = 28 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 2 cm et 5 cm ; le grand triangle correspondant a un côté de 3 cm (correspondant au côté de 2 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 1.5,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 3 ÷ 2."
+       ],
+       "corrige": [
+        "k = 3 ÷ 2 = 1,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 5 cm",
+       "unite": "cm",
+       "reponse": 7.5,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 5 × 1,5."
+       ],
+       "corrige": [
+        "5 × 1,5 = 7,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 6 cm et 7 cm ; le grand triangle correspondant a un côté de 12 cm (correspondant au côté de 6 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 12 ÷ 6."
+       ],
+       "corrige": [
+        "k = 12 ÷ 6 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 ÷ 6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 7 cm",
+       "unite": "cm",
+       "reponse": 14.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 7 × 2."
+       ],
+       "corrige": [
+        "7 × 2 = 14 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 5 cm et 3 cm ; le grand triangle correspondant a un côté de 20 cm (correspondant au côté de 5 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 20 ÷ 5."
+       ],
+       "corrige": [
+        "k = 20 ÷ 5 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 3 cm",
+       "unite": "cm",
+       "reponse": 12.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 3 × 4."
+       ],
+       "corrige": [
+        "3 × 4 = 12 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 5 cm et 7 cm ; le grand triangle correspondant a un côté de 20 cm (correspondant au côté de 5 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 20 ÷ 5."
+       ],
+       "corrige": [
+        "k = 20 ÷ 5 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 7 cm",
+       "unite": "cm",
+       "reponse": 28.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 7 × 4."
+       ],
+       "corrige": [
+        "7 × 4 = 28 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 3 cm et 5 cm ; le grand triangle correspondant a un côté de 9 cm (correspondant au côté de 3 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 9 ÷ 3."
+       ],
+       "corrige": [
+        "k = 9 ÷ 3 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 ÷ 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 5 cm",
+       "unite": "cm",
+       "reponse": 15.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 5 × 3."
+       ],
+       "corrige": [
+        "5 × 3 = 15 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 6 cm et 3 cm ; le grand triangle correspondant a un côté de 24 cm (correspondant au côté de 6 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 24 ÷ 6."
+       ],
+       "corrige": [
+        "k = 24 ÷ 6 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 ÷ 6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 3 cm",
+       "unite": "cm",
+       "reponse": 12.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 3 × 4."
+       ],
+       "corrige": [
+        "3 × 4 = 12 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 2 cm et 3 cm ; le grand triangle correspondant a un côté de 8 cm (correspondant au côté de 2 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 8 ÷ 2."
+       ],
+       "corrige": [
+        "k = 8 ÷ 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 3 cm",
+       "unite": "cm",
+       "reponse": 12.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 3 × 4."
+       ],
+       "corrige": [
+        "3 × 4 = 12 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 4 cm et 7 cm ; le grand triangle correspondant a un côté de 8 cm (correspondant au côté de 4 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 8 ÷ 4."
+       ],
+       "corrige": [
+        "k = 8 ÷ 4 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 7 cm",
+       "unite": "cm",
+       "reponse": 14.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 7 × 2."
+       ],
+       "corrige": [
+        "7 × 2 = 14 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 3 cm et 7 cm ; le grand triangle correspondant a un côté de 6 cm (correspondant au côté de 3 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 6 ÷ 3."
+       ],
+       "corrige": [
+        "k = 6 ÷ 3 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 ÷ 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 7 cm",
+       "unite": "cm",
+       "reponse": 14.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 7 × 2."
+       ],
+       "corrige": [
+        "7 × 2 = 14 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 3 cm et 3 cm ; le grand triangle correspondant a un côté de 12 cm (correspondant au côté de 3 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 12 ÷ 3."
+       ],
+       "corrige": [
+        "k = 12 ÷ 3 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 ÷ 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 3 cm",
+       "unite": "cm",
+       "reponse": 12.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 3 × 4."
+       ],
+       "corrige": [
+        "3 × 4 = 12 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 4 cm et 5 cm ; le grand triangle correspondant a un côté de 6 cm (correspondant au côté de 4 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 1.5,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 6 ÷ 4."
+       ],
+       "corrige": [
+        "k = 6 ÷ 4 = 1,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 ÷ 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 5 cm",
+       "unite": "cm",
+       "reponse": 7.5,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 5 × 1,5."
+       ],
+       "corrige": [
+        "5 × 1,5 = 7,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 6 cm et 5 cm ; le grand triangle correspondant a un côté de 9 cm (correspondant au côté de 6 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 1.5,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 9 ÷ 6."
+       ],
+       "corrige": [
+        "k = 9 ÷ 6 = 1,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 ÷ 6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 5 cm",
+       "unite": "cm",
+       "reponse": 7.5,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 5 × 1,5."
+       ],
+       "corrige": [
+        "5 × 1,5 = 7,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 5 cm et 5 cm ; le grand triangle correspondant a un côté de 15 cm (correspondant au côté de 5 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 15 ÷ 5."
+       ],
+       "corrige": [
+        "k = 15 ÷ 5 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 ÷ 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 5 cm",
+       "unite": "cm",
+       "reponse": 15.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 5 × 3."
+       ],
+       "corrige": [
+        "5 × 3 = 15 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Configuration de Thalès : petit triangle de côtés 4 cm et 3 cm ; le grand triangle correspondant a un côté de 8 cm (correspondant au côté de 4 cm).",
+     "questions": [
+      {
+       "texte": "Rapport d'agrandissement k",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "k = longueur du grand ÷ longueur correspondante du petit.",
+        "Calcule 8 ÷ 4."
+       ],
+       "corrige": [
+        "k = 8 ÷ 4 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Côté du grand triangle correspondant au côté de 3 cm",
+       "unite": "cm",
+       "reponse": 6.0,
+       "indices": [
+        "Toutes les longueurs sont multipliées par le même rapport k.",
+        "Calcule 3 × 2."
+       ],
+       "corrige": [
+        "3 × 2 = 6 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 2 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-geo-aire-triangle",
+   "titre": "L'aire d'un triangle",
+   "notion": "Aire : base × hauteur ÷ 2",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Triangle de base 6 cm et de hauteur 15 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 45.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 6 × 15 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 6 × 15 ÷ 2 = 45 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 × 15 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Triangle de base 10 cm et de hauteur 6 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 30.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 10 × 6 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 10 × 6 ÷ 2 = 30 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 6 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Triangle de base 10 cm et de hauteur 3 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 15.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 10 × 3 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 10 × 3 ÷ 2 = 15 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 3 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Triangle de base 10 cm et de hauteur 10 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 50.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 10 × 10 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 10 × 10 ÷ 2 = 50 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 10 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Triangle de base 4 cm et de hauteur 3 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 6.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 4 × 3 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 4 × 3 ÷ 2 = 6 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 3 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Triangle de base 8 cm et de hauteur 10 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 40.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 8 × 10 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 8 × 10 ÷ 2 = 40 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 10 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Triangle de base 4 cm et de hauteur 15 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 30.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 4 × 15 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 4 × 15 ÷ 2 = 30 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 15 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Triangle de base 4 cm et de hauteur 6 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 12.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 4 × 6 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 4 × 6 ÷ 2 = 12 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 6 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Triangle de base 6 cm et de hauteur 3 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 9.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 6 × 3 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 6 × 3 ÷ 2 = 9 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 × 3 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Triangle de base 8 cm et de hauteur 15 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 60.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 8 × 15 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 8 × 15 ÷ 2 = 60 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 15 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Triangle de base 12 cm et de hauteur 10 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 60.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 12 × 10 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 12 × 10 ÷ 2 = 60 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 10 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Triangle de base 20 cm et de hauteur 3 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 30.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 20 × 3 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 20 × 3 ÷ 2 = 30 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 3 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Triangle de base 20 cm et de hauteur 6 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 60.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 20 × 6 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 20 × 6 ÷ 2 = 60 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 6 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Triangle de base 6 cm et de hauteur 5 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 15.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 6 × 5 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 6 × 5 ÷ 2 = 15 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 × 5 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Triangle de base 12 cm et de hauteur 3 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 18.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 12 × 3 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 12 × 3 ÷ 2 = 18 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 3 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Triangle de base 8 cm et de hauteur 5 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 20.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 8 × 5 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 8 × 5 ÷ 2 = 20 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 5 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Triangle de base 6 cm et de hauteur 10 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 30.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 6 × 10 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 6 × 10 ÷ 2 = 30 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 × 10 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Triangle de base 8 cm et de hauteur 6 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 24.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 8 × 6 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 8 × 6 ÷ 2 = 24 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 6 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Triangle de base 4 cm et de hauteur 10 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 20.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 4 × 10 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 4 × 10 ÷ 2 = 20 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 10 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Triangle de base 10 cm et de hauteur 15 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 75.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 10 × 15 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 10 × 15 ÷ 2 = 75 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 15 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Triangle de base 8 cm et de hauteur 3 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 12.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 8 × 3 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 8 × 3 ÷ 2 = 12 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 3 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Triangle de base 20 cm et de hauteur 10 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 100.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 20 × 10 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 20 × 10 ÷ 2 = 100 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 10 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Triangle de base 10 cm et de hauteur 5 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 25.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 10 × 5 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 10 × 5 ÷ 2 = 25 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 5 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Triangle de base 12 cm et de hauteur 6 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 36.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 12 × 6 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 12 × 6 ÷ 2 = 36 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 6 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Triangle de base 4 cm et de hauteur 5 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 10.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 4 × 5 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 4 × 5 ÷ 2 = 10 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 5 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Triangle de base 6 cm et de hauteur 6 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 18.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 6 × 6 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 6 × 6 ÷ 2 = 18 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 × 6 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Triangle de base 20 cm et de hauteur 5 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 50.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 20 × 5 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 20 × 5 ÷ 2 = 50 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 5 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Triangle de base 12 cm et de hauteur 5 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 30.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 12 × 5 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 12 × 5 ÷ 2 = 30 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 5 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Triangle de base 12 cm et de hauteur 15 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 90.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 12 × 15 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 12 × 15 ÷ 2 = 90 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 15 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Triangle de base 20 cm et de hauteur 15 cm (hauteur relative à cette base).",
+     "questions": [
+      {
+       "texte": "Aire du triangle",
+       "unite": "cm²",
+       "reponse": 150.0,
+       "indices": [
+        "Aire d'un triangle = base × hauteur ÷ 2 (la moitié d'un rectangle).",
+        "Calcule 20 × 15 ÷ 2."
+       ],
+       "corrige": [
+        "Aire = 20 × 15 ÷ 2 = 150 cm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 15 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-geo-cercle",
+   "titre": "Rayon, diamètre et périmètre d'un cercle",
+   "notion": "Cercle : 2πr",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Cercle de rayon 20 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 40.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 20."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 20 = 40 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 125.66,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 20."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 20 ≈ 125,66 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Cercle de rayon 24 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 48.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 24."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 24 = 48 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 24 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 150.8,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 24."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 24 ≈ 150,8 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 24 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Cercle de rayon 5 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 10.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 5."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 5 = 10 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 31.42,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 5."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 5 ≈ 31,42 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Cercle de rayon 50 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 100.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 50."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 50 = 100 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 314.16,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 50."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 50 ≈ 314,16 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Cercle de rayon 26 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 52.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 26."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 26 = 52 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 26 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 163.36,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 26."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 26 ≈ 163,36 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 26 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Cercle de rayon 45 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 90.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 45."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 45 = 90 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 45 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 282.74,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 45."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 45 ≈ 282,74 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 45 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Cercle de rayon 18 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 36.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 18."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 18 = 36 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 18 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 113.1,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 18."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 18 ≈ 113,1 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 18 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Cercle de rayon 3 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 6.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 3."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 3 = 6 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 18.85,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 3."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 3 ≈ 18,85 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Cercle de rayon 16 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 32.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 16."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 16 = 32 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 100.53,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 16."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 16 ≈ 100,53 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Cercle de rayon 8 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 16.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 8."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 8 = 16 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 8 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 50.27,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 8."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 8 ≈ 50,27 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Cercle de rayon 35 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 70.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 35."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 35 = 70 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 35 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 219.91,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 35."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 35 ≈ 219,91 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 35 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Cercle de rayon 1 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 2.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 1."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 1 = 2 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 6.28,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 1."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 1 ≈ 6,28 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Cercle de rayon 14 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 28.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 14."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 14 = 28 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 14 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 87.96,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 14."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 14 ≈ 87,96 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 14 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Cercle de rayon 30 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 60.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 30."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 30 = 60 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 30 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 188.5,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 30."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 30 ≈ 188,5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Cercle de rayon 40 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 80.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 40."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 40 = 80 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 40 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 251.33,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 40."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 40 ≈ 251,33 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Cercle de rayon 25 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 50.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 25."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 25 = 50 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 25 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 157.08,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 25."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 25 ≈ 157,08 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Cercle de rayon 2,5 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 5.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 2,5."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 2,5 = 5 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 2.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 15.71,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 2,5."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 2,5 ≈ 15,71 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 2.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Cercle de rayon 9 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 18.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 9."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 9 = 18 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 9 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 56.55,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 9."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 9 ≈ 56,55 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 9 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Cercle de rayon 28 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 56.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 28."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 28 = 56 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 28 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 175.93,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 28."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 28 ≈ 175,93 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 28 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Cercle de rayon 10 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 20.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 10."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 10 = 20 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 62.83,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 10."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 10 ≈ 62,83 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Cercle de rayon 6 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 12.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 6."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 6 = 12 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 37.7,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 6."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 6 ≈ 37,7 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Cercle de rayon 1,5 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 3.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 1,5."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 1,5 = 3 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 1.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 9.42,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 1,5."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 1,5 ≈ 9,42 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Cercle de rayon 15 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 30.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 15."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 15 = 30 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 15 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 94.25,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 15."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 15 ≈ 94,25 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Cercle de rayon 11 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 22.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 11."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 11 = 22 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 11 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 69.12,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 11."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 11 ≈ 69,12 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 11 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Cercle de rayon 7 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 14.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 7."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 7 = 14 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 7 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 43.98,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 7."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 7 ≈ 43,98 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 7 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Cercle de rayon 0,5 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 1.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 0,5."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 0,5 = 1 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 3.14,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 0,5."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 0,5 ≈ 3,14 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Cercle de rayon 22 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 44.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 22."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 22 = 44 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 22 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 138.23,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 22."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 22 ≈ 138,23 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 22 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Cercle de rayon 4 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 8.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 4."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 4 = 8 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 25.13,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 4."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 4 ≈ 25,13 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Cercle de rayon 2 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 4.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 2."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 2 = 4 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 12.57,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 2."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 2 ≈ 12,57 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Cercle de rayon 12 cm.",
+     "questions": [
+      {
+       "texte": "Diamètre du cercle",
+       "unite": "cm",
+       "reponse": 24.0,
+       "indices": [
+        "Le diamètre traverse le cercle en passant par le centre : c'est deux rayons.",
+        "Calcule 2 × 12."
+       ],
+       "corrige": [
+        "Diamètre = 2 × 12 = 24 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Périmètre du cercle (arrondi au centième)",
+       "unite": "cm",
+       "reponse": 75.4,
+       "indices": [
+        "Périmètre = 2 × π × rayon (ou π × diamètre).",
+        "Calcule 2 × π × 12."
+       ],
+       "corrige": [
+        "Périmètre = 2 × π × 12 ≈ 75,4 cm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × π × 12 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-maths';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

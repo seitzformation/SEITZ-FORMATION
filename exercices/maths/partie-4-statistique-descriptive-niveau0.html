@@ -1,0 +1,5372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partie 4 · Statistique descriptive — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="maths">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
+    <p class="eyebrow">Mathématiques</p>
+    <h1>Partie 4 · Statistique descriptive</h1>
+    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="maths" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="maths"></div>
+    <div class="carte bilan" id="bilan" data-mat="maths">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="maths">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Partie 4 · Statistique descriptive",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-stat-moyenne",
+   "titre": "La moyenne de quatre notes",
+   "notion": "Moyenne d'une série",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un élève a obtenu les notes 7, 9, 9, 11 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 36.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 7 + 9 + 9 + 11."
+       ],
+       "corrige": [
+        "Somme = 7 + 9 + 9 + 11 = 36."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 + 9 + 9 + 11 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 9.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 36 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 36 ÷ 4 = 9 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un élève a obtenu les notes 10, 5, 15, 10 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 40.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 10 + 5 + 15 + 10."
+       ],
+       "corrige": [
+        "Somme = 10 + 5 + 15 + 10 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 5 + 15 + 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 10.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 40 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 40 ÷ 4 = 10 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un élève a obtenu les notes 11, 6, 16, 11 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 44.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 11 + 6 + 16 + 11."
+       ],
+       "corrige": [
+        "Somme = 11 + 6 + 16 + 11 = 44."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 + 6 + 16 + 11 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 11.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 44 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 44 ÷ 4 = 11 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 44 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un élève a obtenu les notes 11, 13, 9, 15 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 48.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 11 + 13 + 9 + 15."
+       ],
+       "corrige": [
+        "Somme = 11 + 13 + 9 + 15 = 48."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 + 13 + 9 + 15 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 12.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 48 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 48 ÷ 4 = 12 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un élève a obtenu les notes 8, 10, 12, 14 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 44.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 8 + 10 + 12 + 14."
+       ],
+       "corrige": [
+        "Somme = 8 + 10 + 12 + 14 = 44."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 + 10 + 12 + 14 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 11.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 44 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 44 ÷ 4 = 11 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 44 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un élève a obtenu les notes 10, 12, 16, 18 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 56.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 10 + 12 + 16 + 18."
+       ],
+       "corrige": [
+        "Somme = 10 + 12 + 16 + 18 = 56."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 12 + 16 + 18 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 14.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 56 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 56 ÷ 4 = 14 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un élève a obtenu les notes 11, 13, 15, 17 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 56.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 11 + 13 + 15 + 17."
+       ],
+       "corrige": [
+        "Somme = 11 + 13 + 15 + 17 = 56."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 + 13 + 15 + 17 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 14.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 56 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 56 ÷ 4 = 14 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un élève a obtenu les notes 6, 8, 10, 12 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 36.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 6 + 8 + 10 + 12."
+       ],
+       "corrige": [
+        "Somme = 6 + 8 + 10 + 12 = 36."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 + 8 + 10 + 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 9.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 36 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 36 ÷ 4 = 9 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un élève a obtenu les notes 7, 9, 5, 11 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 32.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 7 + 9 + 5 + 11."
+       ],
+       "corrige": [
+        "Somme = 7 + 9 + 5 + 11 = 32."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 + 9 + 5 + 11 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 8.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 32 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 32 ÷ 4 = 8 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un élève a obtenu les notes 9, 4, 14, 9 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 36.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 9 + 4 + 14 + 9."
+       ],
+       "corrige": [
+        "Somme = 9 + 4 + 14 + 9 = 36."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 + 4 + 14 + 9 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 9.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 36 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 36 ÷ 4 = 9 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un élève a obtenu les notes 5, 7, 9, 11 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 32.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 5 + 7 + 9 + 11."
+       ],
+       "corrige": [
+        "Somme = 5 + 7 + 9 + 11 = 32."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 + 7 + 9 + 11 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 8.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 32 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 32 ÷ 4 = 8 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un élève a obtenu les notes 9, 11, 7, 13 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 40.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 9 + 11 + 7 + 13."
+       ],
+       "corrige": [
+        "Somme = 9 + 11 + 7 + 13 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 + 11 + 7 + 13 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 10.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 40 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 40 ÷ 4 = 10 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un élève a obtenu les notes 8, 10, 14, 16 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 48.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 8 + 10 + 14 + 16."
+       ],
+       "corrige": [
+        "Somme = 8 + 10 + 14 + 16 = 48."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 + 10 + 14 + 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 12.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 48 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 48 ÷ 4 = 12 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un élève a obtenu les notes 10, 12, 12, 14 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 48.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 10 + 12 + 12 + 14."
+       ],
+       "corrige": [
+        "Somme = 10 + 12 + 12 + 14 = 48."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 12 + 12 + 14 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 12.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 48 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 48 ÷ 4 = 12 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un élève a obtenu les notes 9, 11, 13, 15 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 48.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 9 + 11 + 13 + 15."
+       ],
+       "corrige": [
+        "Somme = 9 + 11 + 13 + 15 = 48."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 + 11 + 13 + 15 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 12.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 48 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 48 ÷ 4 = 12 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un élève a obtenu les notes 7, 9, 11, 13 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 40.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 7 + 9 + 11 + 13."
+       ],
+       "corrige": [
+        "Somme = 7 + 9 + 11 + 13 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 + 9 + 11 + 13 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 10.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 40 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 40 ÷ 4 = 10 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un élève a obtenu les notes 8, 3, 13, 8 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 32.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 8 + 3 + 13 + 8."
+       ],
+       "corrige": [
+        "Somme = 8 + 3 + 13 + 8 = 32."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 + 3 + 13 + 8 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 8.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 32 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 32 ÷ 4 = 8 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un élève a obtenu les notes 6, 8, 12, 14 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 40.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 6 + 8 + 12 + 14."
+       ],
+       "corrige": [
+        "Somme = 6 + 8 + 12 + 14 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 + 8 + 12 + 14 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 10.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 40 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 40 ÷ 4 = 10 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un élève a obtenu les notes 14, 9, 19, 14 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 56.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 14 + 9 + 19 + 14."
+       ],
+       "corrige": [
+        "Somme = 14 + 9 + 19 + 14 = 56."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 + 9 + 19 + 14 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 14.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 56 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 56 ÷ 4 = 14 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un élève a obtenu les notes 7, 9, 13, 15 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 44.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 7 + 9 + 13 + 15."
+       ],
+       "corrige": [
+        "Somme = 7 + 9 + 13 + 15 = 44."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 + 9 + 13 + 15 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 11.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 44 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 44 ÷ 4 = 11 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 44 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un élève a obtenu les notes 9, 11, 11, 13 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 44.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 9 + 11 + 11 + 13."
+       ],
+       "corrige": [
+        "Somme = 9 + 11 + 11 + 13 = 44."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 + 11 + 11 + 13 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 11.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 44 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 44 ÷ 4 = 11 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 44 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un élève a obtenu les notes 12, 14, 14, 16 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 56.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 12 + 14 + 14 + 16."
+       ],
+       "corrige": [
+        "Somme = 12 + 14 + 14 + 16 = 56."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 14 + 14 + 16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 14.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 56 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 56 ÷ 4 = 14 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un élève a obtenu les notes 13, 15, 11, 17 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 56.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 13 + 15 + 11 + 17."
+       ],
+       "corrige": [
+        "Somme = 13 + 15 + 11 + 17 = 56."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 13 + 15 + 11 + 17 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 14.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 56 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 56 ÷ 4 = 14 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un élève a obtenu les notes 5, 7, 11, 13 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 36.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 5 + 7 + 11 + 13."
+       ],
+       "corrige": [
+        "Somme = 5 + 7 + 11 + 13 = 36."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 + 7 + 11 + 13 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 9.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 36 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 36 ÷ 4 = 9 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un élève a obtenu les notes 8, 10, 6, 12 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 36.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 8 + 10 + 6 + 12."
+       ],
+       "corrige": [
+        "Somme = 8 + 10 + 6 + 12 = 36."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 + 10 + 6 + 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 9.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 36 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 36 ÷ 4 = 9 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un élève a obtenu les notes 12, 7, 17, 12 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 48.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 12 + 7 + 17 + 12."
+       ],
+       "corrige": [
+        "Somme = 12 + 7 + 17 + 12 = 48."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 7 + 17 + 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 12.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 48 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 48 ÷ 4 = 12 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un élève a obtenu les notes 8, 10, 10, 12 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 40.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 8 + 10 + 10 + 12."
+       ],
+       "corrige": [
+        "Somme = 8 + 10 + 10 + 12 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 + 10 + 10 + 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 10.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 40 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 40 ÷ 4 = 10 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un élève a obtenu les notes 4, 6, 10, 12 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 32.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 4 + 6 + 10 + 12."
+       ],
+       "corrige": [
+        "Somme = 4 + 6 + 10 + 12 = 32."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 + 6 + 10 + 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 8.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 32 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 32 ÷ 4 = 8 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un élève a obtenu les notes 6, 8, 8, 10 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 32.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 6 + 8 + 8 + 10."
+       ],
+       "corrige": [
+        "Somme = 6 + 8 + 8 + 10 = 32."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 + 8 + 8 + 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 8.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 32 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 32 ÷ 4 = 8 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un élève a obtenu les notes 10, 12, 8, 14 sur 20.",
+     "questions": [
+      {
+       "texte": "Somme des notes",
+       "unite": "",
+       "reponse": 44.0,
+       "indices": [
+        "Additionne les quatre notes, sans oublier aucune.",
+        "Calcule 10 + 12 + 8 + 14."
+       ],
+       "corrige": [
+        "Somme = 10 + 12 + 8 + 14 = 44."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 12 + 8 + 14 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne des notes",
+       "unite": "/20",
+       "reponse": 11.0,
+       "indices": [
+        "Moyenne = somme ÷ nombre de notes.",
+        "Calcule 44 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 44 ÷ 4 = 11 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 44 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-stat-mediane",
+   "titre": "La médiane : la valeur du milieu",
+   "notion": "Médiane d'une série impaire",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 16, 17, 20, 21, 30.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 20 : la médiane vaut 20."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 2, 7, 10, 14, 19.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 10 : la médiane vaut 10."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 1, 6, 10, 13, 18.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 10 : la médiane vaut 10."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 35, 38, 40, 42, 45.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 40.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 40 : la médiane vaut 40."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 34, 39, 40, 46, 47.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 40.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 40 : la médiane vaut 40."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 14, 19, 20, 26, 27.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 20 : la médiane vaut 20."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 36, 37, 40, 41, 50.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 40.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 40 : la médiane vaut 40."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 5, 8, 10, 12, 15.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 10 : la médiane vaut 10."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 15, 18, 20, 22, 25.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 20 : la médiane vaut 20."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 46, 47, 50, 51, 60.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 50 : la médiane vaut 50."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 4, 9, 10, 16, 17.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 10 : la médiane vaut 10."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 6, 7, 10, 11, 20.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 10 : la médiane vaut 10."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 32, 37, 40, 44, 49.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 40.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 40 : la médiane vaut 40."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 45, 48, 50, 52, 55.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 50 : la médiane vaut 50."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 26, 27, 30, 31, 40.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 30.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 30 : la médiane vaut 30."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 21, 26, 30, 33, 38.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 30.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 30 : la médiane vaut 30."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 55, 58, 60, 62, 65.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 60.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 60 : la médiane vaut 60."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 41, 46, 50, 53, 58.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 50 : la médiane vaut 50."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 12, 17, 20, 24, 29.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 20 : la médiane vaut 20."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 25, 28, 30, 32, 35.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 30.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 30 : la médiane vaut 30."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 11, 16, 20, 23, 28.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 20 : la médiane vaut 20."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 22, 27, 30, 34, 39.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 30.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 30 : la médiane vaut 30."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 54, 59, 60, 66, 67.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 60.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 60 : la médiane vaut 60."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 52, 57, 60, 64, 69.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 60.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 60 : la médiane vaut 60."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 24, 29, 30, 36, 37.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 30.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 30 : la médiane vaut 30."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 42, 47, 50, 54, 59.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 50 : la médiane vaut 50."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 44, 49, 50, 56, 57.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 50 : la médiane vaut 50."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 56, 57, 60, 61, 70.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 60.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 60 : la médiane vaut 60."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 31, 36, 40, 43, 48.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 40.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 40 : la médiane vaut 40."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "On a relevé 5 mesures, déjà rangées dans l'ordre : 51, 56, 60, 63, 68.",
+     "questions": [
+      {
+       "texte": "Médiane de la série",
+       "unite": "",
+       "reponse": 60.0,
+       "indices": [
+        "La médiane partage la série rangée en deux moitiés : avec 5 valeurs, c'est la 3e.",
+        "Compte : 2 valeurs avant, 2 valeurs après."
+       ],
+       "corrige": [
+        "La 3e valeur rangée est 60 : la médiane vaut 60."
+       ],
+       "calculatrice": "NumWorks/Casio : menu Statistiques, entre les 5 valeurs, lis la médiane (Med)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-stat-etendue",
+   "titre": "L'étendue : du plus petit au plus grand",
+   "notion": "Étendue d'une série",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Températures relevées dans l'atelier : 20 °C, 29 °C et 36 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 16.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 36 − 20."
+       ],
+       "corrige": [
+        "Étendue = max − min = 36 − 20 = 16 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 - 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Températures relevées dans l'atelier : 20 °C, 34 °C et 50 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 30.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 50 − 20."
+       ],
+       "corrige": [
+        "Étendue = max − min = 50 − 20 = 30 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 - 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Températures relevées dans l'atelier : 2 °C, 16 °C et 32 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 30.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 32 − 2."
+       ],
+       "corrige": [
+        "Étendue = max − min = 32 − 2 = 30 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32 - 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Températures relevées dans l'atelier : 5 °C, 14 °C et 21 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 16.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 21 − 5."
+       ],
+       "corrige": [
+        "Étendue = max − min = 21 − 5 = 16 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 21 - 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Températures relevées dans l'atelier : 2 °C, 6 °C et 8 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 6.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 8 − 2."
+       ],
+       "corrige": [
+        "Étendue = max − min = 8 − 2 = 6 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 - 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Températures relevées dans l'atelier : 20 °C, 26 °C et 30 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 10.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 30 − 20."
+       ],
+       "corrige": [
+        "Étendue = max − min = 30 − 20 = 10 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 - 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Températures relevées dans l'atelier : 5 °C, 11 °C et 15 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 10.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 15 − 5."
+       ],
+       "corrige": [
+        "Étendue = max − min = 15 − 5 = 10 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 - 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Températures relevées dans l'atelier : 5 °C, 7 °C et 11 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 6.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 11 − 5."
+       ],
+       "corrige": [
+        "Étendue = max − min = 11 − 5 = 6 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 - 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Températures relevées dans l'atelier : 2 °C, 11 °C et 22 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 20.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 22 − 2."
+       ],
+       "corrige": [
+        "Étendue = max − min = 22 − 2 = 20 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 22 - 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Températures relevées dans l'atelier : 5 °C, 19 °C et 35 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 30.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 35 − 5."
+       ],
+       "corrige": [
+        "Étendue = max − min = 35 − 5 = 30 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 - 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Températures relevées dans l'atelier : 20 °C, 24 °C et 26 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 6.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 26 − 20."
+       ],
+       "corrige": [
+        "Étendue = max − min = 26 − 20 = 6 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 26 - 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Températures relevées dans l'atelier : 20 °C, 29 °C et 40 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 20.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 40 − 20."
+       ],
+       "corrige": [
+        "Étendue = max − min = 40 − 20 = 20 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 - 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Températures relevées dans l'atelier : 2 °C, 8 °C et 12 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 10.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 12 − 2."
+       ],
+       "corrige": [
+        "Étendue = max − min = 12 − 2 = 10 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 - 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Températures relevées dans l'atelier : 10 °C, 24 °C et 40 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 30.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 40 − 10."
+       ],
+       "corrige": [
+        "Étendue = max − min = 40 − 10 = 30 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 - 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Températures relevées dans l'atelier : 15 °C, 19 °C et 21 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 6.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 21 − 15."
+       ],
+       "corrige": [
+        "Étendue = max − min = 21 − 15 = 6 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 21 - 15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Températures relevées dans l'atelier : 20 °C, 22 °C et 26 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 6.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 26 − 20."
+       ],
+       "corrige": [
+        "Étendue = max − min = 26 − 20 = 6 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 26 - 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Températures relevées dans l'atelier : 10 °C, 19 °C et 30 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 20.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 30 − 10."
+       ],
+       "corrige": [
+        "Étendue = max − min = 30 − 10 = 20 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 - 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Températures relevées dans l'atelier : 10 °C, 12 °C et 16 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 6.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 16 − 10."
+       ],
+       "corrige": [
+        "Étendue = max − min = 16 − 10 = 6 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 - 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Températures relevées dans l'atelier : 15 °C, 24 °C et 31 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 16.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 31 − 15."
+       ],
+       "corrige": [
+        "Étendue = max − min = 31 − 15 = 16 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 31 - 15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Températures relevées dans l'atelier : 5 °C, 14 °C et 25 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 20.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 25 − 5."
+       ],
+       "corrige": [
+        "Étendue = max − min = 25 − 5 = 20 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 - 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Températures relevées dans l'atelier : 5 °C, 9 °C et 11 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 6.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 11 − 5."
+       ],
+       "corrige": [
+        "Étendue = max − min = 11 − 5 = 6 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 - 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Températures relevées dans l'atelier : 15 °C, 21 °C et 25 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 10.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 25 − 15."
+       ],
+       "corrige": [
+        "Étendue = max − min = 25 − 15 = 10 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 - 15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Températures relevées dans l'atelier : 2 °C, 4 °C et 8 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 6.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 8 − 2."
+       ],
+       "corrige": [
+        "Étendue = max − min = 8 − 2 = 6 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 - 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Températures relevées dans l'atelier : 15 °C, 24 °C et 35 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 20.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 35 − 15."
+       ],
+       "corrige": [
+        "Étendue = max − min = 35 − 15 = 20 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 - 15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Températures relevées dans l'atelier : 10 °C, 14 °C et 16 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 6.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 16 − 10."
+       ],
+       "corrige": [
+        "Étendue = max − min = 16 − 10 = 6 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 - 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Températures relevées dans l'atelier : 15 °C, 17 °C et 21 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 6.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 21 − 15."
+       ],
+       "corrige": [
+        "Étendue = max − min = 21 − 15 = 6 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 21 - 15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Températures relevées dans l'atelier : 2 °C, 11 °C et 18 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 16.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 18 − 2."
+       ],
+       "corrige": [
+        "Étendue = max − min = 18 − 2 = 16 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 - 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Températures relevées dans l'atelier : 10 °C, 19 °C et 26 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 16.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 26 − 10."
+       ],
+       "corrige": [
+        "Étendue = max − min = 26 − 10 = 16 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 26 - 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Températures relevées dans l'atelier : 15 °C, 29 °C et 45 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 30.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 45 − 15."
+       ],
+       "corrige": [
+        "Étendue = max − min = 45 − 15 = 30 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 - 15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Températures relevées dans l'atelier : 10 °C, 16 °C et 20 °C.",
+     "questions": [
+      {
+       "texte": "Étendue de la série",
+       "unite": "°C",
+       "reponse": 10.0,
+       "indices": [
+        "L'étendue mesure l'écart entre la plus grande et la plus petite valeur.",
+        "Calcule 20 − 10."
+       ],
+       "corrige": [
+        "Étendue = max − min = 20 − 10 = 10 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 - 10 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-stat-frequence",
+   "titre": "Une fréquence, en décimal et en pourcentage",
+   "notion": "Fréquence d'une catégorie",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Dans une classe de 25 élèves, 5 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.2,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 5 ÷ 25."
+       ],
+       "corrige": [
+        "Fréquence = 5 ÷ 25 = 0,2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 25 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,2 × 100."
+       ],
+       "corrige": [
+        "0,2 × 100 = 20 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Dans une classe de 40 élèves, 32 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.8,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 32 ÷ 40."
+       ],
+       "corrige": [
+        "Fréquence = 32 ÷ 40 = 0,8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32 ÷ 40 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,8 × 100."
+       ],
+       "corrige": [
+        "0,8 × 100 = 80 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.8 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Dans une classe de 200 élèves, 100 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.5,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 100 ÷ 200."
+       ],
+       "corrige": [
+        "Fréquence = 100 ÷ 200 = 0,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,5 × 100."
+       ],
+       "corrige": [
+        "0,5 × 100 = 50 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Dans une classe de 20 élèves, 4 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.2,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 4 ÷ 20."
+       ],
+       "corrige": [
+        "Fréquence = 4 ÷ 20 = 0,2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,2 × 100."
+       ],
+       "corrige": [
+        "0,2 × 100 = 20 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Dans une classe de 40 élèves, 30 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.75,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 30 ÷ 40."
+       ],
+       "corrige": [
+        "Fréquence = 30 ÷ 40 = 0,75."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 ÷ 40 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,75 × 100."
+       ],
+       "corrige": [
+        "0,75 × 100 = 75 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.75 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Dans une classe de 200 élèves, 10 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.05,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 10 ÷ 200."
+       ],
+       "corrige": [
+        "Fréquence = 10 ÷ 200 = 0,05."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,05 × 100."
+       ],
+       "corrige": [
+        "0,05 × 100 = 5 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Dans une classe de 40 élèves, 8 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.2,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 8 ÷ 40."
+       ],
+       "corrige": [
+        "Fréquence = 8 ÷ 40 = 0,2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 40 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,2 × 100."
+       ],
+       "corrige": [
+        "0,2 × 100 = 20 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Dans une classe de 200 élèves, 40 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.2,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 40 ÷ 200."
+       ],
+       "corrige": [
+        "Fréquence = 40 ÷ 200 = 0,2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,2 × 100."
+       ],
+       "corrige": [
+        "0,2 × 100 = 20 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Dans une classe de 100 élèves, 10 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.1,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 10 ÷ 100."
+       ],
+       "corrige": [
+        "Fréquence = 10 ÷ 100 = 0,1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,1 × 100."
+       ],
+       "corrige": [
+        "0,1 × 100 = 10 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Dans une classe de 50 élèves, 25 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.5,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 25 ÷ 50."
+       ],
+       "corrige": [
+        "Fréquence = 25 ÷ 50 = 0,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 ÷ 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,5 × 100."
+       ],
+       "corrige": [
+        "0,5 × 100 = 50 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Dans une classe de 200 élèves, 150 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.75,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 150 ÷ 200."
+       ],
+       "corrige": [
+        "Fréquence = 150 ÷ 200 = 0,75."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,75 × 100."
+       ],
+       "corrige": [
+        "0,75 × 100 = 75 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.75 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Dans une classe de 25 élèves, 20 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.8,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 20 ÷ 25."
+       ],
+       "corrige": [
+        "Fréquence = 20 ÷ 25 = 0,8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 25 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,8 × 100."
+       ],
+       "corrige": [
+        "0,8 × 100 = 80 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.8 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Dans une classe de 20 élèves, 15 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.75,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 15 ÷ 20."
+       ],
+       "corrige": [
+        "Fréquence = 15 ÷ 20 = 0,75."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 ÷ 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,75 × 100."
+       ],
+       "corrige": [
+        "0,75 × 100 = 75 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.75 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Dans une classe de 100 élèves, 50 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.5,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 50 ÷ 100."
+       ],
+       "corrige": [
+        "Fréquence = 50 ÷ 100 = 0,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,5 × 100."
+       ],
+       "corrige": [
+        "0,5 × 100 = 50 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Dans une classe de 100 élèves, 20 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.2,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 20 ÷ 100."
+       ],
+       "corrige": [
+        "Fréquence = 20 ÷ 100 = 0,2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,2 × 100."
+       ],
+       "corrige": [
+        "0,2 × 100 = 20 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Dans une classe de 100 élèves, 40 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.4,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 40 ÷ 100."
+       ],
+       "corrige": [
+        "Fréquence = 40 ÷ 100 = 0,4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,4 × 100."
+       ],
+       "corrige": [
+        "0,4 × 100 = 40 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.4 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Dans une classe de 20 élèves, 8 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.4,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 8 ÷ 20."
+       ],
+       "corrige": [
+        "Fréquence = 8 ÷ 20 = 0,4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,4 × 100."
+       ],
+       "corrige": [
+        "0,4 × 100 = 40 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.4 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Dans une classe de 100 élèves, 5 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.05,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 5 ÷ 100."
+       ],
+       "corrige": [
+        "Fréquence = 5 ÷ 100 = 0,05."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,05 × 100."
+       ],
+       "corrige": [
+        "0,05 × 100 = 5 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Dans une classe de 200 élèves, 20 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.1,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 20 ÷ 200."
+       ],
+       "corrige": [
+        "Fréquence = 20 ÷ 200 = 0,1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,1 × 100."
+       ],
+       "corrige": [
+        "0,1 × 100 = 10 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Dans une classe de 25 élèves, 10 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.4,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 10 ÷ 25."
+       ],
+       "corrige": [
+        "Fréquence = 10 ÷ 25 = 0,4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 25 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,4 × 100."
+       ],
+       "corrige": [
+        "0,4 × 100 = 40 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.4 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Dans une classe de 20 élèves, 1 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.05,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 1 ÷ 20."
+       ],
+       "corrige": [
+        "Fréquence = 1 ÷ 20 = 0,05."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,05 × 100."
+       ],
+       "corrige": [
+        "0,05 × 100 = 5 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Dans une classe de 40 élèves, 4 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.1,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 4 ÷ 40."
+       ],
+       "corrige": [
+        "Fréquence = 4 ÷ 40 = 0,1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 40 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,1 × 100."
+       ],
+       "corrige": [
+        "0,1 × 100 = 10 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Dans une classe de 20 élèves, 10 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.5,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 10 ÷ 20."
+       ],
+       "corrige": [
+        "Fréquence = 10 ÷ 20 = 0,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,5 × 100."
+       ],
+       "corrige": [
+        "0,5 × 100 = 50 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Dans une classe de 50 élèves, 20 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.4,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 20 ÷ 50."
+       ],
+       "corrige": [
+        "Fréquence = 20 ÷ 50 = 0,4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,4 × 100."
+       ],
+       "corrige": [
+        "0,4 × 100 = 40 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.4 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Dans une classe de 100 élèves, 75 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.75,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 75 ÷ 100."
+       ],
+       "corrige": [
+        "Fréquence = 75 ÷ 100 = 0,75."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 75 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,75 × 100."
+       ],
+       "corrige": [
+        "0,75 × 100 = 75 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.75 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Dans une classe de 200 élèves, 80 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.4,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 80 ÷ 200."
+       ],
+       "corrige": [
+        "Fréquence = 80 ÷ 200 = 0,4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,4 × 100."
+       ],
+       "corrige": [
+        "0,4 × 100 = 40 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.4 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Dans une classe de 40 élèves, 20 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.5,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 20 ÷ 40."
+       ],
+       "corrige": [
+        "Fréquence = 20 ÷ 40 = 0,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 40 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,5 × 100."
+       ],
+       "corrige": [
+        "0,5 × 100 = 50 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Dans une classe de 40 élèves, 10 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.25,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 10 ÷ 40."
+       ],
+       "corrige": [
+        "Fréquence = 10 ÷ 40 = 0,25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 40 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,25 × 100."
+       ],
+       "corrige": [
+        "0,25 × 100 = 25 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Dans une classe de 20 élèves, 2 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.1,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 2 ÷ 20."
+       ],
+       "corrige": [
+        "Fréquence = 2 ÷ 20 = 0,1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,1 × 100."
+       ],
+       "corrige": [
+        "0,1 × 100 = 10 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Dans une classe de 50 élèves, 10 viennent en bus.",
+     "questions": [
+      {
+       "texte": "Fréquence des élèves en bus (en décimal)",
+       "unite": "",
+       "reponse": 0.2,
+       "indices": [
+        "Fréquence = effectif de la catégorie ÷ effectif total.",
+        "Calcule 10 ÷ 50."
+       ],
+       "corrige": [
+        "Fréquence = 10 ÷ 50 = 0,2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "La même fréquence en pourcentage",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Multiplie la fréquence décimale par 100.",
+        "Calcule 0,2 × 100."
+       ],
+       "corrige": [
+        "0,2 × 100 = 20 % des élèves."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2 × 100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-stat-moyenne-ponderee",
+   "titre": "La moyenne avec coefficients",
+   "notion": "Moyenne pondérée",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Notes : 16 coefficient 3 en maths, 15 coefficient 1 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 63.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 16 × 3 + 15 × 1."
+       ],
+       "corrige": [
+        "48 + 15 = 63."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 × 3 + 15 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 15.75,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 63 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 63 ÷ 4 ≈ 15,75 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 63 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Notes : 14 coefficient 3 en maths, 11 coefficient 2 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 64.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 14 × 3 + 11 × 2."
+       ],
+       "corrige": [
+        "42 + 22 = 64."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 × 3 + 11 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 12.8,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 64 ÷ 5."
+       ],
+       "corrige": [
+        "Moyenne = 64 ÷ 5 ≈ 12,8 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 64 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Notes : 14 coefficient 2 en maths, 13 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 67.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 14 × 2 + 13 × 3."
+       ],
+       "corrige": [
+        "28 + 39 = 67."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 × 2 + 13 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 13.4,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 67 ÷ 5."
+       ],
+       "corrige": [
+        "Moyenne = 67 ÷ 5 ≈ 13,4 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 67 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Notes : 10 coefficient 1 en maths, 17 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 61.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 10 × 1 + 17 × 3."
+       ],
+       "corrige": [
+        "10 + 51 = 61."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 1 + 17 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 15.25,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 61 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 61 ÷ 4 ≈ 15,25 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 61 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Notes : 14 coefficient 1 en maths, 17 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 65.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 14 × 1 + 17 × 3."
+       ],
+       "corrige": [
+        "14 + 51 = 65."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 × 1 + 17 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 16.25,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 65 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 65 ÷ 4 ≈ 16,25 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 65 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Notes : 16 coefficient 1 en maths, 9 coefficient 1 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 16 × 1 + 9 × 1."
+       ],
+       "corrige": [
+        "16 + 9 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 × 1 + 9 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 12.5,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 25 ÷ 2."
+       ],
+       "corrige": [
+        "Moyenne = 25 ÷ 2 ≈ 12,5 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Notes : 10 coefficient 1 en maths, 9 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 37.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 10 × 1 + 9 × 3."
+       ],
+       "corrige": [
+        "10 + 27 = 37."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 1 + 9 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 9.25,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 37 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 37 ÷ 4 ≈ 9,25 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 37 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Notes : 8 coefficient 2 en maths, 13 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 55.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 8 × 2 + 13 × 3."
+       ],
+       "corrige": [
+        "16 + 39 = 55."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 2 + 13 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 11.0,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 55 ÷ 5."
+       ],
+       "corrige": [
+        "Moyenne = 55 ÷ 5 ≈ 11 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 55 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Notes : 16 coefficient 1 en maths, 9 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 43.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 16 × 1 + 9 × 3."
+       ],
+       "corrige": [
+        "16 + 27 = 43."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 × 1 + 9 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 10.75,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 43 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 43 ÷ 4 ≈ 10,75 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 43 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Notes : 8 coefficient 1 en maths, 17 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 59.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 8 × 1 + 17 × 3."
+       ],
+       "corrige": [
+        "8 + 51 = 59."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 1 + 17 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 14.75,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 59 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 59 ÷ 4 ≈ 14,75 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 59 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Notes : 16 coefficient 2 en maths, 13 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 71.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 16 × 2 + 13 × 3."
+       ],
+       "corrige": [
+        "32 + 39 = 71."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 × 2 + 13 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 14.2,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 71 ÷ 5."
+       ],
+       "corrige": [
+        "Moyenne = 71 ÷ 5 ≈ 14,2 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 71 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Notes : 12 coefficient 1 en maths, 17 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 63.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 12 × 1 + 17 × 3."
+       ],
+       "corrige": [
+        "12 + 51 = 63."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1 + 17 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 15.75,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 63 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 63 ÷ 4 ≈ 15,75 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 63 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Notes : 12 coefficient 2 en maths, 13 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 63.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 12 × 2 + 13 × 3."
+       ],
+       "corrige": [
+        "24 + 39 = 63."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 2 + 13 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 12.6,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 63 ÷ 5."
+       ],
+       "corrige": [
+        "Moyenne = 63 ÷ 5 ≈ 12,6 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 63 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Notes : 10 coefficient 2 en maths, 13 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 59.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 10 × 2 + 13 × 3."
+       ],
+       "corrige": [
+        "20 + 39 = 59."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 2 + 13 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 11.8,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 59 ÷ 5."
+       ],
+       "corrige": [
+        "Moyenne = 59 ÷ 5 ≈ 11,8 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 59 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Notes : 10 coefficient 3 en maths, 11 coefficient 2 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 52.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 10 × 3 + 11 × 2."
+       ],
+       "corrige": [
+        "30 + 22 = 52."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 3 + 11 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 10.4,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 52 ÷ 5."
+       ],
+       "corrige": [
+        "Moyenne = 52 ÷ 5 ≈ 10,4 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 52 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Notes : 8 coefficient 1 en maths, 9 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 35.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 8 × 1 + 9 × 3."
+       ],
+       "corrige": [
+        "8 + 27 = 35."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 1 + 9 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 8.75,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 35 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 35 ÷ 4 ≈ 8,75 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Notes : 12 coefficient 1 en maths, 9 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 39.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 12 × 1 + 9 × 3."
+       ],
+       "corrige": [
+        "12 + 27 = 39."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1 + 9 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 9.75,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 39 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 39 ÷ 4 ≈ 9,75 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 39 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Notes : 12 coefficient 3 en maths, 11 coefficient 2 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 58.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 12 × 3 + 11 × 2."
+       ],
+       "corrige": [
+        "36 + 22 = 58."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 3 + 11 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 11.6,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 58 ÷ 5."
+       ],
+       "corrige": [
+        "Moyenne = 58 ÷ 5 ≈ 11,6 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 58 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Notes : 8 coefficient 3 en maths, 11 coefficient 2 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 46.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 8 × 3 + 11 × 2."
+       ],
+       "corrige": [
+        "24 + 22 = 46."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 3 + 11 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 9.2,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 46 ÷ 5."
+       ],
+       "corrige": [
+        "Moyenne = 46 ÷ 5 ≈ 9,2 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 46 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Notes : 16 coefficient 3 en maths, 11 coefficient 2 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 70.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 16 × 3 + 11 × 2."
+       ],
+       "corrige": [
+        "48 + 22 = 70."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 × 3 + 11 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 14.0,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 70 ÷ 5."
+       ],
+       "corrige": [
+        "Moyenne = 70 ÷ 5 ≈ 14 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Notes : 8 coefficient 1 en maths, 9 coefficient 1 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 17.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 8 × 1 + 9 × 1."
+       ],
+       "corrige": [
+        "8 + 9 = 17."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 1 + 9 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 8.5,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 17 ÷ 2."
+       ],
+       "corrige": [
+        "Moyenne = 17 ÷ 2 ≈ 8,5 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 17 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Notes : 14 coefficient 3 en maths, 15 coefficient 1 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 57.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 14 × 3 + 15 × 1."
+       ],
+       "corrige": [
+        "42 + 15 = 57."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 × 3 + 15 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 14.25,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 57 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 57 ÷ 4 ≈ 14,25 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 57 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Notes : 10 coefficient 3 en maths, 15 coefficient 1 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 45.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 10 × 3 + 15 × 1."
+       ],
+       "corrige": [
+        "30 + 15 = 45."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 3 + 15 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 11.25,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 45 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 45 ÷ 4 ≈ 11,25 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Notes : 8 coefficient 3 en maths, 15 coefficient 1 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 39.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 8 × 3 + 15 × 1."
+       ],
+       "corrige": [
+        "24 + 15 = 39."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 3 + 15 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 9.75,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 39 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 39 ÷ 4 ≈ 9,75 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 39 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Notes : 16 coefficient 1 en maths, 17 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 67.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 16 × 1 + 17 × 3."
+       ],
+       "corrige": [
+        "16 + 51 = 67."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 × 1 + 17 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 16.75,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 67 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 67 ÷ 4 ≈ 16,75 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 67 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Notes : 12 coefficient 1 en maths, 9 coefficient 1 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 21.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 12 × 1 + 9 × 1."
+       ],
+       "corrige": [
+        "12 + 9 = 21."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1 + 9 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 10.5,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 21 ÷ 2."
+       ],
+       "corrige": [
+        "Moyenne = 21 ÷ 2 ≈ 10,5 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 21 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Notes : 10 coefficient 1 en maths, 9 coefficient 1 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 19.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 10 × 1 + 9 × 1."
+       ],
+       "corrige": [
+        "10 + 9 = 19."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 1 + 9 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 9.5,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 19 ÷ 2."
+       ],
+       "corrige": [
+        "Moyenne = 19 ÷ 2 ≈ 9,5 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 19 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Notes : 14 coefficient 1 en maths, 9 coefficient 1 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 23.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 14 × 1 + 9 × 1."
+       ],
+       "corrige": [
+        "14 + 9 = 23."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 × 1 + 9 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 11.5,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 23 ÷ 2."
+       ],
+       "corrige": [
+        "Moyenne = 23 ÷ 2 ≈ 11,5 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Notes : 12 coefficient 3 en maths, 15 coefficient 1 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 51.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 12 × 3 + 15 × 1."
+       ],
+       "corrige": [
+        "36 + 15 = 51."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 3 + 15 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 12.75,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 51 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 51 ÷ 4 ≈ 12,75 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 51 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Notes : 14 coefficient 1 en maths, 9 coefficient 3 en physique.",
+     "questions": [
+      {
+       "texte": "Somme pondérée (notes × coefficients)",
+       "unite": "",
+       "reponse": 41.0,
+       "indices": [
+        "Chaque note compte autant de fois que son coefficient.",
+        "Calcule 14 × 1 + 9 × 3."
+       ],
+       "corrige": [
+        "14 + 27 = 41."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 × 1 + 9 × 3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Moyenne pondérée (arrondie au centième si besoin)",
+       "unite": "/20",
+       "reponse": 10.25,
+       "indices": [
+        "On divise par la somme des coefficients, pas par le nombre de notes.",
+        "Calcule 41 ÷ 4."
+       ],
+       "corrige": [
+        "Moyenne = 41 ÷ 4 ≈ 10,25 sur 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 41 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-stat-ecart-type",
+   "titre": "Variance et écart-type sur deux valeurs",
+   "notion": "Variance, écart-type",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Deux mesures : 99 et 101. Leur moyenne vaut 100.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 1 en valeur absolue.",
+        "Calcule (1² + 1²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −1 et +1. Variance = (1 + 1) ÷ 2 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1^2 + 1^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √1."
+       ],
+       "corrige": [
+        "Écart-type = √1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Deux mesures : 19 et 21. Leur moyenne vaut 20.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 1 en valeur absolue.",
+        "Calcule (1² + 1²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −1 et +1. Variance = (1 + 1) ÷ 2 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1^2 + 1^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √1."
+       ],
+       "corrige": [
+        "Écart-type = √1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Deux mesures : 13 et 17. Leur moyenne vaut 15.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 2 en valeur absolue.",
+        "Calcule (2² + 2²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −2 et +2. Variance = (4 + 4) ÷ 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2^2 + 2^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √4."
+       ],
+       "corrige": [
+        "Écart-type = √4 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(4) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Deux mesures : 15 et 25. Leur moyenne vaut 20.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 5 en valeur absolue.",
+        "Calcule (5² + 5²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −5 et +5. Variance = (25 + 25) ÷ 2 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (5^2 + 5^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √25."
+       ],
+       "corrige": [
+        "Écart-type = √25 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Deux mesures : 14 et 16. Leur moyenne vaut 15.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 1 en valeur absolue.",
+        "Calcule (1² + 1²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −1 et +1. Variance = (1 + 1) ÷ 2 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1^2 + 1^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √1."
+       ],
+       "corrige": [
+        "Écart-type = √1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Deux mesures : 18 et 22. Leur moyenne vaut 20.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 2 en valeur absolue.",
+        "Calcule (2² + 2²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −2 et +2. Variance = (4 + 4) ÷ 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2^2 + 2^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √4."
+       ],
+       "corrige": [
+        "Écart-type = √4 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(4) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Deux mesures : 47 et 53. Leur moyenne vaut 50.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 3 en valeur absolue.",
+        "Calcule (3² + 3²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −3 et +3. Variance = (9 + 9) ÷ 2 = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (3^2 + 3^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √9."
+       ],
+       "corrige": [
+        "Écart-type = √9 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Deux mesures : 8 et 12. Leur moyenne vaut 10.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 2 en valeur absolue.",
+        "Calcule (2² + 2²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −2 et +2. Variance = (4 + 4) ÷ 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2^2 + 2^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √4."
+       ],
+       "corrige": [
+        "Écart-type = √4 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(4) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Deux mesures : 24 et 26. Leur moyenne vaut 25.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 1 en valeur absolue.",
+        "Calcule (1² + 1²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −1 et +1. Variance = (1 + 1) ÷ 2 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1^2 + 1^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √1."
+       ],
+       "corrige": [
+        "Écart-type = √1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Deux mesures : 10 et 20. Leur moyenne vaut 15.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 5 en valeur absolue.",
+        "Calcule (5² + 5²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −5 et +5. Variance = (25 + 25) ÷ 2 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (5^2 + 5^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √25."
+       ],
+       "corrige": [
+        "Écart-type = √25 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Deux mesures : 12 et 18. Leur moyenne vaut 15.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 3 en valeur absolue.",
+        "Calcule (3² + 3²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −3 et +3. Variance = (9 + 9) ÷ 2 = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (3^2 + 3^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √9."
+       ],
+       "corrige": [
+        "Écart-type = √9 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Deux mesures : 98 et 102. Leur moyenne vaut 100.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 2 en valeur absolue.",
+        "Calcule (2² + 2²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −2 et +2. Variance = (4 + 4) ÷ 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2^2 + 2^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √4."
+       ],
+       "corrige": [
+        "Écart-type = √4 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(4) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Deux mesures : 17 et 23. Leur moyenne vaut 20.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 3 en valeur absolue.",
+        "Calcule (3² + 3²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −3 et +3. Variance = (9 + 9) ÷ 2 = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (3^2 + 3^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √9."
+       ],
+       "corrige": [
+        "Écart-type = √9 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Deux mesures : 96 et 104. Leur moyenne vaut 100.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 16.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 4 en valeur absolue.",
+        "Calcule (4² + 4²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −4 et +4. Variance = (16 + 16) ÷ 2 = 16."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (4^2 + 4^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √16."
+       ],
+       "corrige": [
+        "Écart-type = √16 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(16) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Deux mesures : 23 et 27. Leur moyenne vaut 25.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 2 en valeur absolue.",
+        "Calcule (2² + 2²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −2 et +2. Variance = (4 + 4) ÷ 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2^2 + 2^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √4."
+       ],
+       "corrige": [
+        "Écart-type = √4 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(4) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Deux mesures : 20 et 30. Leur moyenne vaut 25.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 5 en valeur absolue.",
+        "Calcule (5² + 5²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −5 et +5. Variance = (25 + 25) ÷ 2 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (5^2 + 5^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √25."
+       ],
+       "corrige": [
+        "Écart-type = √25 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Deux mesures : 95 et 105. Leur moyenne vaut 100.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 5 en valeur absolue.",
+        "Calcule (5² + 5²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −5 et +5. Variance = (25 + 25) ÷ 2 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (5^2 + 5^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √25."
+       ],
+       "corrige": [
+        "Écart-type = √25 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Deux mesures : 6 et 14. Leur moyenne vaut 10.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 16.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 4 en valeur absolue.",
+        "Calcule (4² + 4²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −4 et +4. Variance = (16 + 16) ÷ 2 = 16."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (4^2 + 4^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √16."
+       ],
+       "corrige": [
+        "Écart-type = √16 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(16) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Deux mesures : 5 et 15. Leur moyenne vaut 10.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 5 en valeur absolue.",
+        "Calcule (5² + 5²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −5 et +5. Variance = (25 + 25) ÷ 2 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (5^2 + 5^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √25."
+       ],
+       "corrige": [
+        "Écart-type = √25 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Deux mesures : 11 et 19. Leur moyenne vaut 15.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 16.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 4 en valeur absolue.",
+        "Calcule (4² + 4²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −4 et +4. Variance = (16 + 16) ÷ 2 = 16."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (4^2 + 4^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √16."
+       ],
+       "corrige": [
+        "Écart-type = √16 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(16) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Deux mesures : 7 et 13. Leur moyenne vaut 10.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 3 en valeur absolue.",
+        "Calcule (3² + 3²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −3 et +3. Variance = (9 + 9) ÷ 2 = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (3^2 + 3^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √9."
+       ],
+       "corrige": [
+        "Écart-type = √9 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Deux mesures : 45 et 55. Leur moyenne vaut 50.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 5 en valeur absolue.",
+        "Calcule (5² + 5²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −5 et +5. Variance = (25 + 25) ÷ 2 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (5^2 + 5^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √25."
+       ],
+       "corrige": [
+        "Écart-type = √25 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(25) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Deux mesures : 49 et 51. Leur moyenne vaut 50.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 1 en valeur absolue.",
+        "Calcule (1² + 1²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −1 et +1. Variance = (1 + 1) ÷ 2 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1^2 + 1^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √1."
+       ],
+       "corrige": [
+        "Écart-type = √1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Deux mesures : 48 et 52. Leur moyenne vaut 50.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 2 en valeur absolue.",
+        "Calcule (2² + 2²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −2 et +2. Variance = (4 + 4) ÷ 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2^2 + 2^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √4."
+       ],
+       "corrige": [
+        "Écart-type = √4 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(4) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Deux mesures : 16 et 24. Leur moyenne vaut 20.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 16.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 4 en valeur absolue.",
+        "Calcule (4² + 4²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −4 et +4. Variance = (16 + 16) ÷ 2 = 16."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (4^2 + 4^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √16."
+       ],
+       "corrige": [
+        "Écart-type = √16 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(16) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Deux mesures : 97 et 103. Leur moyenne vaut 100.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 3 en valeur absolue.",
+        "Calcule (3² + 3²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −3 et +3. Variance = (9 + 9) ÷ 2 = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (3^2 + 3^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √9."
+       ],
+       "corrige": [
+        "Écart-type = √9 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Deux mesures : 9 et 11. Leur moyenne vaut 10.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 1 en valeur absolue.",
+        "Calcule (1² + 1²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −1 et +1. Variance = (1 + 1) ÷ 2 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1^2 + 1^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √1."
+       ],
+       "corrige": [
+        "Écart-type = √1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Deux mesures : 22 et 28. Leur moyenne vaut 25.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 3 en valeur absolue.",
+        "Calcule (3² + 3²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −3 et +3. Variance = (9 + 9) ÷ 2 = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (3^2 + 3^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √9."
+       ],
+       "corrige": [
+        "Écart-type = √9 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Deux mesures : 46 et 54. Leur moyenne vaut 50.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 16.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 4 en valeur absolue.",
+        "Calcule (4² + 4²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −4 et +4. Variance = (16 + 16) ÷ 2 = 16."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (4^2 + 4^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √16."
+       ],
+       "corrige": [
+        "Écart-type = √16 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(16) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Deux mesures : 21 et 29. Leur moyenne vaut 25.",
+     "questions": [
+      {
+       "texte": "Variance de la série",
+       "unite": "",
+       "reponse": 16.0,
+       "indices": [
+        "Variance = moyenne des carrés des écarts à la moyenne. Ici chaque écart vaut 4 en valeur absolue.",
+        "Calcule (4² + 4²) ÷ 2."
+       ],
+       "corrige": [
+        "Écarts : −4 et +4. Variance = (16 + 16) ÷ 2 = 16."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (4^2 + 4^2) ÷ 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Écart-type de la série",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "L'écart-type est la racine carrée de la variance : il revient dans l'unité de départ.",
+        "Calcule √16."
+       ],
+       "corrige": [
+        "Écart-type = √16 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(16) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-maths';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

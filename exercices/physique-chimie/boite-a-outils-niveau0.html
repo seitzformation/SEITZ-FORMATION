@@ -1,0 +1,3812 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boîte à outils — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
+    <p class="eyebrow">Physique-chimie</p>
+    <h1>Boîte à outils</h1>
+    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Boîte à outils",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-pc-outils-conversions",
+   "titre": "Conversions d'unités par puissances de 10",
+   "notion": "Préfixes SI : diviser/multiplier par 10, 100, 1 000",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Conversion d'unité : on donne 1 m = 1000 mm. Une grandeur vaut 250 mm.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en m",
+       "unite": "m",
+       "reponse": 0.25,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 250 ÷ 1000."
+       ],
+       "corrige": [
+        "250 mm = 250 ÷ 1000 = 0,25 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Conversion d'unité : on donne 1 m = 1000 mm. Une grandeur vaut 500 mm.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en m",
+       "unite": "m",
+       "reponse": 0.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 500 ÷ 1000."
+       ],
+       "corrige": [
+        "500 mm = 500 ÷ 1000 = 0,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Conversion d'unité : on donne 1 m = 1000 mm. Une grandeur vaut 1500 mm.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en m",
+       "unite": "m",
+       "reponse": 1.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 1500 ÷ 1000."
+       ],
+       "corrige": [
+        "1500 mm = 1500 ÷ 1000 = 1,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Conversion d'unité : on donne 1 m = 100 cm. Une grandeur vaut 250 cm.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en m",
+       "unite": "m",
+       "reponse": 2.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 250 ÷ 100."
+       ],
+       "corrige": [
+        "250 cm = 250 ÷ 100 = 2,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Conversion d'unité : on donne 1 m = 100 cm. Une grandeur vaut 500 cm.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en m",
+       "unite": "m",
+       "reponse": 5.0,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 500 ÷ 100."
+       ],
+       "corrige": [
+        "500 cm = 500 ÷ 100 = 5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Conversion d'unité : on donne 1 m = 100 cm. Une grandeur vaut 1500 cm.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en m",
+       "unite": "m",
+       "reponse": 15.0,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 1500 ÷ 100."
+       ],
+       "corrige": [
+        "1500 cm = 1500 ÷ 100 = 15 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Conversion d'unité : on donne 1 km = 1000 m. Une grandeur vaut 250 m.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en km",
+       "unite": "km",
+       "reponse": 0.25,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 250 ÷ 1000."
+       ],
+       "corrige": [
+        "250 m = 250 ÷ 1000 = 0,25 km."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Conversion d'unité : on donne 1 km = 1000 m. Une grandeur vaut 500 m.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en km",
+       "unite": "km",
+       "reponse": 0.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 500 ÷ 1000."
+       ],
+       "corrige": [
+        "500 m = 500 ÷ 1000 = 0,5 km."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Conversion d'unité : on donne 1 km = 1000 m. Une grandeur vaut 1500 m.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en km",
+       "unite": "km",
+       "reponse": 1.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 1500 ÷ 1000."
+       ],
+       "corrige": [
+        "1500 m = 1500 ÷ 1000 = 1,5 km."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Conversion d'unité : on donne 1 kg = 1000 g. Une grandeur vaut 250 g.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kg",
+       "unite": "kg",
+       "reponse": 0.25,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 250 ÷ 1000."
+       ],
+       "corrige": [
+        "250 g = 250 ÷ 1000 = 0,25 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Conversion d'unité : on donne 1 kg = 1000 g. Une grandeur vaut 500 g.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kg",
+       "unite": "kg",
+       "reponse": 0.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 500 ÷ 1000."
+       ],
+       "corrige": [
+        "500 g = 500 ÷ 1000 = 0,5 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Conversion d'unité : on donne 1 kg = 1000 g. Une grandeur vaut 1500 g.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kg",
+       "unite": "kg",
+       "reponse": 1.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 1500 ÷ 1000."
+       ],
+       "corrige": [
+        "1500 g = 1500 ÷ 1000 = 1,5 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Conversion d'unité : on donne 1 g = 1000 mg. Une grandeur vaut 250 mg.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en g",
+       "unite": "g",
+       "reponse": 0.25,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 250 ÷ 1000."
+       ],
+       "corrige": [
+        "250 mg = 250 ÷ 1000 = 0,25 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Conversion d'unité : on donne 1 g = 1000 mg. Une grandeur vaut 500 mg.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en g",
+       "unite": "g",
+       "reponse": 0.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 500 ÷ 1000."
+       ],
+       "corrige": [
+        "500 mg = 500 ÷ 1000 = 0,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Conversion d'unité : on donne 1 g = 1000 mg. Une grandeur vaut 1500 mg.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en g",
+       "unite": "g",
+       "reponse": 1.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 1500 ÷ 1000."
+       ],
+       "corrige": [
+        "1500 mg = 1500 ÷ 1000 = 1,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Conversion d'unité : on donne 1 L = 1000 mL. Une grandeur vaut 250 mL.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en L",
+       "unite": "L",
+       "reponse": 0.25,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 250 ÷ 1000."
+       ],
+       "corrige": [
+        "250 mL = 250 ÷ 1000 = 0,25 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Conversion d'unité : on donne 1 L = 1000 mL. Une grandeur vaut 500 mL.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en L",
+       "unite": "L",
+       "reponse": 0.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 500 ÷ 1000."
+       ],
+       "corrige": [
+        "500 mL = 500 ÷ 1000 = 0,5 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Conversion d'unité : on donne 1 L = 1000 mL. Une grandeur vaut 1500 mL.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en L",
+       "unite": "L",
+       "reponse": 1.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 1500 ÷ 1000."
+       ],
+       "corrige": [
+        "1500 mL = 1500 ÷ 1000 = 1,5 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Conversion d'unité : on donne 1 m³ = 1000 L. Une grandeur vaut 250 L.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en m³",
+       "unite": "m³",
+       "reponse": 0.25,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 250 ÷ 1000."
+       ],
+       "corrige": [
+        "250 L = 250 ÷ 1000 = 0,25 m³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Conversion d'unité : on donne 1 m³ = 1000 L. Une grandeur vaut 500 L.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en m³",
+       "unite": "m³",
+       "reponse": 0.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 500 ÷ 1000."
+       ],
+       "corrige": [
+        "500 L = 500 ÷ 1000 = 0,5 m³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Conversion d'unité : on donne 1 m³ = 1000 L. Une grandeur vaut 1500 L.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en m³",
+       "unite": "m³",
+       "reponse": 1.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 1500 ÷ 1000."
+       ],
+       "corrige": [
+        "1500 L = 1500 ÷ 1000 = 1,5 m³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Conversion d'unité : on donne 1 kPa = 1000 Pa. Une grandeur vaut 250 Pa.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kPa",
+       "unite": "kPa",
+       "reponse": 0.25,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 250 ÷ 1000."
+       ],
+       "corrige": [
+        "250 Pa = 250 ÷ 1000 = 0,25 kPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Conversion d'unité : on donne 1 kPa = 1000 Pa. Une grandeur vaut 500 Pa.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kPa",
+       "unite": "kPa",
+       "reponse": 0.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 500 ÷ 1000."
+       ],
+       "corrige": [
+        "500 Pa = 500 ÷ 1000 = 0,5 kPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Conversion d'unité : on donne 1 kPa = 1000 Pa. Une grandeur vaut 1500 Pa.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kPa",
+       "unite": "kPa",
+       "reponse": 1.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 1500 ÷ 1000."
+       ],
+       "corrige": [
+        "1500 Pa = 1500 ÷ 1000 = 1,5 kPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Conversion d'unité : on donne 1 kW = 1000 W. Une grandeur vaut 250 W.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kW",
+       "unite": "kW",
+       "reponse": 0.25,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 250 ÷ 1000."
+       ],
+       "corrige": [
+        "250 W = 250 ÷ 1000 = 0,25 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Conversion d'unité : on donne 1 kW = 1000 W. Une grandeur vaut 500 W.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kW",
+       "unite": "kW",
+       "reponse": 0.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 500 ÷ 1000."
+       ],
+       "corrige": [
+        "500 W = 500 ÷ 1000 = 0,5 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Conversion d'unité : on donne 1 kW = 1000 W. Une grandeur vaut 1500 W.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kW",
+       "unite": "kW",
+       "reponse": 1.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 1500 ÷ 1000."
+       ],
+       "corrige": [
+        "1500 W = 1500 ÷ 1000 = 1,5 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Conversion d'unité : on donne 1 kJ = 1000 J. Une grandeur vaut 250 J.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kJ",
+       "unite": "kJ",
+       "reponse": 0.25,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 250 ÷ 1000."
+       ],
+       "corrige": [
+        "250 J = 250 ÷ 1000 = 0,25 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Conversion d'unité : on donne 1 kJ = 1000 J. Une grandeur vaut 500 J.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kJ",
+       "unite": "kJ",
+       "reponse": 0.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 500 ÷ 1000."
+       ],
+       "corrige": [
+        "500 J = 500 ÷ 1000 = 0,5 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Conversion d'unité : on donne 1 kJ = 1000 J. Une grandeur vaut 1500 J.",
+     "questions": [
+      {
+       "texte": "Cette grandeur en kJ",
+       "unite": "kJ",
+       "reponse": 1.5,
+       "indices": [
+        "Passer à une unité plus grande donne un nombre plus petit : on divise.",
+        "Calcule 1500 ÷ 1000."
+       ],
+       "corrige": [
+        "1500 J = 1500 ÷ 1000 = 1,5 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-outils-notation-scientifique",
+   "titre": "Notation scientifique et puissances de 10",
+   "notion": "a×10^n",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Écriture scientifique : un nombre s'écrit 1,5×10^3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 1500.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 1,5 × 10^3 à la calculatrice."
+       ],
+       "corrige": [
+        "1,5×10^3 = 1500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 ×10^ 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Écriture scientifique : un nombre s'écrit 1,5×10^-3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 0.0015,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 1,5 × 10^-3 à la calculatrice."
+       ],
+       "corrige": [
+        "1,5×10^-3 = 0,0015."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 ×10^ -3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Écriture scientifique : un nombre s'écrit 1,5×10^6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 1500000.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 1,5 × 10^6 à la calculatrice."
+       ],
+       "corrige": [
+        "1,5×10^6 = 1500000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 ×10^ 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Écriture scientifique : un nombre s'écrit 1,5×10^-6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 1.5e-06,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 1,5 × 10^-6 à la calculatrice."
+       ],
+       "corrige": [
+        "1,5×10^-6 = 1,5×10^-6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 ×10^ -6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Écriture scientifique : un nombre s'écrit 1,5×10^2.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 150.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 1,5 × 10^2 à la calculatrice."
+       ],
+       "corrige": [
+        "1,5×10^2 = 150."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 ×10^ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Écriture scientifique : un nombre s'écrit 2,5×10^3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 2500.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 2,5 × 10^3 à la calculatrice."
+       ],
+       "corrige": [
+        "2,5×10^3 = 2500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 ×10^ 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Écriture scientifique : un nombre s'écrit 2,5×10^-3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 0.0025,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 2,5 × 10^-3 à la calculatrice."
+       ],
+       "corrige": [
+        "2,5×10^-3 = 0,0025."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 ×10^ -3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Écriture scientifique : un nombre s'écrit 2,5×10^6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 2500000.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 2,5 × 10^6 à la calculatrice."
+       ],
+       "corrige": [
+        "2,5×10^6 = 2500000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 ×10^ 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Écriture scientifique : un nombre s'écrit 2,5×10^-6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 2.5e-06,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 2,5 × 10^-6 à la calculatrice."
+       ],
+       "corrige": [
+        "2,5×10^-6 = 2,5×10^-6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 ×10^ -6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Écriture scientifique : un nombre s'écrit 2,5×10^2.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 250.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 2,5 × 10^2 à la calculatrice."
+       ],
+       "corrige": [
+        "2,5×10^2 = 250."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 ×10^ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Écriture scientifique : un nombre s'écrit 3×10^3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 3000.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 3 × 10^3 à la calculatrice."
+       ],
+       "corrige": [
+        "3×10^3 = 3000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 ×10^ 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Écriture scientifique : un nombre s'écrit 3×10^-3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 0.003,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 3 × 10^-3 à la calculatrice."
+       ],
+       "corrige": [
+        "3×10^-3 = 0,003."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 ×10^ -3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Écriture scientifique : un nombre s'écrit 3×10^6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 3000000.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 3 × 10^6 à la calculatrice."
+       ],
+       "corrige": [
+        "3×10^6 = 3000000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 ×10^ 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Écriture scientifique : un nombre s'écrit 3×10^-6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 3e-06,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 3 × 10^-6 à la calculatrice."
+       ],
+       "corrige": [
+        "3×10^-6 = 3×10^-6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 ×10^ -6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Écriture scientifique : un nombre s'écrit 3×10^2.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 300.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 3 × 10^2 à la calculatrice."
+       ],
+       "corrige": [
+        "3×10^2 = 300."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 ×10^ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Écriture scientifique : un nombre s'écrit 4,2×10^3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 4200.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 4,2 × 10^3 à la calculatrice."
+       ],
+       "corrige": [
+        "4,2×10^3 = 4200."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.2 ×10^ 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Écriture scientifique : un nombre s'écrit 4,2×10^-3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 0.0042,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 4,2 × 10^-3 à la calculatrice."
+       ],
+       "corrige": [
+        "4,2×10^-3 = 0,0042."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.2 ×10^ -3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Écriture scientifique : un nombre s'écrit 4,2×10^6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 4200000.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 4,2 × 10^6 à la calculatrice."
+       ],
+       "corrige": [
+        "4,2×10^6 = 4200000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.2 ×10^ 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Écriture scientifique : un nombre s'écrit 4,2×10^-6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 4.2e-06,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 4,2 × 10^-6 à la calculatrice."
+       ],
+       "corrige": [
+        "4,2×10^-6 = 4,2×10^-6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.2 ×10^ -6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Écriture scientifique : un nombre s'écrit 4,2×10^2.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 420.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 4,2 × 10^2 à la calculatrice."
+       ],
+       "corrige": [
+        "4,2×10^2 = 420."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.2 ×10^ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Écriture scientifique : un nombre s'écrit 6,02×10^3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 6020.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 6,02 × 10^3 à la calculatrice."
+       ],
+       "corrige": [
+        "6,02×10^3 = 6020."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6.02 ×10^ 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Écriture scientifique : un nombre s'écrit 6,02×10^-3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 0.00602,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 6,02 × 10^-3 à la calculatrice."
+       ],
+       "corrige": [
+        "6,02×10^-3 = 0,00602."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6.02 ×10^ -3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Écriture scientifique : un nombre s'écrit 6,02×10^6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 6020000.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 6,02 × 10^6 à la calculatrice."
+       ],
+       "corrige": [
+        "6,02×10^6 = 6020000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6.02 ×10^ 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Écriture scientifique : un nombre s'écrit 6,02×10^-6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 6.02e-06,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 6,02 × 10^-6 à la calculatrice."
+       ],
+       "corrige": [
+        "6,02×10^-6 = 6,02×10^-6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6.02 ×10^ -6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Écriture scientifique : un nombre s'écrit 6,02×10^2.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 602.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 6,02 × 10^2 à la calculatrice."
+       ],
+       "corrige": [
+        "6,02×10^2 = 602."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6.02 ×10^ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Écriture scientifique : un nombre s'écrit 9×10^3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 9000.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 9 × 10^3 à la calculatrice."
+       ],
+       "corrige": [
+        "9×10^3 = 9000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 ×10^ 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Écriture scientifique : un nombre s'écrit 9×10^-3.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 0.009,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 9 × 10^-3 à la calculatrice."
+       ],
+       "corrige": [
+        "9×10^-3 = 0,009."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 ×10^ -3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Écriture scientifique : un nombre s'écrit 9×10^6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 9000000.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 9 × 10^6 à la calculatrice."
+       ],
+       "corrige": [
+        "9×10^6 = 9000000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 ×10^ 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Écriture scientifique : un nombre s'écrit 9×10^-6.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 9e-06,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 9 × 10^-6 à la calculatrice."
+       ],
+       "corrige": [
+        "9×10^-6 = 9×10^-6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 ×10^ -6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Écriture scientifique : un nombre s'écrit 9×10^2.",
+     "questions": [
+      {
+       "texte": "Ce nombre en écriture décimale",
+       "unite": "sans unité",
+       "reponse": 900.0,
+       "indices": [
+        "L'exposant dit de combien de rangs on déplace la virgule (à droite si positif).",
+        "Calcule 9 × 10^2 à la calculatrice."
+       ],
+       "corrige": [
+        "9×10^2 = 900."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 ×10^ 2 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-outils-incertitude",
+   "titre": "Incertitude relative d'une mesure",
+   "notion": "Δx / x en %",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une mesure vaut x = 10 (unité quelconque) avec une incertitude Δx = 0,1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,1 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,1 ÷ 10 × 100 = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une mesure vaut x = 10 (unité quelconque) avec une incertitude Δx = 0,5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,5 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,5 ÷ 10 × 100 = 5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une mesure vaut x = 10 (unité quelconque) avec une incertitude Δx = 1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 1 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 1 ÷ 10 × 100 = 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une mesure vaut x = 10 (unité quelconque) avec une incertitude Δx = 2 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 2 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 2 ÷ 10 × 100 = 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une mesure vaut x = 10 (unité quelconque) avec une incertitude Δx = 5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 5 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 5 ÷ 10 × 100 = 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une mesure vaut x = 20 (unité quelconque) avec une incertitude Δx = 0,1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 0.5,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,1 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,1 ÷ 20 × 100 = 0,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une mesure vaut x = 20 (unité quelconque) avec une incertitude Δx = 0,5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 2.5,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,5 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,5 ÷ 20 × 100 = 2,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une mesure vaut x = 20 (unité quelconque) avec une incertitude Δx = 1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 1 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 1 ÷ 20 × 100 = 5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une mesure vaut x = 20 (unité quelconque) avec une incertitude Δx = 2 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 2 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 2 ÷ 20 × 100 = 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une mesure vaut x = 20 (unité quelconque) avec une incertitude Δx = 5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 5 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 5 ÷ 20 × 100 = 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une mesure vaut x = 25 (unité quelconque) avec une incertitude Δx = 0,1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 0.4,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,1 ÷ 25 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,1 ÷ 25 × 100 = 0,4 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 ÷ 25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une mesure vaut x = 25 (unité quelconque) avec une incertitude Δx = 0,5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,5 ÷ 25 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,5 ÷ 25 × 100 = 2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 ÷ 25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une mesure vaut x = 25 (unité quelconque) avec une incertitude Δx = 1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 4.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 1 ÷ 25 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 1 ÷ 25 × 100 = 4 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une mesure vaut x = 25 (unité quelconque) avec une incertitude Δx = 2 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 8.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 2 ÷ 25 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 2 ÷ 25 × 100 = 8 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une mesure vaut x = 25 (unité quelconque) avec une incertitude Δx = 5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 5 ÷ 25 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 5 ÷ 25 × 100 = 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une mesure vaut x = 50 (unité quelconque) avec une incertitude Δx = 0,1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 0.2,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,1 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,1 ÷ 50 × 100 = 0,2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une mesure vaut x = 50 (unité quelconque) avec une incertitude Δx = 0,5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,5 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,5 ÷ 50 × 100 = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une mesure vaut x = 50 (unité quelconque) avec une incertitude Δx = 1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 1 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 1 ÷ 50 × 100 = 2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une mesure vaut x = 50 (unité quelconque) avec une incertitude Δx = 2 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 4.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 2 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 2 ÷ 50 × 100 = 4 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une mesure vaut x = 50 (unité quelconque) avec une incertitude Δx = 5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 5 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 5 ÷ 50 × 100 = 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une mesure vaut x = 100 (unité quelconque) avec une incertitude Δx = 0,1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 0.1,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,1 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,1 ÷ 100 × 100 = 0,1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une mesure vaut x = 100 (unité quelconque) avec une incertitude Δx = 0,5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 0.5,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,5 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,5 ÷ 100 × 100 = 0,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une mesure vaut x = 100 (unité quelconque) avec une incertitude Δx = 1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 1 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 1 ÷ 100 × 100 = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une mesure vaut x = 100 (unité quelconque) avec une incertitude Δx = 2 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 2 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 2 ÷ 100 × 100 = 2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une mesure vaut x = 100 (unité quelconque) avec une incertitude Δx = 5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 5 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 5 ÷ 100 × 100 = 5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une mesure vaut x = 200 (unité quelconque) avec une incertitude Δx = 0,1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 0.05,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,1 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,1 ÷ 200 × 100 = 0,05 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une mesure vaut x = 200 (unité quelconque) avec une incertitude Δx = 0,5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 0.25,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 0,5 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 0,5 ÷ 200 × 100 = 0,25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une mesure vaut x = 200 (unité quelconque) avec une incertitude Δx = 1 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 0.5,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 1 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 1 ÷ 200 × 100 = 0,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une mesure vaut x = 200 (unité quelconque) avec une incertitude Δx = 2 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 2 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 2 ÷ 200 × 100 = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une mesure vaut x = 200 (unité quelconque) avec une incertitude Δx = 5 dans la même unité.",
+     "questions": [
+      {
+       "texte": "Incertitude relative",
+       "unite": "%",
+       "reponse": 2.5,
+       "indices": [
+        "On compare l'incertitude à la valeur mesurée, en pour cent.",
+        "Calcule Δx ÷ x × 100 = 5 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "Incertitude relative = 5 ÷ 200 × 100 = 2,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-outils-moyenne",
+   "titre": "Moyenne de mesures répétées",
+   "notion": "Moyenne arithmétique",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 10, 12, 11, 13, 14.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 12.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 60 ; moyenne = 60 ÷ 5 = 12."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (10 + 12 + 11 + 13 + 14) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 11, 13, 12, 14, 15.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 13.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 65 ; moyenne = 65 ÷ 5 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (11 + 13 + 12 + 14 + 15) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 12, 14, 13, 15, 16.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 14.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 70 ; moyenne = 70 ÷ 5 = 14."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (12 + 14 + 13 + 15 + 16) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 13, 15, 14, 16, 17.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 15.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 75 ; moyenne = 75 ÷ 5 = 15."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (13 + 15 + 14 + 16 + 17) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 14, 16, 15, 17, 18.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 16.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 80 ; moyenne = 80 ÷ 5 = 16."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (14 + 16 + 15 + 17 + 18) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 15, 17, 16, 18, 19.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 17.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 85 ; moyenne = 85 ÷ 5 = 17."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (15 + 17 + 16 + 18 + 19) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 16, 18, 17, 19, 20.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 18.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 90 ; moyenne = 90 ÷ 5 = 18."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16 + 18 + 17 + 19 + 20) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 17, 19, 18, 20, 21.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 19.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 95 ; moyenne = 95 ÷ 5 = 19."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (17 + 19 + 18 + 20 + 21) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 18, 20, 19, 21, 22.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 20.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 100 ; moyenne = 100 ÷ 5 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (18 + 20 + 19 + 21 + 22) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 19, 21, 20, 22, 23.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 21.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 105 ; moyenne = 105 ÷ 5 = 21."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (19 + 21 + 20 + 22 + 23) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 20, 22, 21, 23, 24.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 22.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 110 ; moyenne = 110 ÷ 5 = 22."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (20 + 22 + 21 + 23 + 24) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 21, 23, 22, 24, 25.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 23.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 115 ; moyenne = 115 ÷ 5 = 23."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (21 + 23 + 22 + 24 + 25) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 22, 24, 23, 25, 26.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 24.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 120 ; moyenne = 120 ÷ 5 = 24."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (22 + 24 + 23 + 25 + 26) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 23, 25, 24, 26, 27.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 25.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 125 ; moyenne = 125 ÷ 5 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (23 + 25 + 24 + 26 + 27) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 24, 26, 25, 27, 28.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 26.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 130 ; moyenne = 130 ÷ 5 = 26."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (24 + 26 + 25 + 27 + 28) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 25, 27, 26, 28, 29.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 27.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 135 ; moyenne = 135 ÷ 5 = 27."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (25 + 27 + 26 + 28 + 29) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 26, 28, 27, 29, 30.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 28.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 140 ; moyenne = 140 ÷ 5 = 28."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (26 + 28 + 27 + 29 + 30) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 27, 29, 28, 30, 31.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 29.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 145 ; moyenne = 145 ÷ 5 = 29."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (27 + 29 + 28 + 30 + 31) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 28, 30, 29, 31, 32.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 30.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 150 ; moyenne = 150 ÷ 5 = 30."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (28 + 30 + 29 + 31 + 32) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 29, 31, 30, 32, 33.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 31.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 155 ; moyenne = 155 ÷ 5 = 31."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (29 + 31 + 30 + 32 + 33) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 30, 32, 31, 33, 34.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 32.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 160 ; moyenne = 160 ÷ 5 = 32."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (30 + 32 + 31 + 33 + 34) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 31, 33, 32, 34, 35.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 33.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 165 ; moyenne = 165 ÷ 5 = 33."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (31 + 33 + 32 + 34 + 35) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 32, 34, 33, 35, 36.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 34.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 170 ; moyenne = 170 ÷ 5 = 34."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (32 + 34 + 33 + 35 + 36) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 33, 35, 34, 36, 37.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 35.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 175 ; moyenne = 175 ÷ 5 = 35."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (33 + 35 + 34 + 36 + 37) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 34, 36, 35, 37, 38.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 36.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 180 ; moyenne = 180 ÷ 5 = 36."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (34 + 36 + 35 + 37 + 38) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 35, 37, 36, 38, 39.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 37.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 185 ; moyenne = 185 ÷ 5 = 37."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (35 + 37 + 36 + 38 + 39) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 36, 38, 37, 39, 40.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 38.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 190 ; moyenne = 190 ÷ 5 = 38."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (36 + 38 + 37 + 39 + 40) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 37, 39, 38, 40, 41.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 39.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 195 ; moyenne = 195 ÷ 5 = 39."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (37 + 39 + 38 + 40 + 41) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 38, 40, 39, 41, 42.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 40.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 200 ; moyenne = 200 ÷ 5 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (38 + 40 + 39 + 41 + 42) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "On répète 5 fois la même mesure et on obtient, dans la même unité : 39, 41, 40, 42, 43.",
+     "questions": [
+      {
+       "texte": "Moyenne des 5 mesures",
+       "unite": "même unité",
+       "reponse": 41.0,
+       "indices": [
+        "La moyenne partage la somme également entre les mesures.",
+        "Additionne les 5 valeurs, puis divise par 5."
+       ],
+       "corrige": [
+        "Somme = 205 ; moyenne = 205 ÷ 5 = 41."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (39 + 41 + 40 + 42 + 43) ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-outils-pente",
+   "titre": "Pente d'une droite sur un graphique",
+   "notion": "Pente = Δy / Δx",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 1 (unité x), l'ordonnée augmente de Δy = 2 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 2.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 2 ÷ 1."
+       ],
+       "corrige": [
+        "Pente = 2 ÷ 1 = 2 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 1 (unité x), l'ordonnée augmente de Δy = 5 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 5.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 5 ÷ 1."
+       ],
+       "corrige": [
+        "Pente = 5 ÷ 1 = 5 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 1 (unité x), l'ordonnée augmente de Δy = 10 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 10.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 10 ÷ 1."
+       ],
+       "corrige": [
+        "Pente = 10 ÷ 1 = 10 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 1 (unité x), l'ordonnée augmente de Δy = 20 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 20.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 20 ÷ 1."
+       ],
+       "corrige": [
+        "Pente = 20 ÷ 1 = 20 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 1 (unité x), l'ordonnée augmente de Δy = 50 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 50.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 50 ÷ 1."
+       ],
+       "corrige": [
+        "Pente = 50 ÷ 1 = 50 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 1 (unité x), l'ordonnée augmente de Δy = 100 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 100.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 100 ÷ 1."
+       ],
+       "corrige": [
+        "Pente = 100 ÷ 1 = 100 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 2 (unité x), l'ordonnée augmente de Δy = 2 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 1.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 2 ÷ 2."
+       ],
+       "corrige": [
+        "Pente = 2 ÷ 2 = 1 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 2 (unité x), l'ordonnée augmente de Δy = 5 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 2.5,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 5 ÷ 2."
+       ],
+       "corrige": [
+        "Pente = 5 ÷ 2 = 2,5 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 2 (unité x), l'ordonnée augmente de Δy = 10 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 5.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 10 ÷ 2."
+       ],
+       "corrige": [
+        "Pente = 10 ÷ 2 = 5 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 2 (unité x), l'ordonnée augmente de Δy = 20 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 10.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 20 ÷ 2."
+       ],
+       "corrige": [
+        "Pente = 20 ÷ 2 = 10 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 2 (unité x), l'ordonnée augmente de Δy = 50 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 25.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 50 ÷ 2."
+       ],
+       "corrige": [
+        "Pente = 50 ÷ 2 = 25 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 2 (unité x), l'ordonnée augmente de Δy = 100 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 50.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 100 ÷ 2."
+       ],
+       "corrige": [
+        "Pente = 100 ÷ 2 = 50 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 4 (unité x), l'ordonnée augmente de Δy = 2 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 0.5,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 2 ÷ 4."
+       ],
+       "corrige": [
+        "Pente = 2 ÷ 4 = 0,5 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 4 (unité x), l'ordonnée augmente de Δy = 5 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 1.25,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 5 ÷ 4."
+       ],
+       "corrige": [
+        "Pente = 5 ÷ 4 = 1,25 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 4 (unité x), l'ordonnée augmente de Δy = 10 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 2.5,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 10 ÷ 4."
+       ],
+       "corrige": [
+        "Pente = 10 ÷ 4 = 2,5 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 4 (unité x), l'ordonnée augmente de Δy = 20 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 5.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 20 ÷ 4."
+       ],
+       "corrige": [
+        "Pente = 20 ÷ 4 = 5 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 4 (unité x), l'ordonnée augmente de Δy = 50 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 12.5,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 50 ÷ 4."
+       ],
+       "corrige": [
+        "Pente = 50 ÷ 4 = 12,5 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 4 (unité x), l'ordonnée augmente de Δy = 100 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 25.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 100 ÷ 4."
+       ],
+       "corrige": [
+        "Pente = 100 ÷ 4 = 25 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 5 (unité x), l'ordonnée augmente de Δy = 2 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 0.4,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 2 ÷ 5."
+       ],
+       "corrige": [
+        "Pente = 2 ÷ 5 = 0,4 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 5 (unité x), l'ordonnée augmente de Δy = 5 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 1.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 5 ÷ 5."
+       ],
+       "corrige": [
+        "Pente = 5 ÷ 5 = 1 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 5 (unité x), l'ordonnée augmente de Δy = 10 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 2.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 10 ÷ 5."
+       ],
+       "corrige": [
+        "Pente = 10 ÷ 5 = 2 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 5 (unité x), l'ordonnée augmente de Δy = 20 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 4.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 20 ÷ 5."
+       ],
+       "corrige": [
+        "Pente = 20 ÷ 5 = 4 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 5 (unité x), l'ordonnée augmente de Δy = 50 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 10.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 50 ÷ 5."
+       ],
+       "corrige": [
+        "Pente = 50 ÷ 5 = 10 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 5 (unité x), l'ordonnée augmente de Δy = 100 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 20.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 100 ÷ 5."
+       ],
+       "corrige": [
+        "Pente = 100 ÷ 5 = 20 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 10 (unité x), l'ordonnée augmente de Δy = 2 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 0.2,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 2 ÷ 10."
+       ],
+       "corrige": [
+        "Pente = 2 ÷ 10 = 0,2 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 10 (unité x), l'ordonnée augmente de Δy = 5 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 0.5,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 5 ÷ 10."
+       ],
+       "corrige": [
+        "Pente = 5 ÷ 10 = 0,5 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 10 (unité x), l'ordonnée augmente de Δy = 10 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 1.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 10 ÷ 10."
+       ],
+       "corrige": [
+        "Pente = 10 ÷ 10 = 1 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 10 (unité x), l'ordonnée augmente de Δy = 20 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 2.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 20 ÷ 10."
+       ],
+       "corrige": [
+        "Pente = 20 ÷ 10 = 2 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 10 (unité x), l'ordonnée augmente de Δy = 50 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 5.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 50 ÷ 10."
+       ],
+       "corrige": [
+        "Pente = 50 ÷ 10 = 5 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Sur un graphique, quand l'abscisse augmente de Δx = 10 (unité x), l'ordonnée augmente de Δy = 100 (unité y), le long d'une droite.",
+     "questions": [
+      {
+       "texte": "Pente (coefficient directeur) de la droite",
+       "unite": "unité y / unité x",
+       "reponse": 10.0,
+       "indices": [
+        "La pente dit de combien y monte quand x avance de 1.",
+        "Calcule pente = Δy ÷ Δx = 100 ÷ 10."
+       ],
+       "corrige": [
+        "Pente = 100 ÷ 10 = 10 (unité y par unité x)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-outils-rendement",
+   "titre": "Rendement en pourcentage",
+   "notion": "Utile / total × 100",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un rendement s'écrit comme la fraction 1/2 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 1 ÷ 2 × 100."
+       ],
+       "corrige": [
+        "1/2 = 0,5, soit 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 2 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un rendement s'écrit comme la fraction 1/4 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 1 ÷ 4 × 100."
+       ],
+       "corrige": [
+        "1/4 = 0,25, soit 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 4 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un rendement s'écrit comme la fraction 2/4 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 2 ÷ 4 × 100."
+       ],
+       "corrige": [
+        "2/4 = 0,5, soit 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 4 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un rendement s'écrit comme la fraction 3/4 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 3 ÷ 4 × 100."
+       ],
+       "corrige": [
+        "3/4 = 0,75, soit 75 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 ÷ 4 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un rendement s'écrit comme la fraction 1/5 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 1 ÷ 5 × 100."
+       ],
+       "corrige": [
+        "1/5 = 0,2, soit 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 5 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un rendement s'écrit comme la fraction 2/5 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 2 ÷ 5 × 100."
+       ],
+       "corrige": [
+        "2/5 = 0,4, soit 40 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 5 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un rendement s'écrit comme la fraction 3/5 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 60.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 3 ÷ 5 × 100."
+       ],
+       "corrige": [
+        "3/5 = 0,6, soit 60 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 ÷ 5 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un rendement s'écrit comme la fraction 4/5 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 4 ÷ 5 × 100."
+       ],
+       "corrige": [
+        "4/5 = 0,8, soit 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 5 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un rendement s'écrit comme la fraction 1/10 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 1 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "1/10 = 0,1, soit 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un rendement s'écrit comme la fraction 2/10 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 2 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "2/10 = 0,2, soit 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un rendement s'écrit comme la fraction 3/10 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 30.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 3 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "3/10 = 0,3, soit 30 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un rendement s'écrit comme la fraction 4/10 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 4 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "4/10 = 0,4, soit 40 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un rendement s'écrit comme la fraction 5/10 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 5 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "5/10 = 0,5, soit 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un rendement s'écrit comme la fraction 6/10 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 60.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 6 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "6/10 = 0,6, soit 60 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un rendement s'écrit comme la fraction 7/10 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 70.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 7 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "7/10 = 0,7, soit 70 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un rendement s'écrit comme la fraction 8/10 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 8 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "8/10 = 0,8, soit 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un rendement s'écrit comme la fraction 9/10 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 90.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 9 ÷ 10 × 100."
+       ],
+       "corrige": [
+        "9/10 = 0,9, soit 90 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 ÷ 10 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un rendement s'écrit comme la fraction 1/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 1 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "1/20 = 0,05, soit 5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un rendement s'écrit comme la fraction 2/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 2 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "2/20 = 0,1, soit 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un rendement s'écrit comme la fraction 3/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 15.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 3 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "3/20 = 0,15, soit 15 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un rendement s'écrit comme la fraction 4/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 4 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "4/20 = 0,2, soit 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un rendement s'écrit comme la fraction 5/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 5 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "5/20 = 0,25, soit 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un rendement s'écrit comme la fraction 6/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 30.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 6 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "6/20 = 0,3, soit 30 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un rendement s'écrit comme la fraction 7/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 35.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 7 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "7/20 = 0,35, soit 35 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un rendement s'écrit comme la fraction 8/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 8 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "8/20 = 0,4, soit 40 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un rendement s'écrit comme la fraction 9/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 45.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 9 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "9/20 = 0,45, soit 45 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un rendement s'écrit comme la fraction 10/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 10 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "10/20 = 0,5, soit 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un rendement s'écrit comme la fraction 11/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 55.00000000000001,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 11 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "11/20 = 0,55, soit 55 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un rendement s'écrit comme la fraction 12/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 60.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 12 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "12/20 = 0,6, soit 60 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un rendement s'écrit comme la fraction 13/20 (partie utile sur total).",
+     "questions": [
+      {
+       "texte": "Ce rendement en pourcentage",
+       "unite": "%",
+       "reponse": 65.0,
+       "indices": [
+        "Un pourcentage, c'est la même fraction ramenée à un dénominateur de 100.",
+        "Calcule 13 ÷ 20 × 100."
+       ],
+       "corrige": [
+        "13/20 = 0,65, soit 65 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 13 ÷ 20 × 100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

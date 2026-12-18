@@ -1,0 +1,4592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partie 9 · Électricité — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
+    <p class="eyebrow">Physique-chimie</p>
+    <h1>Partie 9 · Électricité</h1>
+    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Partie 9 · Électricité",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-pc-elec-ohm",
+   "titre": "Loi d'Ohm U = R × I",
+   "notion": "U = R·I",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un résistor de résistance R = 10 Ω est traversé par un courant I = 0,1 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 1.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 10 × 0,1."
+       ],
+       "corrige": [
+        "U = R × I = 10 × 0,1 = 1 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un résistor de résistance R = 10 Ω est traversé par un courant I = 0,5 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 5.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 10 × 0,5."
+       ],
+       "corrige": [
+        "U = R × I = 10 × 0,5 = 5 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un résistor de résistance R = 10 Ω est traversé par un courant I = 1 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 10.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 10 × 1."
+       ],
+       "corrige": [
+        "U = R × I = 10 × 1 = 10 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un résistor de résistance R = 10 Ω est traversé par un courant I = 2 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 20.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 10 × 2."
+       ],
+       "corrige": [
+        "U = R × I = 10 × 2 = 20 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un résistor de résistance R = 10 Ω est traversé par un courant I = 0,02 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 0.2,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 10 × 0,02."
+       ],
+       "corrige": [
+        "U = R × I = 10 × 0,02 = 0,2 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un résistor de résistance R = 10 Ω est traversé par un courant I = 5 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 50.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 10 × 5."
+       ],
+       "corrige": [
+        "U = R × I = 10 × 5 = 50 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un résistor de résistance R = 20 Ω est traversé par un courant I = 0,1 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 2.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 20 × 0,1."
+       ],
+       "corrige": [
+        "U = R × I = 20 × 0,1 = 2 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un résistor de résistance R = 20 Ω est traversé par un courant I = 0,5 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 10.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 20 × 0,5."
+       ],
+       "corrige": [
+        "U = R × I = 20 × 0,5 = 10 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un résistor de résistance R = 20 Ω est traversé par un courant I = 1 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 20.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 20 × 1."
+       ],
+       "corrige": [
+        "U = R × I = 20 × 1 = 20 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un résistor de résistance R = 20 Ω est traversé par un courant I = 2 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 40.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 20 × 2."
+       ],
+       "corrige": [
+        "U = R × I = 20 × 2 = 40 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un résistor de résistance R = 20 Ω est traversé par un courant I = 0,02 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 0.4,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 20 × 0,02."
+       ],
+       "corrige": [
+        "U = R × I = 20 × 0,02 = 0,4 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un résistor de résistance R = 20 Ω est traversé par un courant I = 5 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 100.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 20 × 5."
+       ],
+       "corrige": [
+        "U = R × I = 20 × 5 = 100 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un résistor de résistance R = 47 Ω est traversé par un courant I = 0,1 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 4.7,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 47 × 0,1."
+       ],
+       "corrige": [
+        "U = R × I = 47 × 0,1 = 4,7 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 × 0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un résistor de résistance R = 47 Ω est traversé par un courant I = 0,5 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 23.5,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 47 × 0,5."
+       ],
+       "corrige": [
+        "U = R × I = 47 × 0,5 = 23,5 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 × 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un résistor de résistance R = 47 Ω est traversé par un courant I = 1 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 47.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 47 × 1."
+       ],
+       "corrige": [
+        "U = R × I = 47 × 1 = 47 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un résistor de résistance R = 47 Ω est traversé par un courant I = 2 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 94.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 47 × 2."
+       ],
+       "corrige": [
+        "U = R × I = 47 × 2 = 94 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un résistor de résistance R = 47 Ω est traversé par un courant I = 0,02 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 0.9400000000000001,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 47 × 0,02."
+       ],
+       "corrige": [
+        "U = R × I = 47 × 0,02 = 0,94 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 × 0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un résistor de résistance R = 47 Ω est traversé par un courant I = 5 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 235.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 47 × 5."
+       ],
+       "corrige": [
+        "U = R × I = 47 × 5 = 235 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 × 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un résistor de résistance R = 100 Ω est traversé par un courant I = 0,1 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 10.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 100 × 0,1."
+       ],
+       "corrige": [
+        "U = R × I = 100 × 0,1 = 10 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un résistor de résistance R = 100 Ω est traversé par un courant I = 0,5 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 50.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 100 × 0,5."
+       ],
+       "corrige": [
+        "U = R × I = 100 × 0,5 = 50 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un résistor de résistance R = 100 Ω est traversé par un courant I = 1 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 100.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 100 × 1."
+       ],
+       "corrige": [
+        "U = R × I = 100 × 1 = 100 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un résistor de résistance R = 100 Ω est traversé par un courant I = 2 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 200.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 100 × 2."
+       ],
+       "corrige": [
+        "U = R × I = 100 × 2 = 200 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un résistor de résistance R = 100 Ω est traversé par un courant I = 0,02 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 2.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 100 × 0,02."
+       ],
+       "corrige": [
+        "U = R × I = 100 × 0,02 = 2 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un résistor de résistance R = 100 Ω est traversé par un courant I = 5 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 500.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 100 × 5."
+       ],
+       "corrige": [
+        "U = R × I = 100 × 5 = 500 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un résistor de résistance R = 220 Ω est traversé par un courant I = 0,1 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 22.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 220 × 0,1."
+       ],
+       "corrige": [
+        "U = R × I = 220 × 0,1 = 22 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 220 × 0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un résistor de résistance R = 220 Ω est traversé par un courant I = 0,5 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 110.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 220 × 0,5."
+       ],
+       "corrige": [
+        "U = R × I = 220 × 0,5 = 110 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 220 × 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un résistor de résistance R = 220 Ω est traversé par un courant I = 1 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 220.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 220 × 1."
+       ],
+       "corrige": [
+        "U = R × I = 220 × 1 = 220 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 220 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un résistor de résistance R = 220 Ω est traversé par un courant I = 2 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 440.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 220 × 2."
+       ],
+       "corrige": [
+        "U = R × I = 220 × 2 = 440 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 220 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un résistor de résistance R = 220 Ω est traversé par un courant I = 0,02 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 4.4,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 220 × 0,02."
+       ],
+       "corrige": [
+        "U = R × I = 220 × 0,02 = 4,4 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 220 × 0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un résistor de résistance R = 220 Ω est traversé par un courant I = 5 A.",
+     "questions": [
+      {
+       "texte": "Tension à ses bornes U = R × I",
+       "unite": "V",
+       "reponse": 1100.0,
+       "indices": [
+        "Plus la résistance ou le courant sont grands, plus la tension aux bornes augmente.",
+        "Calcule U = 220 × 5."
+       ],
+       "corrige": [
+        "U = R × I = 220 × 5 = 1100 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 220 × 5 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-elec-puissance-energie",
+   "titre": "Puissance P = U × I et énergie",
+   "notion": "P = U·I ; W = P·t",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 1 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 1 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 230.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 1."
+       ],
+       "corrige": [
+        "P = 230 × 1 = 230 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.23,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 230 × 1 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 230 W × 1 h = 230 Wh = 0,23 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 1 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 1 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 2 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 230.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 1."
+       ],
+       "corrige": [
+        "P = 230 × 1 = 230 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.46,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 230 × 2 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 230 W × 2 h = 460 Wh = 0,46 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 2 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 1 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 5 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 230.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 1."
+       ],
+       "corrige": [
+        "P = 230 × 1 = 230 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 1.15,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 230 × 5 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 230 W × 5 h = 1150 Wh = 1,15 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 5 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 2 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 1 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 460.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 2."
+       ],
+       "corrige": [
+        "P = 230 × 2 = 460 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.46,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 460 × 1 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 460 W × 1 h = 460 Wh = 0,46 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 460 × 1 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 2 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 2 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 460.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 2."
+       ],
+       "corrige": [
+        "P = 230 × 2 = 460 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.92,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 460 × 2 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 460 W × 2 h = 920 Wh = 0,92 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 460 × 2 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 2 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 5 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 460.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 2."
+       ],
+       "corrige": [
+        "P = 230 × 2 = 460 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 2.3,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 460 × 5 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 460 W × 5 h = 2300 Wh = 2,3 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 460 × 5 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 1 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 1150.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 5."
+       ],
+       "corrige": [
+        "P = 230 × 5 = 1150 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 1.15,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 1150 × 1 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 1150 W × 1 h = 1150 Wh = 1,15 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1150 × 1 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 2 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 1150.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 5."
+       ],
+       "corrige": [
+        "P = 230 × 5 = 1150 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 2.3,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 1150 × 2 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 1150 W × 2 h = 2300 Wh = 2,3 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1150 × 2 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 5 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 1150.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 5."
+       ],
+       "corrige": [
+        "P = 230 × 5 = 1150 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 5.75,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 1150 × 5 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 1150 W × 5 h = 5750 Wh = 5,75 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1150 × 5 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 10 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 1 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 2300.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 10."
+       ],
+       "corrige": [
+        "P = 230 × 10 = 2300 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 2.3,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 2300 × 1 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 2300 W × 1 h = 2300 Wh = 2,3 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2300 × 1 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 10 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 2 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 2300.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 10."
+       ],
+       "corrige": [
+        "P = 230 × 10 = 2300 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 4.6,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 2300 × 2 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 2300 W × 2 h = 4600 Wh = 4,6 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2300 × 2 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 10 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 5 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 2300.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 10."
+       ],
+       "corrige": [
+        "P = 230 × 10 = 2300 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 11.5,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 2300 × 5 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 2300 W × 5 h = 11500 Wh = 11,5 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2300 × 5 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 0,5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 1 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 115.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 0,5."
+       ],
+       "corrige": [
+        "P = 230 × 0,5 = 115 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.115,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 115 × 1 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 115 W × 1 h = 115 Wh = 0,115 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 115 × 1 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 0,5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 2 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 115.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 0,5."
+       ],
+       "corrige": [
+        "P = 230 × 0,5 = 115 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.23,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 115 × 2 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 115 W × 2 h = 230 Wh = 0,23 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 115 × 2 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un appareil alimenté sous U = 230 V consomme un courant I = 0,5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 5 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 115.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 230 × 0,5."
+       ],
+       "corrige": [
+        "P = 230 × 0,5 = 115 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230 × 0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.575,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 115 × 5 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 115 W × 5 h = 575 Wh = 0,575 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 115 × 5 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 1 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 1 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 12.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 1."
+       ],
+       "corrige": [
+        "P = 12 × 1 = 12 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.012,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 12 × 1 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 12 W × 1 h = 12 Wh = 0,012 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 1 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 2 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 12.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 1."
+       ],
+       "corrige": [
+        "P = 12 × 1 = 12 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.024,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 12 × 2 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 12 W × 2 h = 24 Wh = 0,024 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 2 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 1 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 5 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 12.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 1."
+       ],
+       "corrige": [
+        "P = 12 × 1 = 12 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.06,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 12 × 5 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 12 W × 5 h = 60 Wh = 0,06 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 5 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 2 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 1 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 24.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 2."
+       ],
+       "corrige": [
+        "P = 12 × 2 = 24 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.024,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 24 × 1 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 24 W × 1 h = 24 Wh = 0,024 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 × 1 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 2 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 2 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 24.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 2."
+       ],
+       "corrige": [
+        "P = 12 × 2 = 24 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.048,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 24 × 2 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 24 W × 2 h = 48 Wh = 0,048 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 × 2 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 2 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 5 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 24.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 2."
+       ],
+       "corrige": [
+        "P = 12 × 2 = 24 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.12,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 24 × 5 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 24 W × 5 h = 120 Wh = 0,12 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 × 5 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 1 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 60.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 5."
+       ],
+       "corrige": [
+        "P = 12 × 5 = 60 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.06,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 60 × 1 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 60 W × 1 h = 60 Wh = 0,06 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 1 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 2 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 60.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 5."
+       ],
+       "corrige": [
+        "P = 12 × 5 = 60 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.12,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 60 × 2 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 60 W × 2 h = 120 Wh = 0,12 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 2 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 5 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 60.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 5."
+       ],
+       "corrige": [
+        "P = 12 × 5 = 60 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.3,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 60 × 5 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 60 W × 5 h = 300 Wh = 0,3 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 5 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 10 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 1 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 120.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 10."
+       ],
+       "corrige": [
+        "P = 12 × 10 = 120 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.12,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 120 × 1 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 120 W × 1 h = 120 Wh = 0,12 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120 × 1 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 10 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 2 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 120.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 10."
+       ],
+       "corrige": [
+        "P = 12 × 10 = 120 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.24,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 120 × 2 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 120 W × 2 h = 240 Wh = 0,24 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120 × 2 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 10 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 5 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 120.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 10."
+       ],
+       "corrige": [
+        "P = 12 × 10 = 120 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.6,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 120 × 5 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 120 W × 5 h = 600 Wh = 0,6 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120 × 5 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 0,5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 1 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 6.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 0,5."
+       ],
+       "corrige": [
+        "P = 12 × 0,5 = 6 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.006,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 6 × 1 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 6 W × 1 h = 6 Wh = 0,006 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 × 1 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 0,5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 2 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 6.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 0,5."
+       ],
+       "corrige": [
+        "P = 12 × 0,5 = 6 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.012,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 6 × 2 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 6 W × 2 h = 12 Wh = 0,012 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 × 2 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un appareil alimenté sous U = 12 V consomme un courant I = 0,5 A (valeurs efficaces, charge résistive). Il fonctionne pendant t = 5 h.",
+     "questions": [
+      {
+       "texte": "Puissance électrique P = U × I",
+       "unite": "W",
+       "reponse": 6.0,
+       "indices": [
+        "La puissance combine la tension et le courant : on multiplie.",
+        "Calcule P = 12 × 0,5."
+       ],
+       "corrige": [
+        "P = 12 × 0,5 = 6 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie consommée",
+       "unite": "kWh",
+       "reponse": 0.03,
+       "indices": [
+        "L'énergie, c'est la puissance multipliée par la durée ; en kWh, on divise les Wh par 1 000.",
+        "Calcule 6 × 5 ÷ 1 000."
+       ],
+       "corrige": [
+        "W = 6 W × 5 h = 30 Wh = 0,03 kWh."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 × 5 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-elec-serie",
+   "titre": "Résistors en série",
+   "notion": "R_éq = R₁ + R₂",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 10 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 20.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 10 + 10."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 10 + 10 = 20 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 20 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 30.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 10 + 20."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 10 + 20 = 30 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 30 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 40.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 10 + 30."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 10 + 30 = 40 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 50 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 60.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 10 + 50."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 10 + 50 = 60 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 100 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 110.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 10 + 100."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 10 + 100 = 110 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 220 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 230.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 10 + 220."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 10 + 220 = 230 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 220 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 10 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 30.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 20 + 10."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 20 + 10 = 30 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 + 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 20 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 40.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 20 + 20."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 20 + 20 = 40 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 + 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 30 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 50.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 20 + 30."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 20 + 30 = 50 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 + 30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 50 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 70.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 20 + 50."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 20 + 50 = 70 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 + 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 100 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 120.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 20 + 100."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 20 + 100 = 120 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 + 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 220 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 240.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 20 + 220."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 20 + 220 = 240 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 + 220 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 10 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 40.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 30 + 10."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 30 + 10 = 40 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 20 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 50.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 30 + 20."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 30 + 20 = 50 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 30 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 60.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 30 + 30."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 30 + 30 = 60 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 50 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 80.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 30 + 50."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 30 + 50 = 80 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 100 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 130.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 30 + 100."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 30 + 100 = 130 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 220 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 250.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 30 + 220."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 30 + 220 = 250 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 220 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Deux résistors R₁ = 47 Ω et R₂ = 10 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 57.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 47 + 10."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 47 + 10 = 57 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 + 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Deux résistors R₁ = 47 Ω et R₂ = 20 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 67.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 47 + 20."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 47 + 20 = 67 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 + 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Deux résistors R₁ = 47 Ω et R₂ = 30 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 77.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 47 + 30."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 47 + 30 = 77 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 + 30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Deux résistors R₁ = 47 Ω et R₂ = 50 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 97.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 47 + 50."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 47 + 50 = 97 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 + 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Deux résistors R₁ = 47 Ω et R₂ = 100 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 147.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 47 + 100."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 47 + 100 = 147 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 + 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Deux résistors R₁ = 47 Ω et R₂ = 220 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 267.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 47 + 220."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 47 + 220 = 267 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 + 220 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 10 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 110.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 100 + 10."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 100 + 10 = 110 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 + 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 20 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 120.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 100 + 20."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 100 + 20 = 120 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 + 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 30 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 130.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 100 + 30."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 100 + 30 = 130 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 + 30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 50 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 150.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 100 + 50."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 100 + 50 = 150 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 + 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 100 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 200.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 100 + 100."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 100 + 100 = 200 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 + 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 220 Ω sont branchés en série.",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 320.0,
+       "indices": [
+        "En série, le courant traverse les deux résistances l'une après l'autre : elles s'ajoutent.",
+        "Calcule R = 100 + 220."
+       ],
+       "corrige": [
+        "R_éq = R₁ + R₂ = 100 + 220 = 320 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 + 220 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-elec-parallele",
+   "titre": "Résistors en parallèle",
+   "notion": "R_éq = R₁·R₂/(R₁+R₂)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 10 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 5.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 10 × 10 ÷ (10 + 10)."
+       ],
+       "corrige": [
+        "R_éq = 100 ÷ 20 = 5 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 10 ÷ (10 + 10) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 20 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 6.67,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 10 × 20 ÷ (10 + 20)."
+       ],
+       "corrige": [
+        "R_éq = 200 ÷ 30 = 6,67 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 20 ÷ (10 + 20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 30 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 7.5,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 10 × 30 ÷ (10 + 30)."
+       ],
+       "corrige": [
+        "R_éq = 300 ÷ 40 = 7,5 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 30 ÷ (10 + 30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 60 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 8.57,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 10 × 60 ÷ (10 + 60)."
+       ],
+       "corrige": [
+        "R_éq = 600 ÷ 70 = 8,57 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 60 ÷ (10 + 60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 100 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 9.09,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 10 × 100 ÷ (10 + 100)."
+       ],
+       "corrige": [
+        "R_éq = 1000 ÷ 110 = 9,09 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 100 ÷ (10 + 100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Deux résistors R₁ = 10 Ω et R₂ = 300 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 9.68,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 10 × 300 ÷ (10 + 300)."
+       ],
+       "corrige": [
+        "R_éq = 3000 ÷ 310 = 9,68 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 300 ÷ (10 + 300) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 10 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 6.67,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 20 × 10 ÷ (20 + 10)."
+       ],
+       "corrige": [
+        "R_éq = 200 ÷ 30 = 6,67 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 10 ÷ (20 + 10) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 20 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 10.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 20 × 20 ÷ (20 + 20)."
+       ],
+       "corrige": [
+        "R_éq = 400 ÷ 40 = 10 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 20 ÷ (20 + 20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 30 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 12.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 20 × 30 ÷ (20 + 30)."
+       ],
+       "corrige": [
+        "R_éq = 600 ÷ 50 = 12 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 30 ÷ (20 + 30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 60 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 15.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 20 × 60 ÷ (20 + 60)."
+       ],
+       "corrige": [
+        "R_éq = 1200 ÷ 80 = 15 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 60 ÷ (20 + 60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 100 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 16.67,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 20 × 100 ÷ (20 + 100)."
+       ],
+       "corrige": [
+        "R_éq = 2000 ÷ 120 = 16,67 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 100 ÷ (20 + 100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Deux résistors R₁ = 20 Ω et R₂ = 300 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 18.75,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 20 × 300 ÷ (20 + 300)."
+       ],
+       "corrige": [
+        "R_éq = 6000 ÷ 320 = 18,75 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 300 ÷ (20 + 300) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 10 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 7.5,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 30 × 10 ÷ (30 + 10)."
+       ],
+       "corrige": [
+        "R_éq = 300 ÷ 40 = 7,5 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 10 ÷ (30 + 10) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 20 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 12.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 30 × 20 ÷ (30 + 20)."
+       ],
+       "corrige": [
+        "R_éq = 600 ÷ 50 = 12 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 20 ÷ (30 + 20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 30 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 15.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 30 × 30 ÷ (30 + 30)."
+       ],
+       "corrige": [
+        "R_éq = 900 ÷ 60 = 15 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 30 ÷ (30 + 30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 60 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 20.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 30 × 60 ÷ (30 + 60)."
+       ],
+       "corrige": [
+        "R_éq = 1800 ÷ 90 = 20 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 60 ÷ (30 + 60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 100 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 23.08,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 30 × 100 ÷ (30 + 100)."
+       ],
+       "corrige": [
+        "R_éq = 3000 ÷ 130 = 23,08 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 100 ÷ (30 + 100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Deux résistors R₁ = 30 Ω et R₂ = 300 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 27.27,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 30 × 300 ÷ (30 + 300)."
+       ],
+       "corrige": [
+        "R_éq = 9000 ÷ 330 = 27,27 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 300 ÷ (30 + 300) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Deux résistors R₁ = 60 Ω et R₂ = 10 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 8.57,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 60 × 10 ÷ (60 + 10)."
+       ],
+       "corrige": [
+        "R_éq = 600 ÷ 70 = 8,57 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 10 ÷ (60 + 10) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Deux résistors R₁ = 60 Ω et R₂ = 20 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 15.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 60 × 20 ÷ (60 + 20)."
+       ],
+       "corrige": [
+        "R_éq = 1200 ÷ 80 = 15 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 20 ÷ (60 + 20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Deux résistors R₁ = 60 Ω et R₂ = 30 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 20.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 60 × 30 ÷ (60 + 30)."
+       ],
+       "corrige": [
+        "R_éq = 1800 ÷ 90 = 20 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 30 ÷ (60 + 30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Deux résistors R₁ = 60 Ω et R₂ = 60 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 30.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 60 × 60 ÷ (60 + 60)."
+       ],
+       "corrige": [
+        "R_éq = 3600 ÷ 120 = 30 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 60 ÷ (60 + 60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Deux résistors R₁ = 60 Ω et R₂ = 100 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 37.5,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 60 × 100 ÷ (60 + 100)."
+       ],
+       "corrige": [
+        "R_éq = 6000 ÷ 160 = 37,5 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 100 ÷ (60 + 100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Deux résistors R₁ = 60 Ω et R₂ = 300 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 50.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 60 × 300 ÷ (60 + 300)."
+       ],
+       "corrige": [
+        "R_éq = 18000 ÷ 360 = 50 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 300 ÷ (60 + 300) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 10 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 9.09,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 100 × 10 ÷ (100 + 10)."
+       ],
+       "corrige": [
+        "R_éq = 1000 ÷ 110 = 9,09 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 10 ÷ (100 + 10) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 20 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 16.67,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 100 × 20 ÷ (100 + 20)."
+       ],
+       "corrige": [
+        "R_éq = 2000 ÷ 120 = 16,67 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 20 ÷ (100 + 20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 30 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 23.08,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 100 × 30 ÷ (100 + 30)."
+       ],
+       "corrige": [
+        "R_éq = 3000 ÷ 130 = 23,08 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 30 ÷ (100 + 30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 60 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 37.5,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 100 × 60 ÷ (100 + 60)."
+       ],
+       "corrige": [
+        "R_éq = 6000 ÷ 160 = 37,5 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 60 ÷ (100 + 60) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 100 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 50.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 100 × 100 ÷ (100 + 100)."
+       ],
+       "corrige": [
+        "R_éq = 10000 ÷ 200 = 50 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 100 ÷ (100 + 100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Deux résistors R₁ = 100 Ω et R₂ = 300 Ω sont branchés en parallèle (dérivation). Formule donnée pour deux résistors : R_éq = R₁ × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Résistance équivalente",
+       "unite": "Ω",
+       "reponse": 75.0,
+       "indices": [
+        "En parallèle, le courant a deux chemins : la résistance totale baisse, sous la plus petite des deux.",
+        "Calcule R_éq = 100 × 300 ÷ (100 + 300)."
+       ],
+       "corrige": [
+        "R_éq = 30000 ÷ 400 = 75 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 300 ÷ (100 + 300) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-elec-diviseur",
+   "titre": "Diviseur de tension",
+   "notion": "U₂ = U·R₂/(R₁+R₂)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 100 Ω et R₂ = 100 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 6.0,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 100 ÷ (100 + 100)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 100 ÷ 200 = 6 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 100 ÷ (100 + 100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 100 Ω et R₂ = 200 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 8.0,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 200 ÷ (100 + 200)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 200 ÷ 300 = 8 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 200 ÷ (100 + 200) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 100 Ω et R₂ = 300 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 9.0,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 300 ÷ (100 + 300)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 300 ÷ 400 = 9 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 300 ÷ (100 + 300) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 100 Ω et R₂ = 1000 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 10.909,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 1000 ÷ (100 + 1000)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 1000 ÷ 1100 = 10,909 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1000 ÷ (100 + 1000) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 100 Ω et R₂ = 470 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 9.895,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 470 ÷ (100 + 470)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 470 ÷ 570 = 9,895 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 470 ÷ (100 + 470) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 100 Ω et R₂ = 10000 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 11.881,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 10000 ÷ (100 + 10000)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 10000 ÷ 10100 = 11,881 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 10000 ÷ (100 + 10000) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 200 Ω et R₂ = 100 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 4.0,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 100 ÷ (200 + 100)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 100 ÷ 300 = 4 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 100 ÷ (200 + 100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 200 Ω et R₂ = 200 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 6.0,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 200 ÷ (200 + 200)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 200 ÷ 400 = 6 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 200 ÷ (200 + 200) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 200 Ω et R₂ = 300 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 7.2,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 300 ÷ (200 + 300)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 300 ÷ 500 = 7,2 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 300 ÷ (200 + 300) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 200 Ω et R₂ = 1000 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 10.0,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 1000 ÷ (200 + 1000)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 1000 ÷ 1200 = 10 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1000 ÷ (200 + 1000) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 200 Ω et R₂ = 470 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 8.418,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 470 ÷ (200 + 470)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 470 ÷ 670 = 8,418 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 470 ÷ (200 + 470) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 200 Ω et R₂ = 10000 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 11.765,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 10000 ÷ (200 + 10000)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 10000 ÷ 10200 = 11,765 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 10000 ÷ (200 + 10000) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 300 Ω et R₂ = 100 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 3.0,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 100 ÷ (300 + 100)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 100 ÷ 400 = 3 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 100 ÷ (300 + 100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 300 Ω et R₂ = 200 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 4.8,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 200 ÷ (300 + 200)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 200 ÷ 500 = 4,8 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 200 ÷ (300 + 200) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 300 Ω et R₂ = 300 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 6.0,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 300 ÷ (300 + 300)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 300 ÷ 600 = 6 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 300 ÷ (300 + 300) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 300 Ω et R₂ = 1000 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 9.231,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 1000 ÷ (300 + 1000)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 1000 ÷ 1300 = 9,231 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1000 ÷ (300 + 1000) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 300 Ω et R₂ = 470 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 7.325,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 470 ÷ (300 + 470)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 470 ÷ 770 = 7,325 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 470 ÷ (300 + 470) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 300 Ω et R₂ = 10000 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 11.65,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 10000 ÷ (300 + 10000)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 10000 ÷ 10300 = 11,65 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 10000 ÷ (300 + 10000) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 1000 Ω et R₂ = 100 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 1.091,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 100 ÷ (1000 + 100)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 100 ÷ 1100 = 1,091 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 100 ÷ (1000 + 100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 1000 Ω et R₂ = 200 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 2.0,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 200 ÷ (1000 + 200)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 200 ÷ 1200 = 2 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 200 ÷ (1000 + 200) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 1000 Ω et R₂ = 300 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 2.769,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 300 ÷ (1000 + 300)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 300 ÷ 1300 = 2,769 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 300 ÷ (1000 + 300) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 1000 Ω et R₂ = 1000 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 6.0,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 1000 ÷ (1000 + 1000)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 1000 ÷ 2000 = 6 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1000 ÷ (1000 + 1000) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 1000 Ω et R₂ = 470 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 3.837,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 470 ÷ (1000 + 470)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 470 ÷ 1470 = 3,837 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 470 ÷ (1000 + 470) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 1000 Ω et R₂ = 10000 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 10.909,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 10000 ÷ (1000 + 10000)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 10000 ÷ 11000 = 10,909 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 10000 ÷ (1000 + 10000) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 470 Ω et R₂ = 100 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 2.105,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 100 ÷ (470 + 100)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 100 ÷ 570 = 2,105 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 100 ÷ (470 + 100) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 470 Ω et R₂ = 200 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 3.582,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 200 ÷ (470 + 200)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 200 ÷ 670 = 3,582 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 200 ÷ (470 + 200) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 470 Ω et R₂ = 300 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 4.675,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 300 ÷ (470 + 300)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 300 ÷ 770 = 4,675 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 300 ÷ (470 + 300) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 470 Ω et R₂ = 1000 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 8.163,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 1000 ÷ (470 + 1000)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 1000 ÷ 1470 = 8,163 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1000 ÷ (470 + 1000) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 470 Ω et R₂ = 470 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 6.0,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 470 ÷ (470 + 470)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 470 ÷ 940 = 6 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 470 ÷ (470 + 470) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Diviseur de tension : une alimentation U = 12 V alimente R₁ = 470 Ω et R₂ = 10000 Ω en série. On mesure la tension aux bornes de R₂. Formule donnée : U₂ = U × R₂ ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Tension aux bornes de R₂",
+       "unite": "V",
+       "reponse": 11.461,
+       "indices": [
+        "La tension se partage au prorata des résistances : la plus grande prend la plus grande part.",
+        "Calcule U₂ = 12 × 10000 ÷ (470 + 10000)."
+       ],
+       "corrige": [
+        "U₂ = 12 × 10000 ÷ 10470 = 11,461 V."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 10000 ÷ (470 + 10000) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-elec-condensateur",
+   "titre": "Condensateur : charge et énergie",
+   "notion": "Q = C·U ; W = ½·C·U²",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un condensateur de capacité C = 1 µF (1 µF = 10^-6 F) est chargé sous U = 5 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 5e-06,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 1×10^-6 × 5."
+       ],
+       "corrige": [
+        "Q = 1×10^-6 × 5 = 5×10^-6 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ×10^ -6 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 1.25e-05,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 1×10^-6 × 5²."
+       ],
+       "corrige": [
+        "W = 0,5 × 1×10^-6 × 25 = 1,25×10^-5 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 1 ×10^ -6 × 5^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un condensateur de capacité C = 1 µF (1 µF = 10^-6 F) est chargé sous U = 10 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 1e-05,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 1×10^-6 × 10."
+       ],
+       "corrige": [
+        "Q = 1×10^-6 × 10 = 1×10^-5 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ×10^ -6 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 5e-05,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 1×10^-6 × 10²."
+       ],
+       "corrige": [
+        "W = 0,5 × 1×10^-6 × 100 = 5×10^-5 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 1 ×10^ -6 × 10^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un condensateur de capacité C = 1 µF (1 µF = 10^-6 F) est chargé sous U = 12 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 1.2e-05,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 1×10^-6 × 12."
+       ],
+       "corrige": [
+        "Q = 1×10^-6 × 12 = 1,2×10^-5 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ×10^ -6 × 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 7.2e-05,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 1×10^-6 × 12²."
+       ],
+       "corrige": [
+        "W = 0,5 × 1×10^-6 × 144 = 7,2×10^-5 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 1 ×10^ -6 × 12^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un condensateur de capacité C = 1 µF (1 µF = 10^-6 F) est chargé sous U = 24 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 2.4e-05,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 1×10^-6 × 24."
+       ],
+       "corrige": [
+        "Q = 1×10^-6 × 24 = 2,4×10^-5 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ×10^ -6 × 24 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.000288,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 1×10^-6 × 24²."
+       ],
+       "corrige": [
+        "W = 0,5 × 1×10^-6 × 576 = 0,000288 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 1 ×10^ -6 × 24^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un condensateur de capacité C = 1 µF (1 µF = 10^-6 F) est chargé sous U = 50 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 5e-05,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 1×10^-6 × 50."
+       ],
+       "corrige": [
+        "Q = 1×10^-6 × 50 = 5×10^-5 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ×10^ -6 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.00125,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 1×10^-6 × 50²."
+       ],
+       "corrige": [
+        "W = 0,5 × 1×10^-6 × 2500 = 0,00125 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 1 ×10^ -6 × 50^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un condensateur de capacité C = 2 µF (1 µF = 10^-6 F) est chargé sous U = 5 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 1e-05,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 2×10^-6 × 5."
+       ],
+       "corrige": [
+        "Q = 2×10^-6 × 5 = 1×10^-5 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ×10^ -6 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 2.5e-05,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 2×10^-6 × 5²."
+       ],
+       "corrige": [
+        "W = 0,5 × 2×10^-6 × 25 = 2,5×10^-5 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 2 ×10^ -6 × 5^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un condensateur de capacité C = 2 µF (1 µF = 10^-6 F) est chargé sous U = 10 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 2e-05,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 2×10^-6 × 10."
+       ],
+       "corrige": [
+        "Q = 2×10^-6 × 10 = 2×10^-5 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ×10^ -6 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.0001,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 2×10^-6 × 10²."
+       ],
+       "corrige": [
+        "W = 0,5 × 2×10^-6 × 100 = 1×10^-4 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 2 ×10^ -6 × 10^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un condensateur de capacité C = 2 µF (1 µF = 10^-6 F) est chargé sous U = 12 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 2.4e-05,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 2×10^-6 × 12."
+       ],
+       "corrige": [
+        "Q = 2×10^-6 × 12 = 2,4×10^-5 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ×10^ -6 × 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.000144,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 2×10^-6 × 12²."
+       ],
+       "corrige": [
+        "W = 0,5 × 2×10^-6 × 144 = 0,000144 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 2 ×10^ -6 × 12^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un condensateur de capacité C = 2 µF (1 µF = 10^-6 F) est chargé sous U = 24 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 4.8e-05,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 2×10^-6 × 24."
+       ],
+       "corrige": [
+        "Q = 2×10^-6 × 24 = 4,8×10^-5 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ×10^ -6 × 24 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.000576,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 2×10^-6 × 24²."
+       ],
+       "corrige": [
+        "W = 0,5 × 2×10^-6 × 576 = 0,000576 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 2 ×10^ -6 × 24^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un condensateur de capacité C = 2 µF (1 µF = 10^-6 F) est chargé sous U = 50 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.0001,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 2×10^-6 × 50."
+       ],
+       "corrige": [
+        "Q = 2×10^-6 × 50 = 1×10^-4 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ×10^ -6 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.0025,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 2×10^-6 × 50²."
+       ],
+       "corrige": [
+        "W = 0,5 × 2×10^-6 × 2500 = 0,0025 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 2 ×10^ -6 × 50^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un condensateur de capacité C = 10 µF (1 µF = 10^-6 F) est chargé sous U = 5 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 5e-05,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 10×10^-6 × 5."
+       ],
+       "corrige": [
+        "Q = 10×10^-6 × 5 = 5×10^-5 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ×10^ -6 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.000125,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 10×10^-6 × 5²."
+       ],
+       "corrige": [
+        "W = 0,5 × 10×10^-6 × 25 = 0,000125 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 10 ×10^ -6 × 5^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un condensateur de capacité C = 10 µF (1 µF = 10^-6 F) est chargé sous U = 10 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.0001,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 10×10^-6 × 10."
+       ],
+       "corrige": [
+        "Q = 10×10^-6 × 10 = 1×10^-4 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ×10^ -6 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.0005,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 10×10^-6 × 10²."
+       ],
+       "corrige": [
+        "W = 0,5 × 10×10^-6 × 100 = 0,0005 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 10 ×10^ -6 × 10^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un condensateur de capacité C = 10 µF (1 µF = 10^-6 F) est chargé sous U = 12 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.00012,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 10×10^-6 × 12."
+       ],
+       "corrige": [
+        "Q = 10×10^-6 × 12 = 0,00012 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ×10^ -6 × 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.00072,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 10×10^-6 × 12²."
+       ],
+       "corrige": [
+        "W = 0,5 × 10×10^-6 × 144 = 0,00072 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 10 ×10^ -6 × 12^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un condensateur de capacité C = 10 µF (1 µF = 10^-6 F) est chargé sous U = 24 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.00024,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 10×10^-6 × 24."
+       ],
+       "corrige": [
+        "Q = 10×10^-6 × 24 = 0,00024 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ×10^ -6 × 24 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.00288,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 10×10^-6 × 24²."
+       ],
+       "corrige": [
+        "W = 0,5 × 10×10^-6 × 576 = 0,00288 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 10 ×10^ -6 × 24^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un condensateur de capacité C = 10 µF (1 µF = 10^-6 F) est chargé sous U = 50 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.0005,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 10×10^-6 × 50."
+       ],
+       "corrige": [
+        "Q = 10×10^-6 × 50 = 0,0005 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ×10^ -6 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.0125,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 10×10^-6 × 50²."
+       ],
+       "corrige": [
+        "W = 0,5 × 10×10^-6 × 2500 = 0,0125 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 10 ×10^ -6 × 50^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un condensateur de capacité C = 47 µF (1 µF = 10^-6 F) est chargé sous U = 5 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.000235,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 47×10^-6 × 5."
+       ],
+       "corrige": [
+        "Q = 47×10^-6 × 5 = 0,000235 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 ×10^ -6 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.0005875,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 47×10^-6 × 5²."
+       ],
+       "corrige": [
+        "W = 0,5 × 47×10^-6 × 25 = 0,000588 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 47 ×10^ -6 × 5^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un condensateur de capacité C = 47 µF (1 µF = 10^-6 F) est chargé sous U = 10 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.00047,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 47×10^-6 × 10."
+       ],
+       "corrige": [
+        "Q = 47×10^-6 × 10 = 0,00047 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 ×10^ -6 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.00235,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 47×10^-6 × 10²."
+       ],
+       "corrige": [
+        "W = 0,5 × 47×10^-6 × 100 = 0,00235 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 47 ×10^ -6 × 10^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un condensateur de capacité C = 47 µF (1 µF = 10^-6 F) est chargé sous U = 12 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.000564,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 47×10^-6 × 12."
+       ],
+       "corrige": [
+        "Q = 47×10^-6 × 12 = 0,000564 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 ×10^ -6 × 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.003384,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 47×10^-6 × 12²."
+       ],
+       "corrige": [
+        "W = 0,5 × 47×10^-6 × 144 = 0,003384 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 47 ×10^ -6 × 12^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un condensateur de capacité C = 47 µF (1 µF = 10^-6 F) est chargé sous U = 24 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.001128,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 47×10^-6 × 24."
+       ],
+       "corrige": [
+        "Q = 47×10^-6 × 24 = 0,001128 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 ×10^ -6 × 24 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.013536,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 47×10^-6 × 24²."
+       ],
+       "corrige": [
+        "W = 0,5 × 47×10^-6 × 576 = 0,013536 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 47 ×10^ -6 × 24^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un condensateur de capacité C = 47 µF (1 µF = 10^-6 F) est chargé sous U = 50 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.00235,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 47×10^-6 × 50."
+       ],
+       "corrige": [
+        "Q = 47×10^-6 × 50 = 0,00235 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 ×10^ -6 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.05875,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 47×10^-6 × 50²."
+       ],
+       "corrige": [
+        "W = 0,5 × 47×10^-6 × 2500 = 0,05875 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 47 ×10^ -6 × 50^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un condensateur de capacité C = 100 µF (1 µF = 10^-6 F) est chargé sous U = 5 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.0005,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 100×10^-6 × 5."
+       ],
+       "corrige": [
+        "Q = 100×10^-6 × 5 = 0,0005 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ×10^ -6 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.00125,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 100×10^-6 × 5²."
+       ],
+       "corrige": [
+        "W = 0,5 × 100×10^-6 × 25 = 0,00125 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 100 ×10^ -6 × 5^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un condensateur de capacité C = 100 µF (1 µF = 10^-6 F) est chargé sous U = 10 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.001,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 100×10^-6 × 10."
+       ],
+       "corrige": [
+        "Q = 100×10^-6 × 10 = 0,001 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ×10^ -6 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.005,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 100×10^-6 × 10²."
+       ],
+       "corrige": [
+        "W = 0,5 × 100×10^-6 × 100 = 0,005 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 100 ×10^ -6 × 10^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un condensateur de capacité C = 100 µF (1 µF = 10^-6 F) est chargé sous U = 12 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.0012,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 100×10^-6 × 12."
+       ],
+       "corrige": [
+        "Q = 100×10^-6 × 12 = 0,0012 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ×10^ -6 × 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.0072,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 100×10^-6 × 12²."
+       ],
+       "corrige": [
+        "W = 0,5 × 100×10^-6 × 144 = 0,0072 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 100 ×10^ -6 × 12^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un condensateur de capacité C = 100 µF (1 µF = 10^-6 F) est chargé sous U = 24 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.0024,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 100×10^-6 × 24."
+       ],
+       "corrige": [
+        "Q = 100×10^-6 × 24 = 0,0024 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ×10^ -6 × 24 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.0288,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 100×10^-6 × 24²."
+       ],
+       "corrige": [
+        "W = 0,5 × 100×10^-6 × 576 = 0,0288 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 100 ×10^ -6 × 24^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un condensateur de capacité C = 100 µF (1 µF = 10^-6 F) est chargé sous U = 50 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.005,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 100×10^-6 × 50."
+       ],
+       "corrige": [
+        "Q = 100×10^-6 × 50 = 0,005 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ×10^ -6 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.125,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 100×10^-6 × 50²."
+       ],
+       "corrige": [
+        "W = 0,5 × 100×10^-6 × 2500 = 0,125 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 100 ×10^ -6 × 50^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un condensateur de capacité C = 1000 µF (1 µF = 10^-6 F) est chargé sous U = 5 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.005,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 1000×10^-6 × 5."
+       ],
+       "corrige": [
+        "Q = 1000×10^-6 × 5 = 0,005 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ×10^ -6 × 5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.0125,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 1000×10^-6 × 5²."
+       ],
+       "corrige": [
+        "W = 0,5 × 1000×10^-6 × 25 = 0,0125 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 1000 ×10^ -6 × 5^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un condensateur de capacité C = 1000 µF (1 µF = 10^-6 F) est chargé sous U = 10 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.01,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 1000×10^-6 × 10."
+       ],
+       "corrige": [
+        "Q = 1000×10^-6 × 10 = 0,01 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ×10^ -6 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.05,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 1000×10^-6 × 10²."
+       ],
+       "corrige": [
+        "W = 0,5 × 1000×10^-6 × 100 = 0,05 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 1000 ×10^ -6 × 10^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un condensateur de capacité C = 1000 µF (1 µF = 10^-6 F) est chargé sous U = 12 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.012,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 1000×10^-6 × 12."
+       ],
+       "corrige": [
+        "Q = 1000×10^-6 × 12 = 0,012 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ×10^ -6 × 12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.072,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 1000×10^-6 × 12²."
+       ],
+       "corrige": [
+        "W = 0,5 × 1000×10^-6 × 144 = 0,072 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 1000 ×10^ -6 × 12^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un condensateur de capacité C = 1000 µF (1 µF = 10^-6 F) est chargé sous U = 24 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.024,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 1000×10^-6 × 24."
+       ],
+       "corrige": [
+        "Q = 1000×10^-6 × 24 = 0,024 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ×10^ -6 × 24 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 0.288,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 1000×10^-6 × 24²."
+       ],
+       "corrige": [
+        "W = 0,5 × 1000×10^-6 × 576 = 0,288 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 1000 ×10^ -6 × 24^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un condensateur de capacité C = 1000 µF (1 µF = 10^-6 F) est chargé sous U = 50 V. Relations données : Q = C × U et énergie W = ½ × C × U².",
+     "questions": [
+      {
+       "texte": "Charge Q du condensateur",
+       "unite": "C",
+       "reponse": 0.05,
+       "indices": [
+        "La charge stockée grandit avec la capacité et avec la tension.",
+        "Calcule Q = 1000×10^-6 × 50."
+       ],
+       "corrige": [
+        "Q = 1000×10^-6 × 50 = 0,05 C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ×10^ -6 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Énergie stockée W",
+       "unite": "J",
+       "reponse": 1.25,
+       "indices": [
+        "L'énergie dépend du carré de la tension : doubler U quadruple W.",
+        "Calcule W = 0,5 × 1000×10^-6 × 50²."
+       ],
+       "corrige": [
+        "W = 0,5 × 1000×10^-6 × 2500 = 1,25 J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 × 1000 ×10^ -6 × 50^2 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,4592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partie 7 · Sécurité à l'atelier — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
+    <p class="eyebrow">Physique-chimie</p>
+    <h1>Partie 7 · Sécurité à l'atelier</h1>
+    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Partie 7 · Sécurité à l'atelier",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-pc-securite-bruit",
+   "titre": "Niveau sonore et dépassement de seuil",
+   "notion": "Écart à un seuil donné (dB)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Poste de travail n°1 : le niveau sonore mesuré vaut L = 72 dB(A). Le seuil d'action retenu dans cet exercice vaut 70 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 2.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 72 − 70."
+       ],
+       "corrige": [
+        "Dépassement = 72 − 70 = 2 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 72 − 70 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Poste de travail n°2 : le niveau sonore mesuré vaut L = 95 dB(A). Le seuil d'action retenu dans cet exercice vaut 80 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 15.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 95 − 80."
+       ],
+       "corrige": [
+        "Dépassement = 95 − 80 = 15 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95 − 80 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Poste de travail n°3 : le niveau sonore mesuré vaut L = 105 dB(A). Le seuil d'action retenu dans cet exercice vaut 85 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 20.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 105 − 85."
+       ],
+       "corrige": [
+        "Dépassement = 105 − 85 = 20 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 105 − 85 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Poste de travail n°4 : le niveau sonore mesuré vaut L = 75 dB(A). Le seuil d'action retenu dans cet exercice vaut 70 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 5.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 75 − 70."
+       ],
+       "corrige": [
+        "Dépassement = 75 − 70 = 5 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 75 − 70 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Poste de travail n°5 : le niveau sonore mesuré vaut L = 90 dB(A). Le seuil d'action retenu dans cet exercice vaut 80 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 10.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 90 − 80."
+       ],
+       "corrige": [
+        "Dépassement = 90 − 80 = 10 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90 − 80 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Poste de travail n°6 : le niveau sonore mesuré vaut L = 100 dB(A). Le seuil d'action retenu dans cet exercice vaut 85 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 15.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 100 − 85."
+       ],
+       "corrige": [
+        "Dépassement = 100 − 85 = 15 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 − 85 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Poste de travail n°7 : le niveau sonore mesuré vaut L = 78 dB(A). Le seuil d'action retenu dans cet exercice vaut 70 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 8.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 78 − 70."
+       ],
+       "corrige": [
+        "Dépassement = 78 − 70 = 8 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 78 − 70 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Poste de travail n°8 : le niveau sonore mesuré vaut L = 85 dB(A). Le seuil d'action retenu dans cet exercice vaut 80 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 5.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 85 − 80."
+       ],
+       "corrige": [
+        "Dépassement = 85 − 80 = 5 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 85 − 80 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Poste de travail n°9 : le niveau sonore mesuré vaut L = 95 dB(A). Le seuil d'action retenu dans cet exercice vaut 85 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 10.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 95 − 85."
+       ],
+       "corrige": [
+        "Dépassement = 95 − 85 = 10 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95 − 85 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Poste de travail n°10 : le niveau sonore mesuré vaut L = 80 dB(A). Le seuil d'action retenu dans cet exercice vaut 70 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 10.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 80 − 70."
+       ],
+       "corrige": [
+        "Dépassement = 80 − 70 = 10 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 − 70 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Poste de travail n°11 : le niveau sonore mesuré vaut L = 100 dB(A). Le seuil d'action retenu dans cet exercice vaut 80 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 20.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 100 − 80."
+       ],
+       "corrige": [
+        "Dépassement = 100 − 80 = 20 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 − 80 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Poste de travail n°12 : le niveau sonore mesuré vaut L = 90 dB(A). Le seuil d'action retenu dans cet exercice vaut 85 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 5.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 90 − 85."
+       ],
+       "corrige": [
+        "Dépassement = 90 − 85 = 5 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90 − 85 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Poste de travail n°13 : le niveau sonore mesuré vaut L = 82 dB(A). Le seuil d'action retenu dans cet exercice vaut 70 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 12.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 82 − 70."
+       ],
+       "corrige": [
+        "Dépassement = 82 − 70 = 12 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 82 − 70 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Poste de travail n°14 : le niveau sonore mesuré vaut L = 82 dB(A). Le seuil d'action retenu dans cet exercice vaut 80 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 2.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 82 − 80."
+       ],
+       "corrige": [
+        "Dépassement = 82 − 80 = 2 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 82 − 80 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Poste de travail n°15 : le niveau sonore mesuré vaut L = 105 dB(A). Le seuil d'action retenu dans cet exercice vaut 85 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 20.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 105 − 85."
+       ],
+       "corrige": [
+        "Dépassement = 105 − 85 = 20 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 105 − 85 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Poste de travail n°16 : le niveau sonore mesuré vaut L = 85 dB(A). Le seuil d'action retenu dans cet exercice vaut 70 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 15.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 85 − 70."
+       ],
+       "corrige": [
+        "Dépassement = 85 − 70 = 15 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 85 − 70 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Poste de travail n°17 : le niveau sonore mesuré vaut L = 85 dB(A). Le seuil d'action retenu dans cet exercice vaut 80 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 5.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 85 − 80."
+       ],
+       "corrige": [
+        "Dépassement = 85 − 80 = 5 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 85 − 80 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Poste de travail n°18 : le niveau sonore mesuré vaut L = 100 dB(A). Le seuil d'action retenu dans cet exercice vaut 85 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 15.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 100 − 85."
+       ],
+       "corrige": [
+        "Dépassement = 100 − 85 = 15 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 − 85 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Poste de travail n°19 : le niveau sonore mesuré vaut L = 88 dB(A). Le seuil d'action retenu dans cet exercice vaut 70 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 18.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 88 − 70."
+       ],
+       "corrige": [
+        "Dépassement = 88 − 70 = 18 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 88 − 70 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Poste de travail n°20 : le niveau sonore mesuré vaut L = 88 dB(A). Le seuil d'action retenu dans cet exercice vaut 80 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 8.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 88 − 80."
+       ],
+       "corrige": [
+        "Dépassement = 88 − 80 = 8 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 88 − 80 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Poste de travail n°21 : le niveau sonore mesuré vaut L = 88 dB(A). Le seuil d'action retenu dans cet exercice vaut 85 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 3.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 88 − 85."
+       ],
+       "corrige": [
+        "Dépassement = 88 − 85 = 3 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 88 − 85 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Poste de travail n°22 : le niveau sonore mesuré vaut L = 90 dB(A). Le seuil d'action retenu dans cet exercice vaut 70 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 20.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 90 − 70."
+       ],
+       "corrige": [
+        "Dépassement = 90 − 70 = 20 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90 − 70 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Poste de travail n°23 : le niveau sonore mesuré vaut L = 90 dB(A). Le seuil d'action retenu dans cet exercice vaut 80 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 10.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 90 − 80."
+       ],
+       "corrige": [
+        "Dépassement = 90 − 80 = 10 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90 − 80 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Poste de travail n°24 : le niveau sonore mesuré vaut L = 90 dB(A). Le seuil d'action retenu dans cet exercice vaut 85 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 5.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 90 − 85."
+       ],
+       "corrige": [
+        "Dépassement = 90 − 85 = 5 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90 − 85 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Poste de travail n°25 : le niveau sonore mesuré vaut L = 95 dB(A). Le seuil d'action retenu dans cet exercice vaut 70 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 25.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 95 − 70."
+       ],
+       "corrige": [
+        "Dépassement = 95 − 70 = 25 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95 − 70 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Poste de travail n°26 : le niveau sonore mesuré vaut L = 95 dB(A). Le seuil d'action retenu dans cet exercice vaut 80 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 15.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 95 − 80."
+       ],
+       "corrige": [
+        "Dépassement = 95 − 80 = 15 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95 − 80 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Poste de travail n°27 : le niveau sonore mesuré vaut L = 95 dB(A). Le seuil d'action retenu dans cet exercice vaut 85 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 10.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 95 − 85."
+       ],
+       "corrige": [
+        "Dépassement = 95 − 85 = 10 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95 − 85 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Poste de travail n°28 : le niveau sonore mesuré vaut L = 100 dB(A). Le seuil d'action retenu dans cet exercice vaut 70 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 30.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 100 − 70."
+       ],
+       "corrige": [
+        "Dépassement = 100 − 70 = 30 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 − 70 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Poste de travail n°29 : le niveau sonore mesuré vaut L = 100 dB(A). Le seuil d'action retenu dans cet exercice vaut 80 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 20.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 100 − 80."
+       ],
+       "corrige": [
+        "Dépassement = 100 − 80 = 20 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 − 80 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Poste de travail n°30 : le niveau sonore mesuré vaut L = 100 dB(A). Le seuil d'action retenu dans cet exercice vaut 85 dB(A) (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Dépassement du seuil",
+       "unite": "dB",
+       "reponse": 15.0,
+       "indices": [
+        "Le dépassement, c'est l'écart entre la mesure et le seuil : on soustrait.",
+        "Calcule 100 − 85."
+       ],
+       "corrige": [
+        "Dépassement = 100 − 85 = 15 dB au-dessus du seuil donné."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 − 85 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-securite-concentration",
+   "titre": "Concentration rapportée à une limite",
+   "notion": "Mesure / limite en %",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "On mesure une concentration de 10 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 50 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 10 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "10 ÷ 50 × 100 = 20 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "On mesure une concentration de 10 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 100 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 10 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "10 ÷ 100 × 100 = 10 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "On mesure une concentration de 10 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 200 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 10 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "10 ÷ 200 × 100 = 5 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "On mesure une concentration de 10 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 25 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 10 ÷ 25 × 100."
+       ],
+       "corrige": [
+        "10 ÷ 25 × 100 = 40 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "On mesure une concentration de 10 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 40 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 10 ÷ 40 × 100."
+       ],
+       "corrige": [
+        "10 ÷ 40 × 100 = 25 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 40 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "On mesure une concentration de 20 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 50 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 20 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "20 ÷ 50 × 100 = 40 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "On mesure une concentration de 20 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 100 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 20 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "20 ÷ 100 × 100 = 20 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "On mesure une concentration de 20 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 200 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 20 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "20 ÷ 200 × 100 = 10 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "On mesure une concentration de 20 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 25 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 20 ÷ 25 × 100."
+       ],
+       "corrige": [
+        "20 ÷ 25 × 100 = 80 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "On mesure une concentration de 20 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 40 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 20 ÷ 40 × 100."
+       ],
+       "corrige": [
+        "20 ÷ 40 × 100 = 50 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 ÷ 40 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "On mesure une concentration de 25 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 50 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 25 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "25 ÷ 50 × 100 = 50 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "On mesure une concentration de 25 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 100 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 25 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "25 ÷ 100 × 100 = 25 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "On mesure une concentration de 25 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 200 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 12.5,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 25 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "25 ÷ 200 × 100 = 12,5 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "On mesure une concentration de 25 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 25 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 100.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 25 ÷ 25 × 100."
+       ],
+       "corrige": [
+        "25 ÷ 25 × 100 = 100 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 ÷ 25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "On mesure une concentration de 25 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 40 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 62.5,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 25 ÷ 40 × 100."
+       ],
+       "corrige": [
+        "25 ÷ 40 × 100 = 62,5 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 ÷ 40 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "On mesure une concentration de 40 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 50 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 40 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "40 ÷ 50 × 100 = 80 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "On mesure une concentration de 40 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 100 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 40 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "40 ÷ 100 × 100 = 40 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "On mesure une concentration de 40 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 200 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 40 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "40 ÷ 200 × 100 = 20 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "On mesure une concentration de 40 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 25 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 160.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 40 ÷ 25 × 100."
+       ],
+       "corrige": [
+        "40 ÷ 25 × 100 = 160 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "On mesure une concentration de 40 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 40 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 100.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 40 ÷ 40 × 100."
+       ],
+       "corrige": [
+        "40 ÷ 40 × 100 = 100 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 ÷ 40 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "On mesure une concentration de 50 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 50 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 100.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 50 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "50 ÷ 50 × 100 = 100 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "On mesure une concentration de 50 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 100 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 50 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "50 ÷ 100 × 100 = 50 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "On mesure une concentration de 50 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 200 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 50 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "50 ÷ 200 × 100 = 25 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "On mesure une concentration de 50 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 25 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 200.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 50 ÷ 25 × 100."
+       ],
+       "corrige": [
+        "50 ÷ 25 × 100 = 200 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "On mesure une concentration de 50 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 40 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 125.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 50 ÷ 40 × 100."
+       ],
+       "corrige": [
+        "50 ÷ 40 × 100 = 125 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 ÷ 40 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "On mesure une concentration de 80 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 50 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 160.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 80 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "80 ÷ 50 × 100 = 160 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "On mesure une concentration de 80 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 100 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 80 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "80 ÷ 100 × 100 = 80 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "On mesure une concentration de 80 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 200 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 80 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "80 ÷ 200 × 100 = 40 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "On mesure une concentration de 80 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 25 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 320.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 80 ÷ 25 × 100."
+       ],
+       "corrige": [
+        "80 ÷ 25 × 100 = 320 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 ÷ 25 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "On mesure une concentration de 80 mg/m³ d'un polluant dans l'air. La valeur limite retenue dans cet exercice vaut 40 mg/m³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Concentration en pourcentage de la limite",
+       "unite": "%",
+       "reponse": 200.0,
+       "indices": [
+        "On compare la mesure à la limite, en pour cent : 100 % = la limite atteinte.",
+        "Calcule 80 ÷ 40 × 100."
+       ],
+       "corrige": [
+        "80 ÷ 40 × 100 = 200 % de la limite donnée."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 ÷ 40 × 100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-securite-levage",
+   "titre": "Charge de levage et marge de sécurité",
+   "notion": "Charge / capacité en %",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un appareil de levage de capacité maximale 1000 kg (donnée) doit lever une charge de 200 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 200 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "200 ÷ 1000 × 100 = 20 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 1000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 800.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 1000 − 200."
+       ],
+       "corrige": [
+        "Marge = 1000 − 200 = 800 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 − 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un appareil de levage de capacité maximale 2000 kg (donnée) doit lever une charge de 200 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 200 ÷ 2000 × 100."
+       ],
+       "corrige": [
+        "200 ÷ 2000 × 100 = 10 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 2000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 1800.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2000 − 200."
+       ],
+       "corrige": [
+        "Marge = 2000 − 200 = 1800 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 − 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un appareil de levage de capacité maximale 500 kg (donnée) doit lever une charge de 200 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 200 ÷ 500 × 100."
+       ],
+       "corrige": [
+        "200 ÷ 500 × 100 = 40 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 300.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 500 − 200."
+       ],
+       "corrige": [
+        "Marge = 500 − 200 = 300 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 − 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un appareil de levage de capacité maximale 2500 kg (donnée) doit lever une charge de 200 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 8.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 200 ÷ 2500 × 100."
+       ],
+       "corrige": [
+        "200 ÷ 2500 × 100 = 8 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 2500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 2300.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2500 − 200."
+       ],
+       "corrige": [
+        "Marge = 2500 − 200 = 2300 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 − 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un appareil de levage de capacité maximale 5000 kg (donnée) doit lever une charge de 200 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 4.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 200 ÷ 5000 × 100."
+       ],
+       "corrige": [
+        "200 ÷ 5000 × 100 = 4 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 5000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 4800.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 5000 − 200."
+       ],
+       "corrige": [
+        "Marge = 5000 − 200 = 4800 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 − 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un appareil de levage de capacité maximale 1000 kg (donnée) doit lever une charge de 400 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 400 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "400 ÷ 1000 × 100 = 40 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 1000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 600.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 1000 − 400."
+       ],
+       "corrige": [
+        "Marge = 1000 − 400 = 600 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 − 400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un appareil de levage de capacité maximale 2000 kg (donnée) doit lever une charge de 400 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 400 ÷ 2000 × 100."
+       ],
+       "corrige": [
+        "400 ÷ 2000 × 100 = 20 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 2000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 1600.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2000 − 400."
+       ],
+       "corrige": [
+        "Marge = 2000 − 400 = 1600 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 − 400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un appareil de levage de capacité maximale 500 kg (donnée) doit lever une charge de 400 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 400 ÷ 500 × 100."
+       ],
+       "corrige": [
+        "400 ÷ 500 × 100 = 80 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 100.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 500 − 400."
+       ],
+       "corrige": [
+        "Marge = 500 − 400 = 100 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 − 400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un appareil de levage de capacité maximale 2500 kg (donnée) doit lever une charge de 400 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 16.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 400 ÷ 2500 × 100."
+       ],
+       "corrige": [
+        "400 ÷ 2500 × 100 = 16 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 2500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 2100.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2500 − 400."
+       ],
+       "corrige": [
+        "Marge = 2500 − 400 = 2100 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 − 400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un appareil de levage de capacité maximale 5000 kg (donnée) doit lever une charge de 400 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 8.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 400 ÷ 5000 × 100."
+       ],
+       "corrige": [
+        "400 ÷ 5000 × 100 = 8 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 5000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 4600.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 5000 − 400."
+       ],
+       "corrige": [
+        "Marge = 5000 − 400 = 4600 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 − 400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un appareil de levage de capacité maximale 1000 kg (donnée) doit lever une charge de 500 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 500 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "500 ÷ 1000 × 100 = 50 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 1000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 500.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 1000 − 500."
+       ],
+       "corrige": [
+        "Marge = 1000 − 500 = 500 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 − 500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un appareil de levage de capacité maximale 2000 kg (donnée) doit lever une charge de 500 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 500 ÷ 2000 × 100."
+       ],
+       "corrige": [
+        "500 ÷ 2000 × 100 = 25 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 2000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 1500.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2000 − 500."
+       ],
+       "corrige": [
+        "Marge = 2000 − 500 = 1500 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 − 500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un appareil de levage de capacité maximale 500 kg (donnée) doit lever une charge de 500 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 100.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 500 ÷ 500 × 100."
+       ],
+       "corrige": [
+        "500 ÷ 500 × 100 = 100 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 0.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 500 − 500."
+       ],
+       "corrige": [
+        "Marge = 500 − 500 = 0 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 − 500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un appareil de levage de capacité maximale 2500 kg (donnée) doit lever une charge de 500 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 500 ÷ 2500 × 100."
+       ],
+       "corrige": [
+        "500 ÷ 2500 × 100 = 20 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 2500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 2000.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2500 − 500."
+       ],
+       "corrige": [
+        "Marge = 2500 − 500 = 2000 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 − 500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un appareil de levage de capacité maximale 5000 kg (donnée) doit lever une charge de 500 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 500 ÷ 5000 × 100."
+       ],
+       "corrige": [
+        "500 ÷ 5000 × 100 = 10 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 5000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 4500.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 5000 − 500."
+       ],
+       "corrige": [
+        "Marge = 5000 − 500 = 4500 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 − 500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un appareil de levage de capacité maximale 1000 kg (donnée) doit lever une charge de 800 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 800 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "800 ÷ 1000 × 100 = 80 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 1000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 200.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 1000 − 800."
+       ],
+       "corrige": [
+        "Marge = 1000 − 800 = 200 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 − 800 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un appareil de levage de capacité maximale 2000 kg (donnée) doit lever une charge de 800 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 800 ÷ 2000 × 100."
+       ],
+       "corrige": [
+        "800 ÷ 2000 × 100 = 40 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 2000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 1200.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2000 − 800."
+       ],
+       "corrige": [
+        "Marge = 2000 − 800 = 1200 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 − 800 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un appareil de levage de capacité maximale 500 kg (donnée) doit lever une charge de 800 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 160.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 800 ÷ 500 × 100."
+       ],
+       "corrige": [
+        "800 ÷ 500 × 100 = 160 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": -300.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 500 − 800."
+       ],
+       "corrige": [
+        "Marge = 500 − 800 = −300 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 − 800 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un appareil de levage de capacité maximale 2500 kg (donnée) doit lever une charge de 800 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 32.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 800 ÷ 2500 × 100."
+       ],
+       "corrige": [
+        "800 ÷ 2500 × 100 = 32 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 2500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 1700.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2500 − 800."
+       ],
+       "corrige": [
+        "Marge = 2500 − 800 = 1700 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 − 800 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un appareil de levage de capacité maximale 5000 kg (donnée) doit lever une charge de 800 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 16.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 800 ÷ 5000 × 100."
+       ],
+       "corrige": [
+        "800 ÷ 5000 × 100 = 16 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 5000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 4200.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 5000 − 800."
+       ],
+       "corrige": [
+        "Marge = 5000 − 800 = 4200 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 − 800 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un appareil de levage de capacité maximale 1000 kg (donnée) doit lever une charge de 1000 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 100.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 1000 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "1000 ÷ 1000 × 100 = 100 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 1000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 0.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 1000 − 1000."
+       ],
+       "corrige": [
+        "Marge = 1000 − 1000 = 0 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 − 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un appareil de levage de capacité maximale 2000 kg (donnée) doit lever une charge de 1000 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 1000 ÷ 2000 × 100."
+       ],
+       "corrige": [
+        "1000 ÷ 2000 × 100 = 50 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 2000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 1000.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2000 − 1000."
+       ],
+       "corrige": [
+        "Marge = 2000 − 1000 = 1000 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 − 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un appareil de levage de capacité maximale 500 kg (donnée) doit lever une charge de 1000 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 200.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 1000 ÷ 500 × 100."
+       ],
+       "corrige": [
+        "1000 ÷ 500 × 100 = 200 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": -500.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 500 − 1000."
+       ],
+       "corrige": [
+        "Marge = 500 − 1000 = −500 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 − 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un appareil de levage de capacité maximale 2500 kg (donnée) doit lever une charge de 1000 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 1000 ÷ 2500 × 100."
+       ],
+       "corrige": [
+        "1000 ÷ 2500 × 100 = 40 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 2500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 1500.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2500 − 1000."
+       ],
+       "corrige": [
+        "Marge = 2500 − 1000 = 1500 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 − 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un appareil de levage de capacité maximale 5000 kg (donnée) doit lever une charge de 1000 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 1000 ÷ 5000 × 100."
+       ],
+       "corrige": [
+        "1000 ÷ 5000 × 100 = 20 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 5000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 4000.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 5000 − 1000."
+       ],
+       "corrige": [
+        "Marge = 5000 − 1000 = 4000 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 − 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un appareil de levage de capacité maximale 1000 kg (donnée) doit lever une charge de 1500 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 150.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 1500 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "1500 ÷ 1000 × 100 = 150 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 1000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": -500.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 1000 − 1500."
+       ],
+       "corrige": [
+        "Marge = 1000 − 1500 = −500 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 − 1500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un appareil de levage de capacité maximale 2000 kg (donnée) doit lever une charge de 1500 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 1500 ÷ 2000 × 100."
+       ],
+       "corrige": [
+        "1500 ÷ 2000 × 100 = 75 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 2000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 500.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2000 − 1500."
+       ],
+       "corrige": [
+        "Marge = 2000 − 1500 = 500 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 − 1500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un appareil de levage de capacité maximale 500 kg (donnée) doit lever une charge de 1500 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 300.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 1500 ÷ 500 × 100."
+       ],
+       "corrige": [
+        "1500 ÷ 500 × 100 = 300 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": -1000.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 500 − 1500."
+       ],
+       "corrige": [
+        "Marge = 500 − 1500 = −1000 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 − 1500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un appareil de levage de capacité maximale 2500 kg (donnée) doit lever une charge de 1500 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 60.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 1500 ÷ 2500 × 100."
+       ],
+       "corrige": [
+        "1500 ÷ 2500 × 100 = 60 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 2500 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 1000.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 2500 − 1500."
+       ],
+       "corrige": [
+        "Marge = 2500 − 1500 = 1000 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 − 1500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un appareil de levage de capacité maximale 5000 kg (donnée) doit lever une charge de 1500 kg.",
+     "questions": [
+      {
+       "texte": "Charge en pourcentage de la capacité",
+       "unite": "%",
+       "reponse": 30.0,
+       "indices": [
+        "On compare la charge à ce que l'appareil peut porter au maximum.",
+        "Calcule 1500 ÷ 5000 × 100."
+       ],
+       "corrige": [
+        "1500 ÷ 5000 × 100 = 30 % de la capacité."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 5000 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Marge restante avant la capacité maximale",
+       "unite": "kg",
+       "reponse": 3500.0,
+       "indices": [
+        "La marge, c'est ce qu'on pourrait encore ajouter : on soustrait.",
+        "Calcule 5000 − 1500."
+       ],
+       "corrige": [
+        "Marge = 5000 − 1500 = 3500 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 − 1500 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-securite-distance-reaction",
+   "titre": "Distance de réaction d'un chariot",
+   "notion": "d = v × t (conversion km/h → m/s)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un chariot roule à v = 3,6 km/h. Le temps de réaction du conducteur vaut t = 0,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 1.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 3,6 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 3,6 ÷ 3,6 = 1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.6 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 0.5,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 1 × 0,5."
+       ],
+       "corrige": [
+        "d = 1 × 0,5 = 0,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un chariot roule à v = 3,6 km/h. Le temps de réaction du conducteur vaut t = 1 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 1.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 3,6 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 3,6 ÷ 3,6 = 1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.6 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 1.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 1 × 1."
+       ],
+       "corrige": [
+        "d = 1 × 1 = 1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un chariot roule à v = 3,6 km/h. Le temps de réaction du conducteur vaut t = 1,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 1.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 3,6 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 3,6 ÷ 3,6 = 1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.6 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 1.5,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 1 × 1,5."
+       ],
+       "corrige": [
+        "d = 1 × 1,5 = 1,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un chariot roule à v = 3,6 km/h. Le temps de réaction du conducteur vaut t = 2 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 1.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 3,6 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 3,6 ÷ 3,6 = 1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.6 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 2.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 1 × 2."
+       ],
+       "corrige": [
+        "d = 1 × 2 = 2 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un chariot roule à v = 3,6 km/h. Le temps de réaction du conducteur vaut t = 2,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 1.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 3,6 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 3,6 ÷ 3,6 = 1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.6 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 2.5,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 1 × 2,5."
+       ],
+       "corrige": [
+        "d = 1 × 2,5 = 2,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 2.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un chariot roule à v = 3,6 km/h. Le temps de réaction du conducteur vaut t = 3 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 1.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 3,6 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 3,6 ÷ 3,6 = 1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.6 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 3.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 1 × 3."
+       ],
+       "corrige": [
+        "d = 1 × 3 = 3 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un chariot roule à v = 7,2 km/h. Le temps de réaction du conducteur vaut t = 0,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 2.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 7,2 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 7,2 ÷ 3,6 = 2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.2 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 1.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 2 × 0,5."
+       ],
+       "corrige": [
+        "d = 2 × 0,5 = 1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un chariot roule à v = 7,2 km/h. Le temps de réaction du conducteur vaut t = 1 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 2.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 7,2 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 7,2 ÷ 3,6 = 2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.2 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 2.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 2 × 1."
+       ],
+       "corrige": [
+        "d = 2 × 1 = 2 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un chariot roule à v = 7,2 km/h. Le temps de réaction du conducteur vaut t = 1,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 2.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 7,2 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 7,2 ÷ 3,6 = 2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.2 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 3.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 2 × 1,5."
+       ],
+       "corrige": [
+        "d = 2 × 1,5 = 3 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un chariot roule à v = 7,2 km/h. Le temps de réaction du conducteur vaut t = 2 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 2.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 7,2 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 7,2 ÷ 3,6 = 2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.2 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 4.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 2 × 2."
+       ],
+       "corrige": [
+        "d = 2 × 2 = 4 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un chariot roule à v = 7,2 km/h. Le temps de réaction du conducteur vaut t = 2,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 2.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 7,2 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 7,2 ÷ 3,6 = 2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.2 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 5.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 2 × 2,5."
+       ],
+       "corrige": [
+        "d = 2 × 2,5 = 5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 2.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un chariot roule à v = 7,2 km/h. Le temps de réaction du conducteur vaut t = 3 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 2.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 7,2 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 7,2 ÷ 3,6 = 2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.2 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 6.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 2 × 3."
+       ],
+       "corrige": [
+        "d = 2 × 3 = 6 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un chariot roule à v = 10,8 km/h. Le temps de réaction du conducteur vaut t = 0,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 3.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 10,8 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 10,8 ÷ 3,6 = 3 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10.8 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 1.5,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 3 × 0,5."
+       ],
+       "corrige": [
+        "d = 3 × 0,5 = 1,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un chariot roule à v = 10,8 km/h. Le temps de réaction du conducteur vaut t = 1 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 3.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 10,8 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 10,8 ÷ 3,6 = 3 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10.8 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 3.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 3 × 1."
+       ],
+       "corrige": [
+        "d = 3 × 1 = 3 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un chariot roule à v = 10,8 km/h. Le temps de réaction du conducteur vaut t = 1,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 3.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 10,8 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 10,8 ÷ 3,6 = 3 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10.8 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 4.5,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 3 × 1,5."
+       ],
+       "corrige": [
+        "d = 3 × 1,5 = 4,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un chariot roule à v = 10,8 km/h. Le temps de réaction du conducteur vaut t = 2 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 3.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 10,8 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 10,8 ÷ 3,6 = 3 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10.8 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 6.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 3 × 2."
+       ],
+       "corrige": [
+        "d = 3 × 2 = 6 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un chariot roule à v = 10,8 km/h. Le temps de réaction du conducteur vaut t = 2,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 3.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 10,8 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 10,8 ÷ 3,6 = 3 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10.8 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 7.5,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 3 × 2,5."
+       ],
+       "corrige": [
+        "d = 3 × 2,5 = 7,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 2.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un chariot roule à v = 10,8 km/h. Le temps de réaction du conducteur vaut t = 3 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 3.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 10,8 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 10,8 ÷ 3,6 = 3 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10.8 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 9.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 3 × 3."
+       ],
+       "corrige": [
+        "d = 3 × 3 = 9 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un chariot roule à v = 18 km/h. Le temps de réaction du conducteur vaut t = 0,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 5.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 18 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 18 ÷ 3,6 = 5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 2.5,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 5 × 0,5."
+       ],
+       "corrige": [
+        "d = 5 × 0,5 = 2,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un chariot roule à v = 18 km/h. Le temps de réaction du conducteur vaut t = 1 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 5.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 18 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 18 ÷ 3,6 = 5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 5.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 5 × 1."
+       ],
+       "corrige": [
+        "d = 5 × 1 = 5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un chariot roule à v = 18 km/h. Le temps de réaction du conducteur vaut t = 1,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 5.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 18 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 18 ÷ 3,6 = 5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 7.5,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 5 × 1,5."
+       ],
+       "corrige": [
+        "d = 5 × 1,5 = 7,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un chariot roule à v = 18 km/h. Le temps de réaction du conducteur vaut t = 2 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 5.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 18 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 18 ÷ 3,6 = 5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 10.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 5 × 2."
+       ],
+       "corrige": [
+        "d = 5 × 2 = 10 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un chariot roule à v = 18 km/h. Le temps de réaction du conducteur vaut t = 2,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 5.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 18 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 18 ÷ 3,6 = 5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 12.5,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 5 × 2,5."
+       ],
+       "corrige": [
+        "d = 5 × 2,5 = 12,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 2.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un chariot roule à v = 18 km/h. Le temps de réaction du conducteur vaut t = 3 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 5.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 18 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 18 ÷ 3,6 = 5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 15.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 5 × 3."
+       ],
+       "corrige": [
+        "d = 5 × 3 = 15 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un chariot roule à v = 36 km/h. Le temps de réaction du conducteur vaut t = 0,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 10.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 36 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 36 ÷ 3,6 = 10 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 5.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 10 × 0,5."
+       ],
+       "corrige": [
+        "d = 10 × 0,5 = 5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un chariot roule à v = 36 km/h. Le temps de réaction du conducteur vaut t = 1 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 10.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 36 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 36 ÷ 3,6 = 10 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 10.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 10 × 1."
+       ],
+       "corrige": [
+        "d = 10 × 1 = 10 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un chariot roule à v = 36 km/h. Le temps de réaction du conducteur vaut t = 1,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 10.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 36 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 36 ÷ 3,6 = 10 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 15.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 10 × 1,5."
+       ],
+       "corrige": [
+        "d = 10 × 1,5 = 15 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un chariot roule à v = 36 km/h. Le temps de réaction du conducteur vaut t = 2 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 10.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 36 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 36 ÷ 3,6 = 10 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 20.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 10 × 2."
+       ],
+       "corrige": [
+        "d = 10 × 2 = 20 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un chariot roule à v = 36 km/h. Le temps de réaction du conducteur vaut t = 2,5 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 10.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 36 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 36 ÷ 3,6 = 10 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 25.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 10 × 2,5."
+       ],
+       "corrige": [
+        "d = 10 × 2,5 = 25 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 2.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un chariot roule à v = 36 km/h. Le temps de réaction du conducteur vaut t = 3 s (donné). Conversion donnée : pour passer des km/h aux m/s, on divise par 3,6.",
+     "questions": [
+      {
+       "texte": "Vitesse en mètres par seconde",
+       "unite": "m/s",
+       "reponse": 10.0,
+       "indices": [
+        "On convertit d'abord la vitesse dans l'unité du temps (la seconde).",
+        "Calcule 36 ÷ 3,6."
+       ],
+       "corrige": [
+        "v = 36 ÷ 3,6 = 10 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36 ÷ 3.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Distance parcourue pendant le temps de réaction",
+       "unite": "m",
+       "reponse": 30.0,
+       "indices": [
+        "Pendant la réaction, le chariot avance à vitesse constante : distance = vitesse × temps.",
+        "Calcule d = 10 × 3."
+       ],
+       "corrige": [
+        "d = 10 × 3 = 30 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 3 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-securite-ventilation",
+   "titre": "Renouvellement d'air d'un atelier",
+   "notion": "Débit / volume",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un atelier de volume V = 50 m³ est ventilé avec un débit d'air neuf de 100 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 2.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 100 ÷ 50."
+       ],
+       "corrige": [
+        "Renouvellements = 100 ÷ 50 = 2 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un atelier de volume V = 100 m³ est ventilé avec un débit d'air neuf de 100 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 1.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 100 ÷ 100."
+       ],
+       "corrige": [
+        "Renouvellements = 100 ÷ 100 = 1 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un atelier de volume V = 200 m³ est ventilé avec un débit d'air neuf de 100 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 0.5,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 100 ÷ 200."
+       ],
+       "corrige": [
+        "Renouvellements = 100 ÷ 200 = 0,5 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un atelier de volume V = 250 m³ est ventilé avec un débit d'air neuf de 100 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 0.4,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 100 ÷ 250."
+       ],
+       "corrige": [
+        "Renouvellements = 100 ÷ 250 = 0,4 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 250 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un atelier de volume V = 500 m³ est ventilé avec un débit d'air neuf de 100 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 0.2,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 100 ÷ 500."
+       ],
+       "corrige": [
+        "Renouvellements = 100 ÷ 500 = 0,2 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un atelier de volume V = 50 m³ est ventilé avec un débit d'air neuf de 200 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 4.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 200 ÷ 50."
+       ],
+       "corrige": [
+        "Renouvellements = 200 ÷ 50 = 4 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un atelier de volume V = 100 m³ est ventilé avec un débit d'air neuf de 200 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 2.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 200 ÷ 100."
+       ],
+       "corrige": [
+        "Renouvellements = 200 ÷ 100 = 2 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un atelier de volume V = 200 m³ est ventilé avec un débit d'air neuf de 200 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 1.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 200 ÷ 200."
+       ],
+       "corrige": [
+        "Renouvellements = 200 ÷ 200 = 1 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un atelier de volume V = 250 m³ est ventilé avec un débit d'air neuf de 200 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 0.8,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 200 ÷ 250."
+       ],
+       "corrige": [
+        "Renouvellements = 200 ÷ 250 = 0,8 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 250 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un atelier de volume V = 500 m³ est ventilé avec un débit d'air neuf de 200 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 0.4,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 200 ÷ 500."
+       ],
+       "corrige": [
+        "Renouvellements = 200 ÷ 500 = 0,4 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un atelier de volume V = 50 m³ est ventilé avec un débit d'air neuf de 300 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 6.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 300 ÷ 50."
+       ],
+       "corrige": [
+        "Renouvellements = 300 ÷ 50 = 6 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 ÷ 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un atelier de volume V = 100 m³ est ventilé avec un débit d'air neuf de 300 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 3.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 300 ÷ 100."
+       ],
+       "corrige": [
+        "Renouvellements = 300 ÷ 100 = 3 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un atelier de volume V = 200 m³ est ventilé avec un débit d'air neuf de 300 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 1.5,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 300 ÷ 200."
+       ],
+       "corrige": [
+        "Renouvellements = 300 ÷ 200 = 1,5 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 ÷ 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un atelier de volume V = 250 m³ est ventilé avec un débit d'air neuf de 300 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 1.2,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 300 ÷ 250."
+       ],
+       "corrige": [
+        "Renouvellements = 300 ÷ 250 = 1,2 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 ÷ 250 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un atelier de volume V = 500 m³ est ventilé avec un débit d'air neuf de 300 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 0.6,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 300 ÷ 500."
+       ],
+       "corrige": [
+        "Renouvellements = 300 ÷ 500 = 0,6 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 ÷ 500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un atelier de volume V = 50 m³ est ventilé avec un débit d'air neuf de 500 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 10.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 500 ÷ 50."
+       ],
+       "corrige": [
+        "Renouvellements = 500 ÷ 50 = 10 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un atelier de volume V = 100 m³ est ventilé avec un débit d'air neuf de 500 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 5.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 500 ÷ 100."
+       ],
+       "corrige": [
+        "Renouvellements = 500 ÷ 100 = 5 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un atelier de volume V = 200 m³ est ventilé avec un débit d'air neuf de 500 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 2.5,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 500 ÷ 200."
+       ],
+       "corrige": [
+        "Renouvellements = 500 ÷ 200 = 2,5 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un atelier de volume V = 250 m³ est ventilé avec un débit d'air neuf de 500 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 2.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 500 ÷ 250."
+       ],
+       "corrige": [
+        "Renouvellements = 500 ÷ 250 = 2 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 250 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un atelier de volume V = 500 m³ est ventilé avec un débit d'air neuf de 500 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 1.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 500 ÷ 500."
+       ],
+       "corrige": [
+        "Renouvellements = 500 ÷ 500 = 1 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un atelier de volume V = 50 m³ est ventilé avec un débit d'air neuf de 1000 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 20.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 1000 ÷ 50."
+       ],
+       "corrige": [
+        "Renouvellements = 1000 ÷ 50 = 20 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un atelier de volume V = 100 m³ est ventilé avec un débit d'air neuf de 1000 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 10.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 1000 ÷ 100."
+       ],
+       "corrige": [
+        "Renouvellements = 1000 ÷ 100 = 10 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un atelier de volume V = 200 m³ est ventilé avec un débit d'air neuf de 1000 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 5.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 1000 ÷ 200."
+       ],
+       "corrige": [
+        "Renouvellements = 1000 ÷ 200 = 5 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un atelier de volume V = 250 m³ est ventilé avec un débit d'air neuf de 1000 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 4.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 1000 ÷ 250."
+       ],
+       "corrige": [
+        "Renouvellements = 1000 ÷ 250 = 4 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 250 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un atelier de volume V = 500 m³ est ventilé avec un débit d'air neuf de 1000 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 2.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 1000 ÷ 500."
+       ],
+       "corrige": [
+        "Renouvellements = 1000 ÷ 500 = 2 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un atelier de volume V = 50 m³ est ventilé avec un débit d'air neuf de 1500 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 30.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 1500 ÷ 50."
+       ],
+       "corrige": [
+        "Renouvellements = 1500 ÷ 50 = 30 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un atelier de volume V = 100 m³ est ventilé avec un débit d'air neuf de 1500 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 15.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 1500 ÷ 100."
+       ],
+       "corrige": [
+        "Renouvellements = 1500 ÷ 100 = 15 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un atelier de volume V = 200 m³ est ventilé avec un débit d'air neuf de 1500 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 7.5,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 1500 ÷ 200."
+       ],
+       "corrige": [
+        "Renouvellements = 1500 ÷ 200 = 7,5 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un atelier de volume V = 250 m³ est ventilé avec un débit d'air neuf de 1500 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 6.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 1500 ÷ 250."
+       ],
+       "corrige": [
+        "Renouvellements = 1500 ÷ 250 = 6 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 250 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un atelier de volume V = 500 m³ est ventilé avec un débit d'air neuf de 1500 m³/h.",
+     "questions": [
+      {
+       "texte": "Nombre de renouvellements d'air par heure",
+       "unite": "renouvellement(s)/h",
+       "reponse": 3.0,
+       "indices": [
+        "On compte combien de fois le volume de l'atelier est remplacé en une heure.",
+        "Calcule 1500 ÷ 500."
+       ],
+       "corrige": [
+        "Renouvellements = 1500 ÷ 500 = 3 par heure."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 500 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-securite-eclairage",
+   "titre": "Éclairement d'un poste de travail",
+   "notion": "E = flux / surface (lux)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un luminaire émet un flux lumineux de 1000 lumens, réparti uniformément sur une surface de travail S = 2 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 500.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 1000 ÷ 2."
+       ],
+       "corrige": [
+        "E = 1000 ÷ 2 = 500 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un luminaire émet un flux lumineux de 1000 lumens, réparti uniformément sur une surface de travail S = 4 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 250.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 1000 ÷ 4."
+       ],
+       "corrige": [
+        "E = 1000 ÷ 4 = 250 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un luminaire émet un flux lumineux de 1000 lumens, réparti uniformément sur une surface de travail S = 5 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 200.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 1000 ÷ 5."
+       ],
+       "corrige": [
+        "E = 1000 ÷ 5 = 200 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un luminaire émet un flux lumineux de 1000 lumens, réparti uniformément sur une surface de travail S = 10 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 100.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 1000 ÷ 10."
+       ],
+       "corrige": [
+        "E = 1000 ÷ 10 = 100 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un luminaire émet un flux lumineux de 1000 lumens, réparti uniformément sur une surface de travail S = 20 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 50.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 1000 ÷ 20."
+       ],
+       "corrige": [
+        "E = 1000 ÷ 20 = 50 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un luminaire émet un flux lumineux de 2000 lumens, réparti uniformément sur une surface de travail S = 2 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 1000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 2000 ÷ 2."
+       ],
+       "corrige": [
+        "E = 2000 ÷ 2 = 1000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un luminaire émet un flux lumineux de 2000 lumens, réparti uniformément sur une surface de travail S = 4 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 500.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 2000 ÷ 4."
+       ],
+       "corrige": [
+        "E = 2000 ÷ 4 = 500 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un luminaire émet un flux lumineux de 2000 lumens, réparti uniformément sur une surface de travail S = 5 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 400.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 2000 ÷ 5."
+       ],
+       "corrige": [
+        "E = 2000 ÷ 5 = 400 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un luminaire émet un flux lumineux de 2000 lumens, réparti uniformément sur une surface de travail S = 10 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 200.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 2000 ÷ 10."
+       ],
+       "corrige": [
+        "E = 2000 ÷ 10 = 200 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un luminaire émet un flux lumineux de 2000 lumens, réparti uniformément sur une surface de travail S = 20 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 100.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 2000 ÷ 20."
+       ],
+       "corrige": [
+        "E = 2000 ÷ 20 = 100 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un luminaire émet un flux lumineux de 4000 lumens, réparti uniformément sur une surface de travail S = 2 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 2000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 4000 ÷ 2."
+       ],
+       "corrige": [
+        "E = 4000 ÷ 2 = 2000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un luminaire émet un flux lumineux de 4000 lumens, réparti uniformément sur une surface de travail S = 4 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 1000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 4000 ÷ 4."
+       ],
+       "corrige": [
+        "E = 4000 ÷ 4 = 1000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un luminaire émet un flux lumineux de 4000 lumens, réparti uniformément sur une surface de travail S = 5 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 800.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 4000 ÷ 5."
+       ],
+       "corrige": [
+        "E = 4000 ÷ 5 = 800 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un luminaire émet un flux lumineux de 4000 lumens, réparti uniformément sur une surface de travail S = 10 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 400.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 4000 ÷ 10."
+       ],
+       "corrige": [
+        "E = 4000 ÷ 10 = 400 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un luminaire émet un flux lumineux de 4000 lumens, réparti uniformément sur une surface de travail S = 20 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 200.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 4000 ÷ 20."
+       ],
+       "corrige": [
+        "E = 4000 ÷ 20 = 200 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un luminaire émet un flux lumineux de 5000 lumens, réparti uniformément sur une surface de travail S = 2 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 2500.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 5000 ÷ 2."
+       ],
+       "corrige": [
+        "E = 5000 ÷ 2 = 2500 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un luminaire émet un flux lumineux de 5000 lumens, réparti uniformément sur une surface de travail S = 4 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 1250.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 5000 ÷ 4."
+       ],
+       "corrige": [
+        "E = 5000 ÷ 4 = 1250 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un luminaire émet un flux lumineux de 5000 lumens, réparti uniformément sur une surface de travail S = 5 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 1000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 5000 ÷ 5."
+       ],
+       "corrige": [
+        "E = 5000 ÷ 5 = 1000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un luminaire émet un flux lumineux de 5000 lumens, réparti uniformément sur une surface de travail S = 10 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 500.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 5000 ÷ 10."
+       ],
+       "corrige": [
+        "E = 5000 ÷ 10 = 500 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un luminaire émet un flux lumineux de 5000 lumens, réparti uniformément sur une surface de travail S = 20 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 250.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 5000 ÷ 20."
+       ],
+       "corrige": [
+        "E = 5000 ÷ 20 = 250 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un luminaire émet un flux lumineux de 10000 lumens, réparti uniformément sur une surface de travail S = 2 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 5000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 10000 ÷ 2."
+       ],
+       "corrige": [
+        "E = 10000 ÷ 2 = 5000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un luminaire émet un flux lumineux de 10000 lumens, réparti uniformément sur une surface de travail S = 4 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 2500.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 10000 ÷ 4."
+       ],
+       "corrige": [
+        "E = 10000 ÷ 4 = 2500 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un luminaire émet un flux lumineux de 10000 lumens, réparti uniformément sur une surface de travail S = 5 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 2000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 10000 ÷ 5."
+       ],
+       "corrige": [
+        "E = 10000 ÷ 5 = 2000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un luminaire émet un flux lumineux de 10000 lumens, réparti uniformément sur une surface de travail S = 10 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 1000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 10000 ÷ 10."
+       ],
+       "corrige": [
+        "E = 10000 ÷ 10 = 1000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un luminaire émet un flux lumineux de 10000 lumens, réparti uniformément sur une surface de travail S = 20 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 500.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 10000 ÷ 20."
+       ],
+       "corrige": [
+        "E = 10000 ÷ 20 = 500 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un luminaire émet un flux lumineux de 20000 lumens, réparti uniformément sur une surface de travail S = 2 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 10000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 20000 ÷ 2."
+       ],
+       "corrige": [
+        "E = 20000 ÷ 2 = 10000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un luminaire émet un flux lumineux de 20000 lumens, réparti uniformément sur une surface de travail S = 4 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 5000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 20000 ÷ 4."
+       ],
+       "corrige": [
+        "E = 20000 ÷ 4 = 5000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un luminaire émet un flux lumineux de 20000 lumens, réparti uniformément sur une surface de travail S = 5 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 4000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 20000 ÷ 5."
+       ],
+       "corrige": [
+        "E = 20000 ÷ 5 = 4000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un luminaire émet un flux lumineux de 20000 lumens, réparti uniformément sur une surface de travail S = 10 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 2000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 20000 ÷ 10."
+       ],
+       "corrige": [
+        "E = 20000 ÷ 10 = 2000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un luminaire émet un flux lumineux de 20000 lumens, réparti uniformément sur une surface de travail S = 20 m². Éclairement donné : E = flux ÷ S, en lux.",
+     "questions": [
+      {
+       "texte": "Éclairement E",
+       "unite": "lux",
+       "reponse": 1000.0,
+       "indices": [
+        "Le même flux étalé sur plus de surface éclaire moins fort : on divise.",
+        "Calcule E = 20000 ÷ 20."
+       ],
+       "corrige": [
+        "E = 20000 ÷ 20 = 1000 lux."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

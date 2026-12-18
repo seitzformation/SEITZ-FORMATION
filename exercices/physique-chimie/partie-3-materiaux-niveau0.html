@@ -1,0 +1,4592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partie 3 · Matériaux — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
+    <p class="eyebrow">Physique-chimie</p>
+    <h1>Partie 3 · Matériaux</h1>
+    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Partie 3 · Matériaux",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-pc-materiaux-contrainte",
+   "titre": "Contrainte de traction σ = F / S",
+   "notion": "σ = F / S (N/mm² = MPa)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une barre en traction subit un effort F = 1000 N sur une section S = 10 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 1000 ÷ 10."
+       ],
+       "corrige": [
+        "σ = 1000 ÷ 10 = 100 N/mm², soit 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une barre en traction subit un effort F = 1000 N sur une section S = 20 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 50.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 1000 ÷ 20."
+       ],
+       "corrige": [
+        "σ = 1000 ÷ 20 = 50 N/mm², soit 50 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une barre en traction subit un effort F = 1000 N sur une section S = 25 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 40.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 1000 ÷ 25."
+       ],
+       "corrige": [
+        "σ = 1000 ÷ 25 = 40 N/mm², soit 40 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une barre en traction subit un effort F = 1000 N sur une section S = 50 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 20.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 1000 ÷ 50."
+       ],
+       "corrige": [
+        "σ = 1000 ÷ 50 = 20 N/mm², soit 20 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une barre en traction subit un effort F = 1000 N sur une section S = 100 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 10.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 1000 ÷ 100."
+       ],
+       "corrige": [
+        "σ = 1000 ÷ 100 = 10 N/mm², soit 10 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une barre en traction subit un effort F = 1000 N sur une section S = 200 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 5.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 1000 ÷ 200."
+       ],
+       "corrige": [
+        "σ = 1000 ÷ 200 = 5 N/mm², soit 5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une barre en traction subit un effort F = 2000 N sur une section S = 10 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 200.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 2000 ÷ 10."
+       ],
+       "corrige": [
+        "σ = 2000 ÷ 10 = 200 N/mm², soit 200 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une barre en traction subit un effort F = 2000 N sur une section S = 20 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 2000 ÷ 20."
+       ],
+       "corrige": [
+        "σ = 2000 ÷ 20 = 100 N/mm², soit 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une barre en traction subit un effort F = 2000 N sur une section S = 25 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 80.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 2000 ÷ 25."
+       ],
+       "corrige": [
+        "σ = 2000 ÷ 25 = 80 N/mm², soit 80 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une barre en traction subit un effort F = 2000 N sur une section S = 50 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 40.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 2000 ÷ 50."
+       ],
+       "corrige": [
+        "σ = 2000 ÷ 50 = 40 N/mm², soit 40 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une barre en traction subit un effort F = 2000 N sur une section S = 100 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 20.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 2000 ÷ 100."
+       ],
+       "corrige": [
+        "σ = 2000 ÷ 100 = 20 N/mm², soit 20 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une barre en traction subit un effort F = 2000 N sur une section S = 200 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 10.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 2000 ÷ 200."
+       ],
+       "corrige": [
+        "σ = 2000 ÷ 200 = 10 N/mm², soit 10 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une barre en traction subit un effort F = 5000 N sur une section S = 10 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 500.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 5000 ÷ 10."
+       ],
+       "corrige": [
+        "σ = 5000 ÷ 10 = 500 N/mm², soit 500 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une barre en traction subit un effort F = 5000 N sur une section S = 20 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 250.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 5000 ÷ 20."
+       ],
+       "corrige": [
+        "σ = 5000 ÷ 20 = 250 N/mm², soit 250 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une barre en traction subit un effort F = 5000 N sur une section S = 25 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 200.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 5000 ÷ 25."
+       ],
+       "corrige": [
+        "σ = 5000 ÷ 25 = 200 N/mm², soit 200 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une barre en traction subit un effort F = 5000 N sur une section S = 50 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 5000 ÷ 50."
+       ],
+       "corrige": [
+        "σ = 5000 ÷ 50 = 100 N/mm², soit 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une barre en traction subit un effort F = 5000 N sur une section S = 100 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 50.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 5000 ÷ 100."
+       ],
+       "corrige": [
+        "σ = 5000 ÷ 100 = 50 N/mm², soit 50 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une barre en traction subit un effort F = 5000 N sur une section S = 200 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 25.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 5000 ÷ 200."
+       ],
+       "corrige": [
+        "σ = 5000 ÷ 200 = 25 N/mm², soit 25 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une barre en traction subit un effort F = 10000 N sur une section S = 10 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 1000.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 10000 ÷ 10."
+       ],
+       "corrige": [
+        "σ = 10000 ÷ 10 = 1000 N/mm², soit 1000 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une barre en traction subit un effort F = 10000 N sur une section S = 20 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 500.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 10000 ÷ 20."
+       ],
+       "corrige": [
+        "σ = 10000 ÷ 20 = 500 N/mm², soit 500 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une barre en traction subit un effort F = 10000 N sur une section S = 25 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 400.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 10000 ÷ 25."
+       ],
+       "corrige": [
+        "σ = 10000 ÷ 25 = 400 N/mm², soit 400 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000 ÷ 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une barre en traction subit un effort F = 10000 N sur une section S = 50 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 200.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 10000 ÷ 50."
+       ],
+       "corrige": [
+        "σ = 10000 ÷ 50 = 200 N/mm², soit 200 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000 ÷ 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une barre en traction subit un effort F = 10000 N sur une section S = 100 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 10000 ÷ 100."
+       ],
+       "corrige": [
+        "σ = 10000 ÷ 100 = 100 N/mm², soit 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une barre en traction subit un effort F = 10000 N sur une section S = 200 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 50.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 10000 ÷ 200."
+       ],
+       "corrige": [
+        "σ = 10000 ÷ 200 = 50 N/mm², soit 50 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000 ÷ 200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une barre en traction subit un effort F = 15000 N sur une section S = 10 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 1500.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 15000 ÷ 10."
+       ],
+       "corrige": [
+        "σ = 15000 ÷ 10 = 1500 N/mm², soit 1500 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une barre en traction subit un effort F = 15000 N sur une section S = 20 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 750.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 15000 ÷ 20."
+       ],
+       "corrige": [
+        "σ = 15000 ÷ 20 = 750 N/mm², soit 750 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une barre en traction subit un effort F = 15000 N sur une section S = 25 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 600.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 15000 ÷ 25."
+       ],
+       "corrige": [
+        "σ = 15000 ÷ 25 = 600 N/mm², soit 600 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000 ÷ 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une barre en traction subit un effort F = 15000 N sur une section S = 50 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 300.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 15000 ÷ 50."
+       ],
+       "corrige": [
+        "σ = 15000 ÷ 50 = 300 N/mm², soit 300 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000 ÷ 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une barre en traction subit un effort F = 15000 N sur une section S = 100 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 150.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 15000 ÷ 100."
+       ],
+       "corrige": [
+        "σ = 15000 ÷ 100 = 150 N/mm², soit 150 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000 ÷ 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une barre en traction subit un effort F = 15000 N sur une section S = 200 mm². Rappel donné : 1 N/mm² = 1 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte normale σ",
+       "unite": "MPa",
+       "reponse": 75.0,
+       "indices": [
+        "La contrainte répartit l'effort sur la section : plus la section est grande, plus elle baisse.",
+        "Calcule σ = F ÷ S = 15000 ÷ 200."
+       ],
+       "corrige": [
+        "σ = 15000 ÷ 200 = 75 N/mm², soit 75 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000 ÷ 200 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-materiaux-deformation",
+   "titre": "Déformation relative ε = ΔL / L₀",
+   "notion": "ε = ΔL / L₀",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 100 mm s'allonge de ΔL = 0,5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.005,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 0,5 ÷ 100."
+       ],
+       "corrige": [
+        "ε = 0,5 ÷ 100 = 0,005."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.5,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,005 × 100."
+       ],
+       "corrige": [
+        "ε = 0,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.005 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 100 mm s'allonge de ΔL = 1 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.01,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 1 ÷ 100."
+       ],
+       "corrige": [
+        "ε = 1 ÷ 100 = 0,01."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,01 × 100."
+       ],
+       "corrige": [
+        "ε = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 100 mm s'allonge de ΔL = 2 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.02,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 2 ÷ 100."
+       ],
+       "corrige": [
+        "ε = 2 ÷ 100 = 0,02."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,02 × 100."
+       ],
+       "corrige": [
+        "ε = 2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 100 mm s'allonge de ΔL = 2,5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.025,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 2,5 ÷ 100."
+       ],
+       "corrige": [
+        "ε = 2,5 ÷ 100 = 0,025."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 2.5,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,025 × 100."
+       ],
+       "corrige": [
+        "ε = 2,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.025 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 100 mm s'allonge de ΔL = 5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.05,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 5 ÷ 100."
+       ],
+       "corrige": [
+        "ε = 5 ÷ 100 = 0,05."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,05 × 100."
+       ],
+       "corrige": [
+        "ε = 5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 100 mm s'allonge de ΔL = 10 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.1,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 10 ÷ 100."
+       ],
+       "corrige": [
+        "ε = 10 ÷ 100 = 0,1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,1 × 100."
+       ],
+       "corrige": [
+        "ε = 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 200 mm s'allonge de ΔL = 0,5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.0025,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 0,5 ÷ 200."
+       ],
+       "corrige": [
+        "ε = 0,5 ÷ 200 = 0,0025."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.25,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,0025 × 100."
+       ],
+       "corrige": [
+        "ε = 0,25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.0025 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 200 mm s'allonge de ΔL = 1 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.005,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 1 ÷ 200."
+       ],
+       "corrige": [
+        "ε = 1 ÷ 200 = 0,005."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.5,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,005 × 100."
+       ],
+       "corrige": [
+        "ε = 0,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.005 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 200 mm s'allonge de ΔL = 2 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.01,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 2 ÷ 200."
+       ],
+       "corrige": [
+        "ε = 2 ÷ 200 = 0,01."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,01 × 100."
+       ],
+       "corrige": [
+        "ε = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 200 mm s'allonge de ΔL = 2,5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.0125,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 2,5 ÷ 200."
+       ],
+       "corrige": [
+        "ε = 2,5 ÷ 200 = 0,0125."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 1.25,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,0125 × 100."
+       ],
+       "corrige": [
+        "ε = 1,25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.0125 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 200 mm s'allonge de ΔL = 5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.025,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 5 ÷ 200."
+       ],
+       "corrige": [
+        "ε = 5 ÷ 200 = 0,025."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 2.5,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,025 × 100."
+       ],
+       "corrige": [
+        "ε = 2,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.025 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 200 mm s'allonge de ΔL = 10 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.05,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 10 ÷ 200."
+       ],
+       "corrige": [
+        "ε = 10 ÷ 200 = 0,05."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,05 × 100."
+       ],
+       "corrige": [
+        "ε = 5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 250 mm s'allonge de ΔL = 0,5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.002,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 0,5 ÷ 250."
+       ],
+       "corrige": [
+        "ε = 0,5 ÷ 250 = 0,002."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 ÷ 250 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.2,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,002 × 100."
+       ],
+       "corrige": [
+        "ε = 0,2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.002 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 250 mm s'allonge de ΔL = 1 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.004,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 1 ÷ 250."
+       ],
+       "corrige": [
+        "ε = 1 ÷ 250 = 0,004."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 250 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.4,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,004 × 100."
+       ],
+       "corrige": [
+        "ε = 0,4 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.004 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 250 mm s'allonge de ΔL = 2 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.008,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 2 ÷ 250."
+       ],
+       "corrige": [
+        "ε = 2 ÷ 250 = 0,008."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 250 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.8,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,008 × 100."
+       ],
+       "corrige": [
+        "ε = 0,8 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.008 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 250 mm s'allonge de ΔL = 2,5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.01,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 2,5 ÷ 250."
+       ],
+       "corrige": [
+        "ε = 2,5 ÷ 250 = 0,01."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 ÷ 250 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,01 × 100."
+       ],
+       "corrige": [
+        "ε = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 250 mm s'allonge de ΔL = 5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.02,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 5 ÷ 250."
+       ],
+       "corrige": [
+        "ε = 5 ÷ 250 = 0,02."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 250 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,02 × 100."
+       ],
+       "corrige": [
+        "ε = 2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 250 mm s'allonge de ΔL = 10 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.04,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 10 ÷ 250."
+       ],
+       "corrige": [
+        "ε = 10 ÷ 250 = 0,04."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 250 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 4.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,04 × 100."
+       ],
+       "corrige": [
+        "ε = 4 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.04 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 500 mm s'allonge de ΔL = 0,5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.001,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 0,5 ÷ 500."
+       ],
+       "corrige": [
+        "ε = 0,5 ÷ 500 = 0,001."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 ÷ 500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.1,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,001 × 100."
+       ],
+       "corrige": [
+        "ε = 0,1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.001 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 500 mm s'allonge de ΔL = 1 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.002,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 1 ÷ 500."
+       ],
+       "corrige": [
+        "ε = 1 ÷ 500 = 0,002."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.2,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,002 × 100."
+       ],
+       "corrige": [
+        "ε = 0,2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.002 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 500 mm s'allonge de ΔL = 2 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.004,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 2 ÷ 500."
+       ],
+       "corrige": [
+        "ε = 2 ÷ 500 = 0,004."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.4,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,004 × 100."
+       ],
+       "corrige": [
+        "ε = 0,4 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.004 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 500 mm s'allonge de ΔL = 2,5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.005,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 2,5 ÷ 500."
+       ],
+       "corrige": [
+        "ε = 2,5 ÷ 500 = 0,005."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 ÷ 500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.5,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,005 × 100."
+       ],
+       "corrige": [
+        "ε = 0,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.005 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 500 mm s'allonge de ΔL = 5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.01,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 5 ÷ 500."
+       ],
+       "corrige": [
+        "ε = 5 ÷ 500 = 0,01."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,01 × 100."
+       ],
+       "corrige": [
+        "ε = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 500 mm s'allonge de ΔL = 10 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.02,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 10 ÷ 500."
+       ],
+       "corrige": [
+        "ε = 10 ÷ 500 = 0,02."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,02 × 100."
+       ],
+       "corrige": [
+        "ε = 2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 1000 mm s'allonge de ΔL = 0,5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.0005,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 0,5 ÷ 1000."
+       ],
+       "corrige": [
+        "ε = 0,5 ÷ 1000 = 0,0005."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 ÷ 1000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.05,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,0005 × 100."
+       ],
+       "corrige": [
+        "ε = 0,05 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.0005 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 1000 mm s'allonge de ΔL = 1 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.001,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 1 ÷ 1000."
+       ],
+       "corrige": [
+        "ε = 1 ÷ 1000 = 0,001."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 1000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.1,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,001 × 100."
+       ],
+       "corrige": [
+        "ε = 0,1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.001 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 1000 mm s'allonge de ΔL = 2 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.002,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 2 ÷ 1000."
+       ],
+       "corrige": [
+        "ε = 2 ÷ 1000 = 0,002."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 1000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.2,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,002 × 100."
+       ],
+       "corrige": [
+        "ε = 0,2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.002 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 1000 mm s'allonge de ΔL = 2,5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.0025,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 2,5 ÷ 1000."
+       ],
+       "corrige": [
+        "ε = 2,5 ÷ 1000 = 0,0025."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 ÷ 1000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.25,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,0025 × 100."
+       ],
+       "corrige": [
+        "ε = 0,25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.0025 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 1000 mm s'allonge de ΔL = 5 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.005,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 5 ÷ 1000."
+       ],
+       "corrige": [
+        "ε = 5 ÷ 1000 = 0,005."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 1000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 0.5,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,005 × 100."
+       ],
+       "corrige": [
+        "ε = 0,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.005 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une éprouvette de longueur initiale L₀ = 1000 mm s'allonge de ΔL = 10 mm.",
+     "questions": [
+      {
+       "texte": "Déformation relative ε",
+       "unite": "sans unité",
+       "reponse": 0.01,
+       "indices": [
+        "On compare l'allongement à la longueur de départ : c'est un rapport, sans unité.",
+        "Calcule ε = ΔL ÷ L₀ = 10 ÷ 1000."
+       ],
+       "corrige": [
+        "ε = 10 ÷ 1000 = 0,01."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 ÷ 1000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Déformation en pourcentage",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Un rapport devient un pourcentage en multipliant par 100.",
+        "Calcule 0,01 × 100."
+       ],
+       "corrige": [
+        "ε = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01 × 100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-materiaux-hooke",
+   "titre": "Loi de Hooke σ = E × ε",
+   "notion": "σ = E·ε en domaine élastique",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un matériau de module d'Young E = 70 GPa (soit 70000 MPa) subit une déformation élastique ε = 0,0005 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 35.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 70000 × 0,0005."
+       ],
+       "corrige": [
+        "σ = E × ε = 70000 × 0,0005 = 35 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70000 × 0.0005 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un matériau de module d'Young E = 70 GPa (soit 70000 MPa) subit une déformation élastique ε = 0,001 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 70.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 70000 × 0,001."
+       ],
+       "corrige": [
+        "σ = E × ε = 70000 × 0,001 = 70 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70000 × 0.001 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un matériau de module d'Young E = 70 GPa (soit 70000 MPa) subit une déformation élastique ε = 0,0015 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 105.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 70000 × 0,0015."
+       ],
+       "corrige": [
+        "σ = E × ε = 70000 × 0,0015 = 105 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70000 × 0.0015 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un matériau de module d'Young E = 70 GPa (soit 70000 MPa) subit une déformation élastique ε = 0,002 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 140.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 70000 × 0,002."
+       ],
+       "corrige": [
+        "σ = E × ε = 70000 × 0,002 = 140 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70000 × 0.002 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un matériau de module d'Young E = 70 GPa (soit 70000 MPa) subit une déformation élastique ε = 0,0025 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 175.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 70000 × 0,0025."
+       ],
+       "corrige": [
+        "σ = E × ε = 70000 × 0,0025 = 175 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70000 × 0.0025 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un matériau de module d'Young E = 70 GPa (soit 70000 MPa) subit une déformation élastique ε = 0,003 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 210.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 70000 × 0,003."
+       ],
+       "corrige": [
+        "σ = E × ε = 70000 × 0,003 = 210 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70000 × 0.003 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un matériau de module d'Young E = 100 GPa (soit 100000 MPa) subit une déformation élastique ε = 0,0005 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 50.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 100000 × 0,0005."
+       ],
+       "corrige": [
+        "σ = E × ε = 100000 × 0,0005 = 50 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000 × 0.0005 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un matériau de module d'Young E = 100 GPa (soit 100000 MPa) subit une déformation élastique ε = 0,001 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 100000 × 0,001."
+       ],
+       "corrige": [
+        "σ = E × ε = 100000 × 0,001 = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000 × 0.001 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un matériau de module d'Young E = 100 GPa (soit 100000 MPa) subit une déformation élastique ε = 0,0015 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 150.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 100000 × 0,0015."
+       ],
+       "corrige": [
+        "σ = E × ε = 100000 × 0,0015 = 150 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000 × 0.0015 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un matériau de module d'Young E = 100 GPa (soit 100000 MPa) subit une déformation élastique ε = 0,002 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 200.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 100000 × 0,002."
+       ],
+       "corrige": [
+        "σ = E × ε = 100000 × 0,002 = 200 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000 × 0.002 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un matériau de module d'Young E = 100 GPa (soit 100000 MPa) subit une déformation élastique ε = 0,0025 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 250.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 100000 × 0,0025."
+       ],
+       "corrige": [
+        "σ = E × ε = 100000 × 0,0025 = 250 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000 × 0.0025 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un matériau de module d'Young E = 100 GPa (soit 100000 MPa) subit une déformation élastique ε = 0,003 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 300.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 100000 × 0,003."
+       ],
+       "corrige": [
+        "σ = E × ε = 100000 × 0,003 = 300 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000 × 0.003 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un matériau de module d'Young E = 110 GPa (soit 110000 MPa) subit une déformation élastique ε = 0,0005 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 55.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 110000 × 0,0005."
+       ],
+       "corrige": [
+        "σ = E × ε = 110000 × 0,0005 = 55 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110000 × 0.0005 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un matériau de module d'Young E = 110 GPa (soit 110000 MPa) subit une déformation élastique ε = 0,001 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 110.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 110000 × 0,001."
+       ],
+       "corrige": [
+        "σ = E × ε = 110000 × 0,001 = 110 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110000 × 0.001 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un matériau de module d'Young E = 110 GPa (soit 110000 MPa) subit une déformation élastique ε = 0,0015 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 165.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 110000 × 0,0015."
+       ],
+       "corrige": [
+        "σ = E × ε = 110000 × 0,0015 = 165 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110000 × 0.0015 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un matériau de module d'Young E = 110 GPa (soit 110000 MPa) subit une déformation élastique ε = 0,002 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 220.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 110000 × 0,002."
+       ],
+       "corrige": [
+        "σ = E × ε = 110000 × 0,002 = 220 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110000 × 0.002 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un matériau de module d'Young E = 110 GPa (soit 110000 MPa) subit une déformation élastique ε = 0,0025 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 275.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 110000 × 0,0025."
+       ],
+       "corrige": [
+        "σ = E × ε = 110000 × 0,0025 = 275 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110000 × 0.0025 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un matériau de module d'Young E = 110 GPa (soit 110000 MPa) subit une déformation élastique ε = 0,003 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 330.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 110000 × 0,003."
+       ],
+       "corrige": [
+        "σ = E × ε = 110000 × 0,003 = 330 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110000 × 0.003 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un matériau de module d'Young E = 200 GPa (soit 200000 MPa) subit une déformation élastique ε = 0,0005 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 200000 × 0,0005."
+       ],
+       "corrige": [
+        "σ = E × ε = 200000 × 0,0005 = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 0.0005 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un matériau de module d'Young E = 200 GPa (soit 200000 MPa) subit une déformation élastique ε = 0,001 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 200.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 200000 × 0,001."
+       ],
+       "corrige": [
+        "σ = E × ε = 200000 × 0,001 = 200 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 0.001 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un matériau de module d'Young E = 200 GPa (soit 200000 MPa) subit une déformation élastique ε = 0,0015 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 300.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 200000 × 0,0015."
+       ],
+       "corrige": [
+        "σ = E × ε = 200000 × 0,0015 = 300 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 0.0015 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un matériau de module d'Young E = 200 GPa (soit 200000 MPa) subit une déformation élastique ε = 0,002 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 400.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 200000 × 0,002."
+       ],
+       "corrige": [
+        "σ = E × ε = 200000 × 0,002 = 400 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 0.002 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un matériau de module d'Young E = 200 GPa (soit 200000 MPa) subit une déformation élastique ε = 0,0025 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 500.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 200000 × 0,0025."
+       ],
+       "corrige": [
+        "σ = E × ε = 200000 × 0,0025 = 500 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 0.0025 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un matériau de module d'Young E = 200 GPa (soit 200000 MPa) subit une déformation élastique ε = 0,003 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 600.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 200000 × 0,003."
+       ],
+       "corrige": [
+        "σ = E × ε = 200000 × 0,003 = 600 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 0.003 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un matériau de module d'Young E = 210 GPa (soit 210000 MPa) subit une déformation élastique ε = 0,0005 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 105.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 210000 × 0,0005."
+       ],
+       "corrige": [
+        "σ = E × ε = 210000 × 0,0005 = 105 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 210000 × 0.0005 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un matériau de module d'Young E = 210 GPa (soit 210000 MPa) subit une déformation élastique ε = 0,001 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 210.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 210000 × 0,001."
+       ],
+       "corrige": [
+        "σ = E × ε = 210000 × 0,001 = 210 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 210000 × 0.001 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un matériau de module d'Young E = 210 GPa (soit 210000 MPa) subit une déformation élastique ε = 0,0015 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 315.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 210000 × 0,0015."
+       ],
+       "corrige": [
+        "σ = E × ε = 210000 × 0,0015 = 315 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 210000 × 0.0015 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un matériau de module d'Young E = 210 GPa (soit 210000 MPa) subit une déformation élastique ε = 0,002 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 420.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 210000 × 0,002."
+       ],
+       "corrige": [
+        "σ = E × ε = 210000 × 0,002 = 420 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 210000 × 0.002 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un matériau de module d'Young E = 210 GPa (soit 210000 MPa) subit une déformation élastique ε = 0,0025 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 525.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 210000 × 0,0025."
+       ],
+       "corrige": [
+        "σ = E × ε = 210000 × 0,0025 = 525 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 210000 × 0.0025 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un matériau de module d'Young E = 210 GPa (soit 210000 MPa) subit une déformation élastique ε = 0,003 (domaine élastique, loi de Hooke).",
+     "questions": [
+      {
+       "texte": "Contrainte σ = E × ε",
+       "unite": "MPa",
+       "reponse": 630.0,
+       "indices": [
+        "En élastique, la contrainte est proportionnelle à la déformation : on multiplie.",
+        "Calcule σ = 210000 × 0,003."
+       ],
+       "corrige": [
+        "σ = E × ε = 210000 × 0,003 = 630 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 210000 × 0.003 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-materiaux-teneur",
+   "titre": "Teneur massique dans un alliage",
+   "notion": "Teneur (%) = masse élément / masse totale × 100",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un alliage de masse totale 50 g contient 1 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 1 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "Teneur = 1 ÷ 50 × 100 = 2 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un alliage de masse totale 100 g contient 1 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 1 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "Teneur = 1 ÷ 100 × 100 = 1 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un alliage de masse totale 200 g contient 1 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 0.5,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 1 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "Teneur = 1 ÷ 200 × 100 = 0,5 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un alliage de masse totale 250 g contient 1 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 0.4,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 1 ÷ 250 × 100."
+       ],
+       "corrige": [
+        "Teneur = 1 ÷ 250 × 100 = 0,4 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 250 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un alliage de masse totale 500 g contient 1 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 0.2,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 1 ÷ 500 × 100."
+       ],
+       "corrige": [
+        "Teneur = 1 ÷ 500 × 100 = 0,2 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 500 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un alliage de masse totale 1000 g contient 1 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 0.1,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 1 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "Teneur = 1 ÷ 1000 × 100 = 0,1 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 ÷ 1000 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un alliage de masse totale 50 g contient 2 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 4.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 2 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "Teneur = 2 ÷ 50 × 100 = 4 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un alliage de masse totale 100 g contient 2 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 2 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "Teneur = 2 ÷ 100 × 100 = 2 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un alliage de masse totale 200 g contient 2 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 2 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "Teneur = 2 ÷ 200 × 100 = 1 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un alliage de masse totale 250 g contient 2 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 0.8,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 2 ÷ 250 × 100."
+       ],
+       "corrige": [
+        "Teneur = 2 ÷ 250 × 100 = 0,8 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 250 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un alliage de masse totale 500 g contient 2 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 0.4,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 2 ÷ 500 × 100."
+       ],
+       "corrige": [
+        "Teneur = 2 ÷ 500 × 100 = 0,4 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 500 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un alliage de masse totale 1000 g contient 2 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 0.2,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 2 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "Teneur = 2 ÷ 1000 × 100 = 0,2 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 ÷ 1000 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un alliage de masse totale 50 g contient 4 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 8.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 4 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "Teneur = 4 ÷ 50 × 100 = 8 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un alliage de masse totale 100 g contient 4 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 4.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 4 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "Teneur = 4 ÷ 100 × 100 = 4 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un alliage de masse totale 200 g contient 4 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 4 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "Teneur = 4 ÷ 200 × 100 = 2 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un alliage de masse totale 250 g contient 4 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 1.6,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 4 ÷ 250 × 100."
+       ],
+       "corrige": [
+        "Teneur = 4 ÷ 250 × 100 = 1,6 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 250 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un alliage de masse totale 500 g contient 4 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 0.8,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 4 ÷ 500 × 100."
+       ],
+       "corrige": [
+        "Teneur = 4 ÷ 500 × 100 = 0,8 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 500 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un alliage de masse totale 1000 g contient 4 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 0.4,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 4 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "Teneur = 4 ÷ 1000 × 100 = 0,4 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 ÷ 1000 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un alliage de masse totale 50 g contient 5 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 5 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "Teneur = 5 ÷ 50 × 100 = 10 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un alliage de masse totale 100 g contient 5 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 5 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "Teneur = 5 ÷ 100 × 100 = 5 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un alliage de masse totale 200 g contient 5 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 2.5,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 5 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "Teneur = 5 ÷ 200 × 100 = 2,5 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un alliage de masse totale 250 g contient 5 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 5 ÷ 250 × 100."
+       ],
+       "corrige": [
+        "Teneur = 5 ÷ 250 × 100 = 2 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 250 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un alliage de masse totale 500 g contient 5 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 5 ÷ 500 × 100."
+       ],
+       "corrige": [
+        "Teneur = 5 ÷ 500 × 100 = 1 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 500 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un alliage de masse totale 1000 g contient 5 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 0.5,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 5 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "Teneur = 5 ÷ 1000 × 100 = 0,5 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 ÷ 1000 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un alliage de masse totale 50 g contient 8 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 16.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 8 ÷ 50 × 100."
+       ],
+       "corrige": [
+        "Teneur = 8 ÷ 50 × 100 = 16 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 50 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un alliage de masse totale 100 g contient 8 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 8.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 8 ÷ 100 × 100."
+       ],
+       "corrige": [
+        "Teneur = 8 ÷ 100 × 100 = 8 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 100 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un alliage de masse totale 200 g contient 8 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 4.0,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 8 ÷ 200 × 100."
+       ],
+       "corrige": [
+        "Teneur = 8 ÷ 200 × 100 = 4 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 200 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un alliage de masse totale 250 g contient 8 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 3.2,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 8 ÷ 250 × 100."
+       ],
+       "corrige": [
+        "Teneur = 8 ÷ 250 × 100 = 3,2 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 250 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un alliage de masse totale 500 g contient 8 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 1.6,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 8 ÷ 500 × 100."
+       ],
+       "corrige": [
+        "Teneur = 8 ÷ 500 × 100 = 1,6 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 500 × 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un alliage de masse totale 1000 g contient 8 g d'un élément d'addition.",
+     "questions": [
+      {
+       "texte": "Teneur massique de l'élément",
+       "unite": "%",
+       "reponse": 0.8,
+       "indices": [
+        "La teneur compare la masse de l'élément à la masse totale, en pour cent.",
+        "Calcule 8 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "Teneur = 8 ÷ 1000 × 100 = 0,8 % en masse."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 ÷ 1000 × 100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-materiaux-durete",
+   "titre": "Dureté : charge sur aire d'empreinte",
+   "notion": "H = F / S (modèle simplifié)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Essai de dureté simplifié : une charge F = 500 N laisse une empreinte d'aire S = 2 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 250.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 500 ÷ 2."
+       ],
+       "corrige": [
+        "H = 500 ÷ 2 = 250 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Essai de dureté simplifié : une charge F = 500 N laisse une empreinte d'aire S = 4 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 125.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 500 ÷ 4."
+       ],
+       "corrige": [
+        "H = 500 ÷ 4 = 125 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Essai de dureté simplifié : une charge F = 500 N laisse une empreinte d'aire S = 5 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 100.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 500 ÷ 5."
+       ],
+       "corrige": [
+        "H = 500 ÷ 5 = 100 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Essai de dureté simplifié : une charge F = 500 N laisse une empreinte d'aire S = 10 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 50.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 500 ÷ 10."
+       ],
+       "corrige": [
+        "H = 500 ÷ 10 = 50 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Essai de dureté simplifié : une charge F = 500 N laisse une empreinte d'aire S = 20 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 25.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 500 ÷ 20."
+       ],
+       "corrige": [
+        "H = 500 ÷ 20 = 25 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Essai de dureté simplifié : une charge F = 500 N laisse une empreinte d'aire S = 25 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 20.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 500 ÷ 25."
+       ],
+       "corrige": [
+        "H = 500 ÷ 25 = 20 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Essai de dureté simplifié : une charge F = 1000 N laisse une empreinte d'aire S = 2 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 500.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1000 ÷ 2."
+       ],
+       "corrige": [
+        "H = 1000 ÷ 2 = 500 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Essai de dureté simplifié : une charge F = 1000 N laisse une empreinte d'aire S = 4 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 250.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1000 ÷ 4."
+       ],
+       "corrige": [
+        "H = 1000 ÷ 4 = 250 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Essai de dureté simplifié : une charge F = 1000 N laisse une empreinte d'aire S = 5 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 200.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1000 ÷ 5."
+       ],
+       "corrige": [
+        "H = 1000 ÷ 5 = 200 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Essai de dureté simplifié : une charge F = 1000 N laisse une empreinte d'aire S = 10 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 100.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1000 ÷ 10."
+       ],
+       "corrige": [
+        "H = 1000 ÷ 10 = 100 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Essai de dureté simplifié : une charge F = 1000 N laisse une empreinte d'aire S = 20 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 50.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1000 ÷ 20."
+       ],
+       "corrige": [
+        "H = 1000 ÷ 20 = 50 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Essai de dureté simplifié : une charge F = 1000 N laisse une empreinte d'aire S = 25 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 40.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1000 ÷ 25."
+       ],
+       "corrige": [
+        "H = 1000 ÷ 25 = 40 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Essai de dureté simplifié : une charge F = 1500 N laisse une empreinte d'aire S = 2 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 750.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1500 ÷ 2."
+       ],
+       "corrige": [
+        "H = 1500 ÷ 2 = 750 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Essai de dureté simplifié : une charge F = 1500 N laisse une empreinte d'aire S = 4 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 375.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1500 ÷ 4."
+       ],
+       "corrige": [
+        "H = 1500 ÷ 4 = 375 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Essai de dureté simplifié : une charge F = 1500 N laisse une empreinte d'aire S = 5 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 300.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1500 ÷ 5."
+       ],
+       "corrige": [
+        "H = 1500 ÷ 5 = 300 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Essai de dureté simplifié : une charge F = 1500 N laisse une empreinte d'aire S = 10 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 150.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1500 ÷ 10."
+       ],
+       "corrige": [
+        "H = 1500 ÷ 10 = 150 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Essai de dureté simplifié : une charge F = 1500 N laisse une empreinte d'aire S = 20 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 75.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1500 ÷ 20."
+       ],
+       "corrige": [
+        "H = 1500 ÷ 20 = 75 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Essai de dureté simplifié : une charge F = 1500 N laisse une empreinte d'aire S = 25 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 60.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 1500 ÷ 25."
+       ],
+       "corrige": [
+        "H = 1500 ÷ 25 = 60 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Essai de dureté simplifié : une charge F = 2000 N laisse une empreinte d'aire S = 2 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 1000.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2000 ÷ 2."
+       ],
+       "corrige": [
+        "H = 2000 ÷ 2 = 1000 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Essai de dureté simplifié : une charge F = 2000 N laisse une empreinte d'aire S = 4 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 500.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2000 ÷ 4."
+       ],
+       "corrige": [
+        "H = 2000 ÷ 4 = 500 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Essai de dureté simplifié : une charge F = 2000 N laisse une empreinte d'aire S = 5 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 400.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2000 ÷ 5."
+       ],
+       "corrige": [
+        "H = 2000 ÷ 5 = 400 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Essai de dureté simplifié : une charge F = 2000 N laisse une empreinte d'aire S = 10 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 200.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2000 ÷ 10."
+       ],
+       "corrige": [
+        "H = 2000 ÷ 10 = 200 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Essai de dureté simplifié : une charge F = 2000 N laisse une empreinte d'aire S = 20 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 100.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2000 ÷ 20."
+       ],
+       "corrige": [
+        "H = 2000 ÷ 20 = 100 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Essai de dureté simplifié : une charge F = 2000 N laisse une empreinte d'aire S = 25 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 80.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2000 ÷ 25."
+       ],
+       "corrige": [
+        "H = 2000 ÷ 25 = 80 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Essai de dureté simplifié : une charge F = 2500 N laisse une empreinte d'aire S = 2 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 1250.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2500 ÷ 2."
+       ],
+       "corrige": [
+        "H = 2500 ÷ 2 = 1250 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Essai de dureté simplifié : une charge F = 2500 N laisse une empreinte d'aire S = 4 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 625.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2500 ÷ 4."
+       ],
+       "corrige": [
+        "H = 2500 ÷ 4 = 625 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Essai de dureté simplifié : une charge F = 2500 N laisse une empreinte d'aire S = 5 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 500.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2500 ÷ 5."
+       ],
+       "corrige": [
+        "H = 2500 ÷ 5 = 500 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Essai de dureté simplifié : une charge F = 2500 N laisse une empreinte d'aire S = 10 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 250.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2500 ÷ 10."
+       ],
+       "corrige": [
+        "H = 2500 ÷ 10 = 250 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Essai de dureté simplifié : une charge F = 2500 N laisse une empreinte d'aire S = 20 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 125.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2500 ÷ 20."
+       ],
+       "corrige": [
+        "H = 2500 ÷ 20 = 125 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Essai de dureté simplifié : une charge F = 2500 N laisse une empreinte d'aire S = 25 mm². Modèle donné : dureté H = F ÷ S.",
+     "questions": [
+      {
+       "texte": "Dureté H",
+       "unite": "N/mm²",
+       "reponse": 100.0,
+       "indices": [
+        "Plus l'empreinte est petite à charge égale, plus le matériau est dur : on divise.",
+        "Calcule H = 2500 ÷ 25."
+       ],
+       "corrige": [
+        "H = 2500 ÷ 25 = 100 N/mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 25 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pc-materiaux-masse-piece",
+   "titre": "Masse d'une pièce m = ρ × V",
+   "notion": "m = ρ·V",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une pièce de volume V = 10 cm³ est en matériau de masse volumique ρ = 2,7 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 27.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 2,7 × 10."
+       ],
+       "corrige": [
+        "m = 2,7 × 10 = 27 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.7 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.027,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 27 ÷ 1 000."
+       ],
+       "corrige": [
+        "27 g = 0,027 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 27 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une pièce de volume V = 20 cm³ est en matériau de masse volumique ρ = 2,7 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 54.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 2,7 × 20."
+       ],
+       "corrige": [
+        "m = 2,7 × 20 = 54 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.7 × 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.054,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 54 ÷ 1 000."
+       ],
+       "corrige": [
+        "54 g = 0,054 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 54 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une pièce de volume V = 50 cm³ est en matériau de masse volumique ρ = 2,7 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 135.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 2,7 × 50."
+       ],
+       "corrige": [
+        "m = 2,7 × 50 = 135 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.7 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.135,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 135 ÷ 1 000."
+       ],
+       "corrige": [
+        "135 g = 0,135 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 135 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une pièce de volume V = 100 cm³ est en matériau de masse volumique ρ = 2,7 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 270.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 2,7 × 100."
+       ],
+       "corrige": [
+        "m = 2,7 × 100 = 270 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.7 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.27,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 270 ÷ 1 000."
+       ],
+       "corrige": [
+        "270 g = 0,27 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 270 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une pièce de volume V = 200 cm³ est en matériau de masse volumique ρ = 2,7 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 540.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 2,7 × 200."
+       ],
+       "corrige": [
+        "m = 2,7 × 200 = 540 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.7 × 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.54,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 540 ÷ 1 000."
+       ],
+       "corrige": [
+        "540 g = 0,54 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 540 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une pièce de volume V = 500 cm³ est en matériau de masse volumique ρ = 2,7 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 1350.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 2,7 × 500."
+       ],
+       "corrige": [
+        "m = 2,7 × 500 = 1350 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.7 × 500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 1.35,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 1350 ÷ 1 000."
+       ],
+       "corrige": [
+        "1350 g = 1,35 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1350 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une pièce de volume V = 10 cm³ est en matériau de masse volumique ρ = 7,8 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 78.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 7,8 × 10."
+       ],
+       "corrige": [
+        "m = 7,8 × 10 = 78 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.8 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.078,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 78 ÷ 1 000."
+       ],
+       "corrige": [
+        "78 g = 0,078 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 78 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une pièce de volume V = 20 cm³ est en matériau de masse volumique ρ = 7,8 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 156.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 7,8 × 20."
+       ],
+       "corrige": [
+        "m = 7,8 × 20 = 156 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.8 × 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.156,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 156 ÷ 1 000."
+       ],
+       "corrige": [
+        "156 g = 0,156 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 156 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une pièce de volume V = 50 cm³ est en matériau de masse volumique ρ = 7,8 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 390.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 7,8 × 50."
+       ],
+       "corrige": [
+        "m = 7,8 × 50 = 390 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.8 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.39,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 390 ÷ 1 000."
+       ],
+       "corrige": [
+        "390 g = 0,39 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 390 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une pièce de volume V = 100 cm³ est en matériau de masse volumique ρ = 7,8 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 780.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 7,8 × 100."
+       ],
+       "corrige": [
+        "m = 7,8 × 100 = 780 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.8 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.78,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 780 ÷ 1 000."
+       ],
+       "corrige": [
+        "780 g = 0,78 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 780 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une pièce de volume V = 200 cm³ est en matériau de masse volumique ρ = 7,8 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 1560.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 7,8 × 200."
+       ],
+       "corrige": [
+        "m = 7,8 × 200 = 1560 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.8 × 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 1.56,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 1560 ÷ 1 000."
+       ],
+       "corrige": [
+        "1560 g = 1,56 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1560 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une pièce de volume V = 500 cm³ est en matériau de masse volumique ρ = 7,8 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 3900.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 7,8 × 500."
+       ],
+       "corrige": [
+        "m = 7,8 × 500 = 3900 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.8 × 500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 3.9,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 3900 ÷ 1 000."
+       ],
+       "corrige": [
+        "3900 g = 3,9 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3900 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une pièce de volume V = 10 cm³ est en matériau de masse volumique ρ = 8,9 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 89.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 8,9 × 10."
+       ],
+       "corrige": [
+        "m = 8,9 × 10 = 89 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8.9 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.089,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 89 ÷ 1 000."
+       ],
+       "corrige": [
+        "89 g = 0,089 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 89 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une pièce de volume V = 20 cm³ est en matériau de masse volumique ρ = 8,9 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 178.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 8,9 × 20."
+       ],
+       "corrige": [
+        "m = 8,9 × 20 = 178 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8.9 × 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.178,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 178 ÷ 1 000."
+       ],
+       "corrige": [
+        "178 g = 0,178 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 178 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une pièce de volume V = 50 cm³ est en matériau de masse volumique ρ = 8,9 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 445.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 8,9 × 50."
+       ],
+       "corrige": [
+        "m = 8,9 × 50 = 445 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8.9 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.445,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 445 ÷ 1 000."
+       ],
+       "corrige": [
+        "445 g = 0,445 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 445 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une pièce de volume V = 100 cm³ est en matériau de masse volumique ρ = 8,9 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 890.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 8,9 × 100."
+       ],
+       "corrige": [
+        "m = 8,9 × 100 = 890 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8.9 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.89,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 890 ÷ 1 000."
+       ],
+       "corrige": [
+        "890 g = 0,89 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 890 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une pièce de volume V = 200 cm³ est en matériau de masse volumique ρ = 8,9 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 1780.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 8,9 × 200."
+       ],
+       "corrige": [
+        "m = 8,9 × 200 = 1780 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8.9 × 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 1.78,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 1780 ÷ 1 000."
+       ],
+       "corrige": [
+        "1780 g = 1,78 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1780 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une pièce de volume V = 500 cm³ est en matériau de masse volumique ρ = 8,9 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 4450.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 8,9 × 500."
+       ],
+       "corrige": [
+        "m = 8,9 × 500 = 4450 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8.9 × 500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 4.45,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 4450 ÷ 1 000."
+       ],
+       "corrige": [
+        "4450 g = 4,45 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4450 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une pièce de volume V = 10 cm³ est en matériau de masse volumique ρ = 4,5 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 45.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 4,5 × 10."
+       ],
+       "corrige": [
+        "m = 4,5 × 10 = 45 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.5 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.045,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 45 ÷ 1 000."
+       ],
+       "corrige": [
+        "45 g = 0,045 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une pièce de volume V = 20 cm³ est en matériau de masse volumique ρ = 4,5 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 90.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 4,5 × 20."
+       ],
+       "corrige": [
+        "m = 4,5 × 20 = 90 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.5 × 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.09,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 90 ÷ 1 000."
+       ],
+       "corrige": [
+        "90 g = 0,09 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une pièce de volume V = 50 cm³ est en matériau de masse volumique ρ = 4,5 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 225.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 4,5 × 50."
+       ],
+       "corrige": [
+        "m = 4,5 × 50 = 225 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.5 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.225,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 225 ÷ 1 000."
+       ],
+       "corrige": [
+        "225 g = 0,225 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 225 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une pièce de volume V = 100 cm³ est en matériau de masse volumique ρ = 4,5 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 450.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 4,5 × 100."
+       ],
+       "corrige": [
+        "m = 4,5 × 100 = 450 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.5 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.45,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 450 ÷ 1 000."
+       ],
+       "corrige": [
+        "450 g = 0,45 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 450 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une pièce de volume V = 200 cm³ est en matériau de masse volumique ρ = 4,5 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 900.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 4,5 × 200."
+       ],
+       "corrige": [
+        "m = 4,5 × 200 = 900 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.5 × 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.9,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 900 ÷ 1 000."
+       ],
+       "corrige": [
+        "900 g = 0,9 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 900 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une pièce de volume V = 500 cm³ est en matériau de masse volumique ρ = 4,5 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 2250.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 4,5 × 500."
+       ],
+       "corrige": [
+        "m = 4,5 × 500 = 2250 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.5 × 500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 2.25,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 2250 ÷ 1 000."
+       ],
+       "corrige": [
+        "2250 g = 2,25 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2250 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une pièce de volume V = 10 cm³ est en matériau de masse volumique ρ = 1,2 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 12.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 1,2 × 10."
+       ],
+       "corrige": [
+        "m = 1,2 × 10 = 12 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.2 × 10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.012,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 12 ÷ 1 000."
+       ],
+       "corrige": [
+        "12 g = 0,012 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une pièce de volume V = 20 cm³ est en matériau de masse volumique ρ = 1,2 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 24.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 1,2 × 20."
+       ],
+       "corrige": [
+        "m = 1,2 × 20 = 24 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.2 × 20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.024,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 24 ÷ 1 000."
+       ],
+       "corrige": [
+        "24 g = 0,024 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une pièce de volume V = 50 cm³ est en matériau de masse volumique ρ = 1,2 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 60.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 1,2 × 50."
+       ],
+       "corrige": [
+        "m = 1,2 × 50 = 60 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.2 × 50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.06,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 60 ÷ 1 000."
+       ],
+       "corrige": [
+        "60 g = 0,06 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une pièce de volume V = 100 cm³ est en matériau de masse volumique ρ = 1,2 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 120.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 1,2 × 100."
+       ],
+       "corrige": [
+        "m = 1,2 × 100 = 120 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.2 × 100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.12,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 120 ÷ 1 000."
+       ],
+       "corrige": [
+        "120 g = 0,12 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une pièce de volume V = 200 cm³ est en matériau de masse volumique ρ = 1,2 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 240.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 1,2 × 200."
+       ],
+       "corrige": [
+        "m = 1,2 × 200 = 240 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.2 × 200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.24,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 240 ÷ 1 000."
+       ],
+       "corrige": [
+        "240 g = 0,24 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 240 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une pièce de volume V = 500 cm³ est en matériau de masse volumique ρ = 1,2 g/cm³ (valeur donnée).",
+     "questions": [
+      {
+       "texte": "Masse de la pièce",
+       "unite": "g",
+       "reponse": 600.0,
+       "indices": [
+        "Chaque cm³ pèse ρ grammes : on multiplie par le volume.",
+        "Calcule m = ρ × V = 1,2 × 500."
+       ],
+       "corrige": [
+        "m = 1,2 × 500 = 600 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.2 × 500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de la pièce en kilogrammes",
+       "unite": "kg",
+       "reponse": 0.6,
+       "indices": [
+        "1 kg = 1 000 g : on divise par 1 000.",
+        "Calcule 600 ÷ 1 000."
+       ],
+       "corrige": [
+        "600 g = 0,6 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 ÷ 1000 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>
