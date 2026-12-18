@@ -1,0 +1,3624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RMN du proton — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
+    <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
+    <h1>RMN du proton</h1>
+    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "RMN du proton",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-deplacement-chimique",
+   "titre": "Le déplacement chimique en ppm",
+   "notion": "δ = décalage(Hz) ÷ ν₀(MHz)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "En RMN du proton, un signal est décalé de 100 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 200 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 0.5,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 100 ÷ 200."
+       ],
+       "corrige": [
+        "δ = 100 ÷ 200 = 0,5 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "En RMN du proton, un signal est décalé de 200 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 400 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 0.5,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 200 ÷ 400."
+       ],
+       "corrige": [
+        "δ = 200 ÷ 400 = 0,5 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "En RMN du proton, un signal est décalé de 300 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 600 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 0.5,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 300 ÷ 600."
+       ],
+       "corrige": [
+        "δ = 300 ÷ 600 = 0,5 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300÷600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "En RMN du proton, un signal est décalé de 500 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 300 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 1.66667,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 500 ÷ 300."
+       ],
+       "corrige": [
+        "δ = 500 ÷ 300 = 1,66667 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "En RMN du proton, un signal est décalé de 600 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 500 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 1.2,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 600 ÷ 500."
+       ],
+       "corrige": [
+        "δ = 600 ÷ 500 = 1,2 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600÷500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "En RMN du proton, un signal est décalé de 1000 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 200 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 5.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 1000 ÷ 200."
+       ],
+       "corrige": [
+        "δ = 1000 ÷ 200 = 5 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "En RMN du proton, un signal est décalé de 1200 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 400 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 3.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 1200 ÷ 400."
+       ],
+       "corrige": [
+        "δ = 1200 ÷ 400 = 3 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200÷400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "En RMN du proton, un signal est décalé de 1600 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 600 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 2.66667,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 1600 ÷ 600."
+       ],
+       "corrige": [
+        "δ = 1600 ÷ 600 = 2,66667 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600÷600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "En RMN du proton, un signal est décalé de 200 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 300 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 0.666667,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 200 ÷ 300."
+       ],
+       "corrige": [
+        "δ = 200 ÷ 300 = 0,666667 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "En RMN du proton, un signal est décalé de 300 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 500 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 0.6,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 300 ÷ 500."
+       ],
+       "corrige": [
+        "δ = 300 ÷ 500 = 0,6 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300÷500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "En RMN du proton, un signal est décalé de 500 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 200 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 2.5,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 500 ÷ 200."
+       ],
+       "corrige": [
+        "δ = 500 ÷ 200 = 2,5 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "En RMN du proton, un signal est décalé de 600 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 400 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 1.5,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 600 ÷ 400."
+       ],
+       "corrige": [
+        "δ = 600 ÷ 400 = 1,5 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600÷400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "En RMN du proton, un signal est décalé de 800 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 600 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 1.33333,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 800 ÷ 600."
+       ],
+       "corrige": [
+        "δ = 800 ÷ 600 = 1,33333 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800÷600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "En RMN du proton, un signal est décalé de 1200 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 300 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 4.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 1200 ÷ 300."
+       ],
+       "corrige": [
+        "δ = 1200 ÷ 300 = 4 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200÷300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "En RMN du proton, un signal est décalé de 1600 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 500 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 3.2,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 1600 ÷ 500."
+       ],
+       "corrige": [
+        "δ = 1600 ÷ 500 = 3,2 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600÷500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "En RMN du proton, un signal est décalé de 200 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 200 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 1.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 200 ÷ 200."
+       ],
+       "corrige": [
+        "δ = 200 ÷ 200 = 1 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "En RMN du proton, un signal est décalé de 300 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 400 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 0.75,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 300 ÷ 400."
+       ],
+       "corrige": [
+        "δ = 300 ÷ 400 = 0,75 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300÷400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "En RMN du proton, un signal est décalé de 400 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 600 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 0.666667,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 400 ÷ 600."
+       ],
+       "corrige": [
+        "δ = 400 ÷ 600 = 0,666667 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400÷600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "En RMN du proton, un signal est décalé de 600 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 300 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 2.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 600 ÷ 300."
+       ],
+       "corrige": [
+        "δ = 600 ÷ 300 = 2 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600÷300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "En RMN du proton, un signal est décalé de 800 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 500 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 1.6,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 800 ÷ 500."
+       ],
+       "corrige": [
+        "δ = 800 ÷ 500 = 1,6 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800÷500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "En RMN du proton, un signal est décalé de 1200 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 200 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 6.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 1200 ÷ 200."
+       ],
+       "corrige": [
+        "δ = 1200 ÷ 200 = 6 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200÷200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "En RMN du proton, un signal est décalé de 1600 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 400 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 4.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 1600 ÷ 400."
+       ],
+       "corrige": [
+        "δ = 1600 ÷ 400 = 4 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600÷400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "En RMN du proton, un signal est décalé de 100 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 600 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 0.166667,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 100 ÷ 600."
+       ],
+       "corrige": [
+        "δ = 100 ÷ 600 = 0,166667 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "En RMN du proton, un signal est décalé de 300 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 300 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 1.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 300 ÷ 300."
+       ],
+       "corrige": [
+        "δ = 300 ÷ 300 = 1 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300÷300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "En RMN du proton, un signal est décalé de 400 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 500 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 0.8,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 400 ÷ 500."
+       ],
+       "corrige": [
+        "δ = 400 ÷ 500 = 0,8 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400÷500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "En RMN du proton, un signal est décalé de 600 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 200 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 3.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 600 ÷ 200."
+       ],
+       "corrige": [
+        "δ = 600 ÷ 200 = 3 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600÷200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "En RMN du proton, un signal est décalé de 800 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 400 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 2.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 800 ÷ 400."
+       ],
+       "corrige": [
+        "δ = 800 ÷ 400 = 2 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800÷400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "En RMN du proton, un signal est décalé de 1000 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 600 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 1.66667,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 1000 ÷ 600."
+       ],
+       "corrige": [
+        "δ = 1000 ÷ 600 = 1,66667 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "En RMN du proton, un signal est décalé de 1600 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 300 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 5.33333,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 1600 ÷ 300."
+       ],
+       "corrige": [
+        "δ = 1600 ÷ 300 = 5,33333 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600÷300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "En RMN du proton, un signal est décalé de 100 Hz par rapport à la référence, sur un spectromètre de fréquence ν₀ = 500 MHz. Le déplacement chimique vaut δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 0.2,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence du spectromètre en MHz.",
+        "Calcule 100 ÷ 500."
+       ],
+       "corrige": [
+        "δ = 100 ÷ 500 = 0,2 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷500 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-ppm-vers-hz",
+   "titre": "Des ppm aux hertz",
+   "notion": "Décalage(Hz) = δ × ν₀(MHz)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un proton a un déplacement chimique δ = 0,5 ppm sur un spectromètre de 200 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 100.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 0,5 × 200."
+       ],
+       "corrige": [
+        "Décalage = 0,5 × 200 = 100 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un proton a un déplacement chimique δ = 1 ppm sur un spectromètre de 400 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 400.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 1 × 400."
+       ],
+       "corrige": [
+        "Décalage = 1 × 400 = 400 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un proton a un déplacement chimique δ = 1,5 ppm sur un spectromètre de 600 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 900.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 1,5 × 600."
+       ],
+       "corrige": [
+        "Décalage = 1,5 × 600 = 900 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un proton a un déplacement chimique δ = 2,5 ppm sur un spectromètre de 300 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 750.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 2,5 × 300."
+       ],
+       "corrige": [
+        "Décalage = 2,5 × 300 = 750 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un proton a un déplacement chimique δ = 3 ppm sur un spectromètre de 500 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 1500.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 3 × 500."
+       ],
+       "corrige": [
+        "Décalage = 3 × 500 = 1500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un proton a un déplacement chimique δ = 4 ppm sur un spectromètre de 200 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 800.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 4 × 200."
+       ],
+       "corrige": [
+        "Décalage = 4 × 200 = 800 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.0×200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un proton a un déplacement chimique δ = 5 ppm sur un spectromètre de 400 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 2000.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 5 × 400."
+       ],
+       "corrige": [
+        "Décalage = 5 × 400 = 2000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5.0×400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un proton a un déplacement chimique δ = 7 ppm sur un spectromètre de 600 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 4200.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 7 × 600."
+       ],
+       "corrige": [
+        "Décalage = 7 × 600 = 4200 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.0×600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un proton a un déplacement chimique δ = 1 ppm sur un spectromètre de 300 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 300.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 1 × 300."
+       ],
+       "corrige": [
+        "Décalage = 1 × 300 = 300 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un proton a un déplacement chimique δ = 1,5 ppm sur un spectromètre de 500 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 750.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 1,5 × 500."
+       ],
+       "corrige": [
+        "Décalage = 1,5 × 500 = 750 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un proton a un déplacement chimique δ = 2,5 ppm sur un spectromètre de 200 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 500.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 2,5 × 200."
+       ],
+       "corrige": [
+        "Décalage = 2,5 × 200 = 500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un proton a un déplacement chimique δ = 3 ppm sur un spectromètre de 400 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 1200.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 3 × 400."
+       ],
+       "corrige": [
+        "Décalage = 3 × 400 = 1200 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un proton a un déplacement chimique δ = 3,5 ppm sur un spectromètre de 600 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 2100.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 3,5 × 600."
+       ],
+       "corrige": [
+        "Décalage = 3,5 × 600 = 2100 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.5×600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un proton a un déplacement chimique δ = 5 ppm sur un spectromètre de 300 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 1500.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 5 × 300."
+       ],
+       "corrige": [
+        "Décalage = 5 × 300 = 1500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5.0×300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un proton a un déplacement chimique δ = 7 ppm sur un spectromètre de 500 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 3500.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 7 × 500."
+       ],
+       "corrige": [
+        "Décalage = 7 × 500 = 3500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.0×500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un proton a un déplacement chimique δ = 1 ppm sur un spectromètre de 200 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 200.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 1 × 200."
+       ],
+       "corrige": [
+        "Décalage = 1 × 200 = 200 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un proton a un déplacement chimique δ = 1,5 ppm sur un spectromètre de 400 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 600.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 1,5 × 400."
+       ],
+       "corrige": [
+        "Décalage = 1,5 × 400 = 600 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un proton a un déplacement chimique δ = 2 ppm sur un spectromètre de 600 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 1200.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 2 × 600."
+       ],
+       "corrige": [
+        "Décalage = 2 × 600 = 1200 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un proton a un déplacement chimique δ = 3 ppm sur un spectromètre de 300 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 900.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 3 × 300."
+       ],
+       "corrige": [
+        "Décalage = 3 × 300 = 900 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un proton a un déplacement chimique δ = 3,5 ppm sur un spectromètre de 500 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 1750.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 3,5 × 500."
+       ],
+       "corrige": [
+        "Décalage = 3,5 × 500 = 1750 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.5×500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un proton a un déplacement chimique δ = 5 ppm sur un spectromètre de 200 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 1000.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 5 × 200."
+       ],
+       "corrige": [
+        "Décalage = 5 × 200 = 1000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5.0×200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un proton a un déplacement chimique δ = 7 ppm sur un spectromètre de 400 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 2800.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 7 × 400."
+       ],
+       "corrige": [
+        "Décalage = 7 × 400 = 2800 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.0×400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un proton a un déplacement chimique δ = 0,5 ppm sur un spectromètre de 600 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 300.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 0,5 × 600."
+       ],
+       "corrige": [
+        "Décalage = 0,5 × 600 = 300 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un proton a un déplacement chimique δ = 1,5 ppm sur un spectromètre de 300 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 450.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 1,5 × 300."
+       ],
+       "corrige": [
+        "Décalage = 1,5 × 300 = 450 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un proton a un déplacement chimique δ = 2 ppm sur un spectromètre de 500 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 1000.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 2 × 500."
+       ],
+       "corrige": [
+        "Décalage = 2 × 500 = 1000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×500 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un proton a un déplacement chimique δ = 3 ppm sur un spectromètre de 200 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 600.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 3 × 200."
+       ],
+       "corrige": [
+        "Décalage = 3 × 200 = 600 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×200 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un proton a un déplacement chimique δ = 3,5 ppm sur un spectromètre de 400 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 1400.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 3,5 × 400."
+       ],
+       "corrige": [
+        "Décalage = 3,5 × 400 = 1400 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.5×400 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un proton a un déplacement chimique δ = 4 ppm sur un spectromètre de 600 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 2400.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 4 × 600."
+       ],
+       "corrige": [
+        "Décalage = 4 × 600 = 2400 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.0×600 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un proton a un déplacement chimique δ = 7 ppm sur un spectromètre de 300 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 2100.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 7 × 300."
+       ],
+       "corrige": [
+        "Décalage = 7 × 300 = 2100 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.0×300 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un proton a un déplacement chimique δ = 0,5 ppm sur un spectromètre de 500 MHz. Relation donnée : décalage (en Hz) = δ (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Décalage du signal par rapport à la référence",
+       "unite": "Hz",
+       "reponse": 250.0,
+       "indices": [
+        "On multiplie le déplacement chimique par la fréquence du spectromètre.",
+        "Calcule 0,5 × 500."
+       ],
+       "corrige": [
+        "Décalage = 0,5 × 500 = 250 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×500 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-integration",
+   "titre": "L'intégration des signaux",
+   "notion": "Aire totale ÷ nombre de protons",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 6 unités, et la molécule contient 3 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 2.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 6 ÷ 3."
+       ],
+       "corrige": [
+        "Aire par proton = 6 ÷ 3 = 2 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6÷3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 6 unités, et la molécule contient 12 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 0.5,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 6 ÷ 12."
+       ],
+       "corrige": [
+        "Aire par proton = 6 ÷ 12 = 0,5 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6÷12 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 10 unités, et la molécule contient 10 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 1.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 10 ÷ 10."
+       ],
+       "corrige": [
+        "Aire par proton = 10 ÷ 10 = 1 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 12 unités, et la molécule contient 9 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 1.33333,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 12 ÷ 9."
+       ],
+       "corrige": [
+        "Aire par proton = 12 ÷ 9 = 1,33333 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12÷9 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 18 unités, et la molécule contient 8 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 2.25,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 18 ÷ 8."
+       ],
+       "corrige": [
+        "Aire par proton = 18 ÷ 8 = 2,25 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18÷8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 20 unités, et la molécule contient 6 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 3.33333,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 20 ÷ 6."
+       ],
+       "corrige": [
+        "Aire par proton = 20 ÷ 6 = 3,33333 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 24 unités, et la molécule contient 5 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 4.8,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 24 ÷ 5."
+       ],
+       "corrige": [
+        "Aire par proton = 24 ÷ 5 = 4,8 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24÷5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 30 unités, et la molécule contient 4 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 7.5,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 30 ÷ 4."
+       ],
+       "corrige": [
+        "Aire par proton = 30 ÷ 4 = 7,5 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 36 unités, et la molécule contient 3 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 12.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 36 ÷ 3."
+       ],
+       "corrige": [
+        "Aire par proton = 36 ÷ 3 = 12 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36÷3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 36 unités, et la molécule contient 12 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 3.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 36 ÷ 12."
+       ],
+       "corrige": [
+        "Aire par proton = 36 ÷ 12 = 3 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36÷12 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 6 unités, et la molécule contient 10 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 0.6,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 6 ÷ 10."
+       ],
+       "corrige": [
+        "Aire par proton = 6 ÷ 10 = 0,6 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 10 unités, et la molécule contient 9 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 1.11111,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 10 ÷ 9."
+       ],
+       "corrige": [
+        "Aire par proton = 10 ÷ 9 = 1,11111 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷9 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 12 unités, et la molécule contient 8 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 1.5,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 12 ÷ 8."
+       ],
+       "corrige": [
+        "Aire par proton = 12 ÷ 8 = 1,5 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12÷8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 18 unités, et la molécule contient 6 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 3.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 18 ÷ 6."
+       ],
+       "corrige": [
+        "Aire par proton = 18 ÷ 6 = 3 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18÷6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 20 unités, et la molécule contient 5 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 4.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 20 ÷ 5."
+       ],
+       "corrige": [
+        "Aire par proton = 20 ÷ 5 = 4 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 24 unités, et la molécule contient 4 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 6.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 24 ÷ 4."
+       ],
+       "corrige": [
+        "Aire par proton = 24 ÷ 4 = 6 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 30 unités, et la molécule contient 3 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 10.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 30 ÷ 3."
+       ],
+       "corrige": [
+        "Aire par proton = 30 ÷ 3 = 10 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30÷3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 30 unités, et la molécule contient 12 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 2.5,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 30 ÷ 12."
+       ],
+       "corrige": [
+        "Aire par proton = 30 ÷ 12 = 2,5 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30÷12 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 36 unités, et la molécule contient 10 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 3.6,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 36 ÷ 10."
+       ],
+       "corrige": [
+        "Aire par proton = 36 ÷ 10 = 3,6 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 6 unités, et la molécule contient 9 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 0.666667,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 6 ÷ 9."
+       ],
+       "corrige": [
+        "Aire par proton = 6 ÷ 9 = 0,666667 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6÷9 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 10 unités, et la molécule contient 8 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 1.25,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 10 ÷ 8."
+       ],
+       "corrige": [
+        "Aire par proton = 10 ÷ 8 = 1,25 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 12 unités, et la molécule contient 6 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 2.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 12 ÷ 6."
+       ],
+       "corrige": [
+        "Aire par proton = 12 ÷ 6 = 2 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12÷6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 18 unités, et la molécule contient 5 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 3.6,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 18 ÷ 5."
+       ],
+       "corrige": [
+        "Aire par proton = 18 ÷ 5 = 3,6 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18÷5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 20 unités, et la molécule contient 4 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 5.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 20 ÷ 4."
+       ],
+       "corrige": [
+        "Aire par proton = 20 ÷ 4 = 5 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 24 unités, et la molécule contient 3 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 8.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 24 ÷ 3."
+       ],
+       "corrige": [
+        "Aire par proton = 24 ÷ 3 = 8 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24÷3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 24 unités, et la molécule contient 12 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 2.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 24 ÷ 12."
+       ],
+       "corrige": [
+        "Aire par proton = 24 ÷ 12 = 2 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24÷12 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 30 unités, et la molécule contient 10 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 3.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 30 ÷ 10."
+       ],
+       "corrige": [
+        "Aire par proton = 30 ÷ 10 = 3 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 36 unités, et la molécule contient 9 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 4.0,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 36 ÷ 9."
+       ],
+       "corrige": [
+        "Aire par proton = 36 ÷ 9 = 4 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36÷9 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 6 unités, et la molécule contient 8 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 0.75,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 6 ÷ 8."
+       ],
+       "corrige": [
+        "Aire par proton = 6 ÷ 8 = 0,75 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6÷8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Sur un spectre RMN du proton, la somme des aires (intégrations) de tous les signaux vaut 10 unités, et la molécule contient 6 atomes d'hydrogène au total.",
+     "questions": [
+      {
+       "texte": "Aire correspondant à un seul proton",
+       "unite": "unités",
+       "reponse": 1.66667,
+       "indices": [
+        "L'aire totale se partage entre tous les protons.",
+        "Calcule 10 ÷ 6."
+       ],
+       "corrige": [
+        "Aire par proton = 10 ÷ 6 = 1,66667 unités."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷6 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-multiplicite",
+   "titre": "La règle des (n+1) pics",
+   "notion": "Multiplicité d'un signal",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "En RMN du proton, les protons du groupe CH₃ ont 0 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 0 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 0 + 1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "En RMN du proton, les protons du groupe CH₂ ont 2 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "En RMN du proton, les protons du groupe CH ont 4 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 5.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 4 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 4 + 1 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "En RMN du proton, les protons du groupe CH₃ ont 7 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 8.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 7 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 7 + 1 = 8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "En RMN du proton, les protons du groupe CH₂ ont 9 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 10.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 9 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 9 + 1 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "En RMN du proton, les protons du groupe CH ont 1 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 1 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 1 + 1 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "En RMN du proton, les protons du groupe CH₃ ont 4 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 5.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 4 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 4 + 1 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "En RMN du proton, les protons du groupe CH₂ ont 6 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 7.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 6 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 6 + 1 = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "En RMN du proton, les protons du groupe CH ont 8 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 9.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 8 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 8 + 1 = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "En RMN du proton, les protons du groupe CH₃ ont 1 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 1 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 1 + 1 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "En RMN du proton, les protons du groupe CH₂ ont 3 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 4.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 3 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 3 + 1 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "En RMN du proton, les protons du groupe CH ont 5 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 6.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 5 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 5 + 1 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "En RMN du proton, les protons du groupe CH₃ ont 8 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 9.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 8 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 8 + 1 = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "En RMN du proton, les protons du groupe CH₂ ont 0 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 0 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 0 + 1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "En RMN du proton, les protons du groupe CH ont 2 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "En RMN du proton, les protons du groupe CH₃ ont 5 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 6.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 5 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 5 + 1 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "En RMN du proton, les protons du groupe CH₂ ont 7 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 8.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 7 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 7 + 1 = 8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "En RMN du proton, les protons du groupe CH ont 9 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 10.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 9 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 9 + 1 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "En RMN du proton, les protons du groupe CH₃ ont 2 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "En RMN du proton, les protons du groupe CH₂ ont 4 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 5.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 4 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 4 + 1 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "En RMN du proton, les protons du groupe CH ont 6 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 7.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 6 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 6 + 1 = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "En RMN du proton, les protons du groupe CH₃ ont 9 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 10.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 9 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 9 + 1 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "En RMN du proton, les protons du groupe CH₂ ont 1 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 1 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 1 + 1 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "En RMN du proton, les protons du groupe CH ont 3 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 4.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 3 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 3 + 1 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "En RMN du proton, les protons du groupe CH₃ ont 6 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 7.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 6 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 6 + 1 = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "En RMN du proton, les protons du groupe CH₂ ont 8 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 9.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 8 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 8 + 1 = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "En RMN du proton, les protons du groupe CH ont 0 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 0 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 0 + 1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "En RMN du proton, les protons du groupe CH₃ ont 3 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 4.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 3 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 3 + 1 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "En RMN du proton, les protons du groupe CH₂ ont 5 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 6.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 5 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 5 + 1 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "En RMN du proton, les protons du groupe CH ont 7 proton(s) voisin(s) sur le carbone adjacent. Règle des (n+1) pics (donnée) : le signal est découpé en n+1 pics.",
+     "questions": [
+      {
+       "texte": "Nombre de pics du signal",
+       "unite": "pics",
+       "reponse": 8.0,
+       "indices": [
+        "On ajoute 1 au nombre de voisins.",
+        "Calcule 7 + 1."
+       ],
+       "corrige": [
+        "Nombre de pics = 7 + 1 = 8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7+1 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-doublet",
+   "titre": "Les deux pics d'un doublet",
+   "notion": "Centre ± J÷2",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un doublet en RMN du proton est centré à 200 Hz (par rapport à la référence), avec une constante de couplage J = 6 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 197.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 200 − 6 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 3 Hz ; pic de gauche = 200 − 3 = 197 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200-6÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 203.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 200 + 6 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 200 + 3 = 203 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200+6÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un doublet en RMN du proton est centré à 400 Hz (par rapport à la référence), avec une constante de couplage J = 7 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 396.5,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 400 − 7 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 3,5 Hz ; pic de gauche = 400 − 3,5 = 396,5 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400-7÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 403.5,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 400 + 7 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 400 + 3,5 = 403,5 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400+7÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un doublet en RMN du proton est centré à 600 Hz (par rapport à la référence), avec une constante de couplage J = 8 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 596.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 600 − 8 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 4 Hz ; pic de gauche = 600 − 4 = 596 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600-8÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 604.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 600 + 8 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 600 + 4 = 604 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600+8÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un doublet en RMN du proton est centré à 800 Hz (par rapport à la référence), avec une constante de couplage J = 10 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 795.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 800 − 10 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 5 Hz ; pic de gauche = 800 − 5 = 795 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800-10÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 805.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 800 + 10 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 800 + 5 = 805 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800+10÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un doublet en RMN du proton est centré à 1000 Hz (par rapport à la référence), avec une constante de couplage J = 12 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 994.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 1000 − 12 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 6 Hz ; pic de gauche = 1000 − 6 = 994 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000-12÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 1006.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 1000 + 12 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 1000 + 6 = 1006 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000+12÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un doublet en RMN du proton est centré à 1200 Hz (par rapport à la référence), avec une constante de couplage J = 14 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 1193.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 1200 − 14 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 7 Hz ; pic de gauche = 1200 − 7 = 1193 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200-14÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 1207.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 1200 + 14 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 1200 + 7 = 1207 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200+14÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un doublet en RMN du proton est centré à 400 Hz (par rapport à la référence), avec une constante de couplage J = 6 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 397.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 400 − 6 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 3 Hz ; pic de gauche = 400 − 3 = 397 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400-6÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 403.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 400 + 6 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 400 + 3 = 403 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400+6÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un doublet en RMN du proton est centré à 600 Hz (par rapport à la référence), avec une constante de couplage J = 7 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 596.5,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 600 − 7 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 3,5 Hz ; pic de gauche = 600 − 3,5 = 596,5 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600-7÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 603.5,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 600 + 7 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 600 + 3,5 = 603,5 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600+7÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un doublet en RMN du proton est centré à 800 Hz (par rapport à la référence), avec une constante de couplage J = 8 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 796.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 800 − 8 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 4 Hz ; pic de gauche = 800 − 4 = 796 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800-8÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 804.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 800 + 8 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 800 + 4 = 804 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800+8÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un doublet en RMN du proton est centré à 1000 Hz (par rapport à la référence), avec une constante de couplage J = 10 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 995.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 1000 − 10 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 5 Hz ; pic de gauche = 1000 − 5 = 995 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000-10÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 1005.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 1000 + 10 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 1000 + 5 = 1005 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000+10÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un doublet en RMN du proton est centré à 1200 Hz (par rapport à la référence), avec une constante de couplage J = 12 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 1194.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 1200 − 12 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 6 Hz ; pic de gauche = 1200 − 6 = 1194 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200-12÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 1206.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 1200 + 12 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 1200 + 6 = 1206 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200+12÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un doublet en RMN du proton est centré à 200 Hz (par rapport à la référence), avec une constante de couplage J = 14 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 193.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 200 − 14 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 7 Hz ; pic de gauche = 200 − 7 = 193 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200-14÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 207.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 200 + 14 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 200 + 7 = 207 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200+14÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un doublet en RMN du proton est centré à 600 Hz (par rapport à la référence), avec une constante de couplage J = 6 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 597.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 600 − 6 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 3 Hz ; pic de gauche = 600 − 3 = 597 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600-6÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 603.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 600 + 6 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 600 + 3 = 603 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600+6÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un doublet en RMN du proton est centré à 800 Hz (par rapport à la référence), avec une constante de couplage J = 7 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 796.5,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 800 − 7 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 3,5 Hz ; pic de gauche = 800 − 3,5 = 796,5 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800-7÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 803.5,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 800 + 7 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 800 + 3,5 = 803,5 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800+7÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un doublet en RMN du proton est centré à 1000 Hz (par rapport à la référence), avec une constante de couplage J = 8 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 996.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 1000 − 8 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 4 Hz ; pic de gauche = 1000 − 4 = 996 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000-8÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 1004.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 1000 + 8 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 1000 + 4 = 1004 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000+8÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un doublet en RMN du proton est centré à 1200 Hz (par rapport à la référence), avec une constante de couplage J = 10 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 1195.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 1200 − 10 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 5 Hz ; pic de gauche = 1200 − 5 = 1195 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200-10÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 1205.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 1200 + 10 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 1200 + 5 = 1205 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200+10÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un doublet en RMN du proton est centré à 200 Hz (par rapport à la référence), avec une constante de couplage J = 12 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 194.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 200 − 12 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 6 Hz ; pic de gauche = 200 − 6 = 194 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200-12÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 206.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 200 + 12 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 200 + 6 = 206 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200+12÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un doublet en RMN du proton est centré à 400 Hz (par rapport à la référence), avec une constante de couplage J = 14 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 393.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 400 − 14 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 7 Hz ; pic de gauche = 400 − 7 = 393 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400-14÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 407.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 400 + 14 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 400 + 7 = 407 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400+14÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un doublet en RMN du proton est centré à 800 Hz (par rapport à la référence), avec une constante de couplage J = 6 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 797.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 800 − 6 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 3 Hz ; pic de gauche = 800 − 3 = 797 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800-6÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 803.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 800 + 6 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 800 + 3 = 803 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800+6÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un doublet en RMN du proton est centré à 1000 Hz (par rapport à la référence), avec une constante de couplage J = 7 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 996.5,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 1000 − 7 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 3,5 Hz ; pic de gauche = 1000 − 3,5 = 996,5 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000-7÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 1003.5,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 1000 + 7 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 1000 + 3,5 = 1003,5 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000+7÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un doublet en RMN du proton est centré à 1200 Hz (par rapport à la référence), avec une constante de couplage J = 8 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 1196.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 1200 − 8 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 4 Hz ; pic de gauche = 1200 − 4 = 1196 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200-8÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 1204.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 1200 + 8 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 1200 + 4 = 1204 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200+8÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un doublet en RMN du proton est centré à 200 Hz (par rapport à la référence), avec une constante de couplage J = 10 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 195.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 200 − 10 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 5 Hz ; pic de gauche = 200 − 5 = 195 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200-10÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 205.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 200 + 10 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 200 + 5 = 205 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200+10÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un doublet en RMN du proton est centré à 400 Hz (par rapport à la référence), avec une constante de couplage J = 12 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 394.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 400 − 12 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 6 Hz ; pic de gauche = 400 − 6 = 394 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400-12÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 406.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 400 + 12 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 400 + 6 = 406 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400+12÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un doublet en RMN du proton est centré à 600 Hz (par rapport à la référence), avec une constante de couplage J = 14 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 593.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 600 − 14 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 7 Hz ; pic de gauche = 600 − 7 = 593 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600-14÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 607.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 600 + 14 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 600 + 7 = 607 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600+14÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un doublet en RMN du proton est centré à 1000 Hz (par rapport à la référence), avec une constante de couplage J = 6 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 997.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 1000 − 6 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 3 Hz ; pic de gauche = 1000 − 3 = 997 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000-6÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 1003.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 1000 + 6 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 1000 + 3 = 1003 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000+6÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un doublet en RMN du proton est centré à 1200 Hz (par rapport à la référence), avec une constante de couplage J = 7 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 1196.5,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 1200 − 7 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 3,5 Hz ; pic de gauche = 1200 − 3,5 = 1196,5 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200-7÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 1203.5,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 1200 + 7 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 1200 + 3,5 = 1203,5 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200+7÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un doublet en RMN du proton est centré à 200 Hz (par rapport à la référence), avec une constante de couplage J = 8 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 196.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 200 − 8 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 4 Hz ; pic de gauche = 200 − 4 = 196 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200-8÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 204.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 200 + 8 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 200 + 4 = 204 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200+8÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un doublet en RMN du proton est centré à 400 Hz (par rapport à la référence), avec une constante de couplage J = 10 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 395.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 400 − 10 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 5 Hz ; pic de gauche = 400 − 5 = 395 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400-10÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 405.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 400 + 10 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 400 + 5 = 405 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400+10÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un doublet en RMN du proton est centré à 600 Hz (par rapport à la référence), avec une constante de couplage J = 12 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 594.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 600 − 12 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 6 Hz ; pic de gauche = 600 − 6 = 594 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600-12÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 606.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 600 + 12 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 600 + 6 = 606 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600+12÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un doublet en RMN du proton est centré à 800 Hz (par rapport à la référence), avec une constante de couplage J = 14 Hz : les deux pics sont à J÷2 de part et d'autre du centre.",
+     "questions": [
+      {
+       "texte": "Position du pic de gauche (plus petit décalage)",
+       "unite": "Hz",
+       "reponse": 793.0,
+       "indices": [
+        "On retire la moitié de J au centre.",
+        "Calcule 800 − 14 ÷ 2."
+       ],
+       "corrige": [
+        "J ÷ 2 = 7 Hz ; pic de gauche = 800 − 7 = 793 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800-14÷2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Position du pic de droite",
+       "unite": "Hz",
+       "reponse": 807.0,
+       "indices": [
+        "On ajoute la moitié de J au centre.",
+        "Calcule 800 + 14 ÷ 2."
+       ],
+       "corrige": [
+        "Pic de droite = 800 + 7 = 807 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800+14÷2 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

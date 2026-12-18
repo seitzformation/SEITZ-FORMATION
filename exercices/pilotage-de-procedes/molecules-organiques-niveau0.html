@@ -1,0 +1,3616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les molécules organiques — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
+    <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
+    <h1>Les molécules organiques</h1>
+    <p class="sub">4 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Les molécules organiques",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-pp-masse-alcane",
+   "titre": "La masse d'un alcane",
+   "notion": "Alcanes : formule CnH2n+2 et masse molaire",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un alcane a pour formule C1H4. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 16.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 1 × 12 + 4 × 1."
+       ],
+       "corrige": [
+        "On utilise : 1 × 12 + 4 × 1.",
+        "Donc masse molaire de l'alcane = 16 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×12+4×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 8.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 0,5 × 16."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 16.",
+        "Donc masse de l'échantillon = 8 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un alcane a pour formule C2H6. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 30.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 2 × 12 + 6 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 12 + 6 × 1.",
+        "Donc masse molaire de l'alcane = 30 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12+6×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 60.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 2 × 30."
+       ],
+       "corrige": [
+        "On utilise : 2 × 30.",
+        "Donc masse de l'échantillon = 60 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un alcane a pour formule C3H8. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 4 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 44.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 3 × 12 + 8 × 1."
+       ],
+       "corrige": [
+        "On utilise : 3 × 12 + 8 × 1.",
+        "Donc masse molaire de l'alcane = 44 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×12+8×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 176.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 4 × 44."
+       ],
+       "corrige": [
+        "On utilise : 4 × 44.",
+        "Donc masse de l'échantillon = 176 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un alcane a pour formule C5H12. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 72.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 5 × 12 + 12 × 1."
+       ],
+       "corrige": [
+        "On utilise : 5 × 12 + 12 × 1.",
+        "Donc masse molaire de l'alcane = 72 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×12+12×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 72.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 1 × 72."
+       ],
+       "corrige": [
+        "On utilise : 1 × 72.",
+        "Donc masse de l'échantillon = 72 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×72 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un alcane a pour formule C6H14. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 3 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 86.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 6 × 12 + 14 × 1."
+       ],
+       "corrige": [
+        "On utilise : 6 × 12 + 14 × 1.",
+        "Donc masse molaire de l'alcane = 86 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12+14×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 258.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 3 × 86."
+       ],
+       "corrige": [
+        "On utilise : 3 × 86.",
+        "Donc masse de l'échantillon = 258 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×86 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un alcane a pour formule C2H6. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 30.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 2 × 12 + 6 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 12 + 6 × 1.",
+        "Donc masse molaire de l'alcane = 30 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12+6×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 15.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 0,5 × 30."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 30.",
+        "Donc masse de l'échantillon = 15 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un alcane a pour formule C3H8. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 44.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 3 × 12 + 8 × 1."
+       ],
+       "corrige": [
+        "On utilise : 3 × 12 + 8 × 1.",
+        "Donc masse molaire de l'alcane = 44 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×12+8×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 88.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 2 × 44."
+       ],
+       "corrige": [
+        "On utilise : 2 × 44.",
+        "Donc masse de l'échantillon = 88 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un alcane a pour formule C4H10. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 4 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 58.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 4 × 12 + 10 × 1."
+       ],
+       "corrige": [
+        "On utilise : 4 × 12 + 10 × 1.",
+        "Donc masse molaire de l'alcane = 58 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×12+10×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 232.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 4 × 58."
+       ],
+       "corrige": [
+        "On utilise : 4 × 58.",
+        "Donc masse de l'échantillon = 232 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×58 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un alcane a pour formule C6H14. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 86.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 6 × 12 + 14 × 1."
+       ],
+       "corrige": [
+        "On utilise : 6 × 12 + 14 × 1.",
+        "Donc masse molaire de l'alcane = 86 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12+14×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 86.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 1 × 86."
+       ],
+       "corrige": [
+        "On utilise : 1 × 86.",
+        "Donc masse de l'échantillon = 86 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×86 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un alcane a pour formule C1H4. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 3 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 16.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 1 × 12 + 4 × 1."
+       ],
+       "corrige": [
+        "On utilise : 1 × 12 + 4 × 1.",
+        "Donc masse molaire de l'alcane = 16 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×12+4×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 48.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 3 × 16."
+       ],
+       "corrige": [
+        "On utilise : 3 × 16.",
+        "Donc masse de l'échantillon = 48 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un alcane a pour formule C3H8. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 44.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 3 × 12 + 8 × 1."
+       ],
+       "corrige": [
+        "On utilise : 3 × 12 + 8 × 1.",
+        "Donc masse molaire de l'alcane = 44 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×12+8×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 22.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 0,5 × 44."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 44.",
+        "Donc masse de l'échantillon = 22 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un alcane a pour formule C4H10. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 58.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 4 × 12 + 10 × 1."
+       ],
+       "corrige": [
+        "On utilise : 4 × 12 + 10 × 1.",
+        "Donc masse molaire de l'alcane = 58 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×12+10×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 116.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 2 × 58."
+       ],
+       "corrige": [
+        "On utilise : 2 × 58.",
+        "Donc masse de l'échantillon = 116 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×58 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un alcane a pour formule C5H12. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 4 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 72.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 5 × 12 + 12 × 1."
+       ],
+       "corrige": [
+        "On utilise : 5 × 12 + 12 × 1.",
+        "Donc masse molaire de l'alcane = 72 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×12+12×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 288.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 4 × 72."
+       ],
+       "corrige": [
+        "On utilise : 4 × 72.",
+        "Donc masse de l'échantillon = 288 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×72 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un alcane a pour formule C1H4. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 16.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 1 × 12 + 4 × 1."
+       ],
+       "corrige": [
+        "On utilise : 1 × 12 + 4 × 1.",
+        "Donc masse molaire de l'alcane = 16 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×12+4×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 16.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 1 × 16."
+       ],
+       "corrige": [
+        "On utilise : 1 × 16.",
+        "Donc masse de l'échantillon = 16 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un alcane a pour formule C2H6. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 3 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 30.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 2 × 12 + 6 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 12 + 6 × 1.",
+        "Donc masse molaire de l'alcane = 30 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12+6×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 90.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 3 × 30."
+       ],
+       "corrige": [
+        "On utilise : 3 × 30.",
+        "Donc masse de l'échantillon = 90 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un alcane a pour formule C4H10. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 58.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 4 × 12 + 10 × 1."
+       ],
+       "corrige": [
+        "On utilise : 4 × 12 + 10 × 1.",
+        "Donc masse molaire de l'alcane = 58 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×12+10×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 29.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 0,5 × 58."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 58.",
+        "Donc masse de l'échantillon = 29 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×58 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un alcane a pour formule C5H12. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 72.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 5 × 12 + 12 × 1."
+       ],
+       "corrige": [
+        "On utilise : 5 × 12 + 12 × 1.",
+        "Donc masse molaire de l'alcane = 72 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×12+12×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 144.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 2 × 72."
+       ],
+       "corrige": [
+        "On utilise : 2 × 72.",
+        "Donc masse de l'échantillon = 144 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×72 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un alcane a pour formule C6H14. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 4 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 86.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 6 × 12 + 14 × 1."
+       ],
+       "corrige": [
+        "On utilise : 6 × 12 + 14 × 1.",
+        "Donc masse molaire de l'alcane = 86 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12+14×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 344.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 4 × 86."
+       ],
+       "corrige": [
+        "On utilise : 4 × 86.",
+        "Donc masse de l'échantillon = 344 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×86 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un alcane a pour formule C2H6. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 30.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 2 × 12 + 6 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 12 + 6 × 1.",
+        "Donc masse molaire de l'alcane = 30 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12+6×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 30.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 1 × 30."
+       ],
+       "corrige": [
+        "On utilise : 1 × 30.",
+        "Donc masse de l'échantillon = 30 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un alcane a pour formule C3H8. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 3 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 44.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 3 × 12 + 8 × 1."
+       ],
+       "corrige": [
+        "On utilise : 3 × 12 + 8 × 1.",
+        "Donc masse molaire de l'alcane = 44 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×12+8×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 132.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 3 × 44."
+       ],
+       "corrige": [
+        "On utilise : 3 × 44.",
+        "Donc masse de l'échantillon = 132 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un alcane a pour formule C5H12. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 72.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 5 × 12 + 12 × 1."
+       ],
+       "corrige": [
+        "On utilise : 5 × 12 + 12 × 1.",
+        "Donc masse molaire de l'alcane = 72 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×12+12×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 36.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 0,5 × 72."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 72.",
+        "Donc masse de l'échantillon = 36 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×72 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un alcane a pour formule C6H14. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 86.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 6 × 12 + 14 × 1."
+       ],
+       "corrige": [
+        "On utilise : 6 × 12 + 14 × 1.",
+        "Donc masse molaire de l'alcane = 86 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12+14×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 172.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 2 × 86."
+       ],
+       "corrige": [
+        "On utilise : 2 × 86.",
+        "Donc masse de l'échantillon = 172 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×86 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un alcane a pour formule C1H4. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 4 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 16.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 1 × 12 + 4 × 1."
+       ],
+       "corrige": [
+        "On utilise : 1 × 12 + 4 × 1.",
+        "Donc masse molaire de l'alcane = 16 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×12+4×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 64.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 4 × 16."
+       ],
+       "corrige": [
+        "On utilise : 4 × 16.",
+        "Donc masse de l'échantillon = 64 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un alcane a pour formule C3H8. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 44.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 3 × 12 + 8 × 1."
+       ],
+       "corrige": [
+        "On utilise : 3 × 12 + 8 × 1.",
+        "Donc masse molaire de l'alcane = 44 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×12+8×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 44.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 1 × 44."
+       ],
+       "corrige": [
+        "On utilise : 1 × 44.",
+        "Donc masse de l'échantillon = 44 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un alcane a pour formule C4H10. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 3 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 58.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 4 × 12 + 10 × 1."
+       ],
+       "corrige": [
+        "On utilise : 4 × 12 + 10 × 1.",
+        "Donc masse molaire de l'alcane = 58 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×12+10×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 174.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 3 × 58."
+       ],
+       "corrige": [
+        "On utilise : 3 × 58.",
+        "Donc masse de l'échantillon = 174 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×58 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un alcane a pour formule C6H14. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 86.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 6 × 12 + 14 × 1."
+       ],
+       "corrige": [
+        "On utilise : 6 × 12 + 14 × 1.",
+        "Donc masse molaire de l'alcane = 86 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12+14×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 43.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 0,5 × 86."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 86.",
+        "Donc masse de l'échantillon = 43 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×86 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un alcane a pour formule C1H4. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 2 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 16.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 1 × 12 + 4 × 1."
+       ],
+       "corrige": [
+        "On utilise : 1 × 12 + 4 × 1.",
+        "Donc masse molaire de l'alcane = 16 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×12+4×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 32.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 2 × 16."
+       ],
+       "corrige": [
+        "On utilise : 2 × 16.",
+        "Donc masse de l'échantillon = 32 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un alcane a pour formule C2H6. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 4 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 30.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 2 × 12 + 6 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 12 + 6 × 1.",
+        "Donc masse molaire de l'alcane = 30 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12+6×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 120.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 4 × 30."
+       ],
+       "corrige": [
+        "On utilise : 4 × 30.",
+        "Donc masse de l'échantillon = 120 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un alcane a pour formule C4H10. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 1 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 58.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 4 × 12 + 10 × 1."
+       ],
+       "corrige": [
+        "On utilise : 4 × 12 + 10 × 1.",
+        "Donc masse molaire de l'alcane = 58 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×12+10×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 58.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 1 × 58."
+       ],
+       "corrige": [
+        "On utilise : 1 × 58.",
+        "Donc masse de l'échantillon = 58 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×58 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un alcane a pour formule C5H12. Données : M(C) = 12 g/mol ; M(H) = 1 g/mol. On en prend 3 mol.",
+     "questions": [
+      {
+       "texte": "Masse molaire de l'alcane",
+       "unite": "g/mol",
+       "reponse": 72.0,
+       "indices": [
+        "Additionne les masses de tous les atomes de la formule.",
+        "Calcule : 5 × 12 + 12 × 1."
+       ],
+       "corrige": [
+        "On utilise : 5 × 12 + 12 × 1.",
+        "Donc masse molaire de l'alcane = 72 g/mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×12+12×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de l'échantillon",
+       "unite": "g",
+       "reponse": 216.0,
+       "indices": [
+        "Masse = quantité × masse molaire.",
+        "Calcule : 3 × 72."
+       ],
+       "corrige": [
+        "On utilise : 3 × 72.",
+        "Donc masse de l'échantillon = 216 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×72 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pp-hydrogenes",
+   "titre": "Compter les hydrogènes",
+   "notion": "Familles : alcane, alcène, alcyne",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 2 atomes de carbone et 0 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 6.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 2 + 2 − 2 × 0."
+       ],
+       "corrige": [
+        "On utilise : 2 × 2 + 2 − 2 × 0.",
+        "Donc nombre d'atomes d'hydrogène = 6 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×2+2-2×0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 4 atomes de carbone et 1 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 8.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 4 + 2 − 2 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 4 + 2 − 2 × 1.",
+        "Donc nombre d'atomes d'hydrogène = 8 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×4+2-2×1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 6 atomes de carbone et 2 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 10.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 6 + 2 − 2 × 2."
+       ],
+       "corrige": [
+        "On utilise : 2 × 6 + 2 − 2 × 2.",
+        "Donc nombre d'atomes d'hydrogène = 10 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×6+2-2×2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 9 atomes de carbone et 0 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 20.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 9 + 2 − 2 × 0."
+       ],
+       "corrige": [
+        "On utilise : 2 × 9 + 2 − 2 × 0.",
+        "Donc nombre d'atomes d'hydrogène = 20 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×9+2-2×0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 11 atomes de carbone et 1 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 22.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 11 + 2 − 2 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 11 + 2 − 2 × 1.",
+        "Donc nombre d'atomes d'hydrogène = 22 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×11+2-2×1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 3 atomes de carbone et 2 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 4.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 3 + 2 − 2 × 2."
+       ],
+       "corrige": [
+        "On utilise : 2 × 3 + 2 − 2 × 2.",
+        "Donc nombre d'atomes d'hydrogène = 4 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×3+2-2×2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 6 atomes de carbone et 0 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 14.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 6 + 2 − 2 × 0."
+       ],
+       "corrige": [
+        "On utilise : 2 × 6 + 2 − 2 × 0.",
+        "Donc nombre d'atomes d'hydrogène = 14 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×6+2-2×0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 8 atomes de carbone et 1 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 16.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 8 + 2 − 2 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 8 + 2 − 2 × 1.",
+        "Donc nombre d'atomes d'hydrogène = 16 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×8+2-2×1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 10 atomes de carbone et 2 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 18.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 10 + 2 − 2 × 2."
+       ],
+       "corrige": [
+        "On utilise : 2 × 10 + 2 − 2 × 2.",
+        "Donc nombre d'atomes d'hydrogène = 18 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×10+2-2×2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 3 atomes de carbone et 0 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 8.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 3 + 2 − 2 × 0."
+       ],
+       "corrige": [
+        "On utilise : 2 × 3 + 2 − 2 × 0.",
+        "Donc nombre d'atomes d'hydrogène = 8 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×3+2-2×0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 5 atomes de carbone et 1 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 10.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 5 + 2 − 2 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 5 + 2 − 2 × 1.",
+        "Donc nombre d'atomes d'hydrogène = 10 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×5+2-2×1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 7 atomes de carbone et 2 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 12.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 7 + 2 − 2 × 2."
+       ],
+       "corrige": [
+        "On utilise : 2 × 7 + 2 − 2 × 2.",
+        "Donc nombre d'atomes d'hydrogène = 12 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×7+2-2×2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 10 atomes de carbone et 0 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 22.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 10 + 2 − 2 × 0."
+       ],
+       "corrige": [
+        "On utilise : 2 × 10 + 2 − 2 × 0.",
+        "Donc nombre d'atomes d'hydrogène = 22 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×10+2-2×0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 2 atomes de carbone et 1 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 4.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 2 + 2 − 2 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 2 + 2 − 2 × 1.",
+        "Donc nombre d'atomes d'hydrogène = 4 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×2+2-2×1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 4 atomes de carbone et 2 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 6.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 4 + 2 − 2 × 2."
+       ],
+       "corrige": [
+        "On utilise : 2 × 4 + 2 − 2 × 2.",
+        "Donc nombre d'atomes d'hydrogène = 6 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×4+2-2×2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 7 atomes de carbone et 0 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 16.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 7 + 2 − 2 × 0."
+       ],
+       "corrige": [
+        "On utilise : 2 × 7 + 2 − 2 × 0.",
+        "Donc nombre d'atomes d'hydrogène = 16 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×7+2-2×0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 9 atomes de carbone et 1 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 18.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 9 + 2 − 2 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 9 + 2 − 2 × 1.",
+        "Donc nombre d'atomes d'hydrogène = 18 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×9+2-2×1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 11 atomes de carbone et 2 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 20.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 11 + 2 − 2 × 2."
+       ],
+       "corrige": [
+        "On utilise : 2 × 11 + 2 − 2 × 2.",
+        "Donc nombre d'atomes d'hydrogène = 20 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×11+2-2×2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 4 atomes de carbone et 0 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 10.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 4 + 2 − 2 × 0."
+       ],
+       "corrige": [
+        "On utilise : 2 × 4 + 2 − 2 × 0.",
+        "Donc nombre d'atomes d'hydrogène = 10 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×4+2-2×0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 6 atomes de carbone et 1 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 12.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 6 + 2 − 2 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 6 + 2 − 2 × 1.",
+        "Donc nombre d'atomes d'hydrogène = 12 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×6+2-2×1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 8 atomes de carbone et 2 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 14.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 8 + 2 − 2 × 2."
+       ],
+       "corrige": [
+        "On utilise : 2 × 8 + 2 − 2 × 2.",
+        "Donc nombre d'atomes d'hydrogène = 14 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×8+2-2×2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 11 atomes de carbone et 0 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 24.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 11 + 2 − 2 × 0."
+       ],
+       "corrige": [
+        "On utilise : 2 × 11 + 2 − 2 × 0.",
+        "Donc nombre d'atomes d'hydrogène = 24 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×11+2-2×0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 3 atomes de carbone et 1 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 6.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 3 + 2 − 2 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 3 + 2 − 2 × 1.",
+        "Donc nombre d'atomes d'hydrogène = 6 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×3+2-2×1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 5 atomes de carbone et 2 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 8.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 5 + 2 − 2 × 2."
+       ],
+       "corrige": [
+        "On utilise : 2 × 5 + 2 − 2 × 2.",
+        "Donc nombre d'atomes d'hydrogène = 8 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×5+2-2×2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 8 atomes de carbone et 0 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 18.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 8 + 2 − 2 × 0."
+       ],
+       "corrige": [
+        "On utilise : 2 × 8 + 2 − 2 × 0.",
+        "Donc nombre d'atomes d'hydrogène = 18 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×8+2-2×0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 10 atomes de carbone et 1 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 20.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 10 + 2 − 2 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 10 + 2 − 2 × 1.",
+        "Donc nombre d'atomes d'hydrogène = 20 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×10+2-2×1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 2 atomes de carbone et 2 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 2.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 2 + 2 − 2 × 2."
+       ],
+       "corrige": [
+        "On utilise : 2 × 2 + 2 − 2 × 2.",
+        "Donc nombre d'atomes d'hydrogène = 2 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×2+2-2×2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 5 atomes de carbone et 0 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 12.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 5 + 2 − 2 × 0."
+       ],
+       "corrige": [
+        "On utilise : 2 × 5 + 2 − 2 × 0.",
+        "Donc nombre d'atomes d'hydrogène = 12 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×5+2-2×0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 7 atomes de carbone et 1 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 14.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 7 + 2 − 2 × 1."
+       ],
+       "corrige": [
+        "On utilise : 2 × 7 + 2 − 2 × 1.",
+        "Donc nombre d'atomes d'hydrogène = 14 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×7+2-2×1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un hydrocarbure à chaîne ouverte contient 9 atomes de carbone et 2 insaturation(s) (liaison double ou cycle). Rappel : un alcane Cn a 2n + 2 hydrogènes, chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'atomes d'hydrogène",
+       "unite": "atomes H",
+       "reponse": 16.0,
+       "indices": [
+        "Pars de 2n + 2, puis retire 2 hydrogènes par insaturation.",
+        "Calcule : 2 × 9 + 2 − 2 × 2."
+       ],
+       "corrige": [
+        "On utilise : 2 × 9 + 2 − 2 × 2.",
+        "Donc nombre d'atomes d'hydrogène = 16 atomes H."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×9+2-2×2 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pp-pourcent-carbone",
+   "titre": "Le pourcentage de carbone",
+   "notion": "Composition massique d'une molécule",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un alcane C1H4 a pour masse molaire M = 16 g/mol (M(C) = 12 g/mol). On en pèse 50 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 1 × 12 ÷ 16 × 100."
+       ],
+       "corrige": [
+        "On utilise : 1 × 12 ÷ 16 × 100.",
+        "Donc pourcentage massique de carbone = 75 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×12÷16×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 37.5,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 50 × 12 ÷ 16."
+       ],
+       "corrige": [
+        "On utilise : 50 × 12 ÷ 16.",
+        "Donc masse de carbone dans l'échantillon = 37,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×12÷16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un alcane C2H6 a pour masse molaire M = 30 g/mol (M(C) = 12 g/mol). On en pèse 150 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 2 × 12 ÷ 30 × 100."
+       ],
+       "corrige": [
+        "On utilise : 2 × 12 ÷ 30 × 100.",
+        "Donc pourcentage massique de carbone = 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12÷30×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 120.0,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 150 × 24 ÷ 30."
+       ],
+       "corrige": [
+        "On utilise : 150 × 24 ÷ 30.",
+        "Donc masse de carbone dans l'échantillon = 120 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150×24÷30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un alcane C3H8 a pour masse molaire M = 44 g/mol (M(C) = 12 g/mol). On en pèse 300 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 81.818182,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 3 × 12 ÷ 44 × 100."
+       ],
+       "corrige": [
+        "On utilise : 3 × 12 ÷ 44 × 100.",
+        "Donc pourcentage massique de carbone = 81,8182 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×12÷44×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 245.454545,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 300 × 36 ÷ 44."
+       ],
+       "corrige": [
+        "On utilise : 300 × 36 ÷ 44.",
+        "Donc masse de carbone dans l'échantillon = 245,4545 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300×36÷44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un alcane C6H14 a pour masse molaire M = 86 g/mol (M(C) = 12 g/mol). On en pèse 100 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 83.72093,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 6 × 12 ÷ 86 × 100."
+       ],
+       "corrige": [
+        "On utilise : 6 × 12 ÷ 86 × 100.",
+        "Donc pourcentage massique de carbone = 83,7209 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12÷86×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 83.72093,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 100 × 72 ÷ 86."
+       ],
+       "corrige": [
+        "On utilise : 100 × 72 ÷ 86.",
+        "Donc masse de carbone dans l'échantillon = 83,7209 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100×72÷86 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un alcane C8H18 a pour masse molaire M = 114 g/mol (M(C) = 12 g/mol). On en pèse 200 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 84.210526,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 8 × 12 ÷ 114 × 100."
+       ],
+       "corrige": [
+        "On utilise : 8 × 12 ÷ 114 × 100.",
+        "Donc pourcentage massique de carbone = 84,2105 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8×12÷114×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 168.421053,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 200 × 96 ÷ 114."
+       ],
+       "corrige": [
+        "On utilise : 200 × 96 ÷ 114.",
+        "Donc masse de carbone dans l'échantillon = 168,4211 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200×96÷114 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un alcane C2H6 a pour masse molaire M = 30 g/mol (M(C) = 12 g/mol). On en pèse 50 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 2 × 12 ÷ 30 × 100."
+       ],
+       "corrige": [
+        "On utilise : 2 × 12 ÷ 30 × 100.",
+        "Donc pourcentage massique de carbone = 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12÷30×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 40.0,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 50 × 24 ÷ 30."
+       ],
+       "corrige": [
+        "On utilise : 50 × 24 ÷ 30.",
+        "Donc masse de carbone dans l'échantillon = 40 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×24÷30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un alcane C3H8 a pour masse molaire M = 44 g/mol (M(C) = 12 g/mol). On en pèse 150 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 81.818182,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 3 × 12 ÷ 44 × 100."
+       ],
+       "corrige": [
+        "On utilise : 3 × 12 ÷ 44 × 100.",
+        "Donc pourcentage massique de carbone = 81,8182 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×12÷44×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 122.727273,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 150 × 36 ÷ 44."
+       ],
+       "corrige": [
+        "On utilise : 150 × 36 ÷ 44.",
+        "Donc masse de carbone dans l'échantillon = 122,7273 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150×36÷44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un alcane C4H10 a pour masse molaire M = 58 g/mol (M(C) = 12 g/mol). On en pèse 300 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 82.758621,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 4 × 12 ÷ 58 × 100."
+       ],
+       "corrige": [
+        "On utilise : 4 × 12 ÷ 58 × 100.",
+        "Donc pourcentage massique de carbone = 82,7586 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×12÷58×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 248.275862,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 300 × 48 ÷ 58."
+       ],
+       "corrige": [
+        "On utilise : 300 × 48 ÷ 58.",
+        "Donc masse de carbone dans l'échantillon = 248,2759 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300×48÷58 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un alcane C8H18 a pour masse molaire M = 114 g/mol (M(C) = 12 g/mol). On en pèse 100 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 84.210526,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 8 × 12 ÷ 114 × 100."
+       ],
+       "corrige": [
+        "On utilise : 8 × 12 ÷ 114 × 100.",
+        "Donc pourcentage massique de carbone = 84,2105 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8×12÷114×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 84.210526,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 100 × 96 ÷ 114."
+       ],
+       "corrige": [
+        "On utilise : 100 × 96 ÷ 114.",
+        "Donc masse de carbone dans l'échantillon = 84,2105 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100×96÷114 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un alcane C1H4 a pour masse molaire M = 16 g/mol (M(C) = 12 g/mol). On en pèse 200 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 1 × 12 ÷ 16 × 100."
+       ],
+       "corrige": [
+        "On utilise : 1 × 12 ÷ 16 × 100.",
+        "Donc pourcentage massique de carbone = 75 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×12÷16×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 150.0,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 200 × 12 ÷ 16."
+       ],
+       "corrige": [
+        "On utilise : 200 × 12 ÷ 16.",
+        "Donc masse de carbone dans l'échantillon = 150 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200×12÷16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un alcane C3H8 a pour masse molaire M = 44 g/mol (M(C) = 12 g/mol). On en pèse 50 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 81.818182,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 3 × 12 ÷ 44 × 100."
+       ],
+       "corrige": [
+        "On utilise : 3 × 12 ÷ 44 × 100.",
+        "Donc pourcentage massique de carbone = 81,8182 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×12÷44×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 40.909091,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 50 × 36 ÷ 44."
+       ],
+       "corrige": [
+        "On utilise : 50 × 36 ÷ 44.",
+        "Donc masse de carbone dans l'échantillon = 40,9091 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×36÷44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un alcane C4H10 a pour masse molaire M = 58 g/mol (M(C) = 12 g/mol). On en pèse 150 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 82.758621,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 4 × 12 ÷ 58 × 100."
+       ],
+       "corrige": [
+        "On utilise : 4 × 12 ÷ 58 × 100.",
+        "Donc pourcentage massique de carbone = 82,7586 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×12÷58×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 124.137931,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 150 × 48 ÷ 58."
+       ],
+       "corrige": [
+        "On utilise : 150 × 48 ÷ 58.",
+        "Donc masse de carbone dans l'échantillon = 124,1379 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150×48÷58 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un alcane C6H14 a pour masse molaire M = 86 g/mol (M(C) = 12 g/mol). On en pèse 300 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 83.72093,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 6 × 12 ÷ 86 × 100."
+       ],
+       "corrige": [
+        "On utilise : 6 × 12 ÷ 86 × 100.",
+        "Donc pourcentage massique de carbone = 83,7209 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12÷86×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 251.162791,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 300 × 72 ÷ 86."
+       ],
+       "corrige": [
+        "On utilise : 300 × 72 ÷ 86.",
+        "Donc masse de carbone dans l'échantillon = 251,1628 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300×72÷86 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un alcane C1H4 a pour masse molaire M = 16 g/mol (M(C) = 12 g/mol). On en pèse 100 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 1 × 12 ÷ 16 × 100."
+       ],
+       "corrige": [
+        "On utilise : 1 × 12 ÷ 16 × 100.",
+        "Donc pourcentage massique de carbone = 75 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×12÷16×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 75.0,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 100 × 12 ÷ 16."
+       ],
+       "corrige": [
+        "On utilise : 100 × 12 ÷ 16.",
+        "Donc masse de carbone dans l'échantillon = 75 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100×12÷16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un alcane C2H6 a pour masse molaire M = 30 g/mol (M(C) = 12 g/mol). On en pèse 200 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 2 × 12 ÷ 30 × 100."
+       ],
+       "corrige": [
+        "On utilise : 2 × 12 ÷ 30 × 100.",
+        "Donc pourcentage massique de carbone = 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12÷30×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 160.0,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 200 × 24 ÷ 30."
+       ],
+       "corrige": [
+        "On utilise : 200 × 24 ÷ 30.",
+        "Donc masse de carbone dans l'échantillon = 160 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200×24÷30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un alcane C4H10 a pour masse molaire M = 58 g/mol (M(C) = 12 g/mol). On en pèse 50 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 82.758621,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 4 × 12 ÷ 58 × 100."
+       ],
+       "corrige": [
+        "On utilise : 4 × 12 ÷ 58 × 100.",
+        "Donc pourcentage massique de carbone = 82,7586 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×12÷58×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 41.37931,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 50 × 48 ÷ 58."
+       ],
+       "corrige": [
+        "On utilise : 50 × 48 ÷ 58.",
+        "Donc masse de carbone dans l'échantillon = 41,3793 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×48÷58 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un alcane C6H14 a pour masse molaire M = 86 g/mol (M(C) = 12 g/mol). On en pèse 150 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 83.72093,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 6 × 12 ÷ 86 × 100."
+       ],
+       "corrige": [
+        "On utilise : 6 × 12 ÷ 86 × 100.",
+        "Donc pourcentage massique de carbone = 83,7209 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12÷86×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 125.581395,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 150 × 72 ÷ 86."
+       ],
+       "corrige": [
+        "On utilise : 150 × 72 ÷ 86.",
+        "Donc masse de carbone dans l'échantillon = 125,5814 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150×72÷86 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un alcane C8H18 a pour masse molaire M = 114 g/mol (M(C) = 12 g/mol). On en pèse 300 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 84.210526,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 8 × 12 ÷ 114 × 100."
+       ],
+       "corrige": [
+        "On utilise : 8 × 12 ÷ 114 × 100.",
+        "Donc pourcentage massique de carbone = 84,2105 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8×12÷114×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 252.631579,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 300 × 96 ÷ 114."
+       ],
+       "corrige": [
+        "On utilise : 300 × 96 ÷ 114.",
+        "Donc masse de carbone dans l'échantillon = 252,6316 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300×96÷114 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un alcane C2H6 a pour masse molaire M = 30 g/mol (M(C) = 12 g/mol). On en pèse 100 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 2 × 12 ÷ 30 × 100."
+       ],
+       "corrige": [
+        "On utilise : 2 × 12 ÷ 30 × 100.",
+        "Donc pourcentage massique de carbone = 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12÷30×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 80.0,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 100 × 24 ÷ 30."
+       ],
+       "corrige": [
+        "On utilise : 100 × 24 ÷ 30.",
+        "Donc masse de carbone dans l'échantillon = 80 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100×24÷30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un alcane C3H8 a pour masse molaire M = 44 g/mol (M(C) = 12 g/mol). On en pèse 200 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 81.818182,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 3 × 12 ÷ 44 × 100."
+       ],
+       "corrige": [
+        "On utilise : 3 × 12 ÷ 44 × 100.",
+        "Donc pourcentage massique de carbone = 81,8182 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×12÷44×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 163.636364,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 200 × 36 ÷ 44."
+       ],
+       "corrige": [
+        "On utilise : 200 × 36 ÷ 44.",
+        "Donc masse de carbone dans l'échantillon = 163,6364 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200×36÷44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un alcane C6H14 a pour masse molaire M = 86 g/mol (M(C) = 12 g/mol). On en pèse 50 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 83.72093,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 6 × 12 ÷ 86 × 100."
+       ],
+       "corrige": [
+        "On utilise : 6 × 12 ÷ 86 × 100.",
+        "Donc pourcentage massique de carbone = 83,7209 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12÷86×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 41.860465,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 50 × 72 ÷ 86."
+       ],
+       "corrige": [
+        "On utilise : 50 × 72 ÷ 86.",
+        "Donc masse de carbone dans l'échantillon = 41,8605 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×72÷86 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un alcane C8H18 a pour masse molaire M = 114 g/mol (M(C) = 12 g/mol). On en pèse 150 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 84.210526,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 8 × 12 ÷ 114 × 100."
+       ],
+       "corrige": [
+        "On utilise : 8 × 12 ÷ 114 × 100.",
+        "Donc pourcentage massique de carbone = 84,2105 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8×12÷114×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 126.315789,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 150 × 96 ÷ 114."
+       ],
+       "corrige": [
+        "On utilise : 150 × 96 ÷ 114.",
+        "Donc masse de carbone dans l'échantillon = 126,3158 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150×96÷114 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un alcane C1H4 a pour masse molaire M = 16 g/mol (M(C) = 12 g/mol). On en pèse 300 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 1 × 12 ÷ 16 × 100."
+       ],
+       "corrige": [
+        "On utilise : 1 × 12 ÷ 16 × 100.",
+        "Donc pourcentage massique de carbone = 75 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×12÷16×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 225.0,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 300 × 12 ÷ 16."
+       ],
+       "corrige": [
+        "On utilise : 300 × 12 ÷ 16.",
+        "Donc masse de carbone dans l'échantillon = 225 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300×12÷16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un alcane C3H8 a pour masse molaire M = 44 g/mol (M(C) = 12 g/mol). On en pèse 100 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 81.818182,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 3 × 12 ÷ 44 × 100."
+       ],
+       "corrige": [
+        "On utilise : 3 × 12 ÷ 44 × 100.",
+        "Donc pourcentage massique de carbone = 81,8182 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×12÷44×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 81.818182,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 100 × 36 ÷ 44."
+       ],
+       "corrige": [
+        "On utilise : 100 × 36 ÷ 44.",
+        "Donc masse de carbone dans l'échantillon = 81,8182 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100×36÷44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un alcane C4H10 a pour masse molaire M = 58 g/mol (M(C) = 12 g/mol). On en pèse 200 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 82.758621,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 4 × 12 ÷ 58 × 100."
+       ],
+       "corrige": [
+        "On utilise : 4 × 12 ÷ 58 × 100.",
+        "Donc pourcentage massique de carbone = 82,7586 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×12÷58×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 165.517241,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 200 × 48 ÷ 58."
+       ],
+       "corrige": [
+        "On utilise : 200 × 48 ÷ 58.",
+        "Donc masse de carbone dans l'échantillon = 165,5172 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200×48÷58 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un alcane C8H18 a pour masse molaire M = 114 g/mol (M(C) = 12 g/mol). On en pèse 50 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 84.210526,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 8 × 12 ÷ 114 × 100."
+       ],
+       "corrige": [
+        "On utilise : 8 × 12 ÷ 114 × 100.",
+        "Donc pourcentage massique de carbone = 84,2105 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8×12÷114×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 42.105263,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 50 × 96 ÷ 114."
+       ],
+       "corrige": [
+        "On utilise : 50 × 96 ÷ 114.",
+        "Donc masse de carbone dans l'échantillon = 42,1053 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×96÷114 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un alcane C1H4 a pour masse molaire M = 16 g/mol (M(C) = 12 g/mol). On en pèse 150 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 1 × 12 ÷ 16 × 100."
+       ],
+       "corrige": [
+        "On utilise : 1 × 12 ÷ 16 × 100.",
+        "Donc pourcentage massique de carbone = 75 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×12÷16×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 112.5,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 150 × 12 ÷ 16."
+       ],
+       "corrige": [
+        "On utilise : 150 × 12 ÷ 16.",
+        "Donc masse de carbone dans l'échantillon = 112,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150×12÷16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un alcane C2H6 a pour masse molaire M = 30 g/mol (M(C) = 12 g/mol). On en pèse 300 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 2 × 12 ÷ 30 × 100."
+       ],
+       "corrige": [
+        "On utilise : 2 × 12 ÷ 30 × 100.",
+        "Donc pourcentage massique de carbone = 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12÷30×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 240.0,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 300 × 24 ÷ 30."
+       ],
+       "corrige": [
+        "On utilise : 300 × 24 ÷ 30.",
+        "Donc masse de carbone dans l'échantillon = 240 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300×24÷30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un alcane C4H10 a pour masse molaire M = 58 g/mol (M(C) = 12 g/mol). On en pèse 100 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 82.758621,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 4 × 12 ÷ 58 × 100."
+       ],
+       "corrige": [
+        "On utilise : 4 × 12 ÷ 58 × 100.",
+        "Donc pourcentage massique de carbone = 82,7586 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×12÷58×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 82.758621,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 100 × 48 ÷ 58."
+       ],
+       "corrige": [
+        "On utilise : 100 × 48 ÷ 58.",
+        "Donc masse de carbone dans l'échantillon = 82,7586 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100×48÷58 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un alcane C6H14 a pour masse molaire M = 86 g/mol (M(C) = 12 g/mol). On en pèse 200 g.",
+     "questions": [
+      {
+       "texte": "Pourcentage massique de carbone",
+       "unite": "%",
+       "reponse": 83.72093,
+       "indices": [
+        "Masse de carbone dans une mole, divisée par la masse molaire, en pour cent.",
+        "Calcule : 6 × 12 ÷ 86 × 100."
+       ],
+       "corrige": [
+        "On utilise : 6 × 12 ÷ 86 × 100.",
+        "Donc pourcentage massique de carbone = 83,7209 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×12÷86×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de carbone dans l'échantillon",
+       "unite": "g",
+       "reponse": 167.44186,
+       "indices": [
+        "Applique la fraction massique de carbone à la masse pesée.",
+        "Calcule : 200 × 72 ÷ 86."
+       ],
+       "corrige": [
+        "On utilise : 200 × 72 ÷ 86.",
+        "Donc masse de carbone dans l'échantillon = 167,4419 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200×72÷86 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pp-insaturations",
+   "titre": "Le nombre d'insaturations",
+   "notion": "Degré d'insaturation d'un hydrocarbure",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un hydrocarbure a pour formule brute C3H8. Rappel : un alcane C3 aurait 8 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 0.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (8 − 8) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (8 − 8) ÷ 2.",
+        "Donc nombre d'insaturations = 0 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (8-8)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un hydrocarbure a pour formule brute C4H4. Rappel : un alcane C4 aurait 10 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 3.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (10 − 4) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (10 − 4) ÷ 2.",
+        "Donc nombre d'insaturations = 3 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (10-4)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un hydrocarbure a pour formule brute C6H10. Rappel : un alcane C6 aurait 14 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 2.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (14 − 10) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (14 − 10) ÷ 2.",
+        "Donc nombre d'insaturations = 2 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (14-10)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un hydrocarbure a pour formule brute C8H16. Rappel : un alcane C8 aurait 18 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 1.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (18 − 16) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (18 − 16) ÷ 2.",
+        "Donc nombre d'insaturations = 1 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (18-16)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un hydrocarbure a pour formule brute C10H22. Rappel : un alcane C10 aurait 22 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 0.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (22 − 22) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (22 − 22) ÷ 2.",
+        "Donc nombre d'insaturations = 0 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (22-22)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un hydrocarbure a pour formule brute C3H2. Rappel : un alcane C3 aurait 8 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 3.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (8 − 2) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (8 − 2) ÷ 2.",
+        "Donc nombre d'insaturations = 3 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (8-2)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un hydrocarbure a pour formule brute C5H8. Rappel : un alcane C5 aurait 12 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 2.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (12 − 8) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (12 − 8) ÷ 2.",
+        "Donc nombre d'insaturations = 2 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (12-8)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un hydrocarbure a pour formule brute C7H14. Rappel : un alcane C7 aurait 16 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 1.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (16 − 14) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (16 − 14) ÷ 2.",
+        "Donc nombre d'insaturations = 1 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16-14)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un hydrocarbure a pour formule brute C9H20. Rappel : un alcane C9 aurait 20 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 0.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (20 − 20) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (20 − 20) ÷ 2.",
+        "Donc nombre d'insaturations = 0 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (20-20)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un hydrocarbure a pour formule brute C10H16. Rappel : un alcane C10 aurait 22 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 3.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (22 − 16) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (22 − 16) ÷ 2.",
+        "Donc nombre d'insaturations = 3 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (22-16)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un hydrocarbure a pour formule brute C4H6. Rappel : un alcane C4 aurait 10 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 2.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (10 − 6) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (10 − 6) ÷ 2.",
+        "Donc nombre d'insaturations = 2 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (10-6)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un hydrocarbure a pour formule brute C6H12. Rappel : un alcane C6 aurait 14 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 1.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (14 − 12) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (14 − 12) ÷ 2.",
+        "Donc nombre d'insaturations = 1 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (14-12)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un hydrocarbure a pour formule brute C8H18. Rappel : un alcane C8 aurait 18 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 0.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (18 − 18) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (18 − 18) ÷ 2.",
+        "Donc nombre d'insaturations = 0 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (18-18)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un hydrocarbure a pour formule brute C9H14. Rappel : un alcane C9 aurait 20 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 3.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (20 − 14) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (20 − 14) ÷ 2.",
+        "Donc nombre d'insaturations = 3 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (20-14)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un hydrocarbure a pour formule brute C3H4. Rappel : un alcane C3 aurait 8 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 2.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (8 − 4) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (8 − 4) ÷ 2.",
+        "Donc nombre d'insaturations = 2 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (8-4)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un hydrocarbure a pour formule brute C5H10. Rappel : un alcane C5 aurait 12 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 1.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (12 − 10) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (12 − 10) ÷ 2.",
+        "Donc nombre d'insaturations = 1 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (12-10)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un hydrocarbure a pour formule brute C7H16. Rappel : un alcane C7 aurait 16 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 0.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (16 − 16) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (16 − 16) ÷ 2.",
+        "Donc nombre d'insaturations = 0 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16-16)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un hydrocarbure a pour formule brute C8H12. Rappel : un alcane C8 aurait 18 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 3.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (18 − 12) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (18 − 12) ÷ 2.",
+        "Donc nombre d'insaturations = 3 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (18-12)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un hydrocarbure a pour formule brute C10H18. Rappel : un alcane C10 aurait 22 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 2.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (22 − 18) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (22 − 18) ÷ 2.",
+        "Donc nombre d'insaturations = 2 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (22-18)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un hydrocarbure a pour formule brute C4H8. Rappel : un alcane C4 aurait 10 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 1.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (10 − 8) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (10 − 8) ÷ 2.",
+        "Donc nombre d'insaturations = 1 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (10-8)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un hydrocarbure a pour formule brute C6H14. Rappel : un alcane C6 aurait 14 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 0.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (14 − 14) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (14 − 14) ÷ 2.",
+        "Donc nombre d'insaturations = 0 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (14-14)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un hydrocarbure a pour formule brute C7H10. Rappel : un alcane C7 aurait 16 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 3.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (16 − 10) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (16 − 10) ÷ 2.",
+        "Donc nombre d'insaturations = 3 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16-10)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un hydrocarbure a pour formule brute C9H16. Rappel : un alcane C9 aurait 20 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 2.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (20 − 16) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (20 − 16) ÷ 2.",
+        "Donc nombre d'insaturations = 2 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (20-16)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un hydrocarbure a pour formule brute C3H6. Rappel : un alcane C3 aurait 8 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 1.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (8 − 6) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (8 − 6) ÷ 2.",
+        "Donc nombre d'insaturations = 1 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (8-6)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un hydrocarbure a pour formule brute C5H12. Rappel : un alcane C5 aurait 12 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 0.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (12 − 12) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (12 − 12) ÷ 2.",
+        "Donc nombre d'insaturations = 0 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (12-12)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un hydrocarbure a pour formule brute C6H8. Rappel : un alcane C6 aurait 14 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 3.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (14 − 8) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (14 − 8) ÷ 2.",
+        "Donc nombre d'insaturations = 3 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (14-8)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un hydrocarbure a pour formule brute C8H14. Rappel : un alcane C8 aurait 18 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 2.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (18 − 14) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (18 − 14) ÷ 2.",
+        "Donc nombre d'insaturations = 2 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (18-14)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un hydrocarbure a pour formule brute C10H20. Rappel : un alcane C10 aurait 22 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 1.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (22 − 20) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (22 − 20) ÷ 2.",
+        "Donc nombre d'insaturations = 1 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (22-20)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un hydrocarbure a pour formule brute C4H10. Rappel : un alcane C4 aurait 10 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 0.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (10 − 10) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (10 − 10) ÷ 2.",
+        "Donc nombre d'insaturations = 0 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (10-10)÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un hydrocarbure a pour formule brute C5H6. Rappel : un alcane C5 aurait 12 hydrogènes ; chaque insaturation en retire 2.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "insaturations",
+       "reponse": 3.0,
+       "indices": [
+        "Compte les hydrogènes manquants par rapport à l'alcane, puis divise par 2.",
+        "Calcule : (12 − 6) ÷ 2."
+       ],
+       "corrige": [
+        "On utilise : (12 − 6) ÷ 2.",
+        "Donc nombre d'insaturations = 3 insaturations."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (12-6)÷2 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

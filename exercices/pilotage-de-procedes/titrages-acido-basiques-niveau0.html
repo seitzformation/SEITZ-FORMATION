@@ -1,0 +1,2776 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titrages acido-basiques — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
+    <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
+    <h1>Titrages acido-basiques</h1>
+    <p class="sub">4 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Titrages acido-basiques",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-pp-titrage-ca",
+   "titre": "La concentration de l'acide titré",
+   "notion": "Titrage : équivalence CAVA = CBVB",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,05 mol/L. Le volume équivalent vaut VB = 10 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.025,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,05 × 10 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 10 ÷ 20.",
+        "Donc concentration de l'acide = 0,025 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×10÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,1 mol/L. Le volume équivalent vaut VB = 15 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.075,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,1 × 15 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 15 ÷ 20.",
+        "Donc concentration de l'acide = 0,075 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×15÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,2 mol/L. Le volume équivalent vaut VB = 25 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.25,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,2 × 25 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 25 ÷ 20.",
+        "Donc concentration de l'acide = 0,25 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×25÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,5 mol/L. Le volume équivalent vaut VB = 12 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.3,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,5 × 12 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 12 ÷ 20.",
+        "Donc concentration de l'acide = 0,3 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×12÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 1 mol/L. Le volume équivalent vaut VB = 20 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 1.0,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 1 × 20 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 1 × 20 ÷ 20.",
+        "Donc concentration de l'acide = 1 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×20÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,1 mol/L. Le volume équivalent vaut VB = 10 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.05,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,1 × 10 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 10 ÷ 20.",
+        "Donc concentration de l'acide = 0,05 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×10÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,2 mol/L. Le volume équivalent vaut VB = 15 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.15,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,2 × 15 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 15 ÷ 20.",
+        "Donc concentration de l'acide = 0,15 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×15÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,25 mol/L. Le volume équivalent vaut VB = 25 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.3125,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,25 × 25 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 25 ÷ 20.",
+        "Donc concentration de l'acide = 0,3125 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×25÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 1 mol/L. Le volume équivalent vaut VB = 12 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.6,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 1 × 12 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 1 × 12 ÷ 20.",
+        "Donc concentration de l'acide = 0,6 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×12÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,05 mol/L. Le volume équivalent vaut VB = 20 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.05,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,05 × 20 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 20 ÷ 20.",
+        "Donc concentration de l'acide = 0,05 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×20÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,2 mol/L. Le volume équivalent vaut VB = 10 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.1,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,2 × 10 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 10 ÷ 20.",
+        "Donc concentration de l'acide = 0,1 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×10÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,25 mol/L. Le volume équivalent vaut VB = 15 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.1875,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,25 × 15 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 15 ÷ 20.",
+        "Donc concentration de l'acide = 0,1875 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×15÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,5 mol/L. Le volume équivalent vaut VB = 25 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.625,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,5 × 25 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 25 ÷ 20.",
+        "Donc concentration de l'acide = 0,625 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×25÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,05 mol/L. Le volume équivalent vaut VB = 12 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.03,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,05 × 12 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 12 ÷ 20.",
+        "Donc concentration de l'acide = 0,03 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×12÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,1 mol/L. Le volume équivalent vaut VB = 20 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.1,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,1 × 20 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 20 ÷ 20.",
+        "Donc concentration de l'acide = 0,1 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×20÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,25 mol/L. Le volume équivalent vaut VB = 10 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.125,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,25 × 10 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 10 ÷ 20.",
+        "Donc concentration de l'acide = 0,125 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×10÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,5 mol/L. Le volume équivalent vaut VB = 15 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.375,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,5 × 15 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 15 ÷ 20.",
+        "Donc concentration de l'acide = 0,375 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×15÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 1 mol/L. Le volume équivalent vaut VB = 25 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 1.25,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 1 × 25 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 1 × 25 ÷ 20.",
+        "Donc concentration de l'acide = 1,25 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×25÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,1 mol/L. Le volume équivalent vaut VB = 12 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.06,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,1 × 12 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 12 ÷ 20.",
+        "Donc concentration de l'acide = 0,06 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×12÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,2 mol/L. Le volume équivalent vaut VB = 20 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.2,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,2 × 20 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 20 ÷ 20.",
+        "Donc concentration de l'acide = 0,2 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×20÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,5 mol/L. Le volume équivalent vaut VB = 10 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.25,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,5 × 10 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 10 ÷ 20.",
+        "Donc concentration de l'acide = 0,25 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×10÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 1 mol/L. Le volume équivalent vaut VB = 15 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.75,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 1 × 15 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 1 × 15 ÷ 20.",
+        "Donc concentration de l'acide = 0,75 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×15÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,05 mol/L. Le volume équivalent vaut VB = 25 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.0625,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,05 × 25 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 25 ÷ 20.",
+        "Donc concentration de l'acide = 0,0625 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×25÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,2 mol/L. Le volume équivalent vaut VB = 12 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.12,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,2 × 12 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 12 ÷ 20.",
+        "Donc concentration de l'acide = 0,12 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×12÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,25 mol/L. Le volume équivalent vaut VB = 20 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.25,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,25 × 20 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 20 ÷ 20.",
+        "Donc concentration de l'acide = 0,25 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×20÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 1 mol/L. Le volume équivalent vaut VB = 10 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.5,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 1 × 10 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 1 × 10 ÷ 20.",
+        "Donc concentration de l'acide = 0,5 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×10÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,05 mol/L. Le volume équivalent vaut VB = 15 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.0375,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,05 × 15 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 15 ÷ 20.",
+        "Donc concentration de l'acide = 0,0375 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×15÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,1 mol/L. Le volume équivalent vaut VB = 25 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.125,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,1 × 25 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 25 ÷ 20.",
+        "Donc concentration de l'acide = 0,125 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×25÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,25 mol/L. Le volume équivalent vaut VB = 12 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.15,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,25 × 12 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 12 ÷ 20.",
+        "Donc concentration de l'acide = 0,15 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×12÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "On titre VA = 20 mL d'acide chlorhydrique par une solution de soude de concentration CB = 0,5 mol/L. Le volume équivalent vaut VB = 20 mL. Réaction : H₃O⁺ + HO⁻ → 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide",
+       "unite": "mol/L",
+       "reponse": 0.5,
+       "indices": [
+        "À l'équivalence, les quantités sont égales : CA = CB × VB ÷ VA.",
+        "Calcule : 0,5 × 20 ÷ 20."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 20 ÷ 20.",
+        "Donc concentration de l'acide = 0,5 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×20÷20 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pp-titrage-veq",
+   "titre": "Le volume équivalent",
+   "notion": "Titrage : volume à l'équivalence",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "On titre VA = 10 mL d'acide de concentration CA = 0,05 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 5.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,05 × 10 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 10 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×10÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "On titre VA = 25 mL d'acide de concentration CA = 0,1 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 25.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,1 × 25 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 25 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 25 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×25÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "On titre VA = 50 mL d'acide de concentration CA = 0,2 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 100.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,2 × 50 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 50 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 100 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×50÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "On titre VA = 20 mL d'acide de concentration CA = 0,5 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 100.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,5 × 20 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 20 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 100 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×20÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "On titre VA = 40 mL d'acide de concentration CA = 1 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 400.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 1 × 40 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 1 × 40 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 400 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×40÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "On titre VA = 10 mL d'acide de concentration CA = 0,1 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 10.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,1 × 10 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 10 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 10 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×10÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "On titre VA = 25 mL d'acide de concentration CA = 0,2 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 50.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,2 × 25 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 25 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 50 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×25÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "On titre VA = 50 mL d'acide de concentration CA = 0,25 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 125.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,25 × 50 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 50 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 125 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×50÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "On titre VA = 20 mL d'acide de concentration CA = 1 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 200.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 1 × 20 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 1 × 20 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 200 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×20÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "On titre VA = 40 mL d'acide de concentration CA = 0,05 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 20.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,05 × 40 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 40 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 20 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×40÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "On titre VA = 10 mL d'acide de concentration CA = 0,2 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 20.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,2 × 10 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 10 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 20 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×10÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "On titre VA = 25 mL d'acide de concentration CA = 0,25 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 62.5,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,25 × 25 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 25 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 62,5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×25÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "On titre VA = 50 mL d'acide de concentration CA = 0,5 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 250.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,5 × 50 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 50 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 250 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×50÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "On titre VA = 20 mL d'acide de concentration CA = 0,05 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 10.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,05 × 20 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 20 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 10 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×20÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "On titre VA = 40 mL d'acide de concentration CA = 0,1 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 40.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,1 × 40 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 40 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 40 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×40÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "On titre VA = 10 mL d'acide de concentration CA = 0,25 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 25.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,25 × 10 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 10 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 25 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×10÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "On titre VA = 25 mL d'acide de concentration CA = 0,5 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 125.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,5 × 25 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 25 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 125 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×25÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "On titre VA = 50 mL d'acide de concentration CA = 1 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 500.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 1 × 50 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 1 × 50 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 500 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×50÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "On titre VA = 20 mL d'acide de concentration CA = 0,1 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 20.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,1 × 20 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 20 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 20 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×20÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "On titre VA = 40 mL d'acide de concentration CA = 0,2 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 80.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,2 × 40 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 40 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 80 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×40÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "On titre VA = 10 mL d'acide de concentration CA = 0,5 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 50.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,5 × 10 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 10 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 50 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×10÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "On titre VA = 25 mL d'acide de concentration CA = 1 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 250.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 1 × 25 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 1 × 25 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 250 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×25÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "On titre VA = 50 mL d'acide de concentration CA = 0,05 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 25.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,05 × 50 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 50 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 25 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×50÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "On titre VA = 20 mL d'acide de concentration CA = 0,2 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 40.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,2 × 20 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 20 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 40 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×20÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "On titre VA = 40 mL d'acide de concentration CA = 0,25 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 100.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,25 × 40 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 40 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 100 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×40÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "On titre VA = 10 mL d'acide de concentration CA = 1 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 100.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 1 × 10 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 1 × 10 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 100 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×10÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "On titre VA = 25 mL d'acide de concentration CA = 0,05 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 12.5,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,05 × 25 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 25 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 12,5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×25÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "On titre VA = 50 mL d'acide de concentration CA = 0,1 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 50.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,1 × 50 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 50 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 50 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×50÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "On titre VA = 20 mL d'acide de concentration CA = 0,25 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 50.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,25 × 20 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 20 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 50 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×20÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "On titre VA = 40 mL d'acide de concentration CA = 0,5 mol/L par une base de concentration CB = 0,1 mol/L (réaction 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume de base à l'équivalence",
+       "unite": "mL",
+       "reponse": 200.0,
+       "indices": [
+        "À l'équivalence : VB = CA × VA ÷ CB.",
+        "Calcule : 0,5 × 40 ÷ 0,1."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 40 ÷ 0,1.",
+        "Donc volume de base à l'équivalence = 200 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×40÷0.1 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pp-titrage-quantite",
+   "titre": "La quantité titrée",
+   "notion": "Titrage : quantité de matière à l'équivalence",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 10 mL de titrant de concentration CB = 0,05 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.0005,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,05 × 0,01."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 0,01.",
+        "Donc quantité de matière titrée = 5×10^-4 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 20 mL de titrant de concentration CB = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.002,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,1 × 0,02."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 0,02.",
+        "Donc quantité de matière titrée = 0,002 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 30 mL de titrant de concentration CB = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.006,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,2 × 0,03."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 0,03.",
+        "Donc quantité de matière titrée = 0,006 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×0.03 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 15 mL de titrant de concentration CB = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.0075,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,5 × 0,015."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 0,015.",
+        "Donc quantité de matière titrée = 0,0075 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×0.015 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 25 mL de titrant de concentration CB = 1 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.025,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 1 × 0,025."
+       ],
+       "corrige": [
+        "On utilise : 1 × 0,025.",
+        "Donc quantité de matière titrée = 0,025 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×0.025 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 10 mL de titrant de concentration CB = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.001,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,1 × 0,01."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 0,01.",
+        "Donc quantité de matière titrée = 0,001 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 20 mL de titrant de concentration CB = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.004,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,2 × 0,02."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 0,02.",
+        "Donc quantité de matière titrée = 0,004 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 30 mL de titrant de concentration CB = 0,25 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.0075,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,25 × 0,03."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 0,03.",
+        "Donc quantité de matière titrée = 0,0075 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×0.03 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 15 mL de titrant de concentration CB = 1 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.015,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 1 × 0,015."
+       ],
+       "corrige": [
+        "On utilise : 1 × 0,015.",
+        "Donc quantité de matière titrée = 0,015 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×0.015 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 25 mL de titrant de concentration CB = 0,05 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.00125,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,05 × 0,025."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 0,025.",
+        "Donc quantité de matière titrée = 0,0013 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×0.025 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 10 mL de titrant de concentration CB = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.002,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,2 × 0,01."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 0,01.",
+        "Donc quantité de matière titrée = 0,002 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 20 mL de titrant de concentration CB = 0,25 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.005,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,25 × 0,02."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 0,02.",
+        "Donc quantité de matière titrée = 0,005 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 30 mL de titrant de concentration CB = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.015,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,5 × 0,03."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 0,03.",
+        "Donc quantité de matière titrée = 0,015 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×0.03 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 15 mL de titrant de concentration CB = 0,05 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.00075,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,05 × 0,015."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 0,015.",
+        "Donc quantité de matière titrée = 7,5×10^-4 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×0.015 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 25 mL de titrant de concentration CB = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.0025,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,1 × 0,025."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 0,025.",
+        "Donc quantité de matière titrée = 0,0025 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×0.025 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 10 mL de titrant de concentration CB = 0,25 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.0025,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,25 × 0,01."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 0,01.",
+        "Donc quantité de matière titrée = 0,0025 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 20 mL de titrant de concentration CB = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.01,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,5 × 0,02."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 0,02.",
+        "Donc quantité de matière titrée = 0,01 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 30 mL de titrant de concentration CB = 1 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.03,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 1 × 0,03."
+       ],
+       "corrige": [
+        "On utilise : 1 × 0,03.",
+        "Donc quantité de matière titrée = 0,03 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×0.03 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 15 mL de titrant de concentration CB = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.0015,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,1 × 0,015."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 0,015.",
+        "Donc quantité de matière titrée = 0,0015 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×0.015 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 25 mL de titrant de concentration CB = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.005,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,2 × 0,025."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 0,025.",
+        "Donc quantité de matière titrée = 0,005 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×0.025 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 10 mL de titrant de concentration CB = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.005,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,5 × 0,01."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 0,01.",
+        "Donc quantité de matière titrée = 0,005 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 20 mL de titrant de concentration CB = 1 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.02,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 1 × 0,02."
+       ],
+       "corrige": [
+        "On utilise : 1 × 0,02.",
+        "Donc quantité de matière titrée = 0,02 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 30 mL de titrant de concentration CB = 0,05 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.0015,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,05 × 0,03."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 0,03.",
+        "Donc quantité de matière titrée = 0,0015 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×0.03 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 15 mL de titrant de concentration CB = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.003,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,2 × 0,015."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 0,015.",
+        "Donc quantité de matière titrée = 0,003 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×0.015 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 25 mL de titrant de concentration CB = 0,25 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.00625,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,25 × 0,025."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 0,025.",
+        "Donc quantité de matière titrée = 0,0063 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×0.025 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 10 mL de titrant de concentration CB = 1 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.01,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 1 × 0,01."
+       ],
+       "corrige": [
+        "On utilise : 1 × 0,01.",
+        "Donc quantité de matière titrée = 0,01 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 20 mL de titrant de concentration CB = 0,05 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.001,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,05 × 0,02."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 0,02.",
+        "Donc quantité de matière titrée = 0,001 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 30 mL de titrant de concentration CB = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.003,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,1 × 0,03."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 0,03.",
+        "Donc quantité de matière titrée = 0,003 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×0.03 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 15 mL de titrant de concentration CB = 0,25 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.00375,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,25 × 0,015."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 0,015.",
+        "Donc quantité de matière titrée = 0,0037 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×0.015 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "À l'équivalence d'un titrage 1 pour 1, on a versé VB = 25 mL de titrant de concentration CB = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Quantité de matière titrée",
+       "unite": "mol",
+       "reponse": 0.0125,
+       "indices": [
+        "n = C × V, avec V converti en litres ; elle égale la quantité titrée.",
+        "Calcule : 0,5 × 0,025."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 0,025.",
+        "Donc quantité de matière titrée = 0,0125 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×0.025 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pp-titrage-diprotique",
+   "titre": "Titrer un diacide",
+   "notion": "Titrage : coefficients stœchiométriques",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,05 mol/L. Volume équivalent : VB = 10 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.0125,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,05 × 10 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 10 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,0125 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×10÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,1 mol/L. Volume équivalent : VB = 20 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.05,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,1 × 20 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 20 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,05 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×20÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,2 mol/L. Volume équivalent : VB = 30 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.15,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,2 × 30 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 30 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,15 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×30÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,5 mol/L. Volume équivalent : VB = 16 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.2,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,5 × 16 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 16 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,2 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×16÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 1 mol/L. Volume équivalent : VB = 24 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.6,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 1 × 24 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 1 × 24 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,6 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×24÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,1 mol/L. Volume équivalent : VB = 10 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.025,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,1 × 10 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 10 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,025 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×10÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,2 mol/L. Volume équivalent : VB = 20 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.1,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,2 × 20 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 20 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,1 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×20÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,25 mol/L. Volume équivalent : VB = 30 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.1875,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,25 × 30 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 30 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,1875 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×30÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 1 mol/L. Volume équivalent : VB = 16 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.4,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 1 × 16 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 1 × 16 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,4 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×16÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,05 mol/L. Volume équivalent : VB = 24 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.03,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,05 × 24 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 24 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,03 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×24÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,2 mol/L. Volume équivalent : VB = 10 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.05,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,2 × 10 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 10 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,05 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×10÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,25 mol/L. Volume équivalent : VB = 20 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.125,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,25 × 20 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 20 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,125 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×20÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,5 mol/L. Volume équivalent : VB = 30 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.375,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,5 × 30 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 30 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,375 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×30÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,05 mol/L. Volume équivalent : VB = 16 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.02,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,05 × 16 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 16 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,02 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×16÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,1 mol/L. Volume équivalent : VB = 24 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.06,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,1 × 24 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 24 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,06 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×24÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,25 mol/L. Volume équivalent : VB = 10 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.0625,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,25 × 10 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 10 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,0625 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×10÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,5 mol/L. Volume équivalent : VB = 20 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.25,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,5 × 20 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 20 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,25 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×20÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 1 mol/L. Volume équivalent : VB = 30 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.75,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 1 × 30 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 1 × 30 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,75 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×30÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,1 mol/L. Volume équivalent : VB = 16 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.04,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,1 × 16 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 16 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,04 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×16÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,2 mol/L. Volume équivalent : VB = 24 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.12,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,2 × 24 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 24 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,12 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×24÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,5 mol/L. Volume équivalent : VB = 10 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.125,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,5 × 10 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 10 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,125 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×10÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 1 mol/L. Volume équivalent : VB = 20 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.5,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 1 × 20 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 1 × 20 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,5 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×20÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,05 mol/L. Volume équivalent : VB = 30 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.0375,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,05 × 30 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 30 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,0375 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×30÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,2 mol/L. Volume équivalent : VB = 16 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.08,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,2 × 16 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,2 × 16 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,08 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2×16÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,25 mol/L. Volume équivalent : VB = 24 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.15,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,25 × 24 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 24 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,15 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×24÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 1 mol/L. Volume équivalent : VB = 10 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.25,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 1 × 10 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 1 × 10 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,25 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×10÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,05 mol/L. Volume équivalent : VB = 20 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.025,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,05 × 20 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,05 × 20 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,025 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×20÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,1 mol/L. Volume équivalent : VB = 30 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.075,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,1 × 30 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,1 × 30 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,075 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×30÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,25 mol/L. Volume équivalent : VB = 16 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.1,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,25 × 16 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,25 × 16 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,1 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×16÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "On titre VA = 20 mL d'acide sulfurique H₂SO₄ par de la soude de concentration CB = 0,5 mol/L. Volume équivalent : VB = 24 mL. Réaction : H₂SO₄ + 2 HO⁻ → SO₄²⁻ + 2 H₂O.",
+     "questions": [
+      {
+       "texte": "Concentration de l'acide sulfurique",
+       "unite": "mol/L",
+       "reponse": 0.3,
+       "indices": [
+        "Attention au coefficient 2 : CA = CB × VB ÷ (2 × VA).",
+        "Calcule : 0,5 × 24 ÷ (2 × 20)."
+       ],
+       "corrige": [
+        "On utilise : 0,5 × 24 ÷ (2 × 20).",
+        "Donc concentration de l'acide sulfurique = 0,3 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×24÷(2×20) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

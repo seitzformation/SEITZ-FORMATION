@@ -1,0 +1,3624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complément : Spectrométrie gamma — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
+    <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
+    <h1>Complément : Spectrométrie gamma</h1>
+    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Complément : Spectrométrie gamma",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-kev-vers-mev",
+   "titre": "Des keV aux MeV",
+   "notion": "1 MeV = 1 000 keV",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un photon gamma a une énergie de 100 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.1,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 100 ÷ 1 000."
+       ],
+       "corrige": [
+        "100 keV = 100 ÷ 1 000 = 0,1 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un photon gamma a une énergie de 1332 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 1.332,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 1332 ÷ 1 000."
+       ],
+       "corrige": [
+        "1332 keV = 1332 ÷ 1 000 = 1,332 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1332÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un photon gamma a une énergie de 750 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.75,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 750 ÷ 1 000."
+       ],
+       "corrige": [
+        "750 keV = 750 ÷ 1 000 = 0,75 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 750÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un photon gamma a une énergie de 2000 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 2.0,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 2000 ÷ 1 000."
+       ],
+       "corrige": [
+        "2000 keV = 2000 ÷ 1 000 = 2 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un photon gamma a une énergie de 320 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.32,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 320 ÷ 1 000."
+       ],
+       "corrige": [
+        "320 keV = 320 ÷ 1 000 = 0,32 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 320÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un photon gamma a une énergie de 1000 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 1.0,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 1000 ÷ 1 000."
+       ],
+       "corrige": [
+        "1000 keV = 1000 ÷ 1 000 = 1 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un photon gamma a une énergie de 400 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.4,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 400 ÷ 1 000."
+       ],
+       "corrige": [
+        "400 keV = 400 ÷ 1 000 = 0,4 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un photon gamma a une énergie de 1500 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 1.5,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 1500 ÷ 1 000."
+       ],
+       "corrige": [
+        "1500 keV = 1500 ÷ 1 000 = 1,5 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un photon gamma a une énergie de 1836 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 1.836,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 1836 ÷ 1 000."
+       ],
+       "corrige": [
+        "1836 keV = 1836 ÷ 1 000 = 1,836 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1836÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un photon gamma a une énergie de 500 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.5,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 500 ÷ 1 000."
+       ],
+       "corrige": [
+        "500 keV = 500 ÷ 1 000 = 0,5 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un photon gamma a une énergie de 150 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.15,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 150 ÷ 1 000."
+       ],
+       "corrige": [
+        "150 keV = 150 ÷ 1 000 = 0,15 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un photon gamma a une énergie de 1100 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 1.1,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 1100 ÷ 1 000."
+       ],
+       "corrige": [
+        "1100 keV = 1100 ÷ 1 000 = 1,1 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1100÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un photon gamma a une énergie de 835 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.835,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 835 ÷ 1 000."
+       ],
+       "corrige": [
+        "835 keV = 835 ÷ 1 000 = 0,835 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 835÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un photon gamma a une énergie de 200 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.2,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 200 ÷ 1 000."
+       ],
+       "corrige": [
+        "200 keV = 200 ÷ 1 000 = 0,2 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un photon gamma a une énergie de 1461 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 1.461,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 1461 ÷ 1 000."
+       ],
+       "corrige": [
+        "1461 keV = 1461 ÷ 1 000 = 1,461 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1461÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un photon gamma a une énergie de 800 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.8,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 800 ÷ 1 000."
+       ],
+       "corrige": [
+        "800 keV = 800 ÷ 1 000 = 0,8 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un photon gamma a une énergie de 122 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.122,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 122 ÷ 1 000."
+       ],
+       "corrige": [
+        "122 keV = 122 ÷ 1 000 = 0,122 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 122÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un photon gamma a une énergie de 480 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.48,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 480 ÷ 1 000."
+       ],
+       "corrige": [
+        "480 keV = 480 ÷ 1 000 = 0,48 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 480÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un photon gamma a une énergie de 1173 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 1.173,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 1173 ÷ 1 000."
+       ],
+       "corrige": [
+        "1173 keV = 1173 ÷ 1 000 = 1,173 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1173÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un photon gamma a une énergie de 600 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.6,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 600 ÷ 1 000."
+       ],
+       "corrige": [
+        "600 keV = 600 ÷ 1 000 = 0,6 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un photon gamma a une énergie de 1750 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 1.75,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 1750 ÷ 1 000."
+       ],
+       "corrige": [
+        "1750 keV = 1750 ÷ 1 000 = 1,75 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1750÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un photon gamma a une énergie de 2615 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 2.615,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 2615 ÷ 1 000."
+       ],
+       "corrige": [
+        "2615 keV = 2615 ÷ 1 000 = 2,615 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2615÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un photon gamma a une énergie de 662 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.662,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 662 ÷ 1 000."
+       ],
+       "corrige": [
+        "662 keV = 662 ÷ 1 000 = 0,662 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 662÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un photon gamma a une énergie de 300 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.3,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 300 ÷ 1 000."
+       ],
+       "corrige": [
+        "300 keV = 300 ÷ 1 000 = 0,3 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un photon gamma a une énergie de 1250 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 1.25,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 1250 ÷ 1 000."
+       ],
+       "corrige": [
+        "1250 keV = 1250 ÷ 1 000 = 1,25 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1250÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un photon gamma a une énergie de 898 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.898,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 898 ÷ 1 000."
+       ],
+       "corrige": [
+        "898 keV = 898 ÷ 1 000 = 0,898 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 898÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un photon gamma a une énergie de 250 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.25,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 250 ÷ 1 000."
+       ],
+       "corrige": [
+        "250 keV = 250 ÷ 1 000 = 0,25 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un photon gamma a une énergie de 50 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.05,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 50 ÷ 1 000."
+       ],
+       "corrige": [
+        "50 keV = 50 ÷ 1 000 = 0,05 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un photon gamma a une énergie de 900 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.9,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 900 ÷ 1 000."
+       ],
+       "corrige": [
+        "900 keV = 900 ÷ 1 000 = 0,9 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 900÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un photon gamma a une énergie de 511 keV.",
+     "questions": [
+      {
+       "texte": "Cette énergie en mégaélectronvolts",
+       "unite": "MeV",
+       "reponse": 0.511,
+       "indices": [
+        "1 MeV = 1 000 keV : on divise par 1 000.",
+        "Calcule 511 ÷ 1 000."
+       ],
+       "corrige": [
+        "511 keV = 511 ÷ 1 000 = 0,511 MeV."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 511÷1000 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-frequence-gamma",
+   "titre": "Fréquence d'un photon gamma",
+   "notion": "E = h × ν",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un photon gamma a une énergie E = 414000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 1e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 414000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 414000 ÷ 4,14×10⁻¹⁵ = 1×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 414000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un photon gamma a une énergie E = 621000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 1.5e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 621000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 621000 ÷ 4,14×10⁻¹⁵ = 1,5×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 621000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un photon gamma a une énergie E = 4140 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 1e+18,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 4140 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 4140 ÷ 4,14×10⁻¹⁵ = 1×10¹⁸ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4140÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un photon gamma a une énergie E = 517500 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 1.25e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 517500 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 517500 ÷ 4,14×10⁻¹⁵ = 1,25×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 517500÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un photon gamma a une énergie E = 2691000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 6.5e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 2691000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 2691000 ÷ 4,14×10⁻¹⁵ = 6,5×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2691000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un photon gamma a une énergie E = 103500 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 2.5e+19,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 103500 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 103500 ÷ 4,14×10⁻¹⁵ = 2,5×10¹⁹ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 103500÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un photon gamma a une énergie E = 82800 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 2e+19,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 82800 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 82800 ÷ 4,14×10⁻¹⁵ = 2×10¹⁹ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 82800÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un photon gamma a une énergie E = 1035000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 2.5e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 1035000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 1035000 ÷ 4,14×10⁻¹⁵ = 2,5×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1035000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un photon gamma a une énergie E = 1863000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 4.5e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 1863000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 1863000 ÷ 4,14×10⁻¹⁵ = 4,5×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1863000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un photon gamma a une énergie E = 2070000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 5e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 2070000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 2070000 ÷ 4,14×10⁻¹⁵ = 5×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2070000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un photon gamma a une énergie E = 3312000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 8e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 3312000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 3312000 ÷ 4,14×10⁻¹⁵ = 8×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3312000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un photon gamma a une énergie E = 2,07×10⁷ eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 5e+21,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 2,07×10⁷ ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 2,07×10⁷ ÷ 4,14×10⁻¹⁵ = 5×10²¹ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20700000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un photon gamma a une énergie E = 1138500 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 2.75e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 1138500 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 1138500 ÷ 4,14×10⁻¹⁵ = 2,75×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1138500÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un photon gamma a une énergie E = 828000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 2e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 828000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 828000 ÷ 4,14×10⁻¹⁵ = 2×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 828000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un photon gamma a une énergie E = 1656000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 4e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 1656000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 1656000 ÷ 4,14×10⁻¹⁵ = 4×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1656000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un photon gamma a une énergie E = 8280 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 2e+18,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 8280 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 8280 ÷ 4,14×10⁻¹⁵ = 2×10¹⁸ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8280÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un photon gamma a une énergie E = 724500 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 1.75e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 724500 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 724500 ÷ 4,14×10⁻¹⁵ = 1,75×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 724500÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un photon gamma a une énergie E = 3105000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 7.5e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 3105000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 3105000 ÷ 4,14×10⁻¹⁵ = 7,5×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3105000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un photon gamma a une énergie E = 207000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 5e+19,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 207000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 207000 ÷ 4,14×10⁻¹⁵ = 5×10¹⁹ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 207000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un photon gamma a une énergie E = 20700 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 5e+18,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 20700 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 20700 ÷ 4,14×10⁻¹⁵ = 5×10¹⁸ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20700÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un photon gamma a une énergie E = 310500 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 7.5e+19,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 310500 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 310500 ÷ 4,14×10⁻¹⁵ = 7,5×10¹⁹ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 310500÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un photon gamma a une énergie E = 2277000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 5.5e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 2277000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 2277000 ÷ 4,14×10⁻¹⁵ = 5,5×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2277000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un photon gamma a une énergie E = 4140000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 1e+21,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 4140000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 4140000 ÷ 4,14×10⁻¹⁵ = 1×10²¹ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4140000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un photon gamma a une énergie E = 41400 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 1e+19,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 41400 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 41400 ÷ 4,14×10⁻¹⁵ = 1×10¹⁹ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 41400÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un photon gamma a une énergie E = 4,14×10⁷ eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 1e+22,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 4,14×10⁷ ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 4,14×10⁷ ÷ 4,14×10⁻¹⁵ = 1×10²² Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 41400000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un photon gamma a une énergie E = 1449000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 3.5e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 1449000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 1449000 ÷ 4,14×10⁻¹⁵ = 3,5×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1449000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un photon gamma a une énergie E = 1242000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 3e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 1242000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 1242000 ÷ 4,14×10⁻¹⁵ = 3×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1242000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un photon gamma a une énergie E = 2484000 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 6e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 2484000 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 2484000 ÷ 4,14×10⁻¹⁵ = 6×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2484000÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un photon gamma a une énergie E = 12420 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 3e+18,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 12420 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 12420 ÷ 4,14×10⁻¹⁵ = 3×10¹⁸ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12420÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un photon gamma a une énergie E = 931500 eV. Relation donnée : E = h × ν, avec h = 4,14×10⁻¹⁵ eV·s.",
+     "questions": [
+      {
+       "texte": "Fréquence du photon",
+       "unite": "Hz",
+       "reponse": 2.25e+20,
+       "indices": [
+        "On isole ν : ν = E ÷ h.",
+        "Calcule 931500 ÷ 4,14×10⁻¹⁵."
+       ],
+       "corrige": [
+        "ν = E ÷ h = 931500 ÷ 4,14×10⁻¹⁵ = 2,25×10²⁰ Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 931500÷4.14e-15 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-comptage-net-gamma",
+   "titre": "Comptage net et bruit de fond",
+   "notion": "Coups nets = brut − fond",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un détecteur gamma enregistre 600 coups en 10 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 100 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 500.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 600 − 100."
+       ],
+       "corrige": [
+        "Coups nets = 600 − 100 = 500 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600-100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 50.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 500 ÷ 10."
+       ],
+       "corrige": [
+        "Taux = 500 ÷ 10 = 50 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un détecteur gamma enregistre 600 coups en 100 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 200 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 400.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 600 − 200."
+       ],
+       "corrige": [
+        "Coups nets = 600 − 200 = 400 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600-200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 4.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 400 ÷ 100."
+       ],
+       "corrige": [
+        "Taux = 400 ÷ 100 = 4 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un détecteur gamma enregistre 1100 coups en 50 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 100 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 1000.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 1100 − 100."
+       ],
+       "corrige": [
+        "Coups nets = 1100 − 100 = 1000 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1100-100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 20.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 1000 ÷ 50."
+       ],
+       "corrige": [
+        "Taux = 1000 ÷ 50 = 20 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un détecteur gamma enregistre 1100 coups en 20 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 500 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 600.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 1100 − 500."
+       ],
+       "corrige": [
+        "Coups nets = 1100 − 500 = 600 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1100-500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 30.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 600 ÷ 20."
+       ],
+       "corrige": [
+        "Taux = 600 ÷ 20 = 30 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un détecteur gamma enregistre 2100 coups en 10 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 200 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 1900.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 2100 − 200."
+       ],
+       "corrige": [
+        "Coups nets = 2100 − 200 = 1900 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2100-200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 190.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 1900 ÷ 10."
+       ],
+       "corrige": [
+        "Taux = 1900 ÷ 10 = 190 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1900÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un détecteur gamma enregistre 2100 coups en 100 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 500 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 1600.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 2100 − 500."
+       ],
+       "corrige": [
+        "Coups nets = 2100 − 500 = 1600 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2100-500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 16.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 1600 ÷ 100."
+       ],
+       "corrige": [
+        "Taux = 1600 ÷ 100 = 16 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un détecteur gamma enregistre 5100 coups en 50 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 200 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 4900.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 5100 − 200."
+       ],
+       "corrige": [
+        "Coups nets = 5100 − 200 = 4900 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5100-200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 98.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 4900 ÷ 50."
+       ],
+       "corrige": [
+        "Taux = 4900 ÷ 50 = 98 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4900÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un détecteur gamma enregistre 10100 coups en 20 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 100 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 10000.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 10100 − 100."
+       ],
+       "corrige": [
+        "Coups nets = 10100 − 100 = 10000 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10100-100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 500.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 10000 ÷ 20."
+       ],
+       "corrige": [
+        "Taux = 10000 ÷ 20 = 500 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un détecteur gamma enregistre 10100 coups en 10 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 500 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 9600.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 10100 − 500."
+       ],
+       "corrige": [
+        "Coups nets = 10100 − 500 = 9600 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10100-500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 960.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 9600 ÷ 10."
+       ],
+       "corrige": [
+        "Taux = 9600 ÷ 10 = 960 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9600÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un détecteur gamma enregistre 2600 coups en 100 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 100 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 2500.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 2600 − 100."
+       ],
+       "corrige": [
+        "Coups nets = 2600 − 100 = 2500 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2600-100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 25.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 2500 ÷ 100."
+       ],
+       "corrige": [
+        "Taux = 2500 ÷ 100 = 25 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un détecteur gamma enregistre 2600 coups en 50 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 500 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 2100.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 2600 − 500."
+       ],
+       "corrige": [
+        "Coups nets = 2600 − 500 = 2100 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2600-500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 42.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 2100 ÷ 50."
+       ],
+       "corrige": [
+        "Taux = 2100 ÷ 50 = 42 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2100÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un détecteur gamma enregistre 600 coups en 20 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 200 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 400.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 600 − 200."
+       ],
+       "corrige": [
+        "Coups nets = 600 − 200 = 400 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600-200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 20.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 400 ÷ 20."
+       ],
+       "corrige": [
+        "Taux = 400 ÷ 20 = 20 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un détecteur gamma enregistre 1100 coups en 10 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 100 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 1000.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 1100 − 100."
+       ],
+       "corrige": [
+        "Coups nets = 1100 − 100 = 1000 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1100-100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 100.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 1000 ÷ 10."
+       ],
+       "corrige": [
+        "Taux = 1000 ÷ 10 = 100 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un détecteur gamma enregistre 1100 coups en 100 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 200 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 900.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 1100 − 200."
+       ],
+       "corrige": [
+        "Coups nets = 1100 − 200 = 900 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1100-200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 9.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 900 ÷ 100."
+       ],
+       "corrige": [
+        "Taux = 900 ÷ 100 = 9 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 900÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un détecteur gamma enregistre 2100 coups en 50 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 100 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 2000.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 2100 − 100."
+       ],
+       "corrige": [
+        "Coups nets = 2100 − 100 = 2000 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2100-100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 40.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 2000 ÷ 50."
+       ],
+       "corrige": [
+        "Taux = 2000 ÷ 50 = 40 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un détecteur gamma enregistre 2100 coups en 20 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 500 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 1600.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 2100 − 500."
+       ],
+       "corrige": [
+        "Coups nets = 2100 − 500 = 1600 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2100-500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 80.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 1600 ÷ 20."
+       ],
+       "corrige": [
+        "Taux = 1600 ÷ 20 = 80 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un détecteur gamma enregistre 5100 coups en 10 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 200 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 4900.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 5100 − 200."
+       ],
+       "corrige": [
+        "Coups nets = 5100 − 200 = 4900 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5100-200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 490.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 4900 ÷ 10."
+       ],
+       "corrige": [
+        "Taux = 4900 ÷ 10 = 490 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4900÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un détecteur gamma enregistre 5100 coups en 100 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 500 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 4600.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 5100 − 500."
+       ],
+       "corrige": [
+        "Coups nets = 5100 − 500 = 4600 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5100-500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 46.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 4600 ÷ 100."
+       ],
+       "corrige": [
+        "Taux = 4600 ÷ 100 = 46 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4600÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un détecteur gamma enregistre 10100 coups en 50 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 200 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 9900.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 10100 − 200."
+       ],
+       "corrige": [
+        "Coups nets = 10100 − 200 = 9900 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10100-200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 198.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 9900 ÷ 50."
+       ],
+       "corrige": [
+        "Taux = 9900 ÷ 50 = 198 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9900÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un détecteur gamma enregistre 2600 coups en 20 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 100 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 2500.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 2600 − 100."
+       ],
+       "corrige": [
+        "Coups nets = 2600 − 100 = 2500 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2600-100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 125.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 2500 ÷ 20."
+       ],
+       "corrige": [
+        "Taux = 2500 ÷ 20 = 125 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un détecteur gamma enregistre 2600 coups en 10 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 500 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 2100.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 2600 − 500."
+       ],
+       "corrige": [
+        "Coups nets = 2600 − 500 = 2100 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2600-500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 210.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 2100 ÷ 10."
+       ],
+       "corrige": [
+        "Taux = 2100 ÷ 10 = 210 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2100÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un détecteur gamma enregistre 600 coups en 100 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 100 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 500.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 600 − 100."
+       ],
+       "corrige": [
+        "Coups nets = 600 − 100 = 500 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600-100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 5.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 500 ÷ 100."
+       ],
+       "corrige": [
+        "Taux = 500 ÷ 100 = 5 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un détecteur gamma enregistre 600 coups en 50 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 500 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 100.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 600 − 500."
+       ],
+       "corrige": [
+        "Coups nets = 600 − 500 = 100 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600-500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 2.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 100 ÷ 50."
+       ],
+       "corrige": [
+        "Taux = 100 ÷ 50 = 2 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un détecteur gamma enregistre 1100 coups en 20 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 200 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 900.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 1100 − 200."
+       ],
+       "corrige": [
+        "Coups nets = 1100 − 200 = 900 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1100-200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 45.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 900 ÷ 20."
+       ],
+       "corrige": [
+        "Taux = 900 ÷ 20 = 45 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 900÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un détecteur gamma enregistre 2100 coups en 10 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 100 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 2000.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 2100 − 100."
+       ],
+       "corrige": [
+        "Coups nets = 2100 − 100 = 2000 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2100-100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 200.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 2000 ÷ 10."
+       ],
+       "corrige": [
+        "Taux = 2000 ÷ 10 = 200 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un détecteur gamma enregistre 2100 coups en 100 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 200 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 1900.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 2100 − 200."
+       ],
+       "corrige": [
+        "Coups nets = 2100 − 200 = 1900 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2100-200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 19.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 1900 ÷ 100."
+       ],
+       "corrige": [
+        "Taux = 1900 ÷ 100 = 19 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1900÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un détecteur gamma enregistre 5100 coups en 50 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 100 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 5000.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 5100 − 100."
+       ],
+       "corrige": [
+        "Coups nets = 5100 − 100 = 5000 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5100-100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 100.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 5000 ÷ 50."
+       ],
+       "corrige": [
+        "Taux = 5000 ÷ 50 = 100 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un détecteur gamma enregistre 5100 coups en 20 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 500 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 4600.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 5100 − 500."
+       ],
+       "corrige": [
+        "Coups nets = 5100 − 500 = 4600 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5100-500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 230.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 4600 ÷ 20."
+       ],
+       "corrige": [
+        "Taux = 4600 ÷ 20 = 230 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4600÷20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un détecteur gamma enregistre 10100 coups en 10 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 200 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 9900.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 10100 − 200."
+       ],
+       "corrige": [
+        "Coups nets = 10100 − 200 = 9900 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10100-200 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 990.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 9900 ÷ 10."
+       ],
+       "corrige": [
+        "Taux = 9900 ÷ 10 = 990 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9900÷10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un détecteur gamma enregistre 10100 coups en 100 s avec l'échantillon. Le bruit de fond, mesuré dans les mêmes conditions, vaut 500 coups.",
+     "questions": [
+      {
+       "texte": "Nombre de coups nets dus à l'échantillon",
+       "unite": "coups",
+       "reponse": 9600.0,
+       "indices": [
+        "On retire le bruit de fond du comptage brut.",
+        "Calcule 10100 − 500."
+       ],
+       "corrige": [
+        "Coups nets = 10100 − 500 = 9600 coups."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10100-500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Taux de comptage net",
+       "unite": "coups/s",
+       "reponse": 96.0,
+       "indices": [
+        "Taux = coups nets ÷ durée de comptage.",
+        "Calcule 9600 ÷ 100."
+       ],
+       "corrige": [
+        "Taux = 9600 ÷ 100 = 96 coups/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9600÷100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-efficacite-gamma",
+   "titre": "Efficacité de détection gamma",
+   "notion": "Détectés ÷ émis",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une source émet 1000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 10 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 10 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 10 ÷ 1000 × 100 = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷1000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une source émet 2000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 20 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 20 ÷ 2000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 20 ÷ 2000 × 100 = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷2000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une source émet 5000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 50 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 50 ÷ 5000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 50 ÷ 5000 × 100 = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50÷5000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une source émet 10000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 100 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 100 ÷ 10000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 100 ÷ 10000 × 100 = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷10000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une source émet 20000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 200 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 200 ÷ 20000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 200 ÷ 20000 × 100 = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷20000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une source émet 50000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 500 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 500 ÷ 50000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 500 ÷ 50000 × 100 = 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷50000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une source émet 1000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 20 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 20 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 20 ÷ 1000 × 100 = 2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷1000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une source émet 2000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 50 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 2.5,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 50 ÷ 2000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 50 ÷ 2000 × 100 = 2,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50÷2000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une source émet 5000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 100 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 100 ÷ 5000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 100 ÷ 5000 × 100 = 2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷5000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une source émet 10000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 200 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 2.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 200 ÷ 10000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 200 ÷ 10000 × 100 = 2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷10000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une source émet 20000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 500 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 2.5,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 500 ÷ 20000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 500 ÷ 20000 × 100 = 2,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷20000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une source émet 50000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 10 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 0.02,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 10 ÷ 50000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 10 ÷ 50000 × 100 = 0,02 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷50000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une source émet 1000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 50 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 50 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 50 ÷ 1000 × 100 = 5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50÷1000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une source émet 2000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 100 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 100 ÷ 2000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 100 ÷ 2000 × 100 = 5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷2000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une source émet 5000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 200 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 4.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 200 ÷ 5000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 200 ÷ 5000 × 100 = 4 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷5000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une source émet 10000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 500 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 500 ÷ 10000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 500 ÷ 10000 × 100 = 5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷10000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une source émet 20000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 10 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 0.05,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 10 ÷ 20000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 10 ÷ 20000 × 100 = 0,05 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷20000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une source émet 50000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 20 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 0.04,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 20 ÷ 50000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 20 ÷ 50000 × 100 = 0,04 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷50000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une source émet 1000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 100 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 100 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 100 ÷ 1000 × 100 = 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷1000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une source émet 2000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 200 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 200 ÷ 2000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 200 ÷ 2000 × 100 = 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷2000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une source émet 5000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 500 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 500 ÷ 5000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 500 ÷ 5000 × 100 = 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷5000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une source émet 10000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 10 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 0.1,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 10 ÷ 10000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 10 ÷ 10000 × 100 = 0,1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷10000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une source émet 20000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 20 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 0.1,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 20 ÷ 20000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 20 ÷ 20000 × 100 = 0,1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷20000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une source émet 50000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 50 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 0.1,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 50 ÷ 50000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 50 ÷ 50000 × 100 = 0,1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50÷50000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une source émet 1000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 200 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 200 ÷ 1000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 200 ÷ 1000 × 100 = 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷1000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une source émet 2000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 500 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 500 ÷ 2000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 500 ÷ 2000 × 100 = 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷2000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une source émet 5000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 10 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 0.2,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 10 ÷ 5000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 10 ÷ 5000 × 100 = 0,2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷5000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une source émet 10000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 20 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 0.2,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 20 ÷ 10000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 20 ÷ 10000 × 100 = 0,2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷10000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une source émet 20000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 50 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 0.25,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 50 ÷ 20000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 50 ÷ 20000 × 100 = 0,25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50÷20000×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une source émet 50000 photons gamma par seconde dans la direction du détecteur ; celui-ci en détecte 100 par seconde.",
+     "questions": [
+      {
+       "texte": "Efficacité de détection",
+       "unite": "%",
+       "reponse": 0.2,
+       "indices": [
+        "Efficacité = photons détectés ÷ photons émis × 100.",
+        "Calcule 100 ÷ 50000 × 100."
+       ],
+       "corrige": [
+        "Efficacité = 100 ÷ 50000 × 100 = 0,2 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷50000×100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-attenuation-gamma",
+   "titre": "Atténuation par un écran",
+   "notion": "Intensité divisée par 2 par épaisseur de demi-atténuation",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un faisceau gamma d'intensité 80 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 1.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 40.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 1 épaisseurs, on divise par 2^1 = 2."
+       ],
+       "corrige": [
+        "I = 80 ÷ 2^1 = 80 ÷ 2 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80÷2^1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un faisceau gamma d'intensité 160 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 2.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 40.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 2 épaisseurs, on divise par 2^2 = 4."
+       ],
+       "corrige": [
+        "I = 160 ÷ 2^2 = 160 ÷ 4 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160÷2^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un faisceau gamma d'intensité 320 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 3.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 40.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 3 épaisseurs, on divise par 2^3 = 8."
+       ],
+       "corrige": [
+        "I = 320 ÷ 2^3 = 320 ÷ 8 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 320÷2^3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un faisceau gamma d'intensité 640 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 4.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 40.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 4 épaisseurs, on divise par 2^4 = 16."
+       ],
+       "corrige": [
+        "I = 640 ÷ 2^4 = 640 ÷ 16 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 640÷2^4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un faisceau gamma d'intensité 100 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 5.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 3.125,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 5 épaisseurs, on divise par 2^5 = 32."
+       ],
+       "corrige": [
+        "I = 100 ÷ 2^5 = 100 ÷ 32 = 3,125."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷2^5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un faisceau gamma d'intensité 200 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 6.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 3.125,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 6 épaisseurs, on divise par 2^6 = 64."
+       ],
+       "corrige": [
+        "I = 200 ÷ 2^6 = 200 ÷ 64 = 3,125."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷2^6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un faisceau gamma d'intensité 800 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 1.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 400.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 1 épaisseurs, on divise par 2^1 = 2."
+       ],
+       "corrige": [
+        "I = 800 ÷ 2^1 = 800 ÷ 2 = 400."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800÷2^1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un faisceau gamma d'intensité 1000 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 2.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 250.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 2 épaisseurs, on divise par 2^2 = 4."
+       ],
+       "corrige": [
+        "I = 1000 ÷ 2^2 = 1000 ÷ 4 = 250."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷2^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un faisceau gamma d'intensité 80 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 3.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 10.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 3 épaisseurs, on divise par 2^3 = 8."
+       ],
+       "corrige": [
+        "I = 80 ÷ 2^3 = 80 ÷ 8 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80÷2^3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un faisceau gamma d'intensité 160 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 4.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 10.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 4 épaisseurs, on divise par 2^4 = 16."
+       ],
+       "corrige": [
+        "I = 160 ÷ 2^4 = 160 ÷ 16 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160÷2^4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un faisceau gamma d'intensité 320 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 5.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 10.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 5 épaisseurs, on divise par 2^5 = 32."
+       ],
+       "corrige": [
+        "I = 320 ÷ 2^5 = 320 ÷ 32 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 320÷2^5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un faisceau gamma d'intensité 640 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 6.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 10.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 6 épaisseurs, on divise par 2^6 = 64."
+       ],
+       "corrige": [
+        "I = 640 ÷ 2^6 = 640 ÷ 64 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 640÷2^6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un faisceau gamma d'intensité 200 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 1.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 100.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 1 épaisseurs, on divise par 2^1 = 2."
+       ],
+       "corrige": [
+        "I = 200 ÷ 2^1 = 200 ÷ 2 = 100."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷2^1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un faisceau gamma d'intensité 400 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 2.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 100.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 2 épaisseurs, on divise par 2^2 = 4."
+       ],
+       "corrige": [
+        "I = 400 ÷ 2^2 = 400 ÷ 4 = 100."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400÷2^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un faisceau gamma d'intensité 800 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 3.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 100.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 3 épaisseurs, on divise par 2^3 = 8."
+       ],
+       "corrige": [
+        "I = 800 ÷ 2^3 = 800 ÷ 8 = 100."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800÷2^3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un faisceau gamma d'intensité 1000 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 4.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 62.5,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 4 épaisseurs, on divise par 2^4 = 16."
+       ],
+       "corrige": [
+        "I = 1000 ÷ 2^4 = 1000 ÷ 16 = 62,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷2^4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un faisceau gamma d'intensité 80 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 5.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 2.5,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 5 épaisseurs, on divise par 2^5 = 32."
+       ],
+       "corrige": [
+        "I = 80 ÷ 2^5 = 80 ÷ 32 = 2,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80÷2^5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un faisceau gamma d'intensité 160 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 6.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 2.5,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 6 épaisseurs, on divise par 2^6 = 64."
+       ],
+       "corrige": [
+        "I = 160 ÷ 2^6 = 160 ÷ 64 = 2,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160÷2^6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un faisceau gamma d'intensité 640 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 1.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 320.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 1 épaisseurs, on divise par 2^1 = 2."
+       ],
+       "corrige": [
+        "I = 640 ÷ 2^1 = 640 ÷ 2 = 320."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 640÷2^1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un faisceau gamma d'intensité 100 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 2.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 25.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 2 épaisseurs, on divise par 2^2 = 4."
+       ],
+       "corrige": [
+        "I = 100 ÷ 2^2 = 100 ÷ 4 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷2^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un faisceau gamma d'intensité 200 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 3.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 25.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 3 épaisseurs, on divise par 2^3 = 8."
+       ],
+       "corrige": [
+        "I = 200 ÷ 2^3 = 200 ÷ 8 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷2^3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un faisceau gamma d'intensité 400 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 4.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 25.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 4 épaisseurs, on divise par 2^4 = 16."
+       ],
+       "corrige": [
+        "I = 400 ÷ 2^4 = 400 ÷ 16 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400÷2^4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un faisceau gamma d'intensité 800 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 5.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 25.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 5 épaisseurs, on divise par 2^5 = 32."
+       ],
+       "corrige": [
+        "I = 800 ÷ 2^5 = 800 ÷ 32 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800÷2^5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un faisceau gamma d'intensité 1000 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 6.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 15.625,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 6 épaisseurs, on divise par 2^6 = 64."
+       ],
+       "corrige": [
+        "I = 1000 ÷ 2^6 = 1000 ÷ 64 = 15,625."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷2^6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un faisceau gamma d'intensité 160 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 1.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 80.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 1 épaisseurs, on divise par 2^1 = 2."
+       ],
+       "corrige": [
+        "I = 160 ÷ 2^1 = 160 ÷ 2 = 80."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160÷2^1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un faisceau gamma d'intensité 320 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 2.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 80.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 2 épaisseurs, on divise par 2^2 = 4."
+       ],
+       "corrige": [
+        "I = 320 ÷ 2^2 = 320 ÷ 4 = 80."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 320÷2^2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un faisceau gamma d'intensité 640 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 3.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 80.0,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 3 épaisseurs, on divise par 2^3 = 8."
+       ],
+       "corrige": [
+        "I = 640 ÷ 2^3 = 640 ÷ 8 = 80."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 640÷2^3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un faisceau gamma d'intensité 100 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 4.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 6.25,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 4 épaisseurs, on divise par 2^4 = 16."
+       ],
+       "corrige": [
+        "I = 100 ÷ 2^4 = 100 ÷ 16 = 6,25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷2^4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un faisceau gamma d'intensité 200 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 5.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 6.25,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 5 épaisseurs, on divise par 2^5 = 32."
+       ],
+       "corrige": [
+        "I = 200 ÷ 2^5 = 200 ÷ 32 = 6,25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷2^5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un faisceau gamma d'intensité 400 (unité arbitraire) traverse un écran. Chaque épaisseur de demi-atténuation divise l'intensité par 2 ; l'écran en contient 6.",
+     "questions": [
+      {
+       "texte": "Intensité après l'écran",
+       "unite": "unité arbitraire",
+       "reponse": 6.25,
+       "indices": [
+        "Chaque épaisseur divise par 2.",
+        "Après 6 épaisseurs, on divise par 2^6 = 64."
+       ],
+       "corrige": [
+        "I = 400 ÷ 2^6 = 400 ÷ 64 = 6,25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400÷2^6 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

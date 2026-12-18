@@ -1,0 +1,4014 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RMN du carbone 13 — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
+    <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
+    <h1>RMN du carbone 13</h1>
+    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "RMN du carbone 13",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-deplacement-carbone",
+   "titre": "Déplacement chimique d'un carbone",
+   "notion": "δ = décalage(Hz) ÷ ν₀(MHz)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 1000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 50 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 20.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 1000 ÷ 50."
+       ],
+       "corrige": [
+        "δ = 1000 ÷ 50 = 20 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 2000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 150 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 13.3333,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 2000 ÷ 150."
+       ],
+       "corrige": [
+        "δ = 2000 ÷ 150 = 13,3333 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000÷150 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 5000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 125 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 40.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 5000 ÷ 125."
+       ],
+       "corrige": [
+        "δ = 5000 ÷ 125 = 40 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000÷125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 10000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 100 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 100.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 10000 ÷ 100."
+       ],
+       "corrige": [
+        "δ = 10000 ÷ 100 = 100 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 15000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 50 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 300.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 15000 ÷ 50."
+       ],
+       "corrige": [
+        "δ = 15000 ÷ 50 = 300 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 20000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 150 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 133.333,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 20000 ÷ 150."
+       ],
+       "corrige": [
+        "δ = 20000 ÷ 150 = 133,333 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000÷150 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 2000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 125 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 16.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 2000 ÷ 125."
+       ],
+       "corrige": [
+        "δ = 2000 ÷ 125 = 16 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000÷125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 5000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 100 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 50.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 5000 ÷ 100."
+       ],
+       "corrige": [
+        "δ = 5000 ÷ 100 = 50 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 10000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 50 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 200.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 10000 ÷ 50."
+       ],
+       "corrige": [
+        "δ = 10000 ÷ 50 = 200 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 12500 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 150 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 83.3333,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 12500 ÷ 150."
+       ],
+       "corrige": [
+        "δ = 12500 ÷ 150 = 83,3333 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12500÷150 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 20000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 125 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 160.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 20000 ÷ 125."
+       ],
+       "corrige": [
+        "δ = 20000 ÷ 125 = 160 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000÷125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 2000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 100 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 20.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 2000 ÷ 100."
+       ],
+       "corrige": [
+        "δ = 2000 ÷ 100 = 20 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 5000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 50 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 100.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 5000 ÷ 50."
+       ],
+       "corrige": [
+        "δ = 5000 ÷ 50 = 100 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 7500 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 150 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 50.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 7500 ÷ 150."
+       ],
+       "corrige": [
+        "δ = 7500 ÷ 150 = 50 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7500÷150 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 12500 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 125 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 100.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 12500 ÷ 125."
+       ],
+       "corrige": [
+        "δ = 12500 ÷ 125 = 100 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12500÷125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 20000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 100 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 200.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 20000 ÷ 100."
+       ],
+       "corrige": [
+        "δ = 20000 ÷ 100 = 200 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 2000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 50 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 40.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 2000 ÷ 50."
+       ],
+       "corrige": [
+        "δ = 2000 ÷ 50 = 40 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 2500 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 150 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 16.6667,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 2500 ÷ 150."
+       ],
+       "corrige": [
+        "δ = 2500 ÷ 150 = 16,6667 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500÷150 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 7500 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 125 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 60.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 7500 ÷ 125."
+       ],
+       "corrige": [
+        "δ = 7500 ÷ 125 = 60 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7500÷125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 12500 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 100 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 125.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 12500 ÷ 100."
+       ],
+       "corrige": [
+        "δ = 12500 ÷ 100 = 125 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12500÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 20000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 50 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 400.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 20000 ÷ 50."
+       ],
+       "corrige": [
+        "δ = 20000 ÷ 50 = 400 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 1000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 150 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 6.66667,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 1000 ÷ 150."
+       ],
+       "corrige": [
+        "δ = 1000 ÷ 150 = 6,66667 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷150 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 2500 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 125 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 20.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 2500 ÷ 125."
+       ],
+       "corrige": [
+        "δ = 2500 ÷ 125 = 20 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500÷125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 7500 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 100 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 75.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 7500 ÷ 100."
+       ],
+       "corrige": [
+        "δ = 7500 ÷ 100 = 75 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7500÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 12500 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 50 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 250.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 12500 ÷ 50."
+       ],
+       "corrige": [
+        "δ = 12500 ÷ 50 = 250 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12500÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 15000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 150 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 100.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 15000 ÷ 150."
+       ],
+       "corrige": [
+        "δ = 15000 ÷ 150 = 100 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000÷150 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 1000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 125 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 8.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 1000 ÷ 125."
+       ],
+       "corrige": [
+        "δ = 1000 ÷ 125 = 8 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 2500 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 100 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 25.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 2500 ÷ 100."
+       ],
+       "corrige": [
+        "δ = 2500 ÷ 100 = 25 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 7500 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 50 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 150.0,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 7500 ÷ 50."
+       ],
+       "corrige": [
+        "δ = 7500 ÷ 50 = 150 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7500÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "En RMN du carbone 13, un signal est décalé de 10000 Hz par rapport à la référence, sur un spectromètre où le carbone résonne à ν₀ = 150 MHz. δ (en ppm) = décalage (en Hz) ÷ ν₀ (en MHz) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Déplacement chimique δ",
+       "unite": "ppm",
+       "reponse": 66.6667,
+       "indices": [
+        "On divise le décalage en Hz par la fréquence en MHz.",
+        "Calcule 10000 ÷ 150."
+       ],
+       "corrige": [
+        "δ = 10000 ÷ 150 = 66,6667 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000÷150 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-nombre-signaux-carbone",
+   "titre": "Compter les signaux ¹³C",
+   "notion": "Carbones équivalents et symétrie",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une molécule contient 6 atomes de carbone. À cause des symétries, 0 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 6.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 6 − 0."
+       ],
+       "corrige": [
+        "Nombre de signaux = 6 − 0 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une molécule contient 9 atomes de carbone. À cause des symétries, 3 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 6.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 9 − 3."
+       ],
+       "corrige": [
+        "Nombre de signaux = 9 − 3 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9-3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une molécule contient 5 atomes de carbone. À cause des symétries, 2 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 3.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 5 − 2."
+       ],
+       "corrige": [
+        "Nombre de signaux = 5 − 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une molécule contient 16 atomes de carbone. À cause des symétries, 10 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 6.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 16 − 10."
+       ],
+       "corrige": [
+        "Nombre de signaux = 16 − 10 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16-10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une molécule contient 3 atomes de carbone. À cause des symétries, 2 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 1.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 3 − 2."
+       ],
+       "corrige": [
+        "Nombre de signaux = 3 − 2 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3-2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une molécule contient 8 atomes de carbone. À cause des symétries, 4 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 4.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 8 − 4."
+       ],
+       "corrige": [
+        "Nombre de signaux = 8 − 4 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8-4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une molécule contient 4 atomes de carbone. À cause des symétries, 0 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 4.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 4 − 0."
+       ],
+       "corrige": [
+        "Nombre de signaux = 4 − 0 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4-0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une molécule contient 14 atomes de carbone. À cause des symétries, 8 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 6.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 14 − 8."
+       ],
+       "corrige": [
+        "Nombre de signaux = 14 − 8 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14-8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une molécule contient 5 atomes de carbone. À cause des symétries, 0 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 5.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 5 − 0."
+       ],
+       "corrige": [
+        "Nombre de signaux = 5 − 0 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une molécule contient 7 atomes de carbone. À cause des symétries, 2 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 5.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 7 − 2."
+       ],
+       "corrige": [
+        "Nombre de signaux = 7 − 2 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7-2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une molécule contient 12 atomes de carbone. À cause des symétries, 6 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 6.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 12 − 6."
+       ],
+       "corrige": [
+        "Nombre de signaux = 12 − 6 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12-6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une molécule contient 9 atomes de carbone. À cause des symétries, 6 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 3.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 9 − 6."
+       ],
+       "corrige": [
+        "Nombre de signaux = 9 − 6 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9-6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une molécule contient 10 atomes de carbone. À cause des symétries, 8 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 2.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 10 − 8."
+       ],
+       "corrige": [
+        "Nombre de signaux = 10 − 8 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une molécule contient 6 atomes de carbone. À cause des symétries, 2 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 4.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 6 − 2."
+       ],
+       "corrige": [
+        "Nombre de signaux = 6 − 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une molécule contient 10 atomes de carbone. À cause des symétries, 4 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 6.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 10 − 4."
+       ],
+       "corrige": [
+        "Nombre de signaux = 10 − 4 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une molécule contient 7 atomes de carbone. À cause des symétries, 0 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 7.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 7 − 0."
+       ],
+       "corrige": [
+        "Nombre de signaux = 7 − 0 = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7-0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une molécule contient 6 atomes de carbone. À cause des symétries, 5 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 1.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 6 − 5."
+       ],
+       "corrige": [
+        "Nombre de signaux = 6 − 5 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une molécule contient 2 atomes de carbone. À cause des symétries, 0 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 2.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 2 − 0."
+       ],
+       "corrige": [
+        "Nombre de signaux = 2 − 0 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2-0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une molécule contient 8 atomes de carbone. À cause des symétries, 6 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 2.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 8 − 6."
+       ],
+       "corrige": [
+        "Nombre de signaux = 8 − 6 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8-6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une molécule contient 4 atomes de carbone. À cause des symétries, 2 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 2.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 4 − 2."
+       ],
+       "corrige": [
+        "Nombre de signaux = 4 − 2 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4-2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une molécule contient 14 atomes de carbone. À cause des symétries, 10 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 4.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 14 − 10."
+       ],
+       "corrige": [
+        "Nombre de signaux = 14 − 10 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14-10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une molécule contient 3 atomes de carbone. À cause des symétries, 0 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 3.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 3 − 0."
+       ],
+       "corrige": [
+        "Nombre de signaux = 3 − 0 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3-0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une molécule contient 8 atomes de carbone. À cause des symétries, 2 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 6.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 8 − 2."
+       ],
+       "corrige": [
+        "Nombre de signaux = 8 − 2 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8-2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une molécule contient 12 atomes de carbone. À cause des symétries, 8 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 4.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 12 − 8."
+       ],
+       "corrige": [
+        "Nombre de signaux = 12 − 8 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12-8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une molécule contient 11 atomes de carbone. À cause des symétries, 4 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 7.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 11 − 4."
+       ],
+       "corrige": [
+        "Nombre de signaux = 11 − 4 = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11-4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une molécule contient 12 atomes de carbone. À cause des symétries, 10 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 2.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 12 − 10."
+       ],
+       "corrige": [
+        "Nombre de signaux = 12 − 10 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12-10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une molécule contient 6 atomes de carbone. À cause des symétries, 4 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 2.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 6 − 4."
+       ],
+       "corrige": [
+        "Nombre de signaux = 6 − 4 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une molécule contient 10 atomes de carbone. À cause des symétries, 6 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 4.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 10 − 6."
+       ],
+       "corrige": [
+        "Nombre de signaux = 10 − 6 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une molécule contient 7 atomes de carbone. À cause des symétries, 4 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 3.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 7 − 4."
+       ],
+       "corrige": [
+        "Nombre de signaux = 7 − 4 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7-4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une molécule contient 8 atomes de carbone. À cause des symétries, 7 de ces carbones sont équivalents à un autre carbone déjà compté (ils donnent le même signal).",
+     "questions": [
+      {
+       "texte": "Nombre de signaux en RMN du carbone 13",
+       "unite": "signaux",
+       "reponse": 1.0,
+       "indices": [
+        "Chaque carbone équivalent à un autre ne donne pas de signal supplémentaire.",
+        "Calcule 8 − 7."
+       ],
+       "corrige": [
+        "Nombre de signaux = 8 − 7 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8-7 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-dept",
+   "titre": "Pics positifs et négatifs en DEPT",
+   "notion": "CH₃/CH positifs, CH₂ négatifs",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 1 groupe(s) CH₃, 0 groupe(s) CH₂ et 0 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 1 + 0."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 1 + 0 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 0.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 0 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 0."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 1 groupe(s) CH₃, 2 groupe(s) CH₂ et 1 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 1 + 1."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 1 + 1 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 2 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 2 groupe(s) CH₃, 0 groupe(s) CH₂ et 2 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 4.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 2 + 2."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 2 + 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 0.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 0 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 0."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 2 groupe(s) CH₃, 3 groupe(s) CH₂ et 0 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 2 + 0."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 2 + 0 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 3 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 3 groupe(s) CH₃, 1 groupe(s) CH₂ et 1 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 4.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 3 + 1."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 3 + 1 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 1 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 3 groupe(s) CH₃, 3 groupe(s) CH₂ et 2 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 5.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 3 + 2."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 3 + 2 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 3 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 1 groupe(s) CH₃, 2 groupe(s) CH₂ et 0 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 1 + 0."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 1 + 0 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 2 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 2 groupe(s) CH₃, 0 groupe(s) CH₂ et 1 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 0.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 0 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 0."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 2 groupe(s) CH₃, 2 groupe(s) CH₂ et 2 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 4.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 2 + 2."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 2 + 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 2 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 3 groupe(s) CH₃, 1 groupe(s) CH₂ et 0 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 3 + 0."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 3 + 0 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 1 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 3 groupe(s) CH₃, 3 groupe(s) CH₂ et 1 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 4.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 3 + 1."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 3 + 1 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 3 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 1 groupe(s) CH₃, 1 groupe(s) CH₂ et 2 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 1 + 2."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 1 + 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 1 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 2 groupe(s) CH₃, 0 groupe(s) CH₂ et 0 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 2 + 0."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 2 + 0 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 0.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 0 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 0."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 2 groupe(s) CH₃, 2 groupe(s) CH₂ et 1 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 2 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 3 groupe(s) CH₃, 0 groupe(s) CH₂ et 2 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 5.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 3 + 2."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 3 + 2 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 0.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 0 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 0."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 3 groupe(s) CH₃, 3 groupe(s) CH₂ et 0 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 3 + 0."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 3 + 0 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 3 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 1 groupe(s) CH₃, 1 groupe(s) CH₂ et 1 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 1 + 1."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 1 + 1 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 1 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 1 groupe(s) CH₃, 3 groupe(s) CH₂ et 2 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 1 + 2."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 1 + 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 3 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 2 groupe(s) CH₃, 2 groupe(s) CH₂ et 0 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 2 + 0."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 2 + 0 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 2 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 3 groupe(s) CH₃, 0 groupe(s) CH₂ et 1 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 4.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 3 + 1."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 3 + 1 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 0.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 0 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 0."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 3 groupe(s) CH₃, 2 groupe(s) CH₂ et 2 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 5.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 3 + 2."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 3 + 2 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 2 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 1 groupe(s) CH₃, 1 groupe(s) CH₂ et 0 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 1 + 0."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 1 + 0 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 1 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 1 groupe(s) CH₃, 3 groupe(s) CH₂ et 1 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 1 + 1."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 1 + 1 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 3 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 2 groupe(s) CH₃, 1 groupe(s) CH₂ et 2 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 4.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 2 + 2."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 2 + 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 1 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 3 groupe(s) CH₃, 0 groupe(s) CH₂ et 0 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 3 + 0."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 3 + 0 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 0.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 0 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 0."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 3 groupe(s) CH₃, 2 groupe(s) CH₂ et 1 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 4.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 3 + 1."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 3 + 1 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3+1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 2.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 2 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 1 groupe(s) CH₃, 0 groupe(s) CH₂ et 2 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 1 + 2."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 1 + 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 0.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 0 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 0."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 1 groupe(s) CH₃, 3 groupe(s) CH₂ et 0 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 1 + 0."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 1 + 0 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 3 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 2 groupe(s) CH₃, 1 groupe(s) CH₂ et 1 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 1.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 1 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "En RMN du carbone 13 avec séquence DEPT (règle donnée : les CH₃ et CH donnent des pics positifs, les CH₂ des pics négatifs), une molécule contient 2 groupe(s) CH₃, 3 groupe(s) CH₂ et 2 groupe(s) CH, tous non équivalents.",
+     "questions": [
+      {
+       "texte": "Nombre de pics positifs",
+       "unite": "pics",
+       "reponse": 4.0,
+       "indices": [
+        "On additionne les CH₃ et les CH.",
+        "Calcule 2 + 2."
+       ],
+       "corrige": [
+        "Pics positifs = CH₃ + CH = 2 + 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Nombre de pics négatifs",
+       "unite": "pics",
+       "reponse": 3.0,
+       "indices": [
+        "Seuls les CH₂ donnent des pics négatifs.",
+        "Il y a 3 groupe(s) CH₂."
+       ],
+       "corrige": [
+        "Pics négatifs = nombre de CH₂ = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-frequence-carbone",
+   "titre": "Fréquence du carbone 13",
+   "notion": "ν(¹³C) ≈ ν(¹H) ÷ 4",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 200 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 50.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 200 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 200 ÷ 4 = 50 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 900 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 225.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 900 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 900 ÷ 4 = 225 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 900÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 720 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 180.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 720 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 720 ÷ 4 = 180 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 720÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 840 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 210.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 840 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 840 ÷ 4 = 210 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 840÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 620 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 155.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 620 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 620 ÷ 4 = 155 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 620÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 700 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 175.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 700 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 700 ÷ 4 = 175 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 700÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 560 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 140.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 560 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 560 ÷ 4 = 140 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 560÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 680 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 170.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 680 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 680 ÷ 4 = 170 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 680÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 420 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 105.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 420 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 420 ÷ 4 = 105 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 420÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 500 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 125.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 500 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 500 ÷ 4 = 125 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 360 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 90.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 360 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 360 ÷ 4 = 90 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 360÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 440 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 110.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 440 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 440 ÷ 4 = 110 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 440÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 260 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 65.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 260 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 260 ÷ 4 = 65 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 260÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 300 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 75.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 300 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 300 ÷ 4 = 75 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 1000 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 250.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 1000 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 1000 ÷ 4 = 250 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 280 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 70.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 280 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 280 ÷ 4 = 70 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 280÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 920 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 230.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 920 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 920 ÷ 4 = 230 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 920÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 780 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 195.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 780 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 780 ÷ 4 = 195 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 780÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 800 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 200.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 800 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 800 ÷ 4 = 200 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 640 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 160.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 640 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 640 ÷ 4 = 160 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 640÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 760 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 190.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 760 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 760 ÷ 4 = 190 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 760÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 580 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 145.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 580 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 580 ÷ 4 = 145 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 580÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 600 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 150.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 600 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 600 ÷ 4 = 150 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 480 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 120.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 480 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 480 ÷ 4 = 120 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 480÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 520 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 130.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 520 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 520 ÷ 4 = 130 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 520÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 340 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 85.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 340 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 340 ÷ 4 = 85 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 340÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 400 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 100.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 400 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 400 ÷ 4 = 100 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 240 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 60.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 240 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 240 ÷ 4 = 60 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 240÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 320 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 80.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 320 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 320 ÷ 4 = 80 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 320÷4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Sur un spectromètre RMN, le proton résonne à 220 MHz. Le carbone 13 résonne à une fréquence environ 4 fois plus faible (rapport donné : ν(¹³C) ≈ ν(¹H) ÷ 4).",
+     "questions": [
+      {
+       "texte": "Fréquence de résonance du carbone 13",
+       "unite": "MHz",
+       "reponse": 55.0,
+       "indices": [
+        "On divise la fréquence du proton par 4.",
+        "Calcule 220 ÷ 4."
+       ],
+       "corrige": [
+        "ν(¹³C) ≈ 220 ÷ 4 = 55 MHz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 220÷4 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-ecart-signaux-carbone",
+   "titre": "Écart entre deux signaux ¹³C",
+   "notion": "Des ppm aux hertz",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 20 ppm et δ₂ = 110 ppm, mesurés sur un spectromètre où le carbone résonne à 50 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 90.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 110 − 20."
+       ],
+       "corrige": [
+        "Écart = 110 − 20 = 90 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110-20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 4500.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 90 × 50."
+       ],
+       "corrige": [
+        "Écart = 90 × 50 = 4500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90×50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 20 ppm et δ₂ = 150 ppm, mesurés sur un spectromètre où le carbone résonne à 100 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 130.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 150 − 20."
+       ],
+       "corrige": [
+        "Écart = 150 − 20 = 130 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150-20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 13000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 130 × 100."
+       ],
+       "corrige": [
+        "Écart = 130 × 100 = 13000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 20 ppm et δ₂ = 190 ppm, mesurés sur un spectromètre où le carbone résonne à 125 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 170.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 190 − 20."
+       ],
+       "corrige": [
+        "Écart = 190 − 20 = 170 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 190-20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 21250.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 170 × 125."
+       ],
+       "corrige": [
+        "Écart = 170 × 125 = 21250 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 170×125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 30 ppm et δ₂ = 130 ppm, mesurés sur un spectromètre où le carbone résonne à 50 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 100.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 130 − 30."
+       ],
+       "corrige": [
+        "Écart = 130 − 30 = 100 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130-30 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 5000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 100 × 50."
+       ],
+       "corrige": [
+        "Écart = 100 × 50 = 5000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100×50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 30 ppm et δ₂ = 170 ppm, mesurés sur un spectromètre où le carbone résonne à 100 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 140.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 170 − 30."
+       ],
+       "corrige": [
+        "Écart = 170 − 30 = 140 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 170-30 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 14000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 140 × 100."
+       ],
+       "corrige": [
+        "Écart = 140 × 100 = 14000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 140×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 30 ppm et δ₂ = 210 ppm, mesurés sur un spectromètre où le carbone résonne à 125 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 180.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 210 − 30."
+       ],
+       "corrige": [
+        "Écart = 210 − 30 = 180 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 210-30 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 22500.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 180 × 125."
+       ],
+       "corrige": [
+        "Écart = 180 × 125 = 22500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180×125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 40 ppm et δ₂ = 150 ppm, mesurés sur un spectromètre où le carbone résonne à 50 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 110.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 150 − 40."
+       ],
+       "corrige": [
+        "Écart = 150 − 40 = 110 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150-40 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 5500.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 110 × 50."
+       ],
+       "corrige": [
+        "Écart = 110 × 50 = 5500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110×50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 40 ppm et δ₂ = 190 ppm, mesurés sur un spectromètre où le carbone résonne à 100 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 150.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 190 − 40."
+       ],
+       "corrige": [
+        "Écart = 190 − 40 = 150 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 190-40 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 15000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 150 × 100."
+       ],
+       "corrige": [
+        "Écart = 150 × 100 = 15000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 50 ppm et δ₂ = 110 ppm, mesurés sur un spectromètre où le carbone résonne à 125 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 60.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 110 − 50."
+       ],
+       "corrige": [
+        "Écart = 110 − 50 = 60 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110-50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 7500.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 60 × 125."
+       ],
+       "corrige": [
+        "Écart = 60 × 125 = 7500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60×125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 50 ppm et δ₂ = 170 ppm, mesurés sur un spectromètre où le carbone résonne à 50 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 120.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 170 − 50."
+       ],
+       "corrige": [
+        "Écart = 170 − 50 = 120 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 170-50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 6000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 120 × 50."
+       ],
+       "corrige": [
+        "Écart = 120 × 50 = 6000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120×50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 50 ppm et δ₂ = 210 ppm, mesurés sur un spectromètre où le carbone résonne à 100 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 160.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 210 − 50."
+       ],
+       "corrige": [
+        "Écart = 210 − 50 = 160 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 210-50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 16000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 160 × 100."
+       ],
+       "corrige": [
+        "Écart = 160 × 100 = 16000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 60 ppm et δ₂ = 130 ppm, mesurés sur un spectromètre où le carbone résonne à 125 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 70.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 130 − 60."
+       ],
+       "corrige": [
+        "Écart = 130 − 60 = 70 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130-60 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 8750.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 70 × 125."
+       ],
+       "corrige": [
+        "Écart = 70 × 125 = 8750 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70×125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 60 ppm et δ₂ = 190 ppm, mesurés sur un spectromètre où le carbone résonne à 50 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 130.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 190 − 60."
+       ],
+       "corrige": [
+        "Écart = 190 − 60 = 130 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 190-60 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 6500.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 130 × 50."
+       ],
+       "corrige": [
+        "Écart = 130 × 50 = 6500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130×50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 20 ppm et δ₂ = 110 ppm, mesurés sur un spectromètre où le carbone résonne à 100 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 90.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 110 − 20."
+       ],
+       "corrige": [
+        "Écart = 110 − 20 = 90 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110-20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 9000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 90 × 100."
+       ],
+       "corrige": [
+        "Écart = 90 × 100 = 9000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 20 ppm et δ₂ = 150 ppm, mesurés sur un spectromètre où le carbone résonne à 125 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 130.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 150 − 20."
+       ],
+       "corrige": [
+        "Écart = 150 − 20 = 130 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150-20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 16250.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 130 × 125."
+       ],
+       "corrige": [
+        "Écart = 130 × 125 = 16250 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130×125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 20 ppm et δ₂ = 210 ppm, mesurés sur un spectromètre où le carbone résonne à 50 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 190.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 210 − 20."
+       ],
+       "corrige": [
+        "Écart = 210 − 20 = 190 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 210-20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 9500.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 190 × 50."
+       ],
+       "corrige": [
+        "Écart = 190 × 50 = 9500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 190×50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 30 ppm et δ₂ = 130 ppm, mesurés sur un spectromètre où le carbone résonne à 100 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 100.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 130 − 30."
+       ],
+       "corrige": [
+        "Écart = 130 − 30 = 100 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130-30 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 10000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 100 × 100."
+       ],
+       "corrige": [
+        "Écart = 100 × 100 = 10000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 30 ppm et δ₂ = 170 ppm, mesurés sur un spectromètre où le carbone résonne à 125 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 140.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 170 − 30."
+       ],
+       "corrige": [
+        "Écart = 170 − 30 = 140 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 170-30 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 17500.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 140 × 125."
+       ],
+       "corrige": [
+        "Écart = 140 × 125 = 17500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 140×125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 40 ppm et δ₂ = 110 ppm, mesurés sur un spectromètre où le carbone résonne à 50 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 70.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 110 − 40."
+       ],
+       "corrige": [
+        "Écart = 110 − 40 = 70 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110-40 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 3500.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 70 × 50."
+       ],
+       "corrige": [
+        "Écart = 70 × 50 = 3500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70×50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 40 ppm et δ₂ = 150 ppm, mesurés sur un spectromètre où le carbone résonne à 100 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 110.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 150 − 40."
+       ],
+       "corrige": [
+        "Écart = 150 − 40 = 110 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150-40 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 11000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 110 × 100."
+       ],
+       "corrige": [
+        "Écart = 110 × 100 = 11000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 40 ppm et δ₂ = 190 ppm, mesurés sur un spectromètre où le carbone résonne à 125 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 150.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 190 − 40."
+       ],
+       "corrige": [
+        "Écart = 190 − 40 = 150 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 190-40 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 18750.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 150 × 125."
+       ],
+       "corrige": [
+        "Écart = 150 × 125 = 18750 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150×125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 50 ppm et δ₂ = 130 ppm, mesurés sur un spectromètre où le carbone résonne à 50 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 80.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 130 − 50."
+       ],
+       "corrige": [
+        "Écart = 130 − 50 = 80 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130-50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 4000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 80 × 50."
+       ],
+       "corrige": [
+        "Écart = 80 × 50 = 4000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80×50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 50 ppm et δ₂ = 170 ppm, mesurés sur un spectromètre où le carbone résonne à 100 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 120.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 170 − 50."
+       ],
+       "corrige": [
+        "Écart = 170 − 50 = 120 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 170-50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 12000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 120 × 100."
+       ],
+       "corrige": [
+        "Écart = 120 × 100 = 12000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 50 ppm et δ₂ = 210 ppm, mesurés sur un spectromètre où le carbone résonne à 125 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 160.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 210 − 50."
+       ],
+       "corrige": [
+        "Écart = 210 − 50 = 160 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 210-50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 20000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 160 × 125."
+       ],
+       "corrige": [
+        "Écart = 160 × 125 = 20000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160×125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 60 ppm et δ₂ = 150 ppm, mesurés sur un spectromètre où le carbone résonne à 50 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 90.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 150 − 60."
+       ],
+       "corrige": [
+        "Écart = 150 − 60 = 90 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150-60 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 4500.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 90 × 50."
+       ],
+       "corrige": [
+        "Écart = 90 × 50 = 4500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90×50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 60 ppm et δ₂ = 190 ppm, mesurés sur un spectromètre où le carbone résonne à 100 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 130.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 190 − 60."
+       ],
+       "corrige": [
+        "Écart = 190 − 60 = 130 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 190-60 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 13000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 130 × 100."
+       ],
+       "corrige": [
+        "Écart = 130 × 100 = 13000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 20 ppm et δ₂ = 110 ppm, mesurés sur un spectromètre où le carbone résonne à 125 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 90.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 110 − 20."
+       ],
+       "corrige": [
+        "Écart = 110 − 20 = 90 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110-20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 11250.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 90 × 125."
+       ],
+       "corrige": [
+        "Écart = 90 × 125 = 11250 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90×125 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 20 ppm et δ₂ = 170 ppm, mesurés sur un spectromètre où le carbone résonne à 50 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 150.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 170 − 20."
+       ],
+       "corrige": [
+        "Écart = 170 − 20 = 150 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 170-20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 7500.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 150 × 50."
+       ],
+       "corrige": [
+        "Écart = 150 × 50 = 7500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150×50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 20 ppm et δ₂ = 210 ppm, mesurés sur un spectromètre où le carbone résonne à 100 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 190.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 210 − 20."
+       ],
+       "corrige": [
+        "Écart = 210 − 20 = 190 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 210-20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 19000.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 190 × 100."
+       ],
+       "corrige": [
+        "Écart = 190 × 100 = 19000 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 190×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Deux carbones ont des déplacements chimiques δ₁ = 30 ppm et δ₂ = 130 ppm, mesurés sur un spectromètre où le carbone résonne à 125 MHz. Relation donnée : écart (en Hz) = écart (en ppm) × ν₀ (en MHz).",
+     "questions": [
+      {
+       "texte": "Écart entre les deux signaux",
+       "unite": "ppm",
+       "reponse": 100.0,
+       "indices": [
+        "On soustrait les deux déplacements chimiques.",
+        "Calcule 130 − 30."
+       ],
+       "corrige": [
+        "Écart = 130 − 30 = 100 ppm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130-30 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cet écart en hertz",
+       "unite": "Hz",
+       "reponse": 12500.0,
+       "indices": [
+        "On multiplie l'écart en ppm par la fréquence du spectromètre.",
+        "Calcule 100 × 125."
+       ],
+       "corrige": [
+        "Écart = 100 × 125 = 12500 Hz."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100×125 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

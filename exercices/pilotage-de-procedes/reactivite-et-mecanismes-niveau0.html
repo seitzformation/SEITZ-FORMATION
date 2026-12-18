@@ -1,0 +1,3294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réactivité et mécanismes — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
+    <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
+    <h1>Réactivité et mécanismes</h1>
+    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Réactivité et mécanismes",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-nombre-insaturations",
+   "titre": "Nombre d'insaturations",
+   "notion": "DI = C − H÷2 + 1",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une molécule a pour formule brute C6H6 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 4.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 6 − 6÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 6 − 6÷2 + 1 = 6 − 3 + 1 = 4.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-6÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une molécule a pour formule brute C8H16 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 8 − 16÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 8 − 16÷2 + 1 = 8 − 8 + 1 = 1.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8-16÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une molécule a pour formule brute C5H12 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 5 − 12÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 5 − 12÷2 + 1 = 5 − 6 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-12÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une molécule a pour formule brute C12H26 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 12 − 26÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 12 − 26÷2 + 1 = 12 − 13 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12-26÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une molécule a pour formule brute C20H42 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 20 − 42÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 20 − 42÷2 + 1 = 20 − 21 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20-42÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une molécule a pour formule brute C7H16 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 7 − 16÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 7 − 16÷2 + 1 = 7 − 8 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7-16÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une molécule a pour formule brute C10H22 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 10 − 22÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 10 − 22÷2 + 1 = 10 − 11 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-22÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une molécule a pour formule brute C2H4 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 2 − 4÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 2 − 4÷2 + 1 = 2 − 2 + 1 = 1.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2-4÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une molécule a pour formule brute C16H34 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 16 − 34÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 16 − 34÷2 + 1 = 16 − 17 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16-34÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une molécule a pour formule brute C7H8 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 4.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 7 − 8÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 7 − 8÷2 + 1 = 7 − 4 + 1 = 4.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7-8÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une molécule a pour formule brute C10H8 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 7.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 10 − 8÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 10 − 8÷2 + 1 = 10 − 4 + 1 = 7.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-8÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une molécule a pour formule brute C3H6 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 3 − 6÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 3 − 6÷2 + 1 = 3 − 3 + 1 = 1.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3-6÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une molécule a pour formule brute C14H10 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 10.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 14 − 10÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 14 − 10÷2 + 1 = 14 − 5 + 1 = 10.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14-10÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une molécule a pour formule brute C6H12 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 6 − 12÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 6 − 12÷2 + 1 = 6 − 6 + 1 = 1.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-12÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une molécule a pour formule brute C8H18 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 8 − 18÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 8 − 18÷2 + 1 = 8 − 9 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8-18÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une molécule a pour formule brute C4H8 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 4 − 8÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 4 − 8÷2 + 1 = 4 − 4 + 1 = 1.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4-8÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une molécule a pour formule brute C12H24 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 12 − 24÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 12 − 24÷2 + 1 = 12 − 12 + 1 = 1.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12-24÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une molécule a pour formule brute C11H24 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 11 − 24÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 11 − 24÷2 + 1 = 11 − 12 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11-24÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une molécule a pour formule brute C8H8 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 5.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 8 − 8÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 8 − 8÷2 + 1 = 8 − 4 + 1 = 5.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8-8÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une molécule a pour formule brute C5H10 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 5 − 10÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 5 − 10÷2 + 1 = 5 − 5 + 1 = 1.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-10÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une molécule a pour formule brute C2H6 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 2 − 6÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 2 − 6÷2 + 1 = 2 − 3 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2-6÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une molécule a pour formule brute C18H38 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 18 − 38÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 18 − 38÷2 + 1 = 18 − 19 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18-38÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une molécule a pour formule brute C7H14 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 7 − 14÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 7 − 14÷2 + 1 = 7 − 7 + 1 = 1.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7-14÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une molécule a pour formule brute C10H20 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 10 − 20÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 10 − 20÷2 + 1 = 10 − 10 + 1 = 1.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-20÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une molécule a pour formule brute C3H8 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 3 − 8÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 3 − 8÷2 + 1 = 3 − 4 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3-8÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une molécule a pour formule brute C14H30 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 14 − 30÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 14 − 30÷2 + 1 = 14 − 15 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14-30÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une molécule a pour formule brute C6H14 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 6 − 14÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 6 − 14÷2 + 1 = 6 − 7 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-14÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une molécule a pour formule brute C9H10 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 5.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 9 − 10÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 9 − 10÷2 + 1 = 9 − 5 + 1 = 5.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9-10÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une molécule a pour formule brute C4H10 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 4 − 10÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 4 − 10÷2 + 1 = 4 − 5 + 1 = 0.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4-10÷2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une molécule a pour formule brute C12H10 (ne contient que du carbone et de l'hydrogène). Son nombre d'insaturations vaut : DI = C − H÷2 + 1, où C et H sont les nombres d'atomes.",
+     "questions": [
+      {
+       "texte": "Nombre d'insaturations",
+       "unite": "sans unité",
+       "reponse": 8.0,
+       "indices": [
+        "Applique la formule donnée avec les nombres d'atomes de la formule brute.",
+        "Calcule 12 − 10÷2 + 1."
+       ],
+       "corrige": [
+        "DI = 12 − 10÷2 + 1 = 12 − 5 + 1 = 8.",
+        "Chaque insaturation correspond à une double liaison ou un cycle."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12-10÷2+1 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-rendement-deux-etapes",
+   "titre": "Rendement d'une synthèse en deux étapes",
+   "notion": "Les rendements se multiplient",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une synthèse en deux étapes a un rendement de 50 % à la première étape et de 40 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 50 × 40 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 50 % × 40 % = 50 × 40 ÷ 100 = 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×40÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une synthèse en deux étapes a un rendement de 60 % à la première étape et de 50 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 30.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 60 × 50 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 60 % × 50 % = 60 × 50 ÷ 100 = 30 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60×50÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une synthèse en deux étapes a un rendement de 70 % à la première étape et de 60 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 42.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 70 × 60 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 70 % × 60 % = 70 × 60 ÷ 100 = 42 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70×60÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une synthèse en deux étapes a un rendement de 80 % à la première étape et de 75 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 60.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 80 × 75 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 80 % × 75 % = 80 × 75 ÷ 100 = 60 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80×75÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une synthèse en deux étapes a un rendement de 90 % à la première étape et de 80 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 72.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 90 × 80 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 90 % × 80 % = 90 × 80 ÷ 100 = 72 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90×80÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une synthèse en deux étapes a un rendement de 95 % à la première étape et de 90 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 85.5,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 95 × 90 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 95 % × 90 % = 95 × 90 ÷ 100 = 85,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95×90÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une synthèse en deux étapes a un rendement de 60 % à la première étape et de 40 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 24.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 60 × 40 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 60 % × 40 % = 60 × 40 ÷ 100 = 24 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60×40÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une synthèse en deux étapes a un rendement de 70 % à la première étape et de 50 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 35.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 70 × 50 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 70 % × 50 % = 70 × 50 ÷ 100 = 35 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70×50÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une synthèse en deux étapes a un rendement de 80 % à la première étape et de 60 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 48.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 80 × 60 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 80 % × 60 % = 80 × 60 ÷ 100 = 48 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80×60÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une synthèse en deux étapes a un rendement de 90 % à la première étape et de 75 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 67.5,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 90 × 75 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 90 % × 75 % = 90 × 75 ÷ 100 = 67,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90×75÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une synthèse en deux étapes a un rendement de 95 % à la première étape et de 80 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 76.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 95 × 80 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 95 % × 80 % = 95 × 80 ÷ 100 = 76 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95×80÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une synthèse en deux étapes a un rendement de 50 % à la première étape et de 90 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 45.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 50 × 90 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 50 % × 90 % = 50 × 90 ÷ 100 = 45 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×90÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une synthèse en deux étapes a un rendement de 70 % à la première étape et de 40 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 28.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 70 × 40 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 70 % × 40 % = 70 × 40 ÷ 100 = 28 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70×40÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une synthèse en deux étapes a un rendement de 80 % à la première étape et de 50 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 80 × 50 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 80 % × 50 % = 80 × 50 ÷ 100 = 40 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80×50÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une synthèse en deux étapes a un rendement de 90 % à la première étape et de 60 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 54.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 90 × 60 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 90 % × 60 % = 90 × 60 ÷ 100 = 54 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90×60÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une synthèse en deux étapes a un rendement de 95 % à la première étape et de 75 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 71.25,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 95 × 75 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 95 % × 75 % = 95 × 75 ÷ 100 = 71,25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95×75÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une synthèse en deux étapes a un rendement de 50 % à la première étape et de 80 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 50 × 80 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 50 % × 80 % = 50 × 80 ÷ 100 = 40 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×80÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une synthèse en deux étapes a un rendement de 60 % à la première étape et de 90 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 54.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 60 × 90 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 60 % × 90 % = 60 × 90 ÷ 100 = 54 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60×90÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une synthèse en deux étapes a un rendement de 80 % à la première étape et de 40 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 32.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 80 × 40 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 80 % × 40 % = 80 × 40 ÷ 100 = 32 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80×40÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une synthèse en deux étapes a un rendement de 90 % à la première étape et de 50 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 45.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 90 × 50 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 90 % × 50 % = 90 × 50 ÷ 100 = 45 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90×50÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une synthèse en deux étapes a un rendement de 95 % à la première étape et de 60 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 57.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 95 × 60 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 95 % × 60 % = 95 × 60 ÷ 100 = 57 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95×60÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une synthèse en deux étapes a un rendement de 50 % à la première étape et de 75 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 37.5,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 50 × 75 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 50 % × 75 % = 50 × 75 ÷ 100 = 37,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×75÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une synthèse en deux étapes a un rendement de 60 % à la première étape et de 80 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 48.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 60 × 80 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 60 % × 80 % = 60 × 80 ÷ 100 = 48 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60×80÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une synthèse en deux étapes a un rendement de 70 % à la première étape et de 90 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 63.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 70 × 90 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 70 % × 90 % = 70 × 90 ÷ 100 = 63 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70×90÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une synthèse en deux étapes a un rendement de 90 % à la première étape et de 40 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 36.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 90 × 40 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 90 % × 40 % = 90 × 40 ÷ 100 = 36 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90×40÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une synthèse en deux étapes a un rendement de 95 % à la première étape et de 50 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 47.5,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 95 × 50 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 95 % × 50 % = 95 × 50 ÷ 100 = 47,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95×50÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une synthèse en deux étapes a un rendement de 50 % à la première étape et de 60 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 30.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 50 × 60 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 50 % × 60 % = 50 × 60 ÷ 100 = 30 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×60÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une synthèse en deux étapes a un rendement de 60 % à la première étape et de 75 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 45.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 60 × 75 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 60 % × 75 % = 60 × 75 ÷ 100 = 45 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60×75÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une synthèse en deux étapes a un rendement de 70 % à la première étape et de 80 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 56.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 70 × 80 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 70 % × 80 % = 70 × 80 ÷ 100 = 56 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70×80÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une synthèse en deux étapes a un rendement de 80 % à la première étape et de 90 % à la deuxième étape.",
+     "questions": [
+      {
+       "texte": "Rendement global de la synthèse",
+       "unite": "%",
+       "reponse": 72.0,
+       "indices": [
+        "Les rendements des étapes se multiplient (en fractions) : 80 % puis 50 % donne 40 %.",
+        "Calcule 80 × 90 ÷ 100."
+       ],
+       "corrige": [
+        "Rendement global = 80 % × 90 % = 80 × 90 ÷ 100 = 72 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80×90÷100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-vitesse-bimoleculaire",
+   "titre": "Vitesse d'une étape bimoléculaire",
+   "notion": "v = k × [A] × [B]",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,1 L/(mol·s), [A] = 0,1 mol/L et [B] = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.001,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,1 × 0,1 × 0,1."
+       ],
+       "corrige": [
+        "v = 0,1 × 0,1 × 0,1 = 0,001 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×0.1×0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,1 L/(mol·s), [A] = 0,2 mol/L et [B] = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.01,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,1 × 0,2 × 0,5."
+       ],
+       "corrige": [
+        "v = 0,1 × 0,2 × 0,5 = 0,01 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×0.2×0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,1 L/(mol·s), [A] = 1 mol/L et [B] = 0,4 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.04,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,1 × 1 × 0,4."
+       ],
+       "corrige": [
+        "v = 0,1 × 1 × 0,4 = 0,04 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×1.0×0.4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,5 L/(mol·s), [A] = 0,2 mol/L et [B] = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.02,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,5 × 0,2 × 0,2."
+       ],
+       "corrige": [
+        "v = 0,5 × 0,2 × 0,2 = 0,02 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×0.2×0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,5 L/(mol·s), [A] = 1 mol/L et [B] = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.05,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,5 × 1 × 0,1."
+       ],
+       "corrige": [
+        "v = 0,5 × 1 × 0,1 = 0,05 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×1.0×0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 1 L/(mol·s), [A] = 0,1 mol/L et [B] = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.05,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 1 × 0,1 × 0,5."
+       ],
+       "corrige": [
+        "v = 1 × 0,1 × 0,5 = 0,05 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×0.1×0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 1 L/(mol·s), [A] = 0,5 mol/L et [B] = 0,4 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.2,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 1 × 0,5 × 0,4."
+       ],
+       "corrige": [
+        "v = 1 × 0,5 × 0,4 = 0,2 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×0.5×0.4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 2 L/(mol·s), [A] = 0,1 mol/L et [B] = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.04,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 2 × 0,1 × 0,2."
+       ],
+       "corrige": [
+        "v = 2 × 0,1 × 0,2 = 0,04 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×0.1×0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 2 L/(mol·s), [A] = 0,5 mol/L et [B] = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.1,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 2 × 0,5 × 0,1."
+       ],
+       "corrige": [
+        "v = 2 × 0,5 × 0,1 = 0,1 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×0.5×0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 2 L/(mol·s), [A] = 1 mol/L et [B] = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 1.0,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 2 × 1 × 0,5."
+       ],
+       "corrige": [
+        "v = 2 × 1 × 0,5 = 1 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×1.0×0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 5 L/(mol·s), [A] = 0,2 mol/L et [B] = 0,4 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.4,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 5 × 0,2 × 0,4."
+       ],
+       "corrige": [
+        "v = 5 × 0,2 × 0,4 = 0,4 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5.0×0.2×0.4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 5 L/(mol·s), [A] = 1 mol/L et [B] = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 1.0,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 5 × 1 × 0,2."
+       ],
+       "corrige": [
+        "v = 5 × 1 × 0,2 = 1 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5.0×1.0×0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,1 L/(mol·s), [A] = 0,2 mol/L et [B] = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.002,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,1 × 0,2 × 0,1."
+       ],
+       "corrige": [
+        "v = 0,1 × 0,2 × 0,1 = 0,002 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×0.2×0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,1 L/(mol·s), [A] = 0,5 mol/L et [B] = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.025,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,1 × 0,5 × 0,5."
+       ],
+       "corrige": [
+        "v = 0,1 × 0,5 × 0,5 = 0,025 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×0.5×0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,5 L/(mol·s), [A] = 0,1 mol/L et [B] = 0,4 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.02,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,5 × 0,1 × 0,4."
+       ],
+       "corrige": [
+        "v = 0,5 × 0,1 × 0,4 = 0,02 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×0.1×0.4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,5 L/(mol·s), [A] = 0,5 mol/L et [B] = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.05,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,5 × 0,5 × 0,2."
+       ],
+       "corrige": [
+        "v = 0,5 × 0,5 × 0,2 = 0,05 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×0.5×0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 1 L/(mol·s), [A] = 0,1 mol/L et [B] = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.01,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 1 × 0,1 × 0,1."
+       ],
+       "corrige": [
+        "v = 1 × 0,1 × 0,1 = 0,01 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×0.1×0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 1 L/(mol·s), [A] = 0,2 mol/L et [B] = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.1,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 1 × 0,2 × 0,5."
+       ],
+       "corrige": [
+        "v = 1 × 0,2 × 0,5 = 0,1 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×0.2×0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 1 L/(mol·s), [A] = 1 mol/L et [B] = 0,4 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.4,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 1 × 1 × 0,4."
+       ],
+       "corrige": [
+        "v = 1 × 1 × 0,4 = 0,4 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×1.0×0.4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 2 L/(mol·s), [A] = 0,2 mol/L et [B] = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.08,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 2 × 0,2 × 0,2."
+       ],
+       "corrige": [
+        "v = 2 × 0,2 × 0,2 = 0,08 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×0.2×0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 2 L/(mol·s), [A] = 1 mol/L et [B] = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.2,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 2 × 1 × 0,1."
+       ],
+       "corrige": [
+        "v = 2 × 1 × 0,1 = 0,2 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×1.0×0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 5 L/(mol·s), [A] = 0,1 mol/L et [B] = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.25,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 5 × 0,1 × 0,5."
+       ],
+       "corrige": [
+        "v = 5 × 0,1 × 0,5 = 0,25 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5.0×0.1×0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 5 L/(mol·s), [A] = 0,5 mol/L et [B] = 0,4 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 1.0,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 5 × 0,5 × 0,4."
+       ],
+       "corrige": [
+        "v = 5 × 0,5 × 0,4 = 1 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5.0×0.5×0.4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,1 L/(mol·s), [A] = 0,1 mol/L et [B] = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.002,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,1 × 0,1 × 0,2."
+       ],
+       "corrige": [
+        "v = 0,1 × 0,1 × 0,2 = 0,002 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×0.1×0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,1 L/(mol·s), [A] = 0,5 mol/L et [B] = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.005,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,1 × 0,5 × 0,1."
+       ],
+       "corrige": [
+        "v = 0,1 × 0,5 × 0,1 = 0,005 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×0.5×0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,1 L/(mol·s), [A] = 1 mol/L et [B] = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.05,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,1 × 1 × 0,5."
+       ],
+       "corrige": [
+        "v = 0,1 × 1 × 0,5 = 0,05 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×1.0×0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,5 L/(mol·s), [A] = 0,2 mol/L et [B] = 0,4 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.04,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,5 × 0,2 × 0,4."
+       ],
+       "corrige": [
+        "v = 0,5 × 0,2 × 0,4 = 0,04 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×0.2×0.4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 0,5 L/(mol·s), [A] = 1 mol/L et [B] = 0,2 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.1,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 0,5 × 1 × 0,2."
+       ],
+       "corrige": [
+        "v = 0,5 × 1 × 0,2 = 0,1 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×1.0×0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 1 L/(mol·s), [A] = 0,2 mol/L et [B] = 0,1 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.02,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 1 × 0,2 × 0,1."
+       ],
+       "corrige": [
+        "v = 1 × 0,2 × 0,1 = 0,02 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×0.2×0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une étape élémentaire bimoléculaire suit v = k × [A] × [B], avec k = 1 L/(mol·s), [A] = 0,5 mol/L et [B] = 0,5 mol/L.",
+     "questions": [
+      {
+       "texte": "Vitesse de l'étape",
+       "unite": "mol/(L·s)",
+       "reponse": 0.25,
+       "indices": [
+        "On multiplie les trois nombres.",
+        "Calcule 1 × 0,5 × 0,5."
+       ],
+       "corrige": [
+        "v = 1 × 0,5 × 0,5 = 0,25 mol/(L·s)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×0.5×0.5 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-energie-activation-molecule",
+   "titre": "Énergie d'activation par molécule",
+   "notion": "Division par le nombre d'Avogadro",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 10 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 1.66113e-20,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 10 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 10 kJ/mol = 10000 J/mol.",
+        "Par molécule : 10000 ÷ 6,02×10²³ = 1,6611×10⁻²⁰ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 75 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 1.24585e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 75 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 75 kJ/mol = 75000 J/mol.",
+        "Par molécule : 75000 ÷ 6,02×10²³ = 1,2458×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 75×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 180 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 2.99003e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 180 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 180 kJ/mol = 180000 J/mol.",
+        "Par molécule : 180000 ÷ 6,02×10²³ = 2,99×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 70 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 1.16279e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 70 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 70 kJ/mol = 70000 J/mol.",
+        "Par molécule : 70000 ÷ 6,02×10²³ = 1,1628×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 170 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 2.82392e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 170 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 170 kJ/mol = 170000 J/mol.",
+        "Par molécule : 170000 ÷ 6,02×10²³ = 2,8239×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 170×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 50 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 8.30565e-20,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 50 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 50 kJ/mol = 50000 J/mol.",
+        "Par molécule : 50000 ÷ 6,02×10²³ = 8,3057×10⁻²⁰ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 125 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 2.07641e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 125 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 125 kJ/mol = 125000 J/mol.",
+        "Par molécule : 125000 ÷ 6,02×10²³ = 2,0764×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 125×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 55 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 9.13621e-20,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 55 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 55 kJ/mol = 55000 J/mol.",
+        "Par molécule : 55000 ÷ 6,02×10²³ = 9,1362×10⁻²⁰ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 55×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 140 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 2.32558e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 140 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 140 kJ/mol = 140000 J/mol.",
+        "Par molécule : 140000 ÷ 6,02×10²³ = 2,3256×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 140×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 30 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 4.98339e-20,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 30 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 30 kJ/mol = 30000 J/mol.",
+        "Par molécule : 30000 ÷ 6,02×10²³ = 4,9834×10⁻²⁰ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 100 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 1.66113e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 100 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 100 kJ/mol = 100000 J/mol.",
+        "Par molécule : 100000 ÷ 6,02×10²³ = 1,6611×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 35 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 5.81395e-20,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 35 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 35 kJ/mol = 35000 J/mol.",
+        "Par molécule : 35000 ÷ 6,02×10²³ = 5,814×10⁻²⁰ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 110 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 1.82724e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 110 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 110 kJ/mol = 110000 J/mol.",
+        "Par molécule : 110000 ÷ 6,02×10²³ = 1,8272×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 20 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 3.32226e-20,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 20 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 20 kJ/mol = 20000 J/mol.",
+        "Par molécule : 20000 ÷ 6,02×10²³ = 3,3223×10⁻²⁰ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 80 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 1.3289e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 80 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 80 kJ/mol = 80000 J/mol.",
+        "Par molécule : 80000 ÷ 6,02×10²³ = 1,3289×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 200 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 3.32226e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 200 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 200 kJ/mol = 200000 J/mol.",
+        "Par molécule : 200000 ÷ 6,02×10²³ = 3,3223×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 85 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 1.41196e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 85 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 85 kJ/mol = 85000 J/mol.",
+        "Par molécule : 85000 ÷ 6,02×10²³ = 1,412×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 85×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 190 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 3.15615e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 190 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 190 kJ/mol = 190000 J/mol.",
+        "Par molécule : 190000 ÷ 6,02×10²³ = 3,1561×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 190×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 60 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 9.96678e-20,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 60 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 60 kJ/mol = 60000 J/mol.",
+        "Par molécule : 60000 ÷ 6,02×10²³ = 9,9668×10⁻²⁰ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 150 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 2.49169e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 150 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 150 kJ/mol = 150000 J/mol.",
+        "Par molécule : 150000 ÷ 6,02×10²³ = 2,4917×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 65 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 1.07973e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 65 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 65 kJ/mol = 65000 J/mol.",
+        "Par molécule : 65000 ÷ 6,02×10²³ = 1,0797×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 65×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 160 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 2.65781e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 160 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 160 kJ/mol = 160000 J/mol.",
+        "Par molécule : 160000 ÷ 6,02×10²³ = 2,6578×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 40 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 6.64452e-20,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 40 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 40 kJ/mol = 40000 J/mol.",
+        "Par molécule : 40000 ÷ 6,02×10²³ = 6,6445×10⁻²⁰ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 120 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 1.99336e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 120 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 120 kJ/mol = 120000 J/mol.",
+        "Par molécule : 120000 ÷ 6,02×10²³ = 1,9934×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 45 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 7.47508e-20,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 45 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 45 kJ/mol = 45000 J/mol.",
+        "Par molécule : 45000 ÷ 6,02×10²³ = 7,4751×10⁻²⁰ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 130 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 2.15947e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 130 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 130 kJ/mol = 130000 J/mol.",
+        "Par molécule : 130000 ÷ 6,02×10²³ = 2,1595×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 25 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 4.15282e-20,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 25 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 25 kJ/mol = 25000 J/mol.",
+        "Par molécule : 25000 ÷ 6,02×10²³ = 4,1528×10⁻²⁰ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 90 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 1.49502e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 90 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 90 kJ/mol = 90000 J/mol.",
+        "Par molécule : 90000 ÷ 6,02×10²³ = 1,495×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 15 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 2.49169e-20,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 15 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 15 kJ/mol = 15000 J/mol.",
+        "Par molécule : 15000 ÷ 6,02×10²³ = 2,4917×10⁻²⁰ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "L'énergie d'activation d'une réaction vaut Ea = 95 kJ/mol. On donne le nombre d'Avogadro NA = 6,02×10²³ mol⁻¹.",
+     "questions": [
+      {
+       "texte": "Énergie d'activation par molécule",
+       "unite": "J",
+       "reponse": 1.57807e-19,
+       "indices": [
+        "On passe en joules par mole (× 1 000), puis on divise par le nombre de molécules dans une mole.",
+        "Calcule 95 × 1 000 ÷ 6,02×10²³."
+       ],
+       "corrige": [
+        "Ea = 95 kJ/mol = 95000 J/mol.",
+        "Par molécule : 95000 ÷ 6,02×10²³ = 1,5781×10⁻¹⁹ J."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95×1000÷6.02e23 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-ordre-global",
+   "titre": "L'ordre global d'une réaction",
+   "notion": "Somme des ordres partiels",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Pour la réaction entre l'ester (noté A) et la soude (noté B), la loi de vitesse s'écrit v = k × [A]^0 × [B]^0.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 0 + 0."
+       ],
+       "corrige": [
+        "Ordre global = 0 + 0 = 0."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Pour la réaction entre le bromoalcane (noté A) et l'iodure (noté B), la loi de vitesse s'écrit v = k × [A]^0 × [B]^1.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 0 + 1."
+       ],
+       "corrige": [
+        "Ordre global = 0 + 1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Pour la réaction entre l'alcène (noté A) et le dibrome (noté B), la loi de vitesse s'écrit v = k × [A]^0 × [B]^2.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 0 + 2."
+       ],
+       "corrige": [
+        "Ordre global = 0 + 2 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Pour la réaction entre l'acide (noté A) et l'alcool (noté B), la loi de vitesse s'écrit v = k × [A]^1 × [B]^0.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 1 + 0."
+       ],
+       "corrige": [
+        "Ordre global = 1 + 0 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Pour la réaction entre le peroxyde (noté A) et l'iodure (noté B), la loi de vitesse s'écrit v = k × [A]^1 × [B]^1.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 1 + 1."
+       ],
+       "corrige": [
+        "Ordre global = 1 + 1 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Pour la réaction entre le chlorure d'acyle (noté A) et l'amine (noté B), la loi de vitesse s'écrit v = k × [A]^1 × [B]^2.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 3.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 1 + 2."
+       ],
+       "corrige": [
+        "Ordre global = 1 + 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Pour la réaction entre l'ester (noté A) et la soude (noté B), la loi de vitesse s'écrit v = k × [A]^2 × [B]^1.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 3.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Ordre global = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Pour la réaction entre le bromoalcane (noté A) et l'iodure (noté B), la loi de vitesse s'écrit v = k × [A]^2 × [B]^2.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 4.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 2 + 2."
+       ],
+       "corrige": [
+        "Ordre global = 2 + 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Pour la réaction entre l'alcène (noté A) et le dibrome (noté B), la loi de vitesse s'écrit v = k × [A]^0 × [B]^0.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 0 + 0."
+       ],
+       "corrige": [
+        "Ordre global = 0 + 0 = 0."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Pour la réaction entre l'acide (noté A) et l'alcool (noté B), la loi de vitesse s'écrit v = k × [A]^0 × [B]^1.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 0 + 1."
+       ],
+       "corrige": [
+        "Ordre global = 0 + 1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Pour la réaction entre le peroxyde (noté A) et l'iodure (noté B), la loi de vitesse s'écrit v = k × [A]^0 × [B]^2.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 0 + 2."
+       ],
+       "corrige": [
+        "Ordre global = 0 + 2 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Pour la réaction entre le chlorure d'acyle (noté A) et l'amine (noté B), la loi de vitesse s'écrit v = k × [A]^1 × [B]^0.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 1 + 0."
+       ],
+       "corrige": [
+        "Ordre global = 1 + 0 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Pour la réaction entre l'ester (noté A) et la soude (noté B), la loi de vitesse s'écrit v = k × [A]^1 × [B]^2.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 3.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 1 + 2."
+       ],
+       "corrige": [
+        "Ordre global = 1 + 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Pour la réaction entre le bromoalcane (noté A) et l'iodure (noté B), la loi de vitesse s'écrit v = k × [A]^2 × [B]^0.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 2 + 0."
+       ],
+       "corrige": [
+        "Ordre global = 2 + 0 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Pour la réaction entre l'alcène (noté A) et le dibrome (noté B), la loi de vitesse s'écrit v = k × [A]^2 × [B]^1.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 3.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Ordre global = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Pour la réaction entre l'acide (noté A) et l'alcool (noté B), la loi de vitesse s'écrit v = k × [A]^2 × [B]^2.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 4.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 2 + 2."
+       ],
+       "corrige": [
+        "Ordre global = 2 + 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Pour la réaction entre le peroxyde (noté A) et l'iodure (noté B), la loi de vitesse s'écrit v = k × [A]^0 × [B]^0.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 0.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 0 + 0."
+       ],
+       "corrige": [
+        "Ordre global = 0 + 0 = 0."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Pour la réaction entre le chlorure d'acyle (noté A) et l'amine (noté B), la loi de vitesse s'écrit v = k × [A]^0 × [B]^1.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 0 + 1."
+       ],
+       "corrige": [
+        "Ordre global = 0 + 1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Pour la réaction entre l'ester (noté A) et la soude (noté B), la loi de vitesse s'écrit v = k × [A]^1 × [B]^0.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 1 + 0."
+       ],
+       "corrige": [
+        "Ordre global = 1 + 0 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Pour la réaction entre le bromoalcane (noté A) et l'iodure (noté B), la loi de vitesse s'écrit v = k × [A]^1 × [B]^1.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 1 + 1."
+       ],
+       "corrige": [
+        "Ordre global = 1 + 1 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Pour la réaction entre l'alcène (noté A) et le dibrome (noté B), la loi de vitesse s'écrit v = k × [A]^1 × [B]^2.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 3.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 1 + 2."
+       ],
+       "corrige": [
+        "Ordre global = 1 + 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Pour la réaction entre l'acide (noté A) et l'alcool (noté B), la loi de vitesse s'écrit v = k × [A]^2 × [B]^0.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 2 + 0."
+       ],
+       "corrige": [
+        "Ordre global = 2 + 0 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Pour la réaction entre le peroxyde (noté A) et l'iodure (noté B), la loi de vitesse s'écrit v = k × [A]^2 × [B]^1.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 3.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "Ordre global = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Pour la réaction entre le chlorure d'acyle (noté A) et l'amine (noté B), la loi de vitesse s'écrit v = k × [A]^2 × [B]^2.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 4.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 2 + 2."
+       ],
+       "corrige": [
+        "Ordre global = 2 + 2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Pour la réaction entre l'ester (noté A) et la soude (noté B), la loi de vitesse s'écrit v = k × [A]^0 × [B]^1.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 0 + 1."
+       ],
+       "corrige": [
+        "Ordre global = 0 + 1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Pour la réaction entre le bromoalcane (noté A) et l'iodure (noté B), la loi de vitesse s'écrit v = k × [A]^0 × [B]^2.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 0 + 2."
+       ],
+       "corrige": [
+        "Ordre global = 0 + 2 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0+2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Pour la réaction entre l'alcène (noté A) et le dibrome (noté B), la loi de vitesse s'écrit v = k × [A]^1 × [B]^0.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 1 + 0."
+       ],
+       "corrige": [
+        "Ordre global = 1 + 0 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Pour la réaction entre l'acide (noté A) et l'alcool (noté B), la loi de vitesse s'écrit v = k × [A]^1 × [B]^1.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 1 + 1."
+       ],
+       "corrige": [
+        "Ordre global = 1 + 1 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Pour la réaction entre le peroxyde (noté A) et l'iodure (noté B), la loi de vitesse s'écrit v = k × [A]^1 × [B]^2.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 3.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 1 + 2."
+       ],
+       "corrige": [
+        "Ordre global = 1 + 2 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1+2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Pour la réaction entre le chlorure d'acyle (noté A) et l'amine (noté B), la loi de vitesse s'écrit v = k × [A]^2 × [B]^0.",
+     "questions": [
+      {
+       "texte": "Ordre global de la réaction",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "L'ordre global est la somme des ordres partiels.",
+        "Calcule 2 + 0."
+       ],
+       "corrige": [
+        "Ordre global = 2 + 0 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2+0 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>
