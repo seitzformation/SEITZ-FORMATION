@@ -1,0 +1,4014 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flexion — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="meca">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
+    <p class="eyebrow">Mécanique appliquée</p>
+    <h1>Flexion</h1>
+    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="meca" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="meca"></div>
+    <div class="carte bilan" id="bilan" data-mat="meca">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="meca">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Flexion",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-flexion-encastree",
+   "titre": "Moment d'une poutre encastrée",
+   "notion": "Moment fléchissant M = F × L",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 100 N à son extrémité libre, à L = 0,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 50.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 100 × 0,5."
+       ],
+       "corrige": [
+        "M = 100 × 0,5 = 50 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 100 N à son extrémité libre, à L = 3 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 300.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 100 × 3."
+       ],
+       "corrige": [
+        "M = 100 × 3 = 300 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 3 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 200 N à son extrémité libre, à L = 2,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 500.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 200 × 2,5."
+       ],
+       "corrige": [
+        "M = 200 × 2,5 = 500 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 250 N à son extrémité libre, à L = 2 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 500.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 250 × 2."
+       ],
+       "corrige": [
+        "M = 250 × 2 = 500 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 × 2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 400 N à son extrémité libre, à L = 1,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 600.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 400 × 1,5."
+       ],
+       "corrige": [
+        "M = 400 × 1,5 = 600 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 1,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 500 N à son extrémité libre, à L = 1,2 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 600.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 500 × 1,2."
+       ],
+       "corrige": [
+        "M = 500 × 1,2 = 600 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 × 1,2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 600 N à son extrémité libre, à L = 1 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 600.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 600 × 1."
+       ],
+       "corrige": [
+        "M = 600 × 1 = 600 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 × 1 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 800 N à son extrémité libre, à L = 0,8 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 640.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 800 × 0,8."
+       ],
+       "corrige": [
+        "M = 800 × 0,8 = 640 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 × 0,8 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 1000 N à son extrémité libre, à L = 0,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 500.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 1000 × 0,5."
+       ],
+       "corrige": [
+        "M = 1000 × 0,5 = 500 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 × 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 1000 N à son extrémité libre, à L = 3 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 3000.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 1000 × 3."
+       ],
+       "corrige": [
+        "M = 1000 × 3 = 3000 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 × 3 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 100 N à son extrémité libre, à L = 2,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 250.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 100 × 2,5."
+       ],
+       "corrige": [
+        "M = 100 × 2,5 = 250 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 200 N à son extrémité libre, à L = 2 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 400.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 200 × 2."
+       ],
+       "corrige": [
+        "M = 200 × 2 = 400 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 250 N à son extrémité libre, à L = 1,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 375.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 250 × 1,5."
+       ],
+       "corrige": [
+        "M = 250 × 1,5 = 375 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 × 1,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 400 N à son extrémité libre, à L = 1,2 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 480.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 400 × 1,2."
+       ],
+       "corrige": [
+        "M = 400 × 1,2 = 480 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 1,2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 500 N à son extrémité libre, à L = 1 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 500.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 500 × 1."
+       ],
+       "corrige": [
+        "M = 500 × 1 = 500 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 × 1 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 600 N à son extrémité libre, à L = 0,8 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 480.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 600 × 0,8."
+       ],
+       "corrige": [
+        "M = 600 × 0,8 = 480 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 × 0,8 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 800 N à son extrémité libre, à L = 0,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 400.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 800 × 0,5."
+       ],
+       "corrige": [
+        "M = 800 × 0,5 = 400 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 × 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 800 N à son extrémité libre, à L = 3 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 2400.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 800 × 3."
+       ],
+       "corrige": [
+        "M = 800 × 3 = 2400 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 × 3 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 1000 N à son extrémité libre, à L = 2,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 2500.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 1000 × 2,5."
+       ],
+       "corrige": [
+        "M = 1000 × 2,5 = 2500 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 × 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 100 N à son extrémité libre, à L = 2 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 200.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 100 × 2."
+       ],
+       "corrige": [
+        "M = 100 × 2 = 200 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 200 N à son extrémité libre, à L = 1,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 300.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 200 × 1,5."
+       ],
+       "corrige": [
+        "M = 200 × 1,5 = 300 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 1,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 250 N à son extrémité libre, à L = 1,2 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 300.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 250 × 1,2."
+       ],
+       "corrige": [
+        "M = 250 × 1,2 = 300 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 × 1,2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 400 N à son extrémité libre, à L = 1 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 400.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 400 × 1."
+       ],
+       "corrige": [
+        "M = 400 × 1 = 400 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 1 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 500 N à son extrémité libre, à L = 0,8 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 400.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 500 × 0,8."
+       ],
+       "corrige": [
+        "M = 500 × 0,8 = 400 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 × 0,8 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 600 N à son extrémité libre, à L = 0,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 300.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 600 × 0,5."
+       ],
+       "corrige": [
+        "M = 600 × 0,5 = 300 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 × 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 600 N à son extrémité libre, à L = 3 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 1800.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 600 × 3."
+       ],
+       "corrige": [
+        "M = 600 × 3 = 1800 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 × 3 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 800 N à son extrémité libre, à L = 2,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 2000.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 800 × 2,5."
+       ],
+       "corrige": [
+        "M = 800 × 2,5 = 2000 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 × 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 1000 N à son extrémité libre, à L = 2 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 2000.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 1000 × 2."
+       ],
+       "corrige": [
+        "M = 1000 × 2 = 2000 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 × 2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 100 N à son extrémité libre, à L = 1,5 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 150.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 100 × 1,5."
+       ],
+       "corrige": [
+        "M = 100 × 1,5 = 150 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 1,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une poutre encastrée dans un mur porte une charge verticale F = 200 N à son extrémité libre, à L = 1,2 m du mur.",
+     "questions": [
+      {
+       "texte": "Moment fléchissant maximal (à l'encastrement)",
+       "unite": "N·m",
+       "reponse": 240.0,
+       "indices": [
+        "Le moment maximal est au mur : M = F × L.",
+        "Remplace : M = 200 × 1,2."
+       ],
+       "corrige": [
+        "M = 200 × 1,2 = 240 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 1,2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-flexion-appuis-centree",
+   "titre": "Charge au milieu d'une poutre",
+   "notion": "Moment maximal M = F × L/4",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une poutre sur deux appuis, de portée L = 1 m, porte une charge verticale F = 400 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 200.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 400 ÷ 2."
+       ],
+       "corrige": [
+        "R = 400 ÷ 2 = 200 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 100.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 400 × 1 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 400 × 1 ÷ 4 = 100 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 1 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une poutre sur deux appuis, de portée L = 6 m, porte une charge verticale F = 400 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 200.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 400 ÷ 2."
+       ],
+       "corrige": [
+        "R = 400 ÷ 2 = 200 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 600.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 400 × 6 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 400 × 6 ÷ 4 = 600 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 6 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une poutre sur deux appuis, de portée L = 5 m, porte une charge verticale F = 600 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 300.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 600 ÷ 2."
+       ],
+       "corrige": [
+        "R = 600 ÷ 2 = 300 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 750.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 600 × 5 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 600 × 5 ÷ 4 = 750 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 × 5 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une poutre sur deux appuis, de portée L = 4 m, porte une charge verticale F = 800 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 400.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 800 ÷ 2."
+       ],
+       "corrige": [
+        "R = 800 ÷ 2 = 400 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 800.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 800 × 4 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 800 × 4 ÷ 4 = 800 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 × 4 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une poutre sur deux appuis, de portée L = 3 m, porte une charge verticale F = 1000 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 500.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 1000 ÷ 2."
+       ],
+       "corrige": [
+        "R = 1000 ÷ 2 = 500 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 750.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 1000 × 3 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 1000 × 3 ÷ 4 = 750 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 × 3 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une poutre sur deux appuis, de portée L = 2,5 m, porte une charge verticale F = 1200 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 600.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 1200 ÷ 2."
+       ],
+       "corrige": [
+        "R = 1200 ÷ 2 = 600 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 750.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 1200 × 2,5 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 1200 × 2,5 ÷ 4 = 750 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 × 2,5 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une poutre sur deux appuis, de portée L = 2 m, porte une charge verticale F = 1600 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 800.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 1600 ÷ 2."
+       ],
+       "corrige": [
+        "R = 1600 ÷ 2 = 800 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 800.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 1600 × 2 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 1600 × 2 ÷ 4 = 800 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 × 2 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une poutre sur deux appuis, de portée L = 1,5 m, porte une charge verticale F = 2000 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 1000.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 2000 ÷ 2."
+       ],
+       "corrige": [
+        "R = 2000 ÷ 2 = 1000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 750.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 2000 × 1,5 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 2000 × 1,5 ÷ 4 = 750 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 × 1,5 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une poutre sur deux appuis, de portée L = 1 m, porte une charge verticale F = 2400 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 1200.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 2400 ÷ 2."
+       ],
+       "corrige": [
+        "R = 2400 ÷ 2 = 1200 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 600.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 2400 × 1 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 2400 × 1 ÷ 4 = 600 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400 × 1 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une poutre sur deux appuis, de portée L = 6 m, porte une charge verticale F = 2400 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 1200.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 2400 ÷ 2."
+       ],
+       "corrige": [
+        "R = 2400 ÷ 2 = 1200 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 3600.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 2400 × 6 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 2400 × 6 ÷ 4 = 3600 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400 × 6 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une poutre sur deux appuis, de portée L = 5 m, porte une charge verticale F = 400 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 200.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 400 ÷ 2."
+       ],
+       "corrige": [
+        "R = 400 ÷ 2 = 200 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 500.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 400 × 5 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 400 × 5 ÷ 4 = 500 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 5 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une poutre sur deux appuis, de portée L = 4 m, porte une charge verticale F = 600 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 300.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 600 ÷ 2."
+       ],
+       "corrige": [
+        "R = 600 ÷ 2 = 300 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 600.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 600 × 4 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 600 × 4 ÷ 4 = 600 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 × 4 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une poutre sur deux appuis, de portée L = 3 m, porte une charge verticale F = 800 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 400.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 800 ÷ 2."
+       ],
+       "corrige": [
+        "R = 800 ÷ 2 = 400 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 600.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 800 × 3 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 800 × 3 ÷ 4 = 600 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 × 3 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une poutre sur deux appuis, de portée L = 2,5 m, porte une charge verticale F = 1000 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 500.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 1000 ÷ 2."
+       ],
+       "corrige": [
+        "R = 1000 ÷ 2 = 500 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 625.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 1000 × 2,5 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 1000 × 2,5 ÷ 4 = 625 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 × 2,5 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une poutre sur deux appuis, de portée L = 2 m, porte une charge verticale F = 1200 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 600.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 1200 ÷ 2."
+       ],
+       "corrige": [
+        "R = 1200 ÷ 2 = 600 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 600.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 1200 × 2 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 1200 × 2 ÷ 4 = 600 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 × 2 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une poutre sur deux appuis, de portée L = 1,5 m, porte une charge verticale F = 1600 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 800.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 1600 ÷ 2."
+       ],
+       "corrige": [
+        "R = 1600 ÷ 2 = 800 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 600.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 1600 × 1,5 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 1600 × 1,5 ÷ 4 = 600 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 × 1,5 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une poutre sur deux appuis, de portée L = 1 m, porte une charge verticale F = 2000 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 1000.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 2000 ÷ 2."
+       ],
+       "corrige": [
+        "R = 2000 ÷ 2 = 1000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 500.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 2000 × 1 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 2000 × 1 ÷ 4 = 500 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 × 1 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une poutre sur deux appuis, de portée L = 6 m, porte une charge verticale F = 2000 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 1000.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 2000 ÷ 2."
+       ],
+       "corrige": [
+        "R = 2000 ÷ 2 = 1000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 3000.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 2000 × 6 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 2000 × 6 ÷ 4 = 3000 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 × 6 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une poutre sur deux appuis, de portée L = 5 m, porte une charge verticale F = 2400 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 1200.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 2400 ÷ 2."
+       ],
+       "corrige": [
+        "R = 2400 ÷ 2 = 1200 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 3000.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 2400 × 5 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 2400 × 5 ÷ 4 = 3000 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400 × 5 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une poutre sur deux appuis, de portée L = 4 m, porte une charge verticale F = 400 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 200.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 400 ÷ 2."
+       ],
+       "corrige": [
+        "R = 400 ÷ 2 = 200 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 400.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 400 × 4 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 400 × 4 ÷ 4 = 400 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 4 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une poutre sur deux appuis, de portée L = 3 m, porte une charge verticale F = 600 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 300.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 600 ÷ 2."
+       ],
+       "corrige": [
+        "R = 600 ÷ 2 = 300 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 450.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 600 × 3 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 600 × 3 ÷ 4 = 450 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 × 3 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une poutre sur deux appuis, de portée L = 2,5 m, porte une charge verticale F = 800 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 400.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 800 ÷ 2."
+       ],
+       "corrige": [
+        "R = 800 ÷ 2 = 400 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 500.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 800 × 2,5 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 800 × 2,5 ÷ 4 = 500 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 × 2,5 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une poutre sur deux appuis, de portée L = 2 m, porte une charge verticale F = 1000 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 500.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 1000 ÷ 2."
+       ],
+       "corrige": [
+        "R = 1000 ÷ 2 = 500 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 500.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 1000 × 2 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 1000 × 2 ÷ 4 = 500 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 × 2 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une poutre sur deux appuis, de portée L = 1,5 m, porte une charge verticale F = 1200 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 600.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 1200 ÷ 2."
+       ],
+       "corrige": [
+        "R = 1200 ÷ 2 = 600 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 450.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 1200 × 1,5 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 1200 × 1,5 ÷ 4 = 450 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 × 1,5 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une poutre sur deux appuis, de portée L = 1 m, porte une charge verticale F = 1600 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 800.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 1600 ÷ 2."
+       ],
+       "corrige": [
+        "R = 1600 ÷ 2 = 800 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 400.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 1600 × 1 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 1600 × 1 ÷ 4 = 400 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 × 1 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une poutre sur deux appuis, de portée L = 6 m, porte une charge verticale F = 1600 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 800.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 1600 ÷ 2."
+       ],
+       "corrige": [
+        "R = 1600 ÷ 2 = 800 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 2400.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 1600 × 6 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 1600 × 6 ÷ 4 = 2400 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 × 6 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une poutre sur deux appuis, de portée L = 5 m, porte une charge verticale F = 2000 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 1000.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 2000 ÷ 2."
+       ],
+       "corrige": [
+        "R = 2000 ÷ 2 = 1000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 2500.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 2000 × 5 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 2000 × 5 ÷ 4 = 2500 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 × 5 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une poutre sur deux appuis, de portée L = 4 m, porte une charge verticale F = 2400 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 1200.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 2400 ÷ 2."
+       ],
+       "corrige": [
+        "R = 2400 ÷ 2 = 1200 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 2400.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 2400 × 4 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 2400 × 4 ÷ 4 = 2400 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400 × 4 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une poutre sur deux appuis, de portée L = 3 m, porte une charge verticale F = 400 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 200.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 400 ÷ 2."
+       ],
+       "corrige": [
+        "R = 400 ÷ 2 = 200 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 300.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 400 × 3 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 400 × 3 ÷ 4 = 300 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 3 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une poutre sur deux appuis, de portée L = 2,5 m, porte une charge verticale F = 600 N exactement au milieu.",
+     "questions": [
+      {
+       "texte": "Réaction de chaque appui",
+       "unite": "N",
+       "reponse": 300.0,
+       "indices": [
+        "La charge est au milieu : chaque appui reprend la moitié.",
+        "Calcule 600 ÷ 2."
+       ],
+       "corrige": [
+        "R = 600 ÷ 2 = 300 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Moment fléchissant maximal (au milieu)",
+       "unite": "N·m",
+       "reponse": 375.0,
+       "indices": [
+        "Au milieu, Mmax = F × L ÷ 4.",
+        "Remplace : Mmax = 600 × 2,5 ÷ 4."
+       ],
+       "corrige": [
+        "Mmax = 600 × 2,5 ÷ 4 = 375 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 × 2,5 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-flexion-moment-quadratique",
+   "titre": "Le moment quadratique d'un rectangle",
+   "notion": "Moment quadratique I = b h³/12",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une poutre rectangulaire a une largeur b = 20 mm et une hauteur h = 40 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 106667.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 20 × 40³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 20 × 40³ ÷ 12 = 106667 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 40³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une poutre rectangulaire a une largeur b = 30 mm et une hauteur h = 50 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 312500.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 30 × 50³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 30 × 50³ ÷ 12 = 312500 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 50³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une poutre rectangulaire a une largeur b = 40 mm et une hauteur h = 60 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 720000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 40 × 60³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 40 × 60³ ÷ 12 = 720000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 × 60³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une poutre rectangulaire a une largeur b = 50 mm et une hauteur h = 80 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 2133333.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 50 × 80³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 50 × 80³ ÷ 12 = 2133333 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 80³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une poutre rectangulaire a une largeur b = 60 mm et une hauteur h = 100 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 5000000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 60 × 100³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 60 × 100³ ÷ 12 = 5000000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 100³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une poutre rectangulaire a une largeur b = 80 mm et une hauteur h = 120 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 11520000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 80 × 120³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 80 × 120³ ÷ 12 = 11520000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 × 120³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une poutre rectangulaire a une largeur b = 100 mm et une hauteur h = 150 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 28125000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 100 × 150³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 100 × 150³ ÷ 12 = 28125000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 150³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une poutre rectangulaire a une largeur b = 20 mm et une hauteur h = 200 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 13333333.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 20 × 200³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 20 × 200³ ÷ 12 = 13333333 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 200³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une poutre rectangulaire a une largeur b = 40 mm et une hauteur h = 40 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 213333.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 40 × 40³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 40 × 40³ ÷ 12 = 213333 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 × 40³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une poutre rectangulaire a une largeur b = 50 mm et une hauteur h = 50 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 520833.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 50 × 50³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 50 × 50³ ÷ 12 = 520833 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 50³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une poutre rectangulaire a une largeur b = 60 mm et une hauteur h = 60 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 1080000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 60 × 60³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 60 × 60³ ÷ 12 = 1080000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 60³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une poutre rectangulaire a une largeur b = 80 mm et une hauteur h = 80 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 3413333.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 80 × 80³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 80 × 80³ ÷ 12 = 3413333 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 × 80³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une poutre rectangulaire a une largeur b = 100 mm et une hauteur h = 100 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 8333333.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 100 × 100³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 100 × 100³ ÷ 12 = 8333333 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 100³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une poutre rectangulaire a une largeur b = 20 mm et une hauteur h = 120 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 2880000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 20 × 120³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 20 × 120³ ÷ 12 = 2880000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 120³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une poutre rectangulaire a une largeur b = 30 mm et une hauteur h = 150 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 8437500.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 30 × 150³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 30 × 150³ ÷ 12 = 8437500 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 150³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une poutre rectangulaire a une largeur b = 40 mm et une hauteur h = 200 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 26666667.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 40 × 200³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 40 × 200³ ÷ 12 = 26666667 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 × 200³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une poutre rectangulaire a une largeur b = 60 mm et une hauteur h = 40 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 320000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 60 × 40³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 60 × 40³ ÷ 12 = 320000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 40³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une poutre rectangulaire a une largeur b = 80 mm et une hauteur h = 50 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 833333.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 80 × 50³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 80 × 50³ ÷ 12 = 833333 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 × 50³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une poutre rectangulaire a une largeur b = 100 mm et une hauteur h = 60 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 1800000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 100 × 60³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 100 × 60³ ÷ 12 = 1800000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 60³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une poutre rectangulaire a une largeur b = 20 mm et une hauteur h = 80 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 853333.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 20 × 80³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 20 × 80³ ÷ 12 = 853333 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 80³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une poutre rectangulaire a une largeur b = 30 mm et une hauteur h = 100 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 2500000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 30 × 100³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 30 × 100³ ÷ 12 = 2500000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 100³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une poutre rectangulaire a une largeur b = 40 mm et une hauteur h = 120 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 5760000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 40 × 120³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 40 × 120³ ÷ 12 = 5760000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 × 120³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une poutre rectangulaire a une largeur b = 50 mm et une hauteur h = 150 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 14062500.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 50 × 150³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 50 × 150³ ÷ 12 = 14062500 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 150³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une poutre rectangulaire a une largeur b = 60 mm et une hauteur h = 200 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 40000000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 60 × 200³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 60 × 200³ ÷ 12 = 40000000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 200³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une poutre rectangulaire a une largeur b = 100 mm et une hauteur h = 40 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 533333.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 100 × 40³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 100 × 40³ ÷ 12 = 533333 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 40³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une poutre rectangulaire a une largeur b = 20 mm et une hauteur h = 50 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 208333.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 20 × 50³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 20 × 50³ ÷ 12 = 208333 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 50³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une poutre rectangulaire a une largeur b = 30 mm et une hauteur h = 60 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 540000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 30 × 60³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 30 × 60³ ÷ 12 = 540000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 60³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une poutre rectangulaire a une largeur b = 40 mm et une hauteur h = 80 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 1706667.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 40 × 80³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 40 × 80³ ÷ 12 = 1706667 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 × 80³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une poutre rectangulaire a une largeur b = 50 mm et une hauteur h = 100 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 4166667.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 50 × 100³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 50 × 100³ ÷ 12 = 4166667 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 100³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une poutre rectangulaire a une largeur b = 60 mm et une hauteur h = 120 mm (hauteur dans le sens de la flexion).",
+     "questions": [
+      {
+       "texte": "Moment quadratique de la section",
+       "unite": "mm⁴",
+       "reponse": 8640000.0,
+       "indices": [
+        "Pour un rectangle : I = b × h³ ÷ 12. C'est la hauteur qui est au cube.",
+        "Remplace : I = 60 × 120³ ÷ 12."
+       ],
+       "corrige": [
+        "I = 60 × 120³ ÷ 12 = 8640000 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 120³ ÷ 12 (touche x³ ou ^3) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-flexion-module",
+   "titre": "Le module de flexion d'un rectangle",
+   "notion": "Module de flexion W = b h²/6",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une section rectangulaire a une largeur b = 20 mm et une hauteur h = 40 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 5333.3,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 20 × 40² ÷ 6."
+       ],
+       "corrige": [
+        "W = 20 × 40² ÷ 6 = 5333,3 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 40 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une section rectangulaire a une largeur b = 25 mm et une hauteur h = 80 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 26666.7,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 25 × 80² ÷ 6."
+       ],
+       "corrige": [
+        "W = 25 × 80² ÷ 6 = 26666,7 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 × 80 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une section rectangulaire a une largeur b = 30 mm et une hauteur h = 120 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 72000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 30 × 120² ÷ 6."
+       ],
+       "corrige": [
+        "W = 30 × 120² ÷ 6 = 72000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 120 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une section rectangulaire a une largeur b = 50 mm et une hauteur h = 50 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 20833.3,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 50 × 50² ÷ 6."
+       ],
+       "corrige": [
+        "W = 50 × 50² ÷ 6 = 20833,3 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 50 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une section rectangulaire a une largeur b = 60 mm et une hauteur h = 90 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 81000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 60 × 90² ÷ 6."
+       ],
+       "corrige": [
+        "W = 60 × 90² ÷ 6 = 81000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 90 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une section rectangulaire a une largeur b = 80 mm et une hauteur h = 150 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 300000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 80 × 150² ÷ 6."
+       ],
+       "corrige": [
+        "W = 80 × 150² ÷ 6 = 300000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 × 150 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une section rectangulaire a une largeur b = 20 mm et une hauteur h = 60 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 12000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 20 × 60² ÷ 6."
+       ],
+       "corrige": [
+        "W = 20 × 60² ÷ 6 = 12000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 60 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une section rectangulaire a une largeur b = 25 mm et une hauteur h = 100 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 41666.7,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 25 × 100² ÷ 6."
+       ],
+       "corrige": [
+        "W = 25 × 100² ÷ 6 = 41666,7 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 × 100 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une section rectangulaire a une largeur b = 40 mm et une hauteur h = 40 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 10666.7,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 40 × 40² ÷ 6."
+       ],
+       "corrige": [
+        "W = 40 × 40² ÷ 6 = 10666,7 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 × 40 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une section rectangulaire a une largeur b = 50 mm et une hauteur h = 80 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 53333.3,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 50 × 80² ÷ 6."
+       ],
+       "corrige": [
+        "W = 50 × 80² ÷ 6 = 53333,3 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 80 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une section rectangulaire a une largeur b = 60 mm et une hauteur h = 120 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 144000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 60 × 120² ÷ 6."
+       ],
+       "corrige": [
+        "W = 60 × 120² ÷ 6 = 144000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 120 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une section rectangulaire a une largeur b = 100 mm et une hauteur h = 50 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 41666.7,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 100 × 50² ÷ 6."
+       ],
+       "corrige": [
+        "W = 100 × 50² ÷ 6 = 41666,7 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 50 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une section rectangulaire a une largeur b = 20 mm et une hauteur h = 90 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 27000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 20 × 90² ÷ 6."
+       ],
+       "corrige": [
+        "W = 20 × 90² ÷ 6 = 27000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 90 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une section rectangulaire a une largeur b = 25 mm et une hauteur h = 150 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 93750.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 25 × 150² ÷ 6."
+       ],
+       "corrige": [
+        "W = 25 × 150² ÷ 6 = 93750 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 × 150 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une section rectangulaire a une largeur b = 40 mm et une hauteur h = 60 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 24000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 40 × 60² ÷ 6."
+       ],
+       "corrige": [
+        "W = 40 × 60² ÷ 6 = 24000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 × 60 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une section rectangulaire a une largeur b = 50 mm et une hauteur h = 100 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 83333.3,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 50 × 100² ÷ 6."
+       ],
+       "corrige": [
+        "W = 50 × 100² ÷ 6 = 83333,3 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 100 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une section rectangulaire a une largeur b = 80 mm et une hauteur h = 40 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 21333.3,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 80 × 40² ÷ 6."
+       ],
+       "corrige": [
+        "W = 80 × 40² ÷ 6 = 21333,3 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 × 40 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une section rectangulaire a une largeur b = 100 mm et une hauteur h = 80 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 106666.7,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 100 × 80² ÷ 6."
+       ],
+       "corrige": [
+        "W = 100 × 80² ÷ 6 = 106666,7 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 80 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une section rectangulaire a une largeur b = 20 mm et une hauteur h = 120 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 48000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 20 × 120² ÷ 6."
+       ],
+       "corrige": [
+        "W = 20 × 120² ÷ 6 = 48000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 120 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une section rectangulaire a une largeur b = 30 mm et une hauteur h = 50 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 12500.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 30 × 50² ÷ 6."
+       ],
+       "corrige": [
+        "W = 30 × 50² ÷ 6 = 12500 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 50 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une section rectangulaire a une largeur b = 40 mm et une hauteur h = 90 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 54000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 40 × 90² ÷ 6."
+       ],
+       "corrige": [
+        "W = 40 × 90² ÷ 6 = 54000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 × 90 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une section rectangulaire a une largeur b = 50 mm et une hauteur h = 150 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 187500.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 50 × 150² ÷ 6."
+       ],
+       "corrige": [
+        "W = 50 × 150² ÷ 6 = 187500 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 150 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une section rectangulaire a une largeur b = 80 mm et une hauteur h = 60 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 48000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 80 × 60² ÷ 6."
+       ],
+       "corrige": [
+        "W = 80 × 60² ÷ 6 = 48000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 × 60 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une section rectangulaire a une largeur b = 100 mm et une hauteur h = 100 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 166666.7,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 100 × 100² ÷ 6."
+       ],
+       "corrige": [
+        "W = 100 × 100² ÷ 6 = 166666,7 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 100 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une section rectangulaire a une largeur b = 25 mm et une hauteur h = 40 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 6666.7,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 25 × 40² ÷ 6."
+       ],
+       "corrige": [
+        "W = 25 × 40² ÷ 6 = 6666,7 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 × 40 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une section rectangulaire a une largeur b = 30 mm et une hauteur h = 80 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 32000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 30 × 80² ÷ 6."
+       ],
+       "corrige": [
+        "W = 30 × 80² ÷ 6 = 32000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 × 80 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une section rectangulaire a une largeur b = 40 mm et une hauteur h = 120 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 96000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 40 × 120² ÷ 6."
+       ],
+       "corrige": [
+        "W = 40 × 120² ÷ 6 = 96000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 × 120 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une section rectangulaire a une largeur b = 60 mm et une hauteur h = 50 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 25000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 60 × 50² ÷ 6."
+       ],
+       "corrige": [
+        "W = 60 × 50² ÷ 6 = 25000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 50 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une section rectangulaire a une largeur b = 80 mm et une hauteur h = 90 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 108000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 80 × 90² ÷ 6."
+       ],
+       "corrige": [
+        "W = 80 × 90² ÷ 6 = 108000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 × 90 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une section rectangulaire a une largeur b = 100 mm et une hauteur h = 150 mm.",
+     "questions": [
+      {
+       "texte": "Module de flexion de la section",
+       "unite": "mm³",
+       "reponse": 375000.0,
+       "indices": [
+        "Pour un rectangle : W = b × h² ÷ 6. C'est la hauteur qui est au carré.",
+        "Remplace : W = 100 × 150² ÷ 6."
+       ],
+       "corrige": [
+        "W = 100 × 150² ÷ 6 = 375000 mm³."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 150 x² ÷ 6 (touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-flexion-contrainte",
+   "titre": "La contrainte de flexion",
+   "notion": "Contrainte σ = M/W",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une poutre de module de flexion W = 1000 mm³ subit un moment fléchissant M = 100 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 100000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 100 × 1 000."
+       ],
+       "corrige": [
+        "M = 100 × 1 000 = 100000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 100000 ÷ 1000."
+       ],
+       "corrige": [
+        "σ = 100000 ÷ 1000 = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une poutre de module de flexion W = 2500 mm³ subit un moment fléchissant M = 200 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 200000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 200 × 1 000."
+       ],
+       "corrige": [
+        "M = 200 × 1 000 = 200000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 80.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 200000 ÷ 2500."
+       ],
+       "corrige": [
+        "σ = 200000 ÷ 2500 = 80 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 ÷ 2500 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une poutre de module de flexion W = 4000 mm³ subit un moment fléchissant M = 250 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 250000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 250 × 1 000."
+       ],
+       "corrige": [
+        "M = 250 × 1 000 = 250000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 62.5,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 250000 ÷ 4000."
+       ],
+       "corrige": [
+        "σ = 250000 ÷ 4000 = 62,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250000 ÷ 4000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une poutre de module de flexion W = 5000 mm³ subit un moment fléchissant M = 400 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 400000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 400 × 1 000."
+       ],
+       "corrige": [
+        "M = 400 × 1 000 = 400000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 80.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 400000 ÷ 5000."
+       ],
+       "corrige": [
+        "σ = 400000 ÷ 5000 = 80 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400000 ÷ 5000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une poutre de module de flexion W = 10000 mm³ subit un moment fléchissant M = 500 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 500000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 500 × 1 000."
+       ],
+       "corrige": [
+        "M = 500 × 1 000 = 500000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 50.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 500000 ÷ 10000."
+       ],
+       "corrige": [
+        "σ = 500000 ÷ 10000 = 50 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000 ÷ 10000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une poutre de module de flexion W = 10000 mm³ subit un moment fléchissant M = 1000 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 1000000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 1000 × 1 000."
+       ],
+       "corrige": [
+        "M = 1000 × 1 000 = 1000000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 1000000 ÷ 10000."
+       ],
+       "corrige": [
+        "σ = 1000000 ÷ 10000 = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000 ÷ 10000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une poutre de module de flexion W = 2000 mm³ subit un moment fléchissant M = 100 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 100000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 100 × 1 000."
+       ],
+       "corrige": [
+        "M = 100 × 1 000 = 100000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 50.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 100000 ÷ 2000."
+       ],
+       "corrige": [
+        "σ = 100000 ÷ 2000 = 50 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000 ÷ 2000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une poutre de module de flexion W = 4000 mm³ subit un moment fléchissant M = 200 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 200000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 200 × 1 000."
+       ],
+       "corrige": [
+        "M = 200 × 1 000 = 200000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 50.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 200000 ÷ 4000."
+       ],
+       "corrige": [
+        "σ = 200000 ÷ 4000 = 50 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 ÷ 4000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une poutre de module de flexion W = 5000 mm³ subit un moment fléchissant M = 250 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 250000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 250 × 1 000."
+       ],
+       "corrige": [
+        "M = 250 × 1 000 = 250000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 50.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 250000 ÷ 5000."
+       ],
+       "corrige": [
+        "σ = 250000 ÷ 5000 = 50 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250000 ÷ 5000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une poutre de module de flexion W = 8000 mm³ subit un moment fléchissant M = 400 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 400000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 400 × 1 000."
+       ],
+       "corrige": [
+        "M = 400 × 1 000 = 400000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 50.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 400000 ÷ 8000."
+       ],
+       "corrige": [
+        "σ = 400000 ÷ 8000 = 50 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400000 ÷ 8000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une poutre de module de flexion W = 4000 mm³ subit un moment fléchissant M = 800 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 800000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 800 × 1 000."
+       ],
+       "corrige": [
+        "M = 800 × 1 000 = 800000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 200.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 800000 ÷ 4000."
+       ],
+       "corrige": [
+        "σ = 800000 ÷ 4000 = 200 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800000 ÷ 4000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une poutre de module de flexion W = 8000 mm³ subit un moment fléchissant M = 1250 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 1250000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 1250 × 1 000."
+       ],
+       "corrige": [
+        "M = 1250 × 1 000 = 1250000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1250 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 156.2,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 1250000 ÷ 8000."
+       ],
+       "corrige": [
+        "σ = 1250000 ÷ 8000 = 156,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1250000 ÷ 8000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une poutre de module de flexion W = 2500 mm³ subit un moment fléchissant M = 100 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 100000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 100 × 1 000."
+       ],
+       "corrige": [
+        "M = 100 × 1 000 = 100000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 40.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 100000 ÷ 2500."
+       ],
+       "corrige": [
+        "σ = 100000 ÷ 2500 = 40 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000 ÷ 2500 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une poutre de module de flexion W = 5000 mm³ subit un moment fléchissant M = 200 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 200000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 200 × 1 000."
+       ],
+       "corrige": [
+        "M = 200 × 1 000 = 200000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 40.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 200000 ÷ 5000."
+       ],
+       "corrige": [
+        "σ = 200000 ÷ 5000 = 40 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 ÷ 5000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une poutre de module de flexion W = 8000 mm³ subit un moment fléchissant M = 250 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 250000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 250 × 1 000."
+       ],
+       "corrige": [
+        "M = 250 × 1 000 = 250000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 31.2,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 250000 ÷ 8000."
+       ],
+       "corrige": [
+        "σ = 250000 ÷ 8000 = 31,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250000 ÷ 8000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une poutre de module de flexion W = 10000 mm³ subit un moment fléchissant M = 400 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 400000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 400 × 1 000."
+       ],
+       "corrige": [
+        "M = 400 × 1 000 = 400000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 40.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 400000 ÷ 10000."
+       ],
+       "corrige": [
+        "σ = 400000 ÷ 10000 = 40 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400000 ÷ 10000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une poutre de module de flexion W = 5000 mm³ subit un moment fléchissant M = 800 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 800000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 800 × 1 000."
+       ],
+       "corrige": [
+        "M = 800 × 1 000 = 800000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 160.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 800000 ÷ 5000."
+       ],
+       "corrige": [
+        "σ = 800000 ÷ 5000 = 160 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800000 ÷ 5000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une poutre de module de flexion W = 10000 mm³ subit un moment fléchissant M = 1250 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 1250000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 1250 × 1 000."
+       ],
+       "corrige": [
+        "M = 1250 × 1 000 = 1250000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1250 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 125.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 1250000 ÷ 10000."
+       ],
+       "corrige": [
+        "σ = 1250000 ÷ 10000 = 125 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1250000 ÷ 10000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une poutre de module de flexion W = 4000 mm³ subit un moment fléchissant M = 100 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 100000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 100 × 1 000."
+       ],
+       "corrige": [
+        "M = 100 × 1 000 = 100000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 25.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 100000 ÷ 4000."
+       ],
+       "corrige": [
+        "σ = 100000 ÷ 4000 = 25 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000 ÷ 4000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une poutre de module de flexion W = 8000 mm³ subit un moment fléchissant M = 200 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 200000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 200 × 1 000."
+       ],
+       "corrige": [
+        "M = 200 × 1 000 = 200000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 25.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 200000 ÷ 8000."
+       ],
+       "corrige": [
+        "σ = 200000 ÷ 8000 = 25 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 ÷ 8000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une poutre de module de flexion W = 10000 mm³ subit un moment fléchissant M = 250 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 250000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 250 × 1 000."
+       ],
+       "corrige": [
+        "M = 250 × 1 000 = 250000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 25.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 250000 ÷ 10000."
+       ],
+       "corrige": [
+        "σ = 250000 ÷ 10000 = 25 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250000 ÷ 10000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une poutre de module de flexion W = 2500 mm³ subit un moment fléchissant M = 500 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 500000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 500 × 1 000."
+       ],
+       "corrige": [
+        "M = 500 × 1 000 = 500000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 200.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 500000 ÷ 2500."
+       ],
+       "corrige": [
+        "σ = 500000 ÷ 2500 = 200 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000 ÷ 2500 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une poutre de module de flexion W = 8000 mm³ subit un moment fléchissant M = 800 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 800000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 800 × 1 000."
+       ],
+       "corrige": [
+        "M = 800 × 1 000 = 800000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 800000 ÷ 8000."
+       ],
+       "corrige": [
+        "σ = 800000 ÷ 8000 = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800000 ÷ 8000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une poutre de module de flexion W = 8000 mm³ subit un moment fléchissant M = 1600 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 1600000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 1600 × 1 000."
+       ],
+       "corrige": [
+        "M = 1600 × 1 000 = 1600000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 200.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 1600000 ÷ 8000."
+       ],
+       "corrige": [
+        "σ = 1600000 ÷ 8000 = 200 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600000 ÷ 8000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une poutre de module de flexion W = 5000 mm³ subit un moment fléchissant M = 100 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 100000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 100 × 1 000."
+       ],
+       "corrige": [
+        "M = 100 × 1 000 = 100000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 20.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 100000 ÷ 5000."
+       ],
+       "corrige": [
+        "σ = 100000 ÷ 5000 = 20 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000 ÷ 5000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une poutre de module de flexion W = 10000 mm³ subit un moment fléchissant M = 200 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 200000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 200 × 1 000."
+       ],
+       "corrige": [
+        "M = 200 × 1 000 = 200000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 20.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 200000 ÷ 10000."
+       ],
+       "corrige": [
+        "σ = 200000 ÷ 10000 = 20 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 ÷ 10000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une poutre de module de flexion W = 2000 mm³ subit un moment fléchissant M = 400 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 400000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 400 × 1 000."
+       ],
+       "corrige": [
+        "M = 400 × 1 000 = 400000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 200.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 400000 ÷ 2000."
+       ],
+       "corrige": [
+        "σ = 400000 ÷ 2000 = 200 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400000 ÷ 2000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une poutre de module de flexion W = 4000 mm³ subit un moment fléchissant M = 500 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 500000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 500 × 1 000."
+       ],
+       "corrige": [
+        "M = 500 × 1 000 = 500000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 125.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 500000 ÷ 4000."
+       ],
+       "corrige": [
+        "σ = 500000 ÷ 4000 = 125 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000 ÷ 4000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une poutre de module de flexion W = 10000 mm³ subit un moment fléchissant M = 800 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 800000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 800 × 1 000."
+       ],
+       "corrige": [
+        "M = 800 × 1 000 = 800000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 80.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 800000 ÷ 10000."
+       ],
+       "corrige": [
+        "σ = 800000 ÷ 10000 = 80 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800000 ÷ 10000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une poutre de module de flexion W = 10000 mm³ subit un moment fléchissant M = 1600 N·m.",
+     "questions": [
+      {
+       "texte": "Moment M en N·mm",
+       "unite": "N·mm",
+       "reponse": 1600000.0,
+       "indices": [
+        "1 m = 1 000 mm, donc 1 N·m = 1 000 N·mm : on multiplie par 1 000.",
+        "Calcule 1600 × 1 000."
+       ],
+       "corrige": [
+        "M = 1600 × 1 000 = 1600000 N·mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Contrainte maximale de flexion",
+       "unite": "MPa",
+       "reponse": 160.0,
+       "indices": [
+        "Contrainte de flexion : σ = M ÷ W, avec M en N·mm et W en mm³, le résultat est en N/mm², c'est-à-dire en MPa.",
+        "Remplace : σ = 1600000 ÷ 10000."
+       ],
+       "corrige": [
+        "σ = 1600000 ÷ 10000 = 160 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600000 ÷ 10000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-meca';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

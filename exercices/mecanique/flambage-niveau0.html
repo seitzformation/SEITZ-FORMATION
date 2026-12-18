@@ -1,0 +1,4404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flambage — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="meca">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
+    <p class="eyebrow">Mécanique appliquée</p>
+    <h1>Flambage</h1>
+    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="meca" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="meca"></div>
+    <div class="carte bilan" id="bilan" data-mat="meca">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="meca">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Flambage",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-flambage-longueur",
+   "titre": "La longueur de flambement",
+   "notion": "Longueur de flambement Lf = K × L",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un poteau de longueur L = 1 m est encastré aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,5.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 0.5,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,5 × 1."
+       ],
+       "corrige": [
+        "Lf = 0,5 × 1 = 0,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5 × 1 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 500.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 0,5 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 0,5 × 1 000 = 500 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un poteau de longueur L = 1,5 m est encastré à une extrémité, libre à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 2.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 3.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 2 × 1,5."
+       ],
+       "corrige": [
+        "Lf = 2 × 1,5 = 3 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 1,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 3000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 3 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 3 × 1 000 = 3000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un poteau de longueur L = 2,5 m est articulé aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 1.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 2.5,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 1 × 2,5."
+       ],
+       "corrige": [
+        "Lf = 1 × 2,5 = 2,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 2500.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 2,5 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 2,5 × 1 000 = 2500 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,5 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un poteau de longueur L = 4 m est encastré à une extrémité, articulé à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,7.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 2.8,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,7 × 4."
+       ],
+       "corrige": [
+        "Lf = 0,7 × 4 = 2,8 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,7 × 4 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 2800.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 2,8 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 2,8 × 1 000 = 2800 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,8 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un poteau de longueur L = 6 m est encastré aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,5.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 3.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,5 × 6."
+       ],
+       "corrige": [
+        "Lf = 0,5 × 6 = 3 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5 × 6 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 3000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 3 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 3 × 1 000 = 3000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un poteau de longueur L = 1 m est encastré à une extrémité, libre à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 2.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 2.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 2 × 1."
+       ],
+       "corrige": [
+        "Lf = 2 × 1 = 2 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 1 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 2000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 2 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 2 × 1 000 = 2000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un poteau de longueur L = 2 m est articulé aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 1.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 2.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 1 × 2."
+       ],
+       "corrige": [
+        "Lf = 1 × 2 = 2 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 2000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 2 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 2 × 1 000 = 2000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un poteau de longueur L = 3 m est encastré à une extrémité, articulé à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,7.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 2.1,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,7 × 3."
+       ],
+       "corrige": [
+        "Lf = 0,7 × 3 = 2,1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,7 × 3 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 2100.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 2,1 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 2,1 × 1 000 = 2100 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,1 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un poteau de longueur L = 5 m est encastré aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,5.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 2.5,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,5 × 5."
+       ],
+       "corrige": [
+        "Lf = 0,5 × 5 = 2,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5 × 5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 2500.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 2,5 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 2,5 × 1 000 = 2500 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,5 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un poteau de longueur L = 6 m est encastré à une extrémité, libre à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 2.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 12.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 2 × 6."
+       ],
+       "corrige": [
+        "Lf = 2 × 6 = 12 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 6 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 12000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 12 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 12 × 1 000 = 12000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un poteau de longueur L = 1,5 m est articulé aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 1.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 1.5,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 1 × 1,5."
+       ],
+       "corrige": [
+        "Lf = 1 × 1,5 = 1,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 1,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 1500.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 1,5 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 1,5 × 1 000 = 1500 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,5 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un poteau de longueur L = 2,5 m est encastré à une extrémité, articulé à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,7.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 1.75,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,7 × 2,5."
+       ],
+       "corrige": [
+        "Lf = 0,7 × 2,5 = 1,75 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,7 × 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 1750.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 1,75 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 1,75 × 1 000 = 1750 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,75 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un poteau de longueur L = 4 m est encastré aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,5.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 2.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,5 × 4."
+       ],
+       "corrige": [
+        "Lf = 0,5 × 4 = 2 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5 × 4 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 2000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 2 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 2 × 1 000 = 2000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un poteau de longueur L = 5 m est encastré à une extrémité, libre à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 2.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 10.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 2 × 5."
+       ],
+       "corrige": [
+        "Lf = 2 × 5 = 10 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 10000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 10 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 10 × 1 000 = 10000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un poteau de longueur L = 1 m est articulé aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 1.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 1.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 1 × 1."
+       ],
+       "corrige": [
+        "Lf = 1 × 1 = 1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 1 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 1000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 1 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 1 × 1 000 = 1000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un poteau de longueur L = 2 m est encastré à une extrémité, articulé à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,7.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 1.4,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,7 × 2."
+       ],
+       "corrige": [
+        "Lf = 0,7 × 2 = 1,4 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,7 × 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 1400.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 1,4 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 1,4 × 1 000 = 1400 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,4 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un poteau de longueur L = 3 m est encastré aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,5.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 1.5,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,5 × 3."
+       ],
+       "corrige": [
+        "Lf = 0,5 × 3 = 1,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5 × 3 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 1500.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 1,5 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 1,5 × 1 000 = 1500 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,5 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un poteau de longueur L = 4 m est encastré à une extrémité, libre à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 2.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 8.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 2 × 4."
+       ],
+       "corrige": [
+        "Lf = 2 × 4 = 8 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 4 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 8000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 8 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 8 × 1 000 = 8000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un poteau de longueur L = 6 m est articulé aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 1.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 6.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 1 × 6."
+       ],
+       "corrige": [
+        "Lf = 1 × 6 = 6 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 6 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 6000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 6 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 6 × 1 000 = 6000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un poteau de longueur L = 1,5 m est encastré à une extrémité, articulé à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,7.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 1.05,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,7 × 1,5."
+       ],
+       "corrige": [
+        "Lf = 0,7 × 1,5 = 1,05 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,7 × 1,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 1050.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 1,05 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 1,05 × 1 000 = 1050 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,05 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un poteau de longueur L = 2,5 m est encastré aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,5.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 1.25,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,5 × 2,5."
+       ],
+       "corrige": [
+        "Lf = 0,5 × 2,5 = 1,25 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5 × 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 1250.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 1,25 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 1,25 × 1 000 = 1250 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,25 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un poteau de longueur L = 3 m est encastré à une extrémité, libre à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 2.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 6.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 2 × 3."
+       ],
+       "corrige": [
+        "Lf = 2 × 3 = 6 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 3 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 6000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 6 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 6 × 1 000 = 6000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un poteau de longueur L = 5 m est articulé aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 1.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 5.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 1 × 5."
+       ],
+       "corrige": [
+        "Lf = 1 × 5 = 5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 5000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 5 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 5 × 1 000 = 5000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un poteau de longueur L = 1 m est encastré à une extrémité, articulé à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,7.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 0.7,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,7 × 1."
+       ],
+       "corrige": [
+        "Lf = 0,7 × 1 = 0,7 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,7 × 1 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 700.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 0,7 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 0,7 × 1 000 = 700 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,7 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un poteau de longueur L = 2 m est encastré aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,5.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 1.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,5 × 2."
+       ],
+       "corrige": [
+        "Lf = 0,5 × 2 = 1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5 × 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 1000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 1 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 1 × 1 000 = 1000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un poteau de longueur L = 2,5 m est encastré à une extrémité, libre à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 2.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 5.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 2 × 2,5."
+       ],
+       "corrige": [
+        "Lf = 2 × 2,5 = 5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 5000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 5 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 5 × 1 000 = 5000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un poteau de longueur L = 4 m est articulé aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 1.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 4.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 1 × 4."
+       ],
+       "corrige": [
+        "Lf = 1 × 4 = 4 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 × 4 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 4000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 4 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 4 × 1 000 = 4000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un poteau de longueur L = 6 m est encastré à une extrémité, articulé à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,7.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 4.2,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,7 × 6."
+       ],
+       "corrige": [
+        "Lf = 0,7 × 6 = 4,2 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,7 × 6 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 4200.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 4,2 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 4,2 × 1 000 = 4200 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4,2 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un poteau de longueur L = 1,5 m est encastré aux deux extrémités. Pour ce cas, le coefficient de longueur de flambement vaut K = 0,5.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 0.75,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 0,5 × 1,5."
+       ],
+       "corrige": [
+        "Lf = 0,5 × 1,5 = 0,75 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5 × 1,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 750.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 0,75 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 0,75 × 1 000 = 750 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,75 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un poteau de longueur L = 2 m est encastré à une extrémité, libre à l'autre. Pour ce cas, le coefficient de longueur de flambement vaut K = 2.",
+     "questions": [
+      {
+       "texte": "Longueur de flambement Lf = K × L",
+       "unite": "m",
+       "reponse": 4.0,
+       "indices": [
+        "La longueur de flambement, c'est Lf = K × L.",
+        "Remplace : Lf = 2 × 2."
+       ],
+       "corrige": [
+        "Lf = 2 × 2 = 4 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 × 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette longueur Lf en millimètres",
+       "unite": "mm",
+       "reponse": 4000.0,
+       "indices": [
+        "1 m = 1 000 mm : on multiplie par 1 000.",
+        "Calcule 4 × 1 000."
+       ],
+       "corrige": [
+        "Lf = 4 × 1 000 = 4000 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-flambage-rayon-giration",
+   "titre": "Le rayon de giration",
+   "notion": "Rayon de giration i = √(I/S)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une section a une aire S = 500 mm² et un moment quadratique I = 50000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 10.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(50000 ÷ 500)."
+       ],
+       "corrige": [
+        "i = √(50000 ÷ 500) = √100 = 10 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(50000 ÷ 500) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une section a une aire S = 1000 mm² et un moment quadratique I = 225000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 15.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(225000 ÷ 1000)."
+       ],
+       "corrige": [
+        "i = √(225000 ÷ 1000) = √225 = 15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(225000 ÷ 1000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une section a une aire S = 2000 mm² et un moment quadratique I = 800000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 20.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(800000 ÷ 2000)."
+       ],
+       "corrige": [
+        "i = √(800000 ÷ 2000) = √400 = 20 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(800000 ÷ 2000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une section a une aire S = 2500 mm² et un moment quadratique I = 1562500 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 25.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(1562500 ÷ 2500)."
+       ],
+       "corrige": [
+        "i = √(1562500 ÷ 2500) = √625 = 25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1562500 ÷ 2500) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une section a une aire S = 4000 mm² et un moment quadratique I = 3600000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 30.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(3600000 ÷ 4000)."
+       ],
+       "corrige": [
+        "i = √(3600000 ÷ 4000) = √900 = 30 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(3600000 ÷ 4000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une section a une aire S = 5000 mm² et un moment quadratique I = 8000000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 40.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(8000000 ÷ 5000)."
+       ],
+       "corrige": [
+        "i = √(8000000 ÷ 5000) = √1600 = 40 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(8000000 ÷ 5000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une section a une aire S = 1000 mm² et un moment quadratique I = 100000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 10.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(100000 ÷ 1000)."
+       ],
+       "corrige": [
+        "i = √(100000 ÷ 1000) = √100 = 10 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(100000 ÷ 1000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une section a une aire S = 2000 mm² et un moment quadratique I = 450000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 15.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(450000 ÷ 2000)."
+       ],
+       "corrige": [
+        "i = √(450000 ÷ 2000) = √225 = 15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(450000 ÷ 2000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une section a une aire S = 2500 mm² et un moment quadratique I = 1000000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 20.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(1000000 ÷ 2500)."
+       ],
+       "corrige": [
+        "i = √(1000000 ÷ 2500) = √400 = 20 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1000000 ÷ 2500) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une section a une aire S = 4000 mm² et un moment quadratique I = 2500000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 25.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(2500000 ÷ 4000)."
+       ],
+       "corrige": [
+        "i = √(2500000 ÷ 4000) = √625 = 25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(2500000 ÷ 4000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une section a une aire S = 5000 mm² et un moment quadratique I = 4500000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 30.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(4500000 ÷ 5000)."
+       ],
+       "corrige": [
+        "i = √(4500000 ÷ 5000) = √900 = 30 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(4500000 ÷ 5000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une section a une aire S = 500 mm² et un moment quadratique I = 800000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 40.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(800000 ÷ 500)."
+       ],
+       "corrige": [
+        "i = √(800000 ÷ 500) = √1600 = 40 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(800000 ÷ 500) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une section a une aire S = 2000 mm² et un moment quadratique I = 200000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 10.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(200000 ÷ 2000)."
+       ],
+       "corrige": [
+        "i = √(200000 ÷ 2000) = √100 = 10 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(200000 ÷ 2000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une section a une aire S = 2500 mm² et un moment quadratique I = 562500 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 15.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(562500 ÷ 2500)."
+       ],
+       "corrige": [
+        "i = √(562500 ÷ 2500) = √225 = 15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(562500 ÷ 2500) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une section a une aire S = 4000 mm² et un moment quadratique I = 1600000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 20.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(1600000 ÷ 4000)."
+       ],
+       "corrige": [
+        "i = √(1600000 ÷ 4000) = √400 = 20 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1600000 ÷ 4000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une section a une aire S = 5000 mm² et un moment quadratique I = 3125000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 25.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(3125000 ÷ 5000)."
+       ],
+       "corrige": [
+        "i = √(3125000 ÷ 5000) = √625 = 25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(3125000 ÷ 5000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une section a une aire S = 500 mm² et un moment quadratique I = 450000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 30.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(450000 ÷ 500)."
+       ],
+       "corrige": [
+        "i = √(450000 ÷ 500) = √900 = 30 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(450000 ÷ 500) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une section a une aire S = 1000 mm² et un moment quadratique I = 1600000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 40.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(1600000 ÷ 1000)."
+       ],
+       "corrige": [
+        "i = √(1600000 ÷ 1000) = √1600 = 40 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1600000 ÷ 1000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une section a une aire S = 2500 mm² et un moment quadratique I = 250000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 10.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(250000 ÷ 2500)."
+       ],
+       "corrige": [
+        "i = √(250000 ÷ 2500) = √100 = 10 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(250000 ÷ 2500) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une section a une aire S = 4000 mm² et un moment quadratique I = 900000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 15.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(900000 ÷ 4000)."
+       ],
+       "corrige": [
+        "i = √(900000 ÷ 4000) = √225 = 15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(900000 ÷ 4000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une section a une aire S = 5000 mm² et un moment quadratique I = 2000000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 20.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(2000000 ÷ 5000)."
+       ],
+       "corrige": [
+        "i = √(2000000 ÷ 5000) = √400 = 20 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(2000000 ÷ 5000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une section a une aire S = 500 mm² et un moment quadratique I = 312500 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 25.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(312500 ÷ 500)."
+       ],
+       "corrige": [
+        "i = √(312500 ÷ 500) = √625 = 25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(312500 ÷ 500) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une section a une aire S = 1000 mm² et un moment quadratique I = 900000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 30.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(900000 ÷ 1000)."
+       ],
+       "corrige": [
+        "i = √(900000 ÷ 1000) = √900 = 30 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(900000 ÷ 1000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une section a une aire S = 2000 mm² et un moment quadratique I = 3200000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 40.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(3200000 ÷ 2000)."
+       ],
+       "corrige": [
+        "i = √(3200000 ÷ 2000) = √1600 = 40 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(3200000 ÷ 2000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une section a une aire S = 4000 mm² et un moment quadratique I = 400000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 10.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(400000 ÷ 4000)."
+       ],
+       "corrige": [
+        "i = √(400000 ÷ 4000) = √100 = 10 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(400000 ÷ 4000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une section a une aire S = 5000 mm² et un moment quadratique I = 1125000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 15.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(1125000 ÷ 5000)."
+       ],
+       "corrige": [
+        "i = √(1125000 ÷ 5000) = √225 = 15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1125000 ÷ 5000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une section a une aire S = 500 mm² et un moment quadratique I = 200000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 20.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(200000 ÷ 500)."
+       ],
+       "corrige": [
+        "i = √(200000 ÷ 500) = √400 = 20 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(200000 ÷ 500) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une section a une aire S = 1000 mm² et un moment quadratique I = 625000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 25.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(625000 ÷ 1000)."
+       ],
+       "corrige": [
+        "i = √(625000 ÷ 1000) = √625 = 25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(625000 ÷ 1000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une section a une aire S = 2000 mm² et un moment quadratique I = 1800000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 30.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(1800000 ÷ 2000)."
+       ],
+       "corrige": [
+        "i = √(1800000 ÷ 2000) = √900 = 30 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(1800000 ÷ 2000) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une section a une aire S = 2500 mm² et un moment quadratique I = 4000000 mm⁴.",
+     "questions": [
+      {
+       "texte": "Rayon de giration de la section",
+       "unite": "mm",
+       "reponse": 40.0,
+       "indices": [
+        "Rayon de giration : i = √(I ÷ S).",
+        "Remplace : i = √(4000000 ÷ 2500)."
+       ],
+       "corrige": [
+        "i = √(4000000 ÷ 2500) = √1600 = 40 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape √(4000000 ÷ 2500) (touche √) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-flambage-elancement",
+   "titre": "L'élancement d'un poteau",
+   "notion": "Élancement λ = Lf/i",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un poteau a une longueur de flambement Lf = 1000 mm et un rayon de giration i = 10 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 100.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 1000 ÷ 10."
+       ],
+       "corrige": [
+        "λ = 1000 ÷ 10 = 100 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 10 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un poteau a une longueur de flambement Lf = 1500 mm et un rayon de giration i = 16 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 93.8,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 1500 ÷ 16."
+       ],
+       "corrige": [
+        "λ = 1500 ÷ 16 = 93,8 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 16 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2000 mm et un rayon de giration i = 25 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 80.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2000 ÷ 25."
+       ],
+       "corrige": [
+        "λ = 2000 ÷ 25 = 80 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 25 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2500 mm et un rayon de giration i = 40 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 62.5,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2500 ÷ 40."
+       ],
+       "corrige": [
+        "λ = 2500 ÷ 40 = 62,5 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 40 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un poteau a une longueur de flambement Lf = 4000 mm et un rayon de giration i = 20 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 200.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 4000 ÷ 20."
+       ],
+       "corrige": [
+        "λ = 4000 ÷ 20 = 200 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000 ÷ 20 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un poteau a une longueur de flambement Lf = 6000 mm et un rayon de giration i = 40 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 150.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 6000 ÷ 40."
+       ],
+       "corrige": [
+        "λ = 6000 ÷ 40 = 150 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6000 ÷ 40 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un poteau a une longueur de flambement Lf = 1500 mm et un rayon de giration i = 10 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 150.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 1500 ÷ 10."
+       ],
+       "corrige": [
+        "λ = 1500 ÷ 10 = 150 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 10 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2000 mm et un rayon de giration i = 16 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 125.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2000 ÷ 16."
+       ],
+       "corrige": [
+        "λ = 2000 ÷ 16 = 125 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 16 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2500 mm et un rayon de giration i = 20 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 125.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2500 ÷ 20."
+       ],
+       "corrige": [
+        "λ = 2500 ÷ 20 = 125 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 20 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un poteau a une longueur de flambement Lf = 3000 mm et un rayon de giration i = 40 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 75.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 3000 ÷ 40."
+       ],
+       "corrige": [
+        "λ = 3000 ÷ 40 = 75 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3000 ÷ 40 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un poteau a une longueur de flambement Lf = 5000 mm et un rayon de giration i = 40 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 125.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 5000 ÷ 40."
+       ],
+       "corrige": [
+        "λ = 5000 ÷ 40 = 125 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 40 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un poteau a une longueur de flambement Lf = 1000 mm et un rayon de giration i = 20 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 50.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 1000 ÷ 20."
+       ],
+       "corrige": [
+        "λ = 1000 ÷ 20 = 50 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 20 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2000 mm et un rayon de giration i = 10 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 200.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2000 ÷ 10."
+       ],
+       "corrige": [
+        "λ = 2000 ÷ 10 = 200 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 10 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2500 mm et un rayon de giration i = 12,5 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 200.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2500 ÷ 12,5."
+       ],
+       "corrige": [
+        "λ = 2500 ÷ 12,5 = 200 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 12,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un poteau a une longueur de flambement Lf = 3000 mm et un rayon de giration i = 20 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 150.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 3000 ÷ 20."
+       ],
+       "corrige": [
+        "λ = 3000 ÷ 20 = 150 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3000 ÷ 20 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un poteau a une longueur de flambement Lf = 4000 mm et un rayon de giration i = 50 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 80.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 4000 ÷ 50."
+       ],
+       "corrige": [
+        "λ = 4000 ÷ 50 = 80 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000 ÷ 50 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un poteau a une longueur de flambement Lf = 1000 mm et un rayon de giration i = 12,5 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 80.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 1000 ÷ 12,5."
+       ],
+       "corrige": [
+        "λ = 1000 ÷ 12,5 = 80 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 12,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un poteau a une longueur de flambement Lf = 1500 mm et un rayon de giration i = 20 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 75.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 1500 ÷ 20."
+       ],
+       "corrige": [
+        "λ = 1500 ÷ 20 = 75 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 20 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2000 mm et un rayon de giration i = 40 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 50.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2000 ÷ 40."
+       ],
+       "corrige": [
+        "λ = 2000 ÷ 40 = 50 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 40 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2500 mm et un rayon de giration i = 50 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 50.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2500 ÷ 50."
+       ],
+       "corrige": [
+        "λ = 2500 ÷ 50 = 50 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 50 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un poteau a une longueur de flambement Lf = 4000 mm et un rayon de giration i = 25 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 160.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 4000 ÷ 25."
+       ],
+       "corrige": [
+        "λ = 4000 ÷ 25 = 160 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000 ÷ 25 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un poteau a une longueur de flambement Lf = 6000 mm et un rayon de giration i = 50 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 120.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 6000 ÷ 50."
+       ],
+       "corrige": [
+        "λ = 6000 ÷ 50 = 120 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6000 ÷ 50 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un poteau a une longueur de flambement Lf = 1500 mm et un rayon de giration i = 12,5 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 120.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 1500 ÷ 12,5."
+       ],
+       "corrige": [
+        "λ = 1500 ÷ 12,5 = 120 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 ÷ 12,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2000 mm et un rayon de giration i = 20 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 100.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2000 ÷ 20."
+       ],
+       "corrige": [
+        "λ = 2000 ÷ 20 = 100 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 20 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2500 mm et un rayon de giration i = 25 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 100.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2500 ÷ 25."
+       ],
+       "corrige": [
+        "λ = 2500 ÷ 25 = 100 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 25 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un poteau a une longueur de flambement Lf = 3000 mm et un rayon de giration i = 50 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 60.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 3000 ÷ 50."
+       ],
+       "corrige": [
+        "λ = 3000 ÷ 50 = 60 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3000 ÷ 50 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un poteau a une longueur de flambement Lf = 5000 mm et un rayon de giration i = 50 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 100.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 5000 ÷ 50."
+       ],
+       "corrige": [
+        "λ = 5000 ÷ 50 = 100 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 ÷ 50 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un poteau a une longueur de flambement Lf = 1000 mm et un rayon de giration i = 25 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 40.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 1000 ÷ 25."
+       ],
+       "corrige": [
+        "λ = 1000 ÷ 25 = 40 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 ÷ 25 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2000 mm et un rayon de giration i = 12,5 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 160.0,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2000 ÷ 12,5."
+       ],
+       "corrige": [
+        "λ = 2000 ÷ 12,5 = 160 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 ÷ 12,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un poteau a une longueur de flambement Lf = 2500 mm et un rayon de giration i = 16 mm.",
+     "questions": [
+      {
+       "texte": "Élancement du poteau",
+       "unite": "sans unité",
+       "reponse": 156.2,
+       "indices": [
+        "Élancement : λ = Lf ÷ i. Les mm se simplifient, λ n'a pas d'unité.",
+        "Remplace : λ = 2500 ÷ 16."
+       ],
+       "corrige": [
+        "λ = 2500 ÷ 16 = 156,2 (sans unité)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 ÷ 16 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-flambage-euler",
+   "titre": "La charge critique d'Euler",
+   "notion": "Charge critique Fcr = π²EI/Lf²",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 200000 mm⁴ et une longueur de flambement Lf = 1000 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 394784.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 200000 ÷ 1000²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 200000 ÷ 1000² = 394784 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 200000 ÷ 1000 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 394.8,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 394784 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 394784 ÷ 1 000 = 394,8 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 394784 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 300000 mm⁴ et une longueur de flambement Lf = 1250 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 378993.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 300000 ÷ 1250²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 300000 ÷ 1250² = 378993 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 300000 ÷ 1250 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 379.0,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 378993 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 378993 ÷ 1 000 = 379 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 378993 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 500000 mm⁴ et une longueur de flambement Lf = 1500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 438649.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 500000 ÷ 1500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 500000 ÷ 1500² = 438649 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 500000 ÷ 1500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 438.6,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 438649 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 438649 ÷ 1 000 = 438,6 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 438649 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 750000 mm⁴ et une longueur de flambement Lf = 2000 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 370110.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 750000 ÷ 2000²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 750000 ÷ 2000² = 370110 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 750000 ÷ 2000 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 370.1,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 370110 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 370110 ÷ 1 000 = 370,1 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 370110 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 1000000 mm⁴ et une longueur de flambement Lf = 2500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 315827.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 1000000 ÷ 2500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 1000000 ÷ 2500² = 315827 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 1000000 ÷ 2500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 315.8,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 315827 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 315827 ÷ 1 000 = 315,8 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 315827 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 1500000 mm⁴ et une longueur de flambement Lf = 3500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 241705.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 1500000 ÷ 3500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 1500000 ÷ 3500² = 241705 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 1500000 ÷ 3500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 241.7,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 241705 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 241705 ÷ 1 000 = 241,7 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 241705 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 3000000 mm⁴ et une longueur de flambement Lf = 2500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 947482.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 3000000 ÷ 2500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 3000000 ÷ 2500² = 947482 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 3000000 ÷ 2500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 947.5,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 947482 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 947482 ÷ 1 000 = 947,5 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 947482 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 6000000 mm⁴ et une longueur de flambement Lf = 2500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 1894964.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 6000000 ÷ 2500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 6000000 ÷ 2500² = 1894964 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 6000000 ÷ 2500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 1895.0,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 1894964 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 1894964 ÷ 1 000 = 1895 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1894964 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 200000 mm⁴ et une longueur de flambement Lf = 1500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 175460.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 200000 ÷ 1500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 200000 ÷ 1500² = 175460 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 200000 ÷ 1500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 175.5,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 175460 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 175460 ÷ 1 000 = 175,5 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 175460 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 300000 mm⁴ et une longueur de flambement Lf = 2000 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 148044.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 300000 ÷ 2000²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 300000 ÷ 2000² = 148044 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 300000 ÷ 2000 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 148.0,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 148044 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 148044 ÷ 1 000 = 148 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 148044 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 500000 mm⁴ et une longueur de flambement Lf = 2500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 157914.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 500000 ÷ 2500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 500000 ÷ 2500² = 157914 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 500000 ÷ 2500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 157.9,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 157914 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 157914 ÷ 1 000 = 157,9 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 157914 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 750000 mm⁴ et une longueur de flambement Lf = 3000 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 164493.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 750000 ÷ 3000²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 750000 ÷ 3000² = 164493 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 750000 ÷ 3000 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 164.5,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 164493 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 164493 ÷ 1 000 = 164,5 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 164493 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 1000000 mm⁴ et une longueur de flambement Lf = 3500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 161136.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 1000000 ÷ 3500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 1000000 ÷ 3500² = 161136 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 1000000 ÷ 3500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 161.1,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 161136 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 161136 ÷ 1 000 = 161,1 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 161136 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 2000000 mm⁴ et une longueur de flambement Lf = 1500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 1754596.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 2000000 ÷ 1500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 2000000 ÷ 1500² = 1754596 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 2000000 ÷ 1500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 1754.6,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 1754596 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 1754596 ÷ 1 000 = 1754,6 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1754596 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 3000000 mm⁴ et une longueur de flambement Lf = 3500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 483409.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 3000000 ÷ 3500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 3000000 ÷ 3500² = 483409 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 3000000 ÷ 3500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 483.4,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 483409 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 483409 ÷ 1 000 = 483,4 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 483409 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 6000000 mm⁴ et une longueur de flambement Lf = 3500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 966818.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 6000000 ÷ 3500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 6000000 ÷ 3500² = 966818 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 6000000 ÷ 3500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 966.8,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 966818 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 966818 ÷ 1 000 = 966,8 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 966818 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 200000 mm⁴ et une longueur de flambement Lf = 2500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 63165.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 200000 ÷ 2500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 200000 ÷ 2500² = 63165 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 200000 ÷ 2500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 63.2,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 63165 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 63165 ÷ 1 000 = 63,2 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 63165 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 300000 mm⁴ et une longueur de flambement Lf = 3000 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 65797.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 300000 ÷ 3000²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 300000 ÷ 3000² = 65797 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 300000 ÷ 3000 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 65.8,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 65797 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 65797 ÷ 1 000 = 65,8 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 65797 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 500000 mm⁴ et une longueur de flambement Lf = 3500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 80568.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 500000 ÷ 3500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 500000 ÷ 3500² = 80568 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 500000 ÷ 3500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 80.6,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 80568 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 80568 ÷ 1 000 = 80,6 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80568 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 750000 mm⁴ et une longueur de flambement Lf = 4000 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 92528.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 750000 ÷ 4000²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 750000 ÷ 4000² = 92528 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 750000 ÷ 4000 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 92.5,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 92528 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 92528 ÷ 1 000 = 92,5 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 92528 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 1500000 mm⁴ et une longueur de flambement Lf = 1250 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 1894964.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 1500000 ÷ 1250²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 1500000 ÷ 1250² = 1894964 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 1500000 ÷ 1250 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 1895.0,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 1894964 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 1894964 ÷ 1 000 = 1895 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1894964 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 2000000 mm⁴ et une longueur de flambement Lf = 2500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 631655.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 2000000 ÷ 2500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 2000000 ÷ 2500² = 631655 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 2000000 ÷ 2500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 631.7,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 631655 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 631655 ÷ 1 000 = 631,7 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 631655 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 4000000 mm⁴ et une longueur de flambement Lf = 2000 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 1973921.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 4000000 ÷ 2000²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 4000000 ÷ 2000² = 1973921 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 4000000 ÷ 2000 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 1973.9,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 1973921 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 1973921 ÷ 1 000 = 1973,9 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1973921 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 8000000 mm⁴ et une longueur de flambement Lf = 3000 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 1754596.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 8000000 ÷ 3000²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 8000000 ÷ 3000² = 1754596 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 8000000 ÷ 3000 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 1754.6,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 1754596 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 1754596 ÷ 1 000 = 1754,6 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1754596 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 200000 mm⁴ et une longueur de flambement Lf = 3500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 32227.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 200000 ÷ 3500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 200000 ÷ 3500² = 32227 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 200000 ÷ 3500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 32.2,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 32227 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 32227 ÷ 1 000 = 32,2 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32227 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 300000 mm⁴ et une longueur de flambement Lf = 4000 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 37011.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 300000 ÷ 4000²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 300000 ÷ 4000² = 37011 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 300000 ÷ 4000 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 37.0,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 37011 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 37011 ÷ 1 000 = 37 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 37011 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 750000 mm⁴ et une longueur de flambement Lf = 1000 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 1480441.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 750000 ÷ 1000²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 750000 ÷ 1000² = 1480441 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 750000 ÷ 1000 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 1480.4,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 1480441 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 1480441 ÷ 1 000 = 1480,4 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1480441 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 1000000 mm⁴ et une longueur de flambement Lf = 1250 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 1263309.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 1000000 ÷ 1250²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 1000000 ÷ 1250² = 1263309 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 1000000 ÷ 1250 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 1263.3,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 1263309 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 1263309 ÷ 1 000 = 1263,3 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1263309 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 1500000 mm⁴ et une longueur de flambement Lf = 2000 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 740220.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 1500000 ÷ 2000²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 1500000 ÷ 2000² = 740220 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 1500000 ÷ 2000 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 740.2,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 740220 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 740220 ÷ 1 000 = 740,2 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 740220 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un poteau d'acier a un moment quadratique I = 2000000 mm⁴ et une longueur de flambement Lf = 3500 mm. Pour l'acier, E = 200 000 MPa.",
+     "questions": [
+      {
+       "texte": "Charge critique de flambement (formule d'Euler)",
+       "unite": "N",
+       "reponse": 322273.0,
+       "indices": [
+        "Charge critique d'Euler : Fcr = π² × E × I ÷ Lf², avec E en MPa (N/mm²), I en mm⁴ et Lf en mm : résultat en N.",
+        "Remplace : Fcr = π² × 200 000 × 2000000 ÷ 3500²."
+       ],
+       "corrige": [
+        "Fcr = π² × 200 000 × 2000000 ÷ 3500² = 322273 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π x² × 200000 × 2000000 ÷ 3500 x² (touche π, touche x²) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge critique en kilonewtons",
+       "unite": "kN",
+       "reponse": 322.3,
+       "indices": [
+        "1 kN = 1 000 N : on divise par 1 000.",
+        "Calcule 322273 ÷ 1 000."
+       ],
+       "corrige": [
+        "Fcr = 322273 ÷ 1 000 = 322,3 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 322273 ÷ 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-flambage-admissible",
+   "titre": "La charge admissible avec sécurité",
+   "notion": "Charge admissible Fadm = Fcr/s",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 100 kN. On applique un coefficient de sécurité s = 2.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 50.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 100 ÷ 2."
+       ],
+       "corrige": [
+        "Fadm = 100 ÷ 2 = 50 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 50000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 50 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 50 × 1 000 = 50000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 150 kN. On applique un coefficient de sécurité s = 3.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 50.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 150 ÷ 3."
+       ],
+       "corrige": [
+        "Fadm = 150 ÷ 3 = 50 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150 ÷ 3 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 50000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 50 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 50 × 1 000 = 50000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 200 kN. On applique un coefficient de sécurité s = 5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 40.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 200 ÷ 5."
+       ],
+       "corrige": [
+        "Fadm = 200 ÷ 5 = 40 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 40000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 40 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 40 × 1 000 = 40000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 300 kN. On applique un coefficient de sécurité s = 2,5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 120.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 300 ÷ 2,5."
+       ],
+       "corrige": [
+        "Fadm = 300 ÷ 2,5 = 120 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 ÷ 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 120000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 120 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 120 × 1 000 = 120000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 400 kN. On applique un coefficient de sécurité s = 4.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 100.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 400 ÷ 4."
+       ],
+       "corrige": [
+        "Fadm = 400 ÷ 4 = 100 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 100000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 100 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 100 × 1 000 = 100000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 500 kN. On applique un coefficient de sécurité s = 2.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 250.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 500 ÷ 2."
+       ],
+       "corrige": [
+        "Fadm = 500 ÷ 2 = 250 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 250000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 250 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 250 × 1 000 = 250000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 600 kN. On applique un coefficient de sécurité s = 3.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 200.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 600 ÷ 3."
+       ],
+       "corrige": [
+        "Fadm = 600 ÷ 3 = 200 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 ÷ 3 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 200000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 200 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 200 × 1 000 = 200000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 800 kN. On applique un coefficient de sécurité s = 5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 160.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 800 ÷ 5."
+       ],
+       "corrige": [
+        "Fadm = 800 ÷ 5 = 160 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 160000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 160 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 160 × 1 000 = 160000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 150 kN. On applique un coefficient de sécurité s = 2,5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 60.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 150 ÷ 2,5."
+       ],
+       "corrige": [
+        "Fadm = 150 ÷ 2,5 = 60 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150 ÷ 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 60000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 60 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 60 × 1 000 = 60000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 200 kN. On applique un coefficient de sécurité s = 4.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 50.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 200 ÷ 4."
+       ],
+       "corrige": [
+        "Fadm = 200 ÷ 4 = 50 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 50000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 50 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 50 × 1 000 = 50000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 300 kN. On applique un coefficient de sécurité s = 2.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 150.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 300 ÷ 2."
+       ],
+       "corrige": [
+        "Fadm = 300 ÷ 2 = 150 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 150000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 150 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 150 × 1 000 = 150000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 400 kN. On applique un coefficient de sécurité s = 3.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 133.3,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 400 ÷ 3."
+       ],
+       "corrige": [
+        "Fadm = 400 ÷ 3 = 133,3 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 3 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 133333.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 133,3 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 133,3 × 1 000 = 133333 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 133,3 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 480 kN. On applique un coefficient de sécurité s = 5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 96.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 480 ÷ 5."
+       ],
+       "corrige": [
+        "Fadm = 480 ÷ 5 = 96 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 480 ÷ 5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 96000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 96 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 96 × 1 000 = 96000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 96 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 600 kN. On applique un coefficient de sécurité s = 2,5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 240.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 600 ÷ 2,5."
+       ],
+       "corrige": [
+        "Fadm = 600 ÷ 2,5 = 240 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 ÷ 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 240000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 240 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 240 × 1 000 = 240000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 240 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 800 kN. On applique un coefficient de sécurité s = 4.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 200.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 800 ÷ 4."
+       ],
+       "corrige": [
+        "Fadm = 800 ÷ 4 = 200 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 200000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 200 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 200 × 1 000 = 200000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 150 kN. On applique un coefficient de sécurité s = 2.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 75.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 150 ÷ 2."
+       ],
+       "corrige": [
+        "Fadm = 150 ÷ 2 = 75 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 150 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 75000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 75 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 75 × 1 000 = 75000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 75 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 200 kN. On applique un coefficient de sécurité s = 3.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 66.7,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 200 ÷ 3."
+       ],
+       "corrige": [
+        "Fadm = 200 ÷ 3 = 66,7 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 3 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 66667.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 66,7 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 66,7 × 1 000 = 66667 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 66,7 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 240 kN. On applique un coefficient de sécurité s = 5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 48.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 240 ÷ 5."
+       ],
+       "corrige": [
+        "Fadm = 240 ÷ 5 = 48 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 240 ÷ 5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 48000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 48 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 48 × 1 000 = 48000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 400 kN. On applique un coefficient de sécurité s = 2,5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 160.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 400 ÷ 2,5."
+       ],
+       "corrige": [
+        "Fadm = 400 ÷ 2,5 = 160 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 160000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 160 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 160 × 1 000 = 160000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 480 kN. On applique un coefficient de sécurité s = 4.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 120.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 480 ÷ 4."
+       ],
+       "corrige": [
+        "Fadm = 480 ÷ 4 = 120 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 480 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 120000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 120 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 120 × 1 000 = 120000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 600 kN. On applique un coefficient de sécurité s = 2.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 300.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 600 ÷ 2."
+       ],
+       "corrige": [
+        "Fadm = 600 ÷ 2 = 300 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 300000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 300 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 300 × 1 000 = 300000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 800 kN. On applique un coefficient de sécurité s = 3.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 266.7,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 800 ÷ 3."
+       ],
+       "corrige": [
+        "Fadm = 800 ÷ 3 = 266,7 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 3 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 266667.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 266,7 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 266,7 × 1 000 = 266667 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 266,7 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 100 kN. On applique un coefficient de sécurité s = 5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 20.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 100 ÷ 5."
+       ],
+       "corrige": [
+        "Fadm = 100 ÷ 5 = 20 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 20000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 20 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 20 × 1 000 = 20000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 200 kN. On applique un coefficient de sécurité s = 2,5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 80.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 200 ÷ 2,5."
+       ],
+       "corrige": [
+        "Fadm = 200 ÷ 2,5 = 80 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 ÷ 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 80000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 80 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 80 × 1 000 = 80000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 240 kN. On applique un coefficient de sécurité s = 4.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 60.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 240 ÷ 4."
+       ],
+       "corrige": [
+        "Fadm = 240 ÷ 4 = 60 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 240 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 60000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 60 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 60 × 1 000 = 60000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 400 kN. On applique un coefficient de sécurité s = 2.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 200.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 400 ÷ 2."
+       ],
+       "corrige": [
+        "Fadm = 400 ÷ 2 = 200 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 ÷ 2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 200000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 200 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 200 × 1 000 = 200000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 480 kN. On applique un coefficient de sécurité s = 3.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 160.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 480 ÷ 3."
+       ],
+       "corrige": [
+        "Fadm = 480 ÷ 3 = 160 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 480 ÷ 3 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 160000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 160 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 160 × 1 000 = 160000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 500 kN. On applique un coefficient de sécurité s = 5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 100.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 500 ÷ 5."
+       ],
+       "corrige": [
+        "Fadm = 500 ÷ 5 = 100 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 ÷ 5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 100000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 100 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 100 × 1 000 = 100000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 800 kN. On applique un coefficient de sécurité s = 2,5.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 320.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 800 ÷ 2,5."
+       ],
+       "corrige": [
+        "Fadm = 800 ÷ 2,5 = 320 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 ÷ 2,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 320000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 320 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 320 × 1 000 = 320000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 320 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "La charge critique de flambement d'un poteau vaut Fcr = 100 kN. On applique un coefficient de sécurité s = 4.",
+     "questions": [
+      {
+       "texte": "Charge admissible du poteau",
+       "unite": "kN",
+       "reponse": 25.0,
+       "indices": [
+        "Charge admissible : Fadm = Fcr ÷ s.",
+        "Remplace : Fadm = 100 ÷ 4."
+       ],
+       "corrige": [
+        "Fadm = 100 ÷ 4 = 25 kN."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 ÷ 4 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cette charge admissible en newtons",
+       "unite": "N",
+       "reponse": 25000.0,
+       "indices": [
+        "1 kN = 1 000 N : on multiplie par 1 000.",
+        "Calcule 25 × 1 000."
+       ],
+       "corrige": [
+        "Fadm = 25 × 1 000 = 25000 N."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 × 1000 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-meca';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

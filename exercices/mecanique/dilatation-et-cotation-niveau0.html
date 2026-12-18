@@ -1,0 +1,4464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dilatation et cotation — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="meca">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
+    <p class="eyebrow">Mécanique appliquée</p>
+    <h1>Dilatation et cotation</h1>
+    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="meca" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="meca"></div>
+    <div class="carte bilan" id="bilan" data-mat="meca">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="meca">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Dilatation et cotation",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-dilatation-allongement",
+   "titre": "La dilatation d'une barre d'acier",
+   "notion": "Dilatation ΔL = α L0 ΔT",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une barre d'acier mesure L0 = 1 m. Sa température augmente de ΔT = 10 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 0.12,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 1 m = 1000 mm, donc ΔL = 12×10⁻⁶ × 1000 × 10."
+       ],
+       "corrige": [
+        "L0 = 1 × 1 000 = 1000 mm.",
+        "ΔL = 12×10⁻⁶ × 1000 × 10 = 0,12 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 1000 × 10 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une barre d'acier mesure L0 = 1 m. Sa température augmente de ΔT = 80 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 0.96,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 1 m = 1000 mm, donc ΔL = 12×10⁻⁶ × 1000 × 80."
+       ],
+       "corrige": [
+        "L0 = 1 × 1 000 = 1000 mm.",
+        "ΔL = 12×10⁻⁶ × 1000 × 80 = 0,96 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 1000 × 80 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une barre d'acier mesure L0 = 2 m. Sa température augmente de ΔT = 50 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 1.2,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 2 m = 2000 mm, donc ΔL = 12×10⁻⁶ × 2000 × 50."
+       ],
+       "corrige": [
+        "L0 = 2 × 1 000 = 2000 mm.",
+        "ΔL = 12×10⁻⁶ × 2000 × 50 = 1,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 2000 × 50 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une barre d'acier mesure L0 = 3 m. Sa température augmente de ΔT = 30 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 1.08,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 3 m = 3000 mm, donc ΔL = 12×10⁻⁶ × 3000 × 30."
+       ],
+       "corrige": [
+        "L0 = 3 × 1 000 = 3000 mm.",
+        "ΔL = 12×10⁻⁶ × 3000 × 30 = 1,08 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 3000 × 30 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une barre d'acier mesure L0 = 4 m. Sa température augmente de ΔT = 20 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 0.96,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 4 m = 4000 mm, donc ΔL = 12×10⁻⁶ × 4000 × 20."
+       ],
+       "corrige": [
+        "L0 = 4 × 1 000 = 4000 mm.",
+        "ΔL = 12×10⁻⁶ × 4000 × 20 = 0,96 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 4000 × 20 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une barre d'acier mesure L0 = 4 m. Sa température augmente de ΔT = 100 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 4.8,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 4 m = 4000 mm, donc ΔL = 12×10⁻⁶ × 4000 × 100."
+       ],
+       "corrige": [
+        "L0 = 4 × 1 000 = 4000 mm.",
+        "ΔL = 12×10⁻⁶ × 4000 × 100 = 4,8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 4000 × 100 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une barre d'acier mesure L0 = 5 m. Sa température augmente de ΔT = 60 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 3.6,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 5 m = 5000 mm, donc ΔL = 12×10⁻⁶ × 5000 × 60."
+       ],
+       "corrige": [
+        "L0 = 5 × 1 000 = 5000 mm.",
+        "ΔL = 12×10⁻⁶ × 5000 × 60 = 3,6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 5000 × 60 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une barre d'acier mesure L0 = 6 m. Sa température augmente de ΔT = 40 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 2.88,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 6 m = 6000 mm, donc ΔL = 12×10⁻⁶ × 6000 × 40."
+       ],
+       "corrige": [
+        "L0 = 6 × 1 000 = 6000 mm.",
+        "ΔL = 12×10⁻⁶ × 6000 × 40 = 2,88 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 6000 × 40 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une barre d'acier mesure L0 = 8 m. Sa température augmente de ΔT = 25 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 2.4,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 8 m = 8000 mm, donc ΔL = 12×10⁻⁶ × 8000 × 25."
+       ],
+       "corrige": [
+        "L0 = 8 × 1 000 = 8000 mm.",
+        "ΔL = 12×10⁻⁶ × 8000 × 25 = 2,4 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 8000 × 25 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une barre d'acier mesure L0 = 10 m. Sa température augmente de ΔT = 10 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 1.2,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 10 m = 10000 mm, donc ΔL = 12×10⁻⁶ × 10000 × 10."
+       ],
+       "corrige": [
+        "L0 = 10 × 1 000 = 10000 mm.",
+        "ΔL = 12×10⁻⁶ × 10000 × 10 = 1,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 10000 × 10 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une barre d'acier mesure L0 = 10 m. Sa température augmente de ΔT = 80 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 9.6,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 10 m = 10000 mm, donc ΔL = 12×10⁻⁶ × 10000 × 80."
+       ],
+       "corrige": [
+        "L0 = 10 × 1 000 = 10000 mm.",
+        "ΔL = 12×10⁻⁶ × 10000 × 80 = 9,6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 10000 × 80 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une barre d'acier mesure L0 = 1 m. Sa température augmente de ΔT = 50 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 0.6,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 1 m = 1000 mm, donc ΔL = 12×10⁻⁶ × 1000 × 50."
+       ],
+       "corrige": [
+        "L0 = 1 × 1 000 = 1000 mm.",
+        "ΔL = 12×10⁻⁶ × 1000 × 50 = 0,6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 1000 × 50 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une barre d'acier mesure L0 = 2 m. Sa température augmente de ΔT = 30 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 0.72,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 2 m = 2000 mm, donc ΔL = 12×10⁻⁶ × 2000 × 30."
+       ],
+       "corrige": [
+        "L0 = 2 × 1 000 = 2000 mm.",
+        "ΔL = 12×10⁻⁶ × 2000 × 30 = 0,72 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 2000 × 30 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une barre d'acier mesure L0 = 3 m. Sa température augmente de ΔT = 20 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 0.72,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 3 m = 3000 mm, donc ΔL = 12×10⁻⁶ × 3000 × 20."
+       ],
+       "corrige": [
+        "L0 = 3 × 1 000 = 3000 mm.",
+        "ΔL = 12×10⁻⁶ × 3000 × 20 = 0,72 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 3000 × 20 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une barre d'acier mesure L0 = 3 m. Sa température augmente de ΔT = 100 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 3.6,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 3 m = 3000 mm, donc ΔL = 12×10⁻⁶ × 3000 × 100."
+       ],
+       "corrige": [
+        "L0 = 3 × 1 000 = 3000 mm.",
+        "ΔL = 12×10⁻⁶ × 3000 × 100 = 3,6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 3000 × 100 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une barre d'acier mesure L0 = 4 m. Sa température augmente de ΔT = 60 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 2.88,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 4 m = 4000 mm, donc ΔL = 12×10⁻⁶ × 4000 × 60."
+       ],
+       "corrige": [
+        "L0 = 4 × 1 000 = 4000 mm.",
+        "ΔL = 12×10⁻⁶ × 4000 × 60 = 2,88 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 4000 × 60 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une barre d'acier mesure L0 = 5 m. Sa température augmente de ΔT = 40 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 2.4,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 5 m = 5000 mm, donc ΔL = 12×10⁻⁶ × 5000 × 40."
+       ],
+       "corrige": [
+        "L0 = 5 × 1 000 = 5000 mm.",
+        "ΔL = 12×10⁻⁶ × 5000 × 40 = 2,4 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 5000 × 40 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une barre d'acier mesure L0 = 6 m. Sa température augmente de ΔT = 25 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 1.8,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 6 m = 6000 mm, donc ΔL = 12×10⁻⁶ × 6000 × 25."
+       ],
+       "corrige": [
+        "L0 = 6 × 1 000 = 6000 mm.",
+        "ΔL = 12×10⁻⁶ × 6000 × 25 = 1,8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 6000 × 25 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une barre d'acier mesure L0 = 8 m. Sa température augmente de ΔT = 10 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 0.96,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 8 m = 8000 mm, donc ΔL = 12×10⁻⁶ × 8000 × 10."
+       ],
+       "corrige": [
+        "L0 = 8 × 1 000 = 8000 mm.",
+        "ΔL = 12×10⁻⁶ × 8000 × 10 = 0,96 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 8000 × 10 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une barre d'acier mesure L0 = 8 m. Sa température augmente de ΔT = 80 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 7.68,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 8 m = 8000 mm, donc ΔL = 12×10⁻⁶ × 8000 × 80."
+       ],
+       "corrige": [
+        "L0 = 8 × 1 000 = 8000 mm.",
+        "ΔL = 12×10⁻⁶ × 8000 × 80 = 7,68 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 8000 × 80 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une barre d'acier mesure L0 = 10 m. Sa température augmente de ΔT = 50 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 6.0,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 10 m = 10000 mm, donc ΔL = 12×10⁻⁶ × 10000 × 50."
+       ],
+       "corrige": [
+        "L0 = 10 × 1 000 = 10000 mm.",
+        "ΔL = 12×10⁻⁶ × 10000 × 50 = 6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 10000 × 50 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une barre d'acier mesure L0 = 1 m. Sa température augmente de ΔT = 30 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 0.36,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 1 m = 1000 mm, donc ΔL = 12×10⁻⁶ × 1000 × 30."
+       ],
+       "corrige": [
+        "L0 = 1 × 1 000 = 1000 mm.",
+        "ΔL = 12×10⁻⁶ × 1000 × 30 = 0,36 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 1000 × 30 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une barre d'acier mesure L0 = 2 m. Sa température augmente de ΔT = 20 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 0.48,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 2 m = 2000 mm, donc ΔL = 12×10⁻⁶ × 2000 × 20."
+       ],
+       "corrige": [
+        "L0 = 2 × 1 000 = 2000 mm.",
+        "ΔL = 12×10⁻⁶ × 2000 × 20 = 0,48 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 2000 × 20 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une barre d'acier mesure L0 = 2 m. Sa température augmente de ΔT = 100 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 2.4,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 2 m = 2000 mm, donc ΔL = 12×10⁻⁶ × 2000 × 100."
+       ],
+       "corrige": [
+        "L0 = 2 × 1 000 = 2000 mm.",
+        "ΔL = 12×10⁻⁶ × 2000 × 100 = 2,4 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 2000 × 100 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une barre d'acier mesure L0 = 3 m. Sa température augmente de ΔT = 60 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 2.16,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 3 m = 3000 mm, donc ΔL = 12×10⁻⁶ × 3000 × 60."
+       ],
+       "corrige": [
+        "L0 = 3 × 1 000 = 3000 mm.",
+        "ΔL = 12×10⁻⁶ × 3000 × 60 = 2,16 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 3000 × 60 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une barre d'acier mesure L0 = 4 m. Sa température augmente de ΔT = 40 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 1.92,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 4 m = 4000 mm, donc ΔL = 12×10⁻⁶ × 4000 × 40."
+       ],
+       "corrige": [
+        "L0 = 4 × 1 000 = 4000 mm.",
+        "ΔL = 12×10⁻⁶ × 4000 × 40 = 1,92 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 4000 × 40 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une barre d'acier mesure L0 = 5 m. Sa température augmente de ΔT = 25 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 1.5,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 5 m = 5000 mm, donc ΔL = 12×10⁻⁶ × 5000 × 25."
+       ],
+       "corrige": [
+        "L0 = 5 × 1 000 = 5000 mm.",
+        "ΔL = 12×10⁻⁶ × 5000 × 25 = 1,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 5000 × 25 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une barre d'acier mesure L0 = 6 m. Sa température augmente de ΔT = 10 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 0.72,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 6 m = 6000 mm, donc ΔL = 12×10⁻⁶ × 6000 × 10."
+       ],
+       "corrige": [
+        "L0 = 6 × 1 000 = 6000 mm.",
+        "ΔL = 12×10⁻⁶ × 6000 × 10 = 0,72 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 6000 × 10 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une barre d'acier mesure L0 = 6 m. Sa température augmente de ΔT = 80 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 5.76,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 6 m = 6000 mm, donc ΔL = 12×10⁻⁶ × 6000 × 80."
+       ],
+       "corrige": [
+        "L0 = 6 × 1 000 = 6000 mm.",
+        "ΔL = 12×10⁻⁶ × 6000 × 80 = 5,76 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 6000 × 80 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une barre d'acier mesure L0 = 8 m. Sa température augmente de ΔT = 50 °C. Pour l'acier, α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement de la barre par dilatation",
+       "unite": "mm",
+       "reponse": 4.8,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm pour obtenir ΔL en mm.",
+        "L0 = 8 m = 8000 mm, donc ΔL = 12×10⁻⁶ × 8000 × 50."
+       ],
+       "corrige": [
+        "L0 = 8 × 1 000 = 8000 mm.",
+        "ΔL = 12×10⁻⁶ × 8000 × 50 = 4,8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×10^-6 × 8000 × 50 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-dilatation-longueur-finale",
+   "titre": "La longueur finale après dilatation",
+   "notion": "Longueur finale Lf = L0 + ΔL",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un profilé en aluminium mesure L0 = 0,5 m. Sa température augmente de ΔT = 10 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 0.11,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 0,5 m = 500 mm, donc ΔL = 23×10⁻⁶ × 500 × 10."
+       ],
+       "corrige": [
+        "L0 = 0,5 × 1 000 = 500 mm.",
+        "ΔL = 23×10⁻⁶ × 500 × 10 = 0,11 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 500 × 10 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 500.12,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 500 + 0,11."
+       ],
+       "corrige": [
+        "Lf = 500 + 0,11 = 500,12 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 + 0,11 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un profilé en aluminium mesure L0 = 1 m. Sa température augmente de ΔT = 50 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 1.15,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 1 m = 1000 mm, donc ΔL = 23×10⁻⁶ × 1000 × 50."
+       ],
+       "corrige": [
+        "L0 = 1 × 1 000 = 1000 mm.",
+        "ΔL = 23×10⁻⁶ × 1000 × 50 = 1,15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 1000 × 50 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 1001.15,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 1000 + 1,15."
+       ],
+       "corrige": [
+        "Lf = 1000 + 1,15 = 1001,15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 + 1,15 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un profilé en aluminium mesure L0 = 2 m. Sa température augmente de ΔT = 20 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 0.92,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 2 m = 2000 mm, donc ΔL = 23×10⁻⁶ × 2000 × 20."
+       ],
+       "corrige": [
+        "L0 = 2 × 1 000 = 2000 mm.",
+        "ΔL = 23×10⁻⁶ × 2000 × 20 = 0,92 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 2000 × 20 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 2000.92,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 2000 + 0,92."
+       ],
+       "corrige": [
+        "Lf = 2000 + 0,92 = 2000,92 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 + 0,92 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un profilé en aluminium mesure L0 = 2,5 m. Sa température augmente de ΔT = 60 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 3.45,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 2,5 m = 2500 mm, donc ΔL = 23×10⁻⁶ × 2500 × 60."
+       ],
+       "corrige": [
+        "L0 = 2,5 × 1 000 = 2500 mm.",
+        "ΔL = 23×10⁻⁶ × 2500 × 60 = 3,45 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 2500 × 60 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 2503.45,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 2500 + 3,45."
+       ],
+       "corrige": [
+        "Lf = 2500 + 3,45 = 2503,45 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 + 3,45 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un profilé en aluminium mesure L0 = 4 m. Sa température augmente de ΔT = 30 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 2.76,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 4 m = 4000 mm, donc ΔL = 23×10⁻⁶ × 4000 × 30."
+       ],
+       "corrige": [
+        "L0 = 4 × 1 000 = 4000 mm.",
+        "ΔL = 23×10⁻⁶ × 4000 × 30 = 2,76 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 4000 × 30 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 4002.76,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 4000 + 2,76."
+       ],
+       "corrige": [
+        "Lf = 4000 + 2,76 = 4002,76 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000 + 2,76 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un profilé en aluminium mesure L0 = 5 m. Sa température augmente de ΔT = 80 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 9.2,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 5 m = 5000 mm, donc ΔL = 23×10⁻⁶ × 5000 × 80."
+       ],
+       "corrige": [
+        "L0 = 5 × 1 000 = 5000 mm.",
+        "ΔL = 23×10⁻⁶ × 5000 × 80 = 9,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 5000 × 80 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 5009.2,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 5000 + 9,2."
+       ],
+       "corrige": [
+        "Lf = 5000 + 9,2 = 5009,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 + 9,2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un profilé en aluminium mesure L0 = 1 m. Sa température augmente de ΔT = 40 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 0.92,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 1 m = 1000 mm, donc ΔL = 23×10⁻⁶ × 1000 × 40."
+       ],
+       "corrige": [
+        "L0 = 1 × 1 000 = 1000 mm.",
+        "ΔL = 23×10⁻⁶ × 1000 × 40 = 0,92 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 1000 × 40 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 1000.92,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 1000 + 0,92."
+       ],
+       "corrige": [
+        "Lf = 1000 + 0,92 = 1000,92 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 + 0,92 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un profilé en aluminium mesure L0 = 2 m. Sa température augmente de ΔT = 10 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 0.46,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 2 m = 2000 mm, donc ΔL = 23×10⁻⁶ × 2000 × 10."
+       ],
+       "corrige": [
+        "L0 = 2 × 1 000 = 2000 mm.",
+        "ΔL = 23×10⁻⁶ × 2000 × 10 = 0,46 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 2000 × 10 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 2000.46,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 2000 + 0,46."
+       ],
+       "corrige": [
+        "Lf = 2000 + 0,46 = 2000,46 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 + 0,46 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un profilé en aluminium mesure L0 = 2,5 m. Sa température augmente de ΔT = 50 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 2.88,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 2,5 m = 2500 mm, donc ΔL = 23×10⁻⁶ × 2500 × 50."
+       ],
+       "corrige": [
+        "L0 = 2,5 × 1 000 = 2500 mm.",
+        "ΔL = 23×10⁻⁶ × 2500 × 50 = 2,88 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 2500 × 50 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 2502.88,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 2500 + 2,88."
+       ],
+       "corrige": [
+        "Lf = 2500 + 2,88 = 2502,88 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 + 2,88 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un profilé en aluminium mesure L0 = 4 m. Sa température augmente de ΔT = 20 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 1.84,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 4 m = 4000 mm, donc ΔL = 23×10⁻⁶ × 4000 × 20."
+       ],
+       "corrige": [
+        "L0 = 4 × 1 000 = 4000 mm.",
+        "ΔL = 23×10⁻⁶ × 4000 × 20 = 1,84 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 4000 × 20 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 4001.84,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 4000 + 1,84."
+       ],
+       "corrige": [
+        "Lf = 4000 + 1,84 = 4001,84 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000 + 1,84 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un profilé en aluminium mesure L0 = 5 m. Sa température augmente de ΔT = 60 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 6.9,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 5 m = 5000 mm, donc ΔL = 23×10⁻⁶ × 5000 × 60."
+       ],
+       "corrige": [
+        "L0 = 5 × 1 000 = 5000 mm.",
+        "ΔL = 23×10⁻⁶ × 5000 × 60 = 6,9 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 5000 × 60 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 5006.9,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 5000 + 6,9."
+       ],
+       "corrige": [
+        "Lf = 5000 + 6,9 = 5006,9 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 + 6,9 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un profilé en aluminium mesure L0 = 1 m. Sa température augmente de ΔT = 30 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 0.69,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 1 m = 1000 mm, donc ΔL = 23×10⁻⁶ × 1000 × 30."
+       ],
+       "corrige": [
+        "L0 = 1 × 1 000 = 1000 mm.",
+        "ΔL = 23×10⁻⁶ × 1000 × 30 = 0,69 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 1000 × 30 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 1000.69,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 1000 + 0,69."
+       ],
+       "corrige": [
+        "Lf = 1000 + 0,69 = 1000,69 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 + 0,69 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un profilé en aluminium mesure L0 = 1,5 m. Sa température augmente de ΔT = 80 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 2.76,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 1,5 m = 1500 mm, donc ΔL = 23×10⁻⁶ × 1500 × 80."
+       ],
+       "corrige": [
+        "L0 = 1,5 × 1 000 = 1500 mm.",
+        "ΔL = 23×10⁻⁶ × 1500 × 80 = 2,76 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 1500 × 80 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 1502.76,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 1500 + 2,76."
+       ],
+       "corrige": [
+        "Lf = 1500 + 2,76 = 1502,76 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 + 2,76 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un profilé en aluminium mesure L0 = 2,5 m. Sa température augmente de ΔT = 40 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 2.3,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 2,5 m = 2500 mm, donc ΔL = 23×10⁻⁶ × 2500 × 40."
+       ],
+       "corrige": [
+        "L0 = 2,5 × 1 000 = 2500 mm.",
+        "ΔL = 23×10⁻⁶ × 2500 × 40 = 2,3 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 2500 × 40 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 2502.3,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 2500 + 2,3."
+       ],
+       "corrige": [
+        "Lf = 2500 + 2,3 = 2502,3 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 + 2,3 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un profilé en aluminium mesure L0 = 4 m. Sa température augmente de ΔT = 10 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 0.92,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 4 m = 4000 mm, donc ΔL = 23×10⁻⁶ × 4000 × 10."
+       ],
+       "corrige": [
+        "L0 = 4 × 1 000 = 4000 mm.",
+        "ΔL = 23×10⁻⁶ × 4000 × 10 = 0,92 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 4000 × 10 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 4000.92,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 4000 + 0,92."
+       ],
+       "corrige": [
+        "Lf = 4000 + 0,92 = 4000,92 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000 + 0,92 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un profilé en aluminium mesure L0 = 5 m. Sa température augmente de ΔT = 50 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 5.75,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 5 m = 5000 mm, donc ΔL = 23×10⁻⁶ × 5000 × 50."
+       ],
+       "corrige": [
+        "L0 = 5 × 1 000 = 5000 mm.",
+        "ΔL = 23×10⁻⁶ × 5000 × 50 = 5,75 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 5000 × 50 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 5005.75,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 5000 + 5,75."
+       ],
+       "corrige": [
+        "Lf = 5000 + 5,75 = 5005,75 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 + 5,75 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un profilé en aluminium mesure L0 = 1 m. Sa température augmente de ΔT = 20 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 0.46,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 1 m = 1000 mm, donc ΔL = 23×10⁻⁶ × 1000 × 20."
+       ],
+       "corrige": [
+        "L0 = 1 × 1 000 = 1000 mm.",
+        "ΔL = 23×10⁻⁶ × 1000 × 20 = 0,46 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 1000 × 20 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 1000.46,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 1000 + 0,46."
+       ],
+       "corrige": [
+        "Lf = 1000 + 0,46 = 1000,46 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 + 0,46 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un profilé en aluminium mesure L0 = 1,5 m. Sa température augmente de ΔT = 60 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 2.07,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 1,5 m = 1500 mm, donc ΔL = 23×10⁻⁶ × 1500 × 60."
+       ],
+       "corrige": [
+        "L0 = 1,5 × 1 000 = 1500 mm.",
+        "ΔL = 23×10⁻⁶ × 1500 × 60 = 2,07 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 1500 × 60 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 1502.07,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 1500 + 2,07."
+       ],
+       "corrige": [
+        "Lf = 1500 + 2,07 = 1502,07 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 + 2,07 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un profilé en aluminium mesure L0 = 2,5 m. Sa température augmente de ΔT = 30 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 1.73,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 2,5 m = 2500 mm, donc ΔL = 23×10⁻⁶ × 2500 × 30."
+       ],
+       "corrige": [
+        "L0 = 2,5 × 1 000 = 2500 mm.",
+        "ΔL = 23×10⁻⁶ × 2500 × 30 = 1,73 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 2500 × 30 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 2501.72,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 2500 + 1,73."
+       ],
+       "corrige": [
+        "Lf = 2500 + 1,73 = 2501,72 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 + 1,73 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un profilé en aluminium mesure L0 = 3 m. Sa température augmente de ΔT = 80 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 5.52,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 3 m = 3000 mm, donc ΔL = 23×10⁻⁶ × 3000 × 80."
+       ],
+       "corrige": [
+        "L0 = 3 × 1 000 = 3000 mm.",
+        "ΔL = 23×10⁻⁶ × 3000 × 80 = 5,52 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 3000 × 80 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 3005.52,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 3000 + 5,52."
+       ],
+       "corrige": [
+        "Lf = 3000 + 5,52 = 3005,52 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3000 + 5,52 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un profilé en aluminium mesure L0 = 5 m. Sa température augmente de ΔT = 40 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 4.6,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 5 m = 5000 mm, donc ΔL = 23×10⁻⁶ × 5000 × 40."
+       ],
+       "corrige": [
+        "L0 = 5 × 1 000 = 5000 mm.",
+        "ΔL = 23×10⁻⁶ × 5000 × 40 = 4,6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 5000 × 40 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 5004.6,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 5000 + 4,6."
+       ],
+       "corrige": [
+        "Lf = 5000 + 4,6 = 5004,6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 + 4,6 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un profilé en aluminium mesure L0 = 1 m. Sa température augmente de ΔT = 10 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 0.23,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 1 m = 1000 mm, donc ΔL = 23×10⁻⁶ × 1000 × 10."
+       ],
+       "corrige": [
+        "L0 = 1 × 1 000 = 1000 mm.",
+        "ΔL = 23×10⁻⁶ × 1000 × 10 = 0,23 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 1000 × 10 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 1000.23,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 1000 + 0,23."
+       ],
+       "corrige": [
+        "Lf = 1000 + 0,23 = 1000,23 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 + 0,23 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un profilé en aluminium mesure L0 = 1,5 m. Sa température augmente de ΔT = 50 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 1.73,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 1,5 m = 1500 mm, donc ΔL = 23×10⁻⁶ × 1500 × 50."
+       ],
+       "corrige": [
+        "L0 = 1,5 × 1 000 = 1500 mm.",
+        "ΔL = 23×10⁻⁶ × 1500 × 50 = 1,73 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 1500 × 50 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 1501.72,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 1500 + 1,73."
+       ],
+       "corrige": [
+        "Lf = 1500 + 1,73 = 1501,72 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 + 1,73 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un profilé en aluminium mesure L0 = 2,5 m. Sa température augmente de ΔT = 20 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 1.15,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 2,5 m = 2500 mm, donc ΔL = 23×10⁻⁶ × 2500 × 20."
+       ],
+       "corrige": [
+        "L0 = 2,5 × 1 000 = 2500 mm.",
+        "ΔL = 23×10⁻⁶ × 2500 × 20 = 1,15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 2500 × 20 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 2501.15,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 2500 + 1,15."
+       ],
+       "corrige": [
+        "Lf = 2500 + 1,15 = 2501,15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 + 1,15 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un profilé en aluminium mesure L0 = 3 m. Sa température augmente de ΔT = 60 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 4.14,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 3 m = 3000 mm, donc ΔL = 23×10⁻⁶ × 3000 × 60."
+       ],
+       "corrige": [
+        "L0 = 3 × 1 000 = 3000 mm.",
+        "ΔL = 23×10⁻⁶ × 3000 × 60 = 4,14 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 3000 × 60 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 3004.14,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 3000 + 4,14."
+       ],
+       "corrige": [
+        "Lf = 3000 + 4,14 = 3004,14 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3000 + 4,14 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un profilé en aluminium mesure L0 = 5 m. Sa température augmente de ΔT = 30 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 3.45,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 5 m = 5000 mm, donc ΔL = 23×10⁻⁶ × 5000 × 30."
+       ],
+       "corrige": [
+        "L0 = 5 × 1 000 = 5000 mm.",
+        "ΔL = 23×10⁻⁶ × 5000 × 30 = 3,45 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 5000 × 30 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 5003.45,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 5000 + 3,45."
+       ],
+       "corrige": [
+        "Lf = 5000 + 3,45 = 5003,45 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000 + 3,45 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un profilé en aluminium mesure L0 = 0,5 m. Sa température augmente de ΔT = 80 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 0.92,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 0,5 m = 500 mm, donc ΔL = 23×10⁻⁶ × 500 × 80."
+       ],
+       "corrige": [
+        "L0 = 0,5 × 1 000 = 500 mm.",
+        "ΔL = 23×10⁻⁶ × 500 × 80 = 0,92 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 500 × 80 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 500.92,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 500 + 0,92."
+       ],
+       "corrige": [
+        "Lf = 500 + 0,92 = 500,92 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 + 0,92 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un profilé en aluminium mesure L0 = 1,5 m. Sa température augmente de ΔT = 40 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 1.38,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 1,5 m = 1500 mm, donc ΔL = 23×10⁻⁶ × 1500 × 40."
+       ],
+       "corrige": [
+        "L0 = 1,5 × 1 000 = 1500 mm.",
+        "ΔL = 23×10⁻⁶ × 1500 × 40 = 1,38 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 1500 × 40 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 1501.38,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 1500 + 1,38."
+       ],
+       "corrige": [
+        "Lf = 1500 + 1,38 = 1501,38 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500 + 1,38 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un profilé en aluminium mesure L0 = 2,5 m. Sa température augmente de ΔT = 10 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 0.58,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 2,5 m = 2500 mm, donc ΔL = 23×10⁻⁶ × 2500 × 10."
+       ],
+       "corrige": [
+        "L0 = 2,5 × 1 000 = 2500 mm.",
+        "ΔL = 23×10⁻⁶ × 2500 × 10 = 0,58 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 2500 × 10 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 2500.57,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 2500 + 0,58."
+       ],
+       "corrige": [
+        "Lf = 2500 + 0,58 = 2500,57 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500 + 0,58 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un profilé en aluminium mesure L0 = 3 m. Sa température augmente de ΔT = 50 °C. Pour l'aluminium, α = 23×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Allongement du profilé",
+       "unite": "mm",
+       "reponse": 3.45,
+       "indices": [
+        "Dilatation : ΔL = α × L0 × ΔT, avec L0 en mm.",
+        "L0 = 3 m = 3000 mm, donc ΔL = 23×10⁻⁶ × 3000 × 50."
+       ],
+       "corrige": [
+        "L0 = 3 × 1 000 = 3000 mm.",
+        "ΔL = 23×10⁻⁶ × 3000 × 50 = 3,45 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23×10^-6 × 3000 × 50 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Longueur finale du profilé",
+       "unite": "mm",
+       "reponse": 3003.45,
+       "indices": [
+        "Longueur finale = longueur de départ + allongement.",
+        "Calcule 3000 + 3,45."
+       ],
+       "corrige": [
+        "Lf = 3000 + 3,45 = 3003,45 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3000 + 3,45 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-dilatation-contrainte-thermique",
+   "titre": "Une barre bloquée qui chauffe",
+   "notion": "Contrainte thermique σ = E α ΔT",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 5 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 12.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 5."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 5 = 12 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 5 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 8 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 19.2,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 8."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 8 = 19,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 8 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 10 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 24.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 10."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 10 = 24 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 10 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 12 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 28.8,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 12."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 12 = 28,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 12 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 15 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 36.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 15."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 15 = 36 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 15 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 18 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 43.2,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 18."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 18 = 43,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 18 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 20 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 48.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 20."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 20 = 48 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 20 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 22 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 52.8,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 22."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 22 = 52,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 22 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 25 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 60.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 25."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 25 = 60 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 25 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 28 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 67.2,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 28."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 28 = 67,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 28 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 30 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 72.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 30."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 30 = 72 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 30 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 32 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 76.8,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 32."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 32 = 76,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 32 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 35 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 84.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 35."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 35 = 84 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 35 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 38 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 91.2,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 38."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 38 = 91,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 38 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 40 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 96.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 40."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 40 = 96 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 40 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 42 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 100.8,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 42."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 42 = 100,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 42 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 45 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 108.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 45."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 45 = 108 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 45 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 48 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 115.2,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 48."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 48 = 115,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 48 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 50 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 120.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 50."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 50 = 120 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 50 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 52 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 124.8,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 52."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 52 = 124,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 52 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 55 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 132.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 55."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 55 = 132 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 55 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 58 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 139.2,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 58."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 58 = 139,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 58 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 60 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 144.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 60."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 60 = 144 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 60 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 65 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 156.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 65."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 65 = 156 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 65 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 70 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 168.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 70."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 70 = 168 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 70 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 75 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 180.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 75."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 75 = 180 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 75 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 80 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 192.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 80."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 80 = 192 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 80 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 85 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 204.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 85."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 85 = 204 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 85 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 90 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 216.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 90."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 90 = 216 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 90 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une barre d'acier est bloquée entre deux murs : elle ne peut pas s'allonger. Sa température augmente de ΔT = 100 °C. Pour l'acier, E = 200 000 MPa et α = 12×10⁻⁶ /°C.",
+     "questions": [
+      {
+       "texte": "Contrainte thermique dans la barre",
+       "unite": "MPa",
+       "reponse": 240.0,
+       "indices": [
+        "Dilatation empêchée : σ = E × α × ΔT.",
+        "Remplace : σ = 200 000 × 12×10⁻⁶ × 100."
+       ],
+       "corrige": [
+        "σ = 200 000 × 12×10⁻⁶ × 100 = 240 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000 × 12×10^-6 × 100 (touche ×10^x ou EE) puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-cotation-min-max",
+   "titre": "Lire une cote tolérancée",
+   "notion": "Cote min / cote max",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Sur un plan, une cote est écrite 10 ± 0,05 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 9.95,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 10 − 0,05."
+       ],
+       "corrige": [
+        "Cote min = 10 − 0,05 = 9,95 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 − 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 10.05,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 10 + 0,05."
+       ],
+       "corrige": [
+        "Cote max = 10 + 0,05 = 10,05 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Sur un plan, une cote est écrite 12 ± 0,2 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 11.8,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 12 − 0,2."
+       ],
+       "corrige": [
+        "Cote min = 12 − 0,2 = 11,8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 − 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 12.2,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 12 + 0,2."
+       ],
+       "corrige": [
+        "Cote max = 12 + 0,2 = 12,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Sur un plan, une cote est écrite 16 ± 0,5 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 15.5,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 16 − 0,5."
+       ],
+       "corrige": [
+        "Cote min = 16 − 0,5 = 15,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 − 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 16.5,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 16 + 0,5."
+       ],
+       "corrige": [
+        "Cote max = 16 + 0,5 = 16,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 + 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Sur un plan, une cote est écrite 25 ± 0,1 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 24.9,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 25 − 0,1."
+       ],
+       "corrige": [
+        "Cote min = 25 − 0,1 = 24,9 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 − 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 25.1,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 25 + 0,1."
+       ],
+       "corrige": [
+        "Cote max = 25 + 0,1 = 25,1 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 + 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Sur un plan, une cote est écrite 30 ± 0,25 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 29.75,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 30 − 0,25."
+       ],
+       "corrige": [
+        "Cote min = 30 − 0,25 = 29,75 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 − 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 30.25,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 30 + 0,25."
+       ],
+       "corrige": [
+        "Cote max = 30 + 0,25 = 30,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Sur un plan, une cote est écrite 50 ± 0,05 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 49.95,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 50 − 0,05."
+       ],
+       "corrige": [
+        "Cote min = 50 − 0,05 = 49,95 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 − 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 50.05,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 50 + 0,05."
+       ],
+       "corrige": [
+        "Cote max = 50 + 0,05 = 50,05 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 + 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Sur un plan, une cote est écrite 60 ± 0,2 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 59.8,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 60 − 0,2."
+       ],
+       "corrige": [
+        "Cote min = 60 − 0,2 = 59,8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 − 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 60.2,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 60 + 0,2."
+       ],
+       "corrige": [
+        "Cote max = 60 + 0,2 = 60,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 + 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Sur un plan, une cote est écrite 80 ± 0,5 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 79.5,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 80 − 0,5."
+       ],
+       "corrige": [
+        "Cote min = 80 − 0,5 = 79,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 − 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 80.5,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 80 + 0,5."
+       ],
+       "corrige": [
+        "Cote max = 80 + 0,5 = 80,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 + 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Sur un plan, une cote est écrite 10 ± 0,1 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 9.9,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 10 − 0,1."
+       ],
+       "corrige": [
+        "Cote min = 10 − 0,1 = 9,9 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 − 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 10.1,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 10 + 0,1."
+       ],
+       "corrige": [
+        "Cote max = 10 + 0,1 = 10,1 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Sur un plan, une cote est écrite 12 ± 0,25 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 11.75,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 12 − 0,25."
+       ],
+       "corrige": [
+        "Cote min = 12 − 0,25 = 11,75 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 − 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 12.25,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 12 + 0,25."
+       ],
+       "corrige": [
+        "Cote max = 12 + 0,25 = 12,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Sur un plan, une cote est écrite 20 ± 0,05 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 19.95,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 20 − 0,05."
+       ],
+       "corrige": [
+        "Cote min = 20 − 0,05 = 19,95 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 − 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 20.05,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 20 + 0,05."
+       ],
+       "corrige": [
+        "Cote max = 20 + 0,05 = 20,05 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 + 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Sur un plan, une cote est écrite 25 ± 0,2 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 24.8,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 25 − 0,2."
+       ],
+       "corrige": [
+        "Cote min = 25 − 0,2 = 24,8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 − 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 25.2,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 25 + 0,2."
+       ],
+       "corrige": [
+        "Cote max = 25 + 0,2 = 25,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 + 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Sur un plan, une cote est écrite 30 ± 0,5 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 29.5,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 30 − 0,5."
+       ],
+       "corrige": [
+        "Cote min = 30 − 0,5 = 29,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 − 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 30.5,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 30 + 0,5."
+       ],
+       "corrige": [
+        "Cote max = 30 + 0,5 = 30,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Sur un plan, une cote est écrite 50 ± 0,1 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 49.9,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 50 − 0,1."
+       ],
+       "corrige": [
+        "Cote min = 50 − 0,1 = 49,9 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 − 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 50.1,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 50 + 0,1."
+       ],
+       "corrige": [
+        "Cote max = 50 + 0,1 = 50,1 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 + 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Sur un plan, une cote est écrite 60 ± 0,25 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 59.75,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 60 − 0,25."
+       ],
+       "corrige": [
+        "Cote min = 60 − 0,25 = 59,75 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 − 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 60.25,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 60 + 0,25."
+       ],
+       "corrige": [
+        "Cote max = 60 + 0,25 = 60,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 + 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Sur un plan, une cote est écrite 100 ± 0,05 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 99.95,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 100 − 0,05."
+       ],
+       "corrige": [
+        "Cote min = 100 − 0,05 = 99,95 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 − 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 100.05,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 100 + 0,05."
+       ],
+       "corrige": [
+        "Cote max = 100 + 0,05 = 100,05 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 + 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Sur un plan, une cote est écrite 10 ± 0,2 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 9.8,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 10 − 0,2."
+       ],
+       "corrige": [
+        "Cote min = 10 − 0,2 = 9,8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 − 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 10.2,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 10 + 0,2."
+       ],
+       "corrige": [
+        "Cote max = 10 + 0,2 = 10,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Sur un plan, une cote est écrite 12 ± 0,5 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 11.5,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 12 − 0,5."
+       ],
+       "corrige": [
+        "Cote min = 12 − 0,5 = 11,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 − 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 12.5,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 12 + 0,5."
+       ],
+       "corrige": [
+        "Cote max = 12 + 0,5 = 12,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 + 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Sur un plan, une cote est écrite 20 ± 0,1 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 19.9,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 20 − 0,1."
+       ],
+       "corrige": [
+        "Cote min = 20 − 0,1 = 19,9 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 − 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 20.1,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 20 + 0,1."
+       ],
+       "corrige": [
+        "Cote max = 20 + 0,1 = 20,1 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 + 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Sur un plan, une cote est écrite 25 ± 0,25 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 24.75,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 25 − 0,25."
+       ],
+       "corrige": [
+        "Cote min = 25 − 0,25 = 24,75 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 − 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 25.25,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 25 + 0,25."
+       ],
+       "corrige": [
+        "Cote max = 25 + 0,25 = 25,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 + 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Sur un plan, une cote est écrite 40 ± 0,05 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 39.95,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 40 − 0,05."
+       ],
+       "corrige": [
+        "Cote min = 40 − 0,05 = 39,95 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 − 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 40.05,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 40 + 0,05."
+       ],
+       "corrige": [
+        "Cote max = 40 + 0,05 = 40,05 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Sur un plan, une cote est écrite 50 ± 0,2 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 49.8,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 50 − 0,2."
+       ],
+       "corrige": [
+        "Cote min = 50 − 0,2 = 49,8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 − 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 50.2,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 50 + 0,2."
+       ],
+       "corrige": [
+        "Cote max = 50 + 0,2 = 50,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 + 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Sur un plan, une cote est écrite 60 ± 0,5 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 59.5,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 60 − 0,5."
+       ],
+       "corrige": [
+        "Cote min = 60 − 0,5 = 59,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 − 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 60.5,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 60 + 0,5."
+       ],
+       "corrige": [
+        "Cote max = 60 + 0,5 = 60,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 + 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Sur un plan, une cote est écrite 100 ± 0,1 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 99.9,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 100 − 0,1."
+       ],
+       "corrige": [
+        "Cote min = 100 − 0,1 = 99,9 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 − 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 100.1,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 100 + 0,1."
+       ],
+       "corrige": [
+        "Cote max = 100 + 0,1 = 100,1 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 + 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Sur un plan, une cote est écrite 10 ± 0,25 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 9.75,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 10 − 0,25."
+       ],
+       "corrige": [
+        "Cote min = 10 − 0,25 = 9,75 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 − 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 10.25,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 10 + 0,25."
+       ],
+       "corrige": [
+        "Cote max = 10 + 0,25 = 10,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 + 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Sur un plan, une cote est écrite 16 ± 0,05 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 15.95,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 16 − 0,05."
+       ],
+       "corrige": [
+        "Cote min = 16 − 0,05 = 15,95 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 − 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 16.05,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 16 + 0,05."
+       ],
+       "corrige": [
+        "Cote max = 16 + 0,05 = 16,05 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 + 0,05 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Sur un plan, une cote est écrite 20 ± 0,2 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 19.8,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 20 − 0,2."
+       ],
+       "corrige": [
+        "Cote min = 20 − 0,2 = 19,8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 − 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 20.2,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 20 + 0,2."
+       ],
+       "corrige": [
+        "Cote max = 20 + 0,2 = 20,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 + 0,2 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Sur un plan, une cote est écrite 25 ± 0,5 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 24.5,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 25 − 0,5."
+       ],
+       "corrige": [
+        "Cote min = 25 − 0,5 = 24,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 − 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 25.5,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 25 + 0,5."
+       ],
+       "corrige": [
+        "Cote max = 25 + 0,5 = 25,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 + 0,5 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Sur un plan, une cote est écrite 40 ± 0,1 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 39.9,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 40 − 0,1."
+       ],
+       "corrige": [
+        "Cote min = 40 − 0,1 = 39,9 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 − 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 40.1,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 40 + 0,1."
+       ],
+       "corrige": [
+        "Cote max = 40 + 0,1 = 40,1 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 0,1 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Sur un plan, une cote est écrite 50 ± 0,25 mm.",
+     "questions": [
+      {
+       "texte": "Cote minimale acceptée",
+       "unite": "mm",
+       "reponse": 49.75,
+       "indices": [
+        "Le minimum, c'est la cote nominale moins la tolérance.",
+        "Calcule 50 − 0,25."
+       ],
+       "corrige": [
+        "Cote min = 50 − 0,25 = 49,75 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 − 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Cote maximale acceptée",
+       "unite": "mm",
+       "reponse": 50.25,
+       "indices": [
+        "Le maximum, c'est la cote nominale plus la tolérance.",
+        "Calcule 50 + 0,25."
+       ],
+       "corrige": [
+        "Cote max = 50 + 0,25 = 50,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 + 0,25 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-cotation-jeu",
+   "titre": "Le jeu entre un arbre et un alésage",
+   "notion": "Jeu min / jeu max",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un alésage mesure entre 20 mm et 20,04 mm. L'arbre qui entre dedans mesure entre 19,97 mm et 19,99 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.01,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 20 − 19,99."
+       ],
+       "corrige": [
+        "Jeu min = 20 − 19,99 = 0,01 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 − 19,99 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.07,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 20,04 − 19,97."
+       ],
+       "corrige": [
+        "Jeu max = 20,04 − 19,97 = 0,07 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20,04 − 19,97 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un alésage mesure entre 25 mm et 25,05 mm. L'arbre qui entre dedans mesure entre 24,96 mm et 24,98 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.02,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 25 − 24,98."
+       ],
+       "corrige": [
+        "Jeu min = 25 − 24,98 = 0,02 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 − 24,98 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.09,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 25,05 − 24,96."
+       ],
+       "corrige": [
+        "Jeu max = 25,05 − 24,96 = 0,09 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25,05 − 24,96 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un alésage mesure entre 30 mm et 30,06 mm. L'arbre qui entre dedans mesure entre 29,95 mm et 29,98 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.02,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 30 − 29,98."
+       ],
+       "corrige": [
+        "Jeu min = 30 − 29,98 = 0,02 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 − 29,98 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.11,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 30,06 − 29,95."
+       ],
+       "corrige": [
+        "Jeu max = 30,06 − 29,95 = 0,11 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30,06 − 29,95 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un alésage mesure entre 40 mm et 40,03 mm. L'arbre qui entre dedans mesure entre 39,98 mm et 39,99 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.01,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 40 − 39,99."
+       ],
+       "corrige": [
+        "Jeu min = 40 − 39,99 = 0,01 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 − 39,99 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.05,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 40,03 − 39,98."
+       ],
+       "corrige": [
+        "Jeu max = 40,03 − 39,98 = 0,05 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40,03 − 39,98 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un alésage mesure entre 50 mm et 50,08 mm. L'arbre qui entre dedans mesure entre 49,94 mm et 49,97 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.03,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 50 − 49,97."
+       ],
+       "corrige": [
+        "Jeu min = 50 − 49,97 = 0,03 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 − 49,97 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.14,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 50,08 − 49,94."
+       ],
+       "corrige": [
+        "Jeu max = 50,08 − 49,94 = 0,14 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50,08 − 49,94 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un alésage mesure entre 60 mm et 60,1 mm. L'arbre qui entre dedans mesure entre 59,92 mm et 59,96 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.04,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 60 − 59,96."
+       ],
+       "corrige": [
+        "Jeu min = 60 − 59,96 = 0,04 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 − 59,96 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.18,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 60,1 − 59,92."
+       ],
+       "corrige": [
+        "Jeu max = 60,1 − 59,92 = 0,18 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60,1 − 59,92 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un alésage mesure entre 25 mm et 25,04 mm. L'arbre qui entre dedans mesure entre 24,97 mm et 24,99 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.01,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 25 − 24,99."
+       ],
+       "corrige": [
+        "Jeu min = 25 − 24,99 = 0,01 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 − 24,99 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.07,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 25,04 − 24,97."
+       ],
+       "corrige": [
+        "Jeu max = 25,04 − 24,97 = 0,07 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25,04 − 24,97 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un alésage mesure entre 30 mm et 30,05 mm. L'arbre qui entre dedans mesure entre 29,96 mm et 29,98 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.02,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 30 − 29,98."
+       ],
+       "corrige": [
+        "Jeu min = 30 − 29,98 = 0,02 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 − 29,98 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.09,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 30,05 − 29,96."
+       ],
+       "corrige": [
+        "Jeu max = 30,05 − 29,96 = 0,09 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30,05 − 29,96 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un alésage mesure entre 40 mm et 40,06 mm. L'arbre qui entre dedans mesure entre 39,95 mm et 39,98 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.02,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 40 − 39,98."
+       ],
+       "corrige": [
+        "Jeu min = 40 − 39,98 = 0,02 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 − 39,98 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.11,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 40,06 − 39,95."
+       ],
+       "corrige": [
+        "Jeu max = 40,06 − 39,95 = 0,11 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40,06 − 39,95 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un alésage mesure entre 50 mm et 50,03 mm. L'arbre qui entre dedans mesure entre 49,98 mm et 49,99 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.01,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 50 − 49,99."
+       ],
+       "corrige": [
+        "Jeu min = 50 − 49,99 = 0,01 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 − 49,99 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.05,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 50,03 − 49,98."
+       ],
+       "corrige": [
+        "Jeu max = 50,03 − 49,98 = 0,05 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50,03 − 49,98 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un alésage mesure entre 60 mm et 60,08 mm. L'arbre qui entre dedans mesure entre 59,94 mm et 59,97 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.03,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 60 − 59,97."
+       ],
+       "corrige": [
+        "Jeu min = 60 − 59,97 = 0,03 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 − 59,97 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.14,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 60,08 − 59,94."
+       ],
+       "corrige": [
+        "Jeu max = 60,08 − 59,94 = 0,14 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60,08 − 59,94 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un alésage mesure entre 20 mm et 20,1 mm. L'arbre qui entre dedans mesure entre 19,92 mm et 19,96 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.04,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 20 − 19,96."
+       ],
+       "corrige": [
+        "Jeu min = 20 − 19,96 = 0,04 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 − 19,96 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.18,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 20,1 − 19,92."
+       ],
+       "corrige": [
+        "Jeu max = 20,1 − 19,92 = 0,18 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20,1 − 19,92 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un alésage mesure entre 30 mm et 30,04 mm. L'arbre qui entre dedans mesure entre 29,97 mm et 29,99 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.01,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 30 − 29,99."
+       ],
+       "corrige": [
+        "Jeu min = 30 − 29,99 = 0,01 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 − 29,99 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.07,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 30,04 − 29,97."
+       ],
+       "corrige": [
+        "Jeu max = 30,04 − 29,97 = 0,07 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30,04 − 29,97 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un alésage mesure entre 40 mm et 40,05 mm. L'arbre qui entre dedans mesure entre 39,96 mm et 39,98 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.02,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 40 − 39,98."
+       ],
+       "corrige": [
+        "Jeu min = 40 − 39,98 = 0,02 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 − 39,98 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.09,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 40,05 − 39,96."
+       ],
+       "corrige": [
+        "Jeu max = 40,05 − 39,96 = 0,09 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40,05 − 39,96 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un alésage mesure entre 50 mm et 50,06 mm. L'arbre qui entre dedans mesure entre 49,95 mm et 49,98 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.02,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 50 − 49,98."
+       ],
+       "corrige": [
+        "Jeu min = 50 − 49,98 = 0,02 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 − 49,98 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.11,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 50,06 − 49,95."
+       ],
+       "corrige": [
+        "Jeu max = 50,06 − 49,95 = 0,11 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50,06 − 49,95 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un alésage mesure entre 60 mm et 60,03 mm. L'arbre qui entre dedans mesure entre 59,98 mm et 59,99 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.01,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 60 − 59,99."
+       ],
+       "corrige": [
+        "Jeu min = 60 − 59,99 = 0,01 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 − 59,99 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.05,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 60,03 − 59,98."
+       ],
+       "corrige": [
+        "Jeu max = 60,03 − 59,98 = 0,05 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60,03 − 59,98 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un alésage mesure entre 20 mm et 20,08 mm. L'arbre qui entre dedans mesure entre 19,94 mm et 19,97 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.03,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 20 − 19,97."
+       ],
+       "corrige": [
+        "Jeu min = 20 − 19,97 = 0,03 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 − 19,97 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.14,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 20,08 − 19,94."
+       ],
+       "corrige": [
+        "Jeu max = 20,08 − 19,94 = 0,14 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20,08 − 19,94 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un alésage mesure entre 25 mm et 25,1 mm. L'arbre qui entre dedans mesure entre 24,92 mm et 24,96 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.04,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 25 − 24,96."
+       ],
+       "corrige": [
+        "Jeu min = 25 − 24,96 = 0,04 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 − 24,96 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.18,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 25,1 − 24,92."
+       ],
+       "corrige": [
+        "Jeu max = 25,1 − 24,92 = 0,18 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25,1 − 24,92 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un alésage mesure entre 40 mm et 40,04 mm. L'arbre qui entre dedans mesure entre 39,97 mm et 39,99 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.01,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 40 − 39,99."
+       ],
+       "corrige": [
+        "Jeu min = 40 − 39,99 = 0,01 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 − 39,99 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.07,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 40,04 − 39,97."
+       ],
+       "corrige": [
+        "Jeu max = 40,04 − 39,97 = 0,07 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40,04 − 39,97 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un alésage mesure entre 50 mm et 50,05 mm. L'arbre qui entre dedans mesure entre 49,96 mm et 49,98 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.02,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 50 − 49,98."
+       ],
+       "corrige": [
+        "Jeu min = 50 − 49,98 = 0,02 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 − 49,98 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.09,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 50,05 − 49,96."
+       ],
+       "corrige": [
+        "Jeu max = 50,05 − 49,96 = 0,09 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50,05 − 49,96 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un alésage mesure entre 60 mm et 60,06 mm. L'arbre qui entre dedans mesure entre 59,95 mm et 59,98 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.02,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 60 − 59,98."
+       ],
+       "corrige": [
+        "Jeu min = 60 − 59,98 = 0,02 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 − 59,98 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.11,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 60,06 − 59,95."
+       ],
+       "corrige": [
+        "Jeu max = 60,06 − 59,95 = 0,11 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60,06 − 59,95 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un alésage mesure entre 20 mm et 20,03 mm. L'arbre qui entre dedans mesure entre 19,98 mm et 19,99 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.01,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 20 − 19,99."
+       ],
+       "corrige": [
+        "Jeu min = 20 − 19,99 = 0,01 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 − 19,99 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.05,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 20,03 − 19,98."
+       ],
+       "corrige": [
+        "Jeu max = 20,03 − 19,98 = 0,05 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20,03 − 19,98 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un alésage mesure entre 25 mm et 25,08 mm. L'arbre qui entre dedans mesure entre 24,94 mm et 24,97 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.03,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 25 − 24,97."
+       ],
+       "corrige": [
+        "Jeu min = 25 − 24,97 = 0,03 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 − 24,97 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.14,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 25,08 − 24,94."
+       ],
+       "corrige": [
+        "Jeu max = 25,08 − 24,94 = 0,14 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25,08 − 24,94 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un alésage mesure entre 30 mm et 30,1 mm. L'arbre qui entre dedans mesure entre 29,92 mm et 29,96 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.04,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 30 − 29,96."
+       ],
+       "corrige": [
+        "Jeu min = 30 − 29,96 = 0,04 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 − 29,96 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.18,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 30,1 − 29,92."
+       ],
+       "corrige": [
+        "Jeu max = 30,1 − 29,92 = 0,18 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30,1 − 29,92 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un alésage mesure entre 50 mm et 50,04 mm. L'arbre qui entre dedans mesure entre 49,97 mm et 49,99 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.01,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 50 − 49,99."
+       ],
+       "corrige": [
+        "Jeu min = 50 − 49,99 = 0,01 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 − 49,99 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.07,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 50,04 − 49,97."
+       ],
+       "corrige": [
+        "Jeu max = 50,04 − 49,97 = 0,07 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50,04 − 49,97 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un alésage mesure entre 60 mm et 60,05 mm. L'arbre qui entre dedans mesure entre 59,96 mm et 59,98 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.02,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 60 − 59,98."
+       ],
+       "corrige": [
+        "Jeu min = 60 − 59,98 = 0,02 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 − 59,98 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.09,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 60,05 − 59,96."
+       ],
+       "corrige": [
+        "Jeu max = 60,05 − 59,96 = 0,09 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60,05 − 59,96 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un alésage mesure entre 20 mm et 20,06 mm. L'arbre qui entre dedans mesure entre 19,95 mm et 19,98 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.02,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 20 − 19,98."
+       ],
+       "corrige": [
+        "Jeu min = 20 − 19,98 = 0,02 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 − 19,98 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.11,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 20,06 − 19,95."
+       ],
+       "corrige": [
+        "Jeu max = 20,06 − 19,95 = 0,11 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20,06 − 19,95 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un alésage mesure entre 25 mm et 25,03 mm. L'arbre qui entre dedans mesure entre 24,98 mm et 24,99 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.01,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 25 − 24,99."
+       ],
+       "corrige": [
+        "Jeu min = 25 − 24,99 = 0,01 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 − 24,99 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.05,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 25,03 − 24,98."
+       ],
+       "corrige": [
+        "Jeu max = 25,03 − 24,98 = 0,05 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25,03 − 24,98 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un alésage mesure entre 30 mm et 30,08 mm. L'arbre qui entre dedans mesure entre 29,94 mm et 29,97 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.03,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 30 − 29,97."
+       ],
+       "corrige": [
+        "Jeu min = 30 − 29,97 = 0,03 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 − 29,97 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.14,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 30,08 − 29,94."
+       ],
+       "corrige": [
+        "Jeu max = 30,08 − 29,94 = 0,14 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30,08 − 29,94 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un alésage mesure entre 40 mm et 40,1 mm. L'arbre qui entre dedans mesure entre 39,92 mm et 39,96 mm.",
+     "questions": [
+      {
+       "texte": "Jeu minimal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.04,
+       "indices": [
+        "Jeu minimal = alésage le plus petit − arbre le plus gros.",
+        "Calcule 40 − 39,96."
+       ],
+       "corrige": [
+        "Jeu min = 40 − 39,96 = 0,04 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 − 39,96 puis EXE (Casio) / Entrée (NumWorks)."
+      },
+      {
+       "texte": "Jeu maximal entre l'arbre et l'alésage",
+       "unite": "mm",
+       "reponse": 0.18,
+       "indices": [
+        "Jeu maximal = alésage le plus grand − arbre le plus petit.",
+        "Calcule 40,1 − 39,92."
+       ],
+       "corrige": [
+        "Jeu max = 40,1 − 39,92 = 0,18 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40,1 − 39,92 puis EXE (Casio) / Entrée (NumWorks)."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-meca';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>
