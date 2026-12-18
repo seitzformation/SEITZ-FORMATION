@@ -1,0 +1,4014 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complément : Complexation et dosage par l'EDTA — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
+    <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
+    <h1>Complément : Complexation et dosage par l'EDTA</h1>
+    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Complément : Complexation et dosage par l'EDTA",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-dosage-edta",
+   "titre": "Dosage du calcium par l'EDTA",
+   "notion": "C(Ca²⁺) = C(EDTA) × Veq ÷ V",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 25 mL par une solution d'EDTA de concentration 0,01 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.002,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,01 × 5 ÷ 25."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,01 × 5 ÷ 25 = 0,002 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×5÷25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 50 mL par une solution d'EDTA de concentration 0,01 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 12,5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.0025,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,01 × 12,5 ÷ 50."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,01 × 12,5 ÷ 50 = 0,0025 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×12.5÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 100 mL par une solution d'EDTA de concentration 0,01 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 25 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.0025,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,01 × 25 ÷ 100."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,01 × 25 ÷ 100 = 0,0025 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×25÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 25 mL par une solution d'EDTA de concentration 0,02 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 12,5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.01,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,02 × 12,5 ÷ 25."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,02 × 12,5 ÷ 25 = 0,01 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×12.5÷25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 50 mL par une solution d'EDTA de concentration 0,02 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 25 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.01,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,02 × 25 ÷ 50."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,02 × 25 ÷ 50 = 0,01 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×25÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 100 mL par une solution d'EDTA de concentration 0,05 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 10 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.005,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,05 × 10 ÷ 100."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,05 × 10 ÷ 100 = 0,005 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×10÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 25 mL par une solution d'EDTA de concentration 0,05 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 25 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.05,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,05 × 25 ÷ 25."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,05 × 25 ÷ 25 = 0,05 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×25÷25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 50 mL par une solution d'EDTA de concentration 0,1 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 10 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.02,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,1 × 10 ÷ 50."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,1 × 10 ÷ 50 = 0,02 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×10÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 100 mL par une solution d'EDTA de concentration 0,1 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 20 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.02,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,1 × 20 ÷ 100."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,1 × 20 ÷ 100 = 0,02 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×20÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 25 mL par une solution d'EDTA de concentration 0,01 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 10 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.004,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,01 × 10 ÷ 25."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,01 × 10 ÷ 25 = 0,004 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×10÷25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 50 mL par une solution d'EDTA de concentration 0,01 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 20 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.004,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,01 × 20 ÷ 50."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,01 × 20 ÷ 50 = 0,004 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×20÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 100 mL par une solution d'EDTA de concentration 0,02 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.001,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,02 × 5 ÷ 100."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,02 × 5 ÷ 100 = 0,001 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×5÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 25 mL par une solution d'EDTA de concentration 0,02 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 20 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.016,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,02 × 20 ÷ 25."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,02 × 20 ÷ 25 = 0,016 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×20÷25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 50 mL par une solution d'EDTA de concentration 0,05 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.005,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,05 × 5 ÷ 50."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,05 × 5 ÷ 50 = 0,005 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×5÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 100 mL par une solution d'EDTA de concentration 0,05 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 12,5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.00625,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,05 × 12,5 ÷ 100."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,05 × 12,5 ÷ 100 = 0,00625 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×12.5÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 25 mL par une solution d'EDTA de concentration 0,1 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.02,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,1 × 5 ÷ 25."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,1 × 5 ÷ 25 = 0,02 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×5÷25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 50 mL par une solution d'EDTA de concentration 0,1 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 12,5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.025,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,1 × 12,5 ÷ 50."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,1 × 12,5 ÷ 50 = 0,025 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×12.5÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 100 mL par une solution d'EDTA de concentration 0,1 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 25 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.025,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,1 × 25 ÷ 100."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,1 × 25 ÷ 100 = 0,025 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×25÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 25 mL par une solution d'EDTA de concentration 0,01 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 12,5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.005,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,01 × 12,5 ÷ 25."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,01 × 12,5 ÷ 25 = 0,005 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×12.5÷25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 50 mL par une solution d'EDTA de concentration 0,01 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 25 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.005,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,01 × 25 ÷ 50."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,01 × 25 ÷ 50 = 0,005 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×25÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 100 mL par une solution d'EDTA de concentration 0,02 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 10 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.002,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,02 × 10 ÷ 100."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,02 × 10 ÷ 100 = 0,002 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×10÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 25 mL par une solution d'EDTA de concentration 0,02 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 25 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.02,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,02 × 25 ÷ 25."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,02 × 25 ÷ 25 = 0,02 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×25÷25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 50 mL par une solution d'EDTA de concentration 0,05 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 10 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.01,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,05 × 10 ÷ 50."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,05 × 10 ÷ 50 = 0,01 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×10÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 100 mL par une solution d'EDTA de concentration 0,05 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 20 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.01,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,05 × 20 ÷ 100."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,05 × 20 ÷ 100 = 0,01 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.05×20÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 25 mL par une solution d'EDTA de concentration 0,1 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 10 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.04,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,1 × 10 ÷ 25."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,1 × 10 ÷ 25 = 0,04 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×10÷25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 50 mL par une solution d'EDTA de concentration 0,1 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 20 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.04,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,1 × 20 ÷ 50."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,1 × 20 ÷ 50 = 0,04 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1×20÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 100 mL par une solution d'EDTA de concentration 0,01 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.0005,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,01 × 5 ÷ 100."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,01 × 5 ÷ 100 = 5×10⁻⁴ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×5÷100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 25 mL par une solution d'EDTA de concentration 0,01 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 20 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.008,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,01 × 20 ÷ 25."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,01 × 20 ÷ 25 = 0,008 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×20÷25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 50 mL par une solution d'EDTA de concentration 0,02 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.002,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,02 × 5 ÷ 50."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,02 × 5 ÷ 50 = 0,002 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×5÷50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "On dose les ions Ca²⁺ d'un échantillon de 100 mL par une solution d'EDTA de concentration 0,02 mol/L. L'EDTA se lie au calcium dans un rapport 1 pour 1 ; le volume équivalent vaut 12,5 mL.",
+     "questions": [
+      {
+       "texte": "Concentration en ions Ca²⁺ de l'échantillon",
+       "unite": "mol/L",
+       "reponse": 0.0025,
+       "indices": [
+        "À l'équivalence, quantité d'EDTA versée = quantité de Ca²⁺ : C(Ca²⁺) = C(EDTA) × Veq ÷ Véchantillon.",
+        "Calcule 0,02 × 12,5 ÷ 100."
+       ],
+       "corrige": [
+        "C(Ca²⁺) = 0,02 × 12,5 ÷ 100 = 0,0025 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×12.5÷100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-volume-equivalent-edta",
+   "titre": "Volume équivalent d'EDTA",
+   "notion": "Veq = C(métal) × V ÷ C(EDTA)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un échantillon de 25 mL contient des ions métalliques à 0,001 mol/L. On les dose par l'EDTA à 0,01 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 2.5,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,001 × 25 ÷ 0,01."
+       ],
+       "corrige": [
+        "Veq = 0,001 × 25 ÷ 0,01 = 2,5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.001×25÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un échantillon de 100 mL contient des ions métalliques à 0,001 mol/L. On les dose par l'EDTA à 0,02 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 5.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,001 × 100 ÷ 0,02."
+       ],
+       "corrige": [
+        "Veq = 0,001 × 100 ÷ 0,02 = 5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.001×100÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un échantillon de 50 mL contient des ions métalliques à 0,002 mol/L. On les dose par l'EDTA à 0,05 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 2.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,002 × 50 ÷ 0,05."
+       ],
+       "corrige": [
+        "Veq = 0,002 × 50 ÷ 0,05 = 2 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.002×50÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un échantillon de 50 mL contient des ions métalliques à 0,005 mol/L. On les dose par l'EDTA à 0,01 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 25.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,005 × 50 ÷ 0,01."
+       ],
+       "corrige": [
+        "Veq = 0,005 × 50 ÷ 0,01 = 25 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.005×50÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un échantillon de 25 mL contient des ions métalliques à 0,01 mol/L. On les dose par l'EDTA à 0,02 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 12.5,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,01 × 25 ÷ 0,02."
+       ],
+       "corrige": [
+        "Veq = 0,01 × 25 ÷ 0,02 = 12,5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×25÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un échantillon de 100 mL contient des ions métalliques à 0,01 mol/L. On les dose par l'EDTA à 0,05 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 20.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,01 × 100 ÷ 0,05."
+       ],
+       "corrige": [
+        "Veq = 0,01 × 100 ÷ 0,05 = 20 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×100÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un échantillon de 100 mL contient des ions métalliques à 0,02 mol/L. On les dose par l'EDTA à 0,01 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 200.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,02 × 100 ÷ 0,01."
+       ],
+       "corrige": [
+        "Veq = 0,02 × 100 ÷ 0,01 = 200 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×100÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un échantillon de 50 mL contient des ions métalliques à 0,001 mol/L. On les dose par l'EDTA à 0,02 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 2.5,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,001 × 50 ÷ 0,02."
+       ],
+       "corrige": [
+        "Veq = 0,001 × 50 ÷ 0,02 = 2,5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.001×50÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un échantillon de 25 mL contient des ions métalliques à 0,002 mol/L. On les dose par l'EDTA à 0,05 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 1.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,002 × 25 ÷ 0,05."
+       ],
+       "corrige": [
+        "Veq = 0,002 × 25 ÷ 0,05 = 1 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.002×25÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un échantillon de 25 mL contient des ions métalliques à 0,005 mol/L. On les dose par l'EDTA à 0,01 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 12.5,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,005 × 25 ÷ 0,01."
+       ],
+       "corrige": [
+        "Veq = 0,005 × 25 ÷ 0,01 = 12,5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.005×25÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un échantillon de 100 mL contient des ions métalliques à 0,005 mol/L. On les dose par l'EDTA à 0,02 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 25.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,005 × 100 ÷ 0,02."
+       ],
+       "corrige": [
+        "Veq = 0,005 × 100 ÷ 0,02 = 25 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.005×100÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un échantillon de 50 mL contient des ions métalliques à 0,01 mol/L. On les dose par l'EDTA à 0,05 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 10.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,01 × 50 ÷ 0,05."
+       ],
+       "corrige": [
+        "Veq = 0,01 × 50 ÷ 0,05 = 10 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×50÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un échantillon de 50 mL contient des ions métalliques à 0,02 mol/L. On les dose par l'EDTA à 0,01 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 100.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,02 × 50 ÷ 0,01."
+       ],
+       "corrige": [
+        "Veq = 0,02 × 50 ÷ 0,01 = 100 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×50÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un échantillon de 25 mL contient des ions métalliques à 0,001 mol/L. On les dose par l'EDTA à 0,02 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 1.25,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,001 × 25 ÷ 0,02."
+       ],
+       "corrige": [
+        "Veq = 0,001 × 25 ÷ 0,02 = 1,25 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.001×25÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un échantillon de 100 mL contient des ions métalliques à 0,001 mol/L. On les dose par l'EDTA à 0,05 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 2.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,001 × 100 ÷ 0,05."
+       ],
+       "corrige": [
+        "Veq = 0,001 × 100 ÷ 0,05 = 2 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.001×100÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un échantillon de 100 mL contient des ions métalliques à 0,002 mol/L. On les dose par l'EDTA à 0,01 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 20.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,002 × 100 ÷ 0,01."
+       ],
+       "corrige": [
+        "Veq = 0,002 × 100 ÷ 0,01 = 20 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.002×100÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un échantillon de 50 mL contient des ions métalliques à 0,005 mol/L. On les dose par l'EDTA à 0,02 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 12.5,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,005 × 50 ÷ 0,02."
+       ],
+       "corrige": [
+        "Veq = 0,005 × 50 ÷ 0,02 = 12,5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.005×50÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un échantillon de 25 mL contient des ions métalliques à 0,01 mol/L. On les dose par l'EDTA à 0,05 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 5.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,01 × 25 ÷ 0,05."
+       ],
+       "corrige": [
+        "Veq = 0,01 × 25 ÷ 0,05 = 5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×25÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un échantillon de 25 mL contient des ions métalliques à 0,02 mol/L. On les dose par l'EDTA à 0,01 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 50.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,02 × 25 ÷ 0,01."
+       ],
+       "corrige": [
+        "Veq = 0,02 × 25 ÷ 0,01 = 50 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×25÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un échantillon de 100 mL contient des ions métalliques à 0,02 mol/L. On les dose par l'EDTA à 0,02 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 100.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,02 × 100 ÷ 0,02."
+       ],
+       "corrige": [
+        "Veq = 0,02 × 100 ÷ 0,02 = 100 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×100÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un échantillon de 50 mL contient des ions métalliques à 0,001 mol/L. On les dose par l'EDTA à 0,05 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 1.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,001 × 50 ÷ 0,05."
+       ],
+       "corrige": [
+        "Veq = 0,001 × 50 ÷ 0,05 = 1 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.001×50÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un échantillon de 50 mL contient des ions métalliques à 0,002 mol/L. On les dose par l'EDTA à 0,01 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 10.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,002 × 50 ÷ 0,01."
+       ],
+       "corrige": [
+        "Veq = 0,002 × 50 ÷ 0,01 = 10 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.002×50÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un échantillon de 25 mL contient des ions métalliques à 0,005 mol/L. On les dose par l'EDTA à 0,02 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 6.25,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,005 × 25 ÷ 0,02."
+       ],
+       "corrige": [
+        "Veq = 0,005 × 25 ÷ 0,02 = 6,25 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.005×25÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un échantillon de 100 mL contient des ions métalliques à 0,005 mol/L. On les dose par l'EDTA à 0,05 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 10.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,005 × 100 ÷ 0,05."
+       ],
+       "corrige": [
+        "Veq = 0,005 × 100 ÷ 0,05 = 10 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.005×100÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un échantillon de 100 mL contient des ions métalliques à 0,01 mol/L. On les dose par l'EDTA à 0,01 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 100.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,01 × 100 ÷ 0,01."
+       ],
+       "corrige": [
+        "Veq = 0,01 × 100 ÷ 0,01 = 100 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.01×100÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un échantillon de 50 mL contient des ions métalliques à 0,02 mol/L. On les dose par l'EDTA à 0,02 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 50.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,02 × 50 ÷ 0,02."
+       ],
+       "corrige": [
+        "Veq = 0,02 × 50 ÷ 0,02 = 50 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.02×50÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un échantillon de 25 mL contient des ions métalliques à 0,001 mol/L. On les dose par l'EDTA à 0,05 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 0.5,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,001 × 25 ÷ 0,05."
+       ],
+       "corrige": [
+        "Veq = 0,001 × 25 ÷ 0,05 = 0,5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.001×25÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un échantillon de 25 mL contient des ions métalliques à 0,002 mol/L. On les dose par l'EDTA à 0,01 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 5.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,002 × 25 ÷ 0,01."
+       ],
+       "corrige": [
+        "Veq = 0,002 × 25 ÷ 0,01 = 5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.002×25÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un échantillon de 100 mL contient des ions métalliques à 0,002 mol/L. On les dose par l'EDTA à 0,02 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 10.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,002 × 100 ÷ 0,02."
+       ],
+       "corrige": [
+        "Veq = 0,002 × 100 ÷ 0,02 = 10 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.002×100÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un échantillon de 50 mL contient des ions métalliques à 0,005 mol/L. On les dose par l'EDTA à 0,05 mol/L (liaison 1 pour 1).",
+     "questions": [
+      {
+       "texte": "Volume d'EDTA à l'équivalence",
+       "unite": "mL",
+       "reponse": 5.0,
+       "indices": [
+        "Veq = C(métal) × Véchantillon ÷ C(EDTA).",
+        "Calcule 0,005 × 50 ÷ 0,05."
+       ],
+       "corrige": [
+        "Veq = 0,005 × 50 ÷ 0,05 = 5 mL."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.005×50÷0.05 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-durete-totale-edta",
+   "titre": "Dureté totale Ca²⁺ + Mg²⁺",
+   "notion": "Degrés français",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une eau contient 0,5 mmol/L d'ions Ca²⁺ et 0,1 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 0.6,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 0,5 + 0,1."
+       ],
+       "corrige": [
+        "C totale = 0,5 + 0,1 = 0,6 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5+0.1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 6.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 0,6 × 10."
+       ],
+       "corrige": [
+        "Dureté = 0,6 × 10 = 6 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.6×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une eau contient 1 mmol/L d'ions Ca²⁺ et 0,2 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 1.2,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 1 + 0,2."
+       ],
+       "corrige": [
+        "C totale = 1 + 0,2 = 1,2 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0+0.2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 12.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 1,2 × 10."
+       ],
+       "corrige": [
+        "Dureté = 1,2 × 10 = 12 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.2×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une eau contient 1,5 mmol/L d'ions Ca²⁺ et 0,4 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 1.9,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 1,5 + 0,4."
+       ],
+       "corrige": [
+        "C totale = 1,5 + 0,4 = 1,9 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5+0.4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 19.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 1,9 × 10."
+       ],
+       "corrige": [
+        "Dureté = 1,9 × 10 = 19 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.9×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une eau contient 2 mmol/L d'ions Ca²⁺ et 0,5 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 2.5,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 2 + 0,5."
+       ],
+       "corrige": [
+        "C totale = 2 + 0,5 = 2,5 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0+0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 25.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 2,5 × 10."
+       ],
+       "corrige": [
+        "Dureté = 2,5 × 10 = 25 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une eau contient 2,5 mmol/L d'ions Ca²⁺ et 0,8 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 3.3,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 2,5 + 0,8."
+       ],
+       "corrige": [
+        "C totale = 2,5 + 0,8 = 3,3 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5+0.8 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 33.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 3,3 × 10."
+       ],
+       "corrige": [
+        "Dureté = 3,3 × 10 = 33 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.3×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une eau contient 3 mmol/L d'ions Ca²⁺ et 1 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 4.0,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 3 + 1."
+       ],
+       "corrige": [
+        "C totale = 3 + 1 = 4 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0+1.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 40.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 4 × 10."
+       ],
+       "corrige": [
+        "Dureté = 4 × 10 = 40 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.0×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une eau contient 1 mmol/L d'ions Ca²⁺ et 0,1 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 1.1,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 1 + 0,1."
+       ],
+       "corrige": [
+        "C totale = 1 + 0,1 = 1,1 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0+0.1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 11.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 1,1 × 10."
+       ],
+       "corrige": [
+        "Dureté = 1,1 × 10 = 11 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.1×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une eau contient 1,5 mmol/L d'ions Ca²⁺ et 0,2 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 1.7,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 1,5 + 0,2."
+       ],
+       "corrige": [
+        "C totale = 1,5 + 0,2 = 1,7 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5+0.2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 17.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 1,7 × 10."
+       ],
+       "corrige": [
+        "Dureté = 1,7 × 10 = 17 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.7×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une eau contient 2 mmol/L d'ions Ca²⁺ et 0,4 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 2.4,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 2 + 0,4."
+       ],
+       "corrige": [
+        "C totale = 2 + 0,4 = 2,4 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0+0.4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 24.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 2,4 × 10."
+       ],
+       "corrige": [
+        "Dureté = 2,4 × 10 = 24 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.4×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une eau contient 2,5 mmol/L d'ions Ca²⁺ et 0,5 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 3.0,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 2,5 + 0,5."
+       ],
+       "corrige": [
+        "C totale = 2,5 + 0,5 = 3 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5+0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 30.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 3 × 10."
+       ],
+       "corrige": [
+        "Dureté = 3 × 10 = 30 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une eau contient 3 mmol/L d'ions Ca²⁺ et 0,8 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 3.8,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 3 + 0,8."
+       ],
+       "corrige": [
+        "C totale = 3 + 0,8 = 3,8 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0+0.8 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 38.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 3,8 × 10."
+       ],
+       "corrige": [
+        "Dureté = 3,8 × 10 = 38 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.8×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une eau contient 0,5 mmol/L d'ions Ca²⁺ et 1 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 1.5,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 0,5 + 1."
+       ],
+       "corrige": [
+        "C totale = 0,5 + 1 = 1,5 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5+1.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 15.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 1,5 × 10."
+       ],
+       "corrige": [
+        "Dureté = 1,5 × 10 = 15 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une eau contient 1,5 mmol/L d'ions Ca²⁺ et 0,1 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 1.6,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 1,5 + 0,1."
+       ],
+       "corrige": [
+        "C totale = 1,5 + 0,1 = 1,6 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5+0.1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 16.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 1,6 × 10."
+       ],
+       "corrige": [
+        "Dureté = 1,6 × 10 = 16 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.6×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une eau contient 2 mmol/L d'ions Ca²⁺ et 0,2 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 2.2,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 2 + 0,2."
+       ],
+       "corrige": [
+        "C totale = 2 + 0,2 = 2,2 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0+0.2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 22.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 2,2 × 10."
+       ],
+       "corrige": [
+        "Dureté = 2,2 × 10 = 22 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.2×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une eau contient 2,5 mmol/L d'ions Ca²⁺ et 0,4 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 2.9,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 2,5 + 0,4."
+       ],
+       "corrige": [
+        "C totale = 2,5 + 0,4 = 2,9 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5+0.4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 29.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 2,9 × 10."
+       ],
+       "corrige": [
+        "Dureté = 2,9 × 10 = 29 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.9×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une eau contient 3 mmol/L d'ions Ca²⁺ et 0,5 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 3.5,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 3 + 0,5."
+       ],
+       "corrige": [
+        "C totale = 3 + 0,5 = 3,5 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0+0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 35.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 3,5 × 10."
+       ],
+       "corrige": [
+        "Dureté = 3,5 × 10 = 35 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.5×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une eau contient 0,5 mmol/L d'ions Ca²⁺ et 0,8 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 1.3,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 0,5 + 0,8."
+       ],
+       "corrige": [
+        "C totale = 0,5 + 0,8 = 1,3 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5+0.8 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 13.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 1,3 × 10."
+       ],
+       "corrige": [
+        "Dureté = 1,3 × 10 = 13 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.3×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une eau contient 1 mmol/L d'ions Ca²⁺ et 1 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 2.0,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 1 + 1."
+       ],
+       "corrige": [
+        "C totale = 1 + 1 = 2 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0+1.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 20.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 2 × 10."
+       ],
+       "corrige": [
+        "Dureté = 2 × 10 = 20 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une eau contient 2 mmol/L d'ions Ca²⁺ et 0,1 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 2.1,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 2 + 0,1."
+       ],
+       "corrige": [
+        "C totale = 2 + 0,1 = 2,1 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0+0.1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 21.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 2,1 × 10."
+       ],
+       "corrige": [
+        "Dureté = 2,1 × 10 = 21 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.1×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une eau contient 2,5 mmol/L d'ions Ca²⁺ et 0,2 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 2.7,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 2,5 + 0,2."
+       ],
+       "corrige": [
+        "C totale = 2,5 + 0,2 = 2,7 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5+0.2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 27.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 2,7 × 10."
+       ],
+       "corrige": [
+        "Dureté = 2,7 × 10 = 27 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.7×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une eau contient 3 mmol/L d'ions Ca²⁺ et 0,4 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 3.4,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 3 + 0,4."
+       ],
+       "corrige": [
+        "C totale = 3 + 0,4 = 3,4 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0+0.4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 34.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 3,4 × 10."
+       ],
+       "corrige": [
+        "Dureté = 3,4 × 10 = 34 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.4×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une eau contient 0,5 mmol/L d'ions Ca²⁺ et 0,5 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 1.0,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 0,5 + 0,5."
+       ],
+       "corrige": [
+        "C totale = 0,5 + 0,5 = 1 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5+0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 10.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 1 × 10."
+       ],
+       "corrige": [
+        "Dureté = 1 × 10 = 10 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une eau contient 1 mmol/L d'ions Ca²⁺ et 0,8 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 1.8,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 1 + 0,8."
+       ],
+       "corrige": [
+        "C totale = 1 + 0,8 = 1,8 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0+0.8 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 18.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 1,8 × 10."
+       ],
+       "corrige": [
+        "Dureté = 1,8 × 10 = 18 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.8×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une eau contient 1,5 mmol/L d'ions Ca²⁺ et 1 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 2.5,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 1,5 + 1."
+       ],
+       "corrige": [
+        "C totale = 1,5 + 1 = 2,5 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5+1.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 25.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 2,5 × 10."
+       ],
+       "corrige": [
+        "Dureté = 2,5 × 10 = 25 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une eau contient 2,5 mmol/L d'ions Ca²⁺ et 0,1 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 2.6,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 2,5 + 0,1."
+       ],
+       "corrige": [
+        "C totale = 2,5 + 0,1 = 2,6 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5+0.1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 26.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 2,6 × 10."
+       ],
+       "corrige": [
+        "Dureté = 2,6 × 10 = 26 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.6×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une eau contient 3 mmol/L d'ions Ca²⁺ et 0,2 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 3.2,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 3 + 0,2."
+       ],
+       "corrige": [
+        "C totale = 3 + 0,2 = 3,2 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0+0.2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 32.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 3,2 × 10."
+       ],
+       "corrige": [
+        "Dureté = 3,2 × 10 = 32 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.2×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une eau contient 0,5 mmol/L d'ions Ca²⁺ et 0,4 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 0.9,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 0,5 + 0,4."
+       ],
+       "corrige": [
+        "C totale = 0,5 + 0,4 = 0,9 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5+0.4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 9.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 0,9 × 10."
+       ],
+       "corrige": [
+        "Dureté = 0,9 × 10 = 9 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.9×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une eau contient 1 mmol/L d'ions Ca²⁺ et 0,5 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 1.5,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 1 + 0,5."
+       ],
+       "corrige": [
+        "C totale = 1 + 0,5 = 1,5 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0+0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 15.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 1,5 × 10."
+       ],
+       "corrige": [
+        "Dureté = 1,5 × 10 = 15 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une eau contient 1,5 mmol/L d'ions Ca²⁺ et 0,8 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 2.3,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 1,5 + 0,8."
+       ],
+       "corrige": [
+        "C totale = 1,5 + 0,8 = 2,3 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5+0.8 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 23.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 2,3 × 10."
+       ],
+       "corrige": [
+        "Dureté = 2,3 × 10 = 23 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.3×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une eau contient 2 mmol/L d'ions Ca²⁺ et 1 mmol/L d'ions Mg²⁺, dosés ensemble par l'EDTA. On donne : 1 degré français (°fH) = 0,1 mmol/L d'ions divalents.",
+     "questions": [
+      {
+       "texte": "Concentration totale en ions divalents",
+       "unite": "mmol/L",
+       "reponse": 3.0,
+       "indices": [
+        "L'EDTA dose Ca²⁺ et Mg²⁺ ensemble : on additionne.",
+        "Calcule 2 + 1."
+       ],
+       "corrige": [
+        "C totale = 2 + 1 = 3 mmol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0+1.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Dureté totale de l'eau",
+       "unite": "°fH",
+       "reponse": 30.0,
+       "indices": [
+        "Chaque 0,1 mmol/L vaut 1 °fH : on multiplie par 10.",
+        "Calcule 3 × 10."
+       ],
+       "corrige": [
+        "Dureté = 3 × 10 = 30 °fH."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×10 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-masse-calcium-eau",
+   "titre": "Masse de calcium dans un échantillon",
+   "notion": "n = C × V, m = n × M",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un échantillon d'eau de 0,25 L contient des ions Ca²⁺ à 0,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 0.125,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 0,5 × 0,25."
+       ],
+       "corrige": [
+        "n = 0,5 × 0,25 = 0,125 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×0.25 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 5.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 0,125 × 40."
+       ],
+       "corrige": [
+        "m = 0,125 × 40 = 5 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.125×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un échantillon d'eau de 1 L contient des ions Ca²⁺ à 1 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 1.0,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 1 × 1."
+       ],
+       "corrige": [
+        "n = 1 × 1 = 1 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×1.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 40.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 1 × 40."
+       ],
+       "corrige": [
+        "m = 1 × 40 = 40 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un échantillon d'eau de 2,5 L contient des ions Ca²⁺ à 1,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 3.75,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 1,5 × 2,5."
+       ],
+       "corrige": [
+        "n = 1,5 × 2,5 = 3,75 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×2.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 150.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 3,75 × 40."
+       ],
+       "corrige": [
+        "m = 3,75 × 40 = 150 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.75×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un échantillon d'eau de 0,5 L contient des ions Ca²⁺ à 2,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 1.25,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 2,5 × 0,5."
+       ],
+       "corrige": [
+        "n = 2,5 × 0,5 = 1,25 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 50.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 1,25 × 40."
+       ],
+       "corrige": [
+        "m = 1,25 × 40 = 50 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.25×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un échantillon d'eau de 2 L contient des ions Ca²⁺ à 3 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 6.0,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 3 × 2."
+       ],
+       "corrige": [
+        "n = 3 × 2 = 6 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×2.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 240.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 6 × 40."
+       ],
+       "corrige": [
+        "m = 6 × 40 = 240 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6.0×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un échantillon d'eau de 0,25 L contient des ions Ca²⁺ à 1 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 0.25,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 1 × 0,25."
+       ],
+       "corrige": [
+        "n = 1 × 0,25 = 0,25 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×0.25 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 10.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 0,25 × 40."
+       ],
+       "corrige": [
+        "m = 0,25 × 40 = 10 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un échantillon d'eau de 1 L contient des ions Ca²⁺ à 1,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 1.5,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 1,5 × 1."
+       ],
+       "corrige": [
+        "n = 1,5 × 1 = 1,5 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×1.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 60.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 1,5 × 40."
+       ],
+       "corrige": [
+        "m = 1,5 × 40 = 60 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un échantillon d'eau de 2,5 L contient des ions Ca²⁺ à 2 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 5.0,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 2 × 2,5."
+       ],
+       "corrige": [
+        "n = 2 × 2,5 = 5 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×2.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 200.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 5 × 40."
+       ],
+       "corrige": [
+        "m = 5 × 40 = 200 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5.0×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un échantillon d'eau de 0,5 L contient des ions Ca²⁺ à 3 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 1.5,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 3 × 0,5."
+       ],
+       "corrige": [
+        "n = 3 × 0,5 = 1,5 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 60.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 1,5 × 40."
+       ],
+       "corrige": [
+        "m = 1,5 × 40 = 60 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un échantillon d'eau de 2 L contient des ions Ca²⁺ à 0,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 1.0,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 0,5 × 2."
+       ],
+       "corrige": [
+        "n = 0,5 × 2 = 1 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×2.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 40.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 1 × 40."
+       ],
+       "corrige": [
+        "m = 1 × 40 = 40 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un échantillon d'eau de 0,25 L contient des ions Ca²⁺ à 1,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 0.375,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 1,5 × 0,25."
+       ],
+       "corrige": [
+        "n = 1,5 × 0,25 = 0,375 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×0.25 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 15.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 0,375 × 40."
+       ],
+       "corrige": [
+        "m = 0,375 × 40 = 15 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.375×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un échantillon d'eau de 1 L contient des ions Ca²⁺ à 2 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 2.0,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 2 × 1."
+       ],
+       "corrige": [
+        "n = 2 × 1 = 2 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×1.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 80.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 2 × 40."
+       ],
+       "corrige": [
+        "m = 2 × 40 = 80 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un échantillon d'eau de 2,5 L contient des ions Ca²⁺ à 2,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 6.25,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 2,5 × 2,5."
+       ],
+       "corrige": [
+        "n = 2,5 × 2,5 = 6,25 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×2.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 250.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 6,25 × 40."
+       ],
+       "corrige": [
+        "m = 6,25 × 40 = 250 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6.25×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un échantillon d'eau de 0,5 L contient des ions Ca²⁺ à 0,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 0.25,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 0,5 × 0,5."
+       ],
+       "corrige": [
+        "n = 0,5 × 0,5 = 0,25 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 10.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 0,25 × 40."
+       ],
+       "corrige": [
+        "m = 0,25 × 40 = 10 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un échantillon d'eau de 2 L contient des ions Ca²⁺ à 1 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 2.0,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 1 × 2."
+       ],
+       "corrige": [
+        "n = 1 × 2 = 2 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×2.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 80.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 2 × 40."
+       ],
+       "corrige": [
+        "m = 2 × 40 = 80 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un échantillon d'eau de 0,25 L contient des ions Ca²⁺ à 2 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 0.5,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 2 × 0,25."
+       ],
+       "corrige": [
+        "n = 2 × 0,25 = 0,5 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×0.25 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 20.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 0,5 × 40."
+       ],
+       "corrige": [
+        "m = 0,5 × 40 = 20 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un échantillon d'eau de 1 L contient des ions Ca²⁺ à 2,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 2.5,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 2,5 × 1."
+       ],
+       "corrige": [
+        "n = 2,5 × 1 = 2,5 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×1.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 100.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 2,5 × 40."
+       ],
+       "corrige": [
+        "m = 2,5 × 40 = 100 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un échantillon d'eau de 2,5 L contient des ions Ca²⁺ à 3 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 7.5,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 3 × 2,5."
+       ],
+       "corrige": [
+        "n = 3 × 2,5 = 7,5 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×2.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 300.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 7,5 × 40."
+       ],
+       "corrige": [
+        "m = 7,5 × 40 = 300 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.5×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un échantillon d'eau de 0,5 L contient des ions Ca²⁺ à 1 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 0.5,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 1 × 0,5."
+       ],
+       "corrige": [
+        "n = 1 × 0,5 = 0,5 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 20.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 0,5 × 40."
+       ],
+       "corrige": [
+        "m = 0,5 × 40 = 20 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un échantillon d'eau de 2 L contient des ions Ca²⁺ à 1,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 3.0,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 1,5 × 2."
+       ],
+       "corrige": [
+        "n = 1,5 × 2 = 3 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×2.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 120.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 3 × 40."
+       ],
+       "corrige": [
+        "m = 3 × 40 = 120 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un échantillon d'eau de 0,25 L contient des ions Ca²⁺ à 2,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 0.625,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 2,5 × 0,25."
+       ],
+       "corrige": [
+        "n = 2,5 × 0,25 = 0,625 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×0.25 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 25.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 0,625 × 40."
+       ],
+       "corrige": [
+        "m = 0,625 × 40 = 25 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.625×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un échantillon d'eau de 1 L contient des ions Ca²⁺ à 3 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 3.0,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 3 × 1."
+       ],
+       "corrige": [
+        "n = 3 × 1 = 3 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×1.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 120.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 3 × 40."
+       ],
+       "corrige": [
+        "m = 3 × 40 = 120 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un échantillon d'eau de 2,5 L contient des ions Ca²⁺ à 0,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 1.25,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 0,5 × 2,5."
+       ],
+       "corrige": [
+        "n = 0,5 × 2,5 = 1,25 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×2.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 50.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 1,25 × 40."
+       ],
+       "corrige": [
+        "m = 1,25 × 40 = 50 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.25×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un échantillon d'eau de 0,5 L contient des ions Ca²⁺ à 1,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 0.75,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 1,5 × 0,5."
+       ],
+       "corrige": [
+        "n = 1,5 × 0,5 = 0,75 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 30.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 0,75 × 40."
+       ],
+       "corrige": [
+        "m = 0,75 × 40 = 30 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.75×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un échantillon d'eau de 2 L contient des ions Ca²⁺ à 2 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 4.0,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 2 × 2."
+       ],
+       "corrige": [
+        "n = 2 × 2 = 4 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×2.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 160.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 4 × 40."
+       ],
+       "corrige": [
+        "m = 4 × 40 = 160 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.0×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un échantillon d'eau de 0,25 L contient des ions Ca²⁺ à 3 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 0.75,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 3 × 0,25."
+       ],
+       "corrige": [
+        "n = 3 × 0,25 = 0,75 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×0.25 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 30.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 0,75 × 40."
+       ],
+       "corrige": [
+        "m = 0,75 × 40 = 30 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.75×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un échantillon d'eau de 1 L contient des ions Ca²⁺ à 0,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 0.5,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 0,5 × 1."
+       ],
+       "corrige": [
+        "n = 0,5 × 1 = 0,5 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×1.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 20.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 0,5 × 40."
+       ],
+       "corrige": [
+        "m = 0,5 × 40 = 20 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un échantillon d'eau de 2,5 L contient des ions Ca²⁺ à 1 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 2.5,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 1 × 2,5."
+       ],
+       "corrige": [
+        "n = 1 × 2,5 = 2,5 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×2.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 100.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 2,5 × 40."
+       ],
+       "corrige": [
+        "m = 2,5 × 40 = 100 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un échantillon d'eau de 0,5 L contient des ions Ca²⁺ à 2 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 1.0,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 2 × 0,5."
+       ],
+       "corrige": [
+        "n = 2 × 0,5 = 1 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 40.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 1 × 40."
+       ],
+       "corrige": [
+        "m = 1 × 40 = 40 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un échantillon d'eau de 2 L contient des ions Ca²⁺ à 2,5 mmol/L (M(Ca) = 40 g/mol, donc 1 mmol de calcium pèse 40 mg).",
+     "questions": [
+      {
+       "texte": "Quantité de calcium dans l'échantillon",
+       "unite": "mmol",
+       "reponse": 5.0,
+       "indices": [
+        "Quantité = concentration × volume.",
+        "Calcule 2,5 × 2."
+       ],
+       "corrige": [
+        "n = 2,5 × 2 = 5 mmol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×2.0 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de calcium dans l'échantillon",
+       "unite": "mg",
+       "reponse": 200.0,
+       "indices": [
+        "Chaque millimole de calcium pèse 40 mg.",
+        "Calcule 5 × 40."
+       ],
+       "corrige": [
+        "m = 5 × 40 = 200 mg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5.0×40 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-pm-complexation",
+   "titre": "Du pM à la concentration libre",
+   "notion": "[M] = 10^(−pM)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 2.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 0.01,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−2)."
+       ],
+       "corrige": [
+        "[M] = 10^(−2) = 0,01 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-2) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 9.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-09,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−9)."
+       ],
+       "corrige": [
+        "[M] = 10^(−9) = 1×10⁻⁹ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-9) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 16.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-16,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−16)."
+       ],
+       "corrige": [
+        "[M] = 10^(−16) = 1×10⁻¹⁶ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-16) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 23.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-23,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−23)."
+       ],
+       "corrige": [
+        "[M] = 10^(−23) = 1×10⁻²³ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-23) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 30.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-30,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−30)."
+       ],
+       "corrige": [
+        "[M] = 10^(−30) = 1×10⁻³⁰ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-30) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 7.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-07,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−7)."
+       ],
+       "corrige": [
+        "[M] = 10^(−7) = 1×10⁻⁷ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-7) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 14.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-14,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−14)."
+       ],
+       "corrige": [
+        "[M] = 10^(−14) = 1×10⁻¹⁴ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-14) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 21.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-21,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−21)."
+       ],
+       "corrige": [
+        "[M] = 10^(−21) = 1×10⁻²¹ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-21) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 28.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-28,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−28)."
+       ],
+       "corrige": [
+        "[M] = 10^(−28) = 1×10⁻²⁸ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-28) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 5.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-05,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−5)."
+       ],
+       "corrige": [
+        "[M] = 10^(−5) = 1×10⁻⁵ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-5) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 12.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-12,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−12)."
+       ],
+       "corrige": [
+        "[M] = 10^(−12) = 1×10⁻¹² mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-12) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 19.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-19,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−19)."
+       ],
+       "corrige": [
+        "[M] = 10^(−19) = 1×10⁻¹⁹ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-19) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 26.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-26,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−26)."
+       ],
+       "corrige": [
+        "[M] = 10^(−26) = 1×10⁻²⁶ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-26) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 3.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 0.001,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−3)."
+       ],
+       "corrige": [
+        "[M] = 10^(−3) = 0,001 mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-3) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 10.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-10,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−10)."
+       ],
+       "corrige": [
+        "[M] = 10^(−10) = 1×10⁻¹⁰ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-10) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 17.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-17,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−17)."
+       ],
+       "corrige": [
+        "[M] = 10^(−17) = 1×10⁻¹⁷ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-17) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 24.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-24,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−24)."
+       ],
+       "corrige": [
+        "[M] = 10^(−24) = 1×10⁻²⁴ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-24) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 31.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-31,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−31)."
+       ],
+       "corrige": [
+        "[M] = 10^(−31) = 1×10⁻³¹ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-31) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 8.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-08,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−8)."
+       ],
+       "corrige": [
+        "[M] = 10^(−8) = 1×10⁻⁸ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-8) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 15.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-15,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−15)."
+       ],
+       "corrige": [
+        "[M] = 10^(−15) = 1×10⁻¹⁵ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-15) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 22.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-22,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−22)."
+       ],
+       "corrige": [
+        "[M] = 10^(−22) = 1×10⁻²² mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-22) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 29.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-29,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−29)."
+       ],
+       "corrige": [
+        "[M] = 10^(−29) = 1×10⁻²⁹ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-29) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 6.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-06,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−6)."
+       ],
+       "corrige": [
+        "[M] = 10^(−6) = 1×10⁻⁶ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-6) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 13.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-13,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−13)."
+       ],
+       "corrige": [
+        "[M] = 10^(−13) = 1×10⁻¹³ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-13) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 20.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-20,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−20)."
+       ],
+       "corrige": [
+        "[M] = 10^(−20) = 1×10⁻²⁰ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-20) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 27.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-27,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−27)."
+       ],
+       "corrige": [
+        "[M] = 10^(−27) = 1×10⁻²⁷ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-27) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 4.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 0.0001,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−4)."
+       ],
+       "corrige": [
+        "[M] = 10^(−4) = 1×10⁻⁴ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-4) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 11.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-11,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−11)."
+       ],
+       "corrige": [
+        "[M] = 10^(−11) = 1×10⁻¹¹ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-11) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 18.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-18,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−18)."
+       ],
+       "corrige": [
+        "[M] = 10^(−18) = 1×10⁻¹⁸ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-18) puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Après complexation par l'EDTA, il ne reste presque plus d'ions métalliques libres : le pM (défini par pM = −log[M], comme le pH) vaut 25.",
+     "questions": [
+      {
+       "texte": "Concentration en ions métalliques libres [M]",
+       "unite": "mol/L",
+       "reponse": 1e-25,
+       "indices": [
+        "Comme pour le pH : [M] = 10^(−pM).",
+        "Calcule 10^(−25)."
+       ],
+       "corrige": [
+        "[M] = 10^(−25) = 1×10⁻²⁵ mol/L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10^(-25) puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

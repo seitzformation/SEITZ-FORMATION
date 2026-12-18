@@ -1,0 +1,4794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les combustions — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
+    <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
+    <h1>Les combustions</h1>
+    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Les combustions",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-combustion-methane",
+   "titre": "Brûler du méthane",
+   "notion": "Coefficients stœchiométriques",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 0,5 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 1.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 0,5."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 0,5 = 1 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 0.5,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 0,5 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 0,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 5 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 10.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 5."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 5 = 10 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 5.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 5 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 25 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 50.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 25."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 25 = 50 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×25 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 25.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 25 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 25 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 0,25 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 0.5,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 0,25."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 0,25 = 0,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×0.25 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 0.25,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 0,25 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 0,25 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 14 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 28.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 14."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 14 = 28 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×14 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 14.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 14 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 14 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 3 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 6.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 3."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 3 = 6 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 3.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 3 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 3 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 15 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 30.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 15."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 15 = 30 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×15 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 15.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 15 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 15 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 80 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 160.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 80."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 80 = 160 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×80 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 80.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 80 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 80 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 9 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 18.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 9."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 9 = 18 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×9 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 9.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 9 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 9 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 2 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 4.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 2."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 2 = 4 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 2.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 2 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 2 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 10 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 20.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 10."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 10 = 20 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 10.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 10 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 10 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 50 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 100.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 50."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 50 = 100 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 50.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 50 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 50 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 4,5 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 9.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 4,5."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 4,5 = 9 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×4.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 4.5,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 4,5 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 4,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 1 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 2.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 1."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 1 = 2 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 1.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 1 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 1 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 6 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 12.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 6."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 6 = 12 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 6.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 6 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 6 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 30 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 60.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 30."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 30 = 60 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×30 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 30.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 30 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 30 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 0,75 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 1.5,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 0,75."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 0,75 = 1,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×0.75 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 0.75,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 0,75 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 0,75 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.75 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 16 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 32.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 16."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 16 = 32 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 16.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 16 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 16 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 4 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 8.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 4."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 4 = 8 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 4.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 4 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 4 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 20 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 40.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 20."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 20 = 40 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 20.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 20 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 20 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 100 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 200.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 100."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 100 = 200 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 100.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 100 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 100 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 11 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 22.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 11."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 11 = 22 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×11 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 11.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 11 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 11 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 2,5 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 5.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 2,5."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 2,5 = 5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×2.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 2.5,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 2,5 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 2,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 12 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 24.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 12."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 12 = 24 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 12.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 12 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 12 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 60 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 120.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 60."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 60 = 120 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×60 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 60.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 60 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 60 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 7 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 14.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 7."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 7 = 14 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×7 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 7.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 7 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 7 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 1,5 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 3.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 1,5."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 1,5 = 3 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×1.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 1.5,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 1,5 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 1,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 8 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 16.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 8."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 8 = 16 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×8 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 8.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 8 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 8 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 40 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 80.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 40."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 40 = 80 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×40 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 40.0,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 40 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 40 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Combustion complète du méthane : CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle 3,5 mol de CH₄.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 7.0,
+       "indices": [
+        "Les coefficients donnent les proportions : 1 mol de CH₄ consomme 2 mol de O₂.",
+        "Calcule 2 × 3,5."
+       ],
+       "corrige": [
+        "n(O₂) = 2 × n(CH₄) = 2 × 3,5 = 7 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×3.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité de dioxyde de carbone formée",
+       "unite": "mol",
+       "reponse": 3.5,
+       "indices": [
+        "1 mol de CH₄ donne 1 mol de CO₂ : les coefficients sont égaux.",
+        "La quantité de CO₂ est donc égale à celle de CH₄, soit 3,5 mol."
+       ],
+       "corrige": [
+        "n(CO₂) = n(CH₄) = 3,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.5 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-masse-co2",
+   "titre": "Masse de CO₂ formée",
+   "notion": "Masse, quantité de matière, masse molaire",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "On brûle 16 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 1.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 16 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 16 ÷ 16 = 1 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 44.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 1 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 1 mol, donc m(CO₂) = 1 × 44 = 44 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "On brûle 128 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 8.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 128 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 128 ÷ 16 = 8 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 128÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 352.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 8 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 8 mol, donc m(CO₂) = 8 × 44 = 352 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "On brûle 480 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 30.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 480 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 480 ÷ 16 = 30 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 480÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 1320.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 30 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 30 mol, donc m(CO₂) = 30 × 44 = 1320 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "On brûle 104 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 6.5,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 104 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 104 ÷ 16 = 6,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 104÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 286.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 6,5 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 6,5 mol, donc m(CO₂) = 6,5 × 44 = 286 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6.5×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "On brûle 336 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 21.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 336 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 336 ÷ 16 = 21 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 336÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 924.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 21 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 21 mol, donc m(CO₂) = 21 × 44 = 924 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 21.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "On brûle 96 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 6.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 96 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 96 ÷ 16 = 6 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 96÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 264.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 6 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 6 mol, donc m(CO₂) = 6 × 44 = 264 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "On brûle 320 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 20.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 320 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 320 ÷ 16 = 20 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 320÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 880.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 20 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 20 mol, donc m(CO₂) = 20 × 44 = 880 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "On brûle 72 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 4.5,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 72 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 72 ÷ 16 = 4,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 72÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 198.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 4,5 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 4,5 mol, donc m(CO₂) = 4,5 × 44 = 198 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.5×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "On brûle 240 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 15.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 240 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 240 ÷ 16 = 15 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 240÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 660.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 15 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 15 mol, donc m(CO₂) = 15 × 44 = 660 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "On brûle 64 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 4.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 64 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 64 ÷ 16 = 4 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 64÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 176.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 4 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 4 mol, donc m(CO₂) = 4 × 44 = 176 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "On brûle 224 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 14.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 224 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 224 ÷ 16 = 14 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 224÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 616.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 14 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 14 mol, donc m(CO₂) = 14 × 44 = 616 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "On brûle 40 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 2.5,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 40 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 40 ÷ 16 = 2,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 110.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 2,5 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 2,5 mol, donc m(CO₂) = 2,5 × 44 = 110 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.5×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "On brûle 176 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 11.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 176 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 176 ÷ 16 = 11 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 176÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 484.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 11 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 11 mol, donc m(CO₂) = 11 × 44 = 484 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "On brûle 32 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 2.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 32 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 32 ÷ 16 = 2 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 32÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 88.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 2 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 2 mol, donc m(CO₂) = 2 × 44 = 88 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "On brûle 160 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 10.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 160 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 160 ÷ 16 = 10 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 160÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 440.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 10 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 10 mol, donc m(CO₂) = 10 × 44 = 440 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "On brûle 8 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 0.5,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 8 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 8 ÷ 16 = 0,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 22.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 0,5 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 0,5 mol, donc m(CO₂) = 0,5 × 44 = 22 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "On brûle 120 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 7.5,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 120 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 120 ÷ 16 = 7,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 330.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 7,5 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 7,5 mol, donc m(CO₂) = 7,5 × 44 = 330 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.5×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "On brûle 368 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 23.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 368 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 368 ÷ 16 = 23 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 368÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 1012.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 23 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 23 mol, donc m(CO₂) = 23 × 44 = 1012 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 23.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "On brûle 112 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 7.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 112 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 112 ÷ 16 = 7 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 112÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 308.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 7 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 7 mol, donc m(CO₂) = 7 × 44 = 308 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "On brûle 400 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 25.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 400 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 400 ÷ 16 = 25 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 1100.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 25 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 25 mol, donc m(CO₂) = 25 × 44 = 1100 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "On brûle 88 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 5.5,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 88 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 88 ÷ 16 = 5,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 88÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 242.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 5,5 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 5,5 mol, donc m(CO₂) = 5,5 × 44 = 242 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5.5×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "On brûle 288 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 18.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 288 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 288 ÷ 16 = 18 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 288÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 792.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 18 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 18 mol, donc m(CO₂) = 18 × 44 = 792 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "On brûle 80 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 5.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 80 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 80 ÷ 16 = 5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 220.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 5 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 5 mol, donc m(CO₂) = 5 × 44 = 220 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "On brûle 256 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 16.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 256 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 256 ÷ 16 = 16 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 256÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 704.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 16 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 16 mol, donc m(CO₂) = 16 × 44 = 704 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "On brûle 56 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 3.5,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 56 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 56 ÷ 16 = 3,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 154.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 3,5 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 3,5 mol, donc m(CO₂) = 3,5 × 44 = 154 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.5×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "On brûle 208 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 13.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 208 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 208 ÷ 16 = 13 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 208÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 572.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 13 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 13 mol, donc m(CO₂) = 13 × 44 = 572 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 13.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "On brûle 48 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 3.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 48 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 48 ÷ 16 = 3 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 132.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 3 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 3 mol, donc m(CO₂) = 3 × 44 = 132 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "On brûle 192 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 12.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 192 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 192 ÷ 16 = 12 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 192÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 528.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 12 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 12 mol, donc m(CO₂) = 12 × 44 = 528 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12.0×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "On brûle 24 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 1.5,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 24 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 24 ÷ 16 = 1,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 66.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 1,5 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 1,5 mol, donc m(CO₂) = 1,5 × 44 = 66 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5×44 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "On brûle 144 g de méthane CH₄ (M = 16 g/mol). La combustion forme du CO₂ (M = 44 g/mol), avec 1 mol de CO₂ formée pour 1 mol de CH₄ brûlée.",
+     "questions": [
+      {
+       "texte": "Quantité de méthane brûlée",
+       "unite": "mol",
+       "reponse": 9.0,
+       "indices": [
+        "Quantité de matière = masse ÷ masse molaire.",
+        "Calcule 144 ÷ 16."
+       ],
+       "corrige": [
+        "n = m ÷ M = 144 ÷ 16 = 9 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 144÷16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse de CO₂ formée",
+       "unite": "g",
+       "reponse": 396.0,
+       "indices": [
+        "On forme la même quantité de CO₂, puis on repasse en masse avec M = 44 g/mol.",
+        "Calcule 9 × 44."
+       ],
+       "corrige": [
+        "n(CO₂) = 9 mol, donc m(CO₂) = 9 × 44 = 396 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9.0×44 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-volume-air",
+   "titre": "Le volume d'air d'une combustion",
+   "notion": "Pourcentage en volume de l'air",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une combustion consomme 2,1 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 10.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 2,1 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 2,1 ÷ 0,21 = 10 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2.1÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une combustion consomme 16,8 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 80.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 16,8 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 16,8 ÷ 0,21 = 80 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16.8÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une combustion consomme 37,8 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 180.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 37,8 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 37,8 ÷ 0,21 = 180 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 37.8÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une combustion consomme 67,2 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 320.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 67,2 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 67,2 ÷ 0,21 = 320 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 67.2÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une combustion consomme 105 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 500.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 105 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 105 ÷ 0,21 = 500 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 105÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une combustion consomme 12,6 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 60.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 12,6 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 12,6 ÷ 0,21 = 60 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12.6÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une combustion consomme 31,5 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 150.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 31,5 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 31,5 ÷ 0,21 = 150 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 31.5÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une combustion consomme 56,7 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 270.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 56,7 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 56,7 ÷ 0,21 = 270 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56.7÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une combustion consomme 94,5 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 450.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 94,5 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 94,5 ÷ 0,21 = 450 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 94.5÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une combustion consomme 8,4 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 40.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 8,4 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 8,4 ÷ 0,21 = 40 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8.4÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une combustion consomme 25,2 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 120.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 25,2 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 25,2 ÷ 0,21 = 120 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25.2÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une combustion consomme 50,4 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 240.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 50,4 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 50,4 ÷ 0,21 = 240 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50.4÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une combustion consomme 84 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 400.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 84 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 84 ÷ 0,21 = 400 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 84÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une combustion consomme 4,2 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 20.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 4,2 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 4,2 ÷ 0,21 = 20 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4.2÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une combustion consomme 18,9 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 90.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 18,9 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 18,9 ÷ 0,21 = 90 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18.9÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une combustion consomme 42 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 200.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 42 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 42 ÷ 0,21 = 200 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 42÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une combustion consomme 73,5 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 350.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 73,5 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 73,5 ÷ 0,21 = 350 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 73.5÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une combustion consomme 126 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 600.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 126 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 126 ÷ 0,21 = 600 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 126÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une combustion consomme 14,7 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 70.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 14,7 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 14,7 ÷ 0,21 = 70 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14.7÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une combustion consomme 33,6 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 160.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 33,6 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 33,6 ÷ 0,21 = 160 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 33.6÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une combustion consomme 63 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 300.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 63 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 63 ÷ 0,21 = 300 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 63÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une combustion consomme 100,8 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 480.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 100,8 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 100,8 ÷ 0,21 = 480 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100.8÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une combustion consomme 10,5 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 50.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 10,5 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 10,5 ÷ 0,21 = 50 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10.5÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une combustion consomme 29,4 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 140.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 29,4 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 29,4 ÷ 0,21 = 140 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 29.4÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une combustion consomme 52,5 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 250.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 52,5 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 52,5 ÷ 0,21 = 250 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 52.5÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une combustion consomme 88,2 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 420.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 88,2 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 88,2 ÷ 0,21 = 420 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 88.2÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une combustion consomme 6,3 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 30.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 6,3 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 6,3 ÷ 0,21 = 30 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6.3÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une combustion consomme 21 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 100.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 21 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 21 ÷ 0,21 = 100 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 21÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une combustion consomme 46,2 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 220.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 46,2 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 46,2 ÷ 0,21 = 220 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 46.2÷0.21 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une combustion consomme 79,8 L de dioxygène pur. L'air contient 21 % de dioxygène en volume.",
+     "questions": [
+      {
+       "texte": "Volume d'air nécessaire",
+       "unite": "L",
+       "reponse": 380.0,
+       "indices": [
+        "Le dioxygène ne représente que 21 % du volume d'air : il faut diviser par 0,21.",
+        "Calcule 79,8 ÷ 0,21."
+       ],
+       "corrige": [
+        "V(air) = V(O₂) ÷ 0,21 = 79,8 ÷ 0,21 = 380 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 79.8÷0.21 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-energie-combustion",
+   "titre": "L'énergie d'une combustion",
+   "notion": "Pouvoir calorifique",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un combustible dégage 400 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 200.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 0,5 × 400."
+       ],
+       "corrige": [
+        "Q = 0,5 × 400 = 200 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×400 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 0.2,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 200 ÷ 1 000."
+       ],
+       "corrige": [
+        "200 kJ = 200 ÷ 1 000 = 0,2 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200.0÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un combustible dégage 500 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 1 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 500.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 1 × 500."
+       ],
+       "corrige": [
+        "Q = 1 × 500 = 500 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 0.5,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 500 ÷ 1 000."
+       ],
+       "corrige": [
+        "500 kJ = 500 ÷ 1 000 = 0,5 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un combustible dégage 800 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 2 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 1600.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 2 × 800."
+       ],
+       "corrige": [
+        "Q = 2 × 800 = 1600 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×800 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 1.6,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 1600 ÷ 1 000."
+       ],
+       "corrige": [
+        "1600 kJ = 1600 ÷ 1 000 = 1,6 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un combustible dégage 1000 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 3 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 3000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 3 × 1000."
+       ],
+       "corrige": [
+        "Q = 3 × 1000 = 3000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×1000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 3.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 3000 ÷ 1 000."
+       ],
+       "corrige": [
+        "3000 kJ = 3000 ÷ 1 000 = 3 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un combustible dégage 2000 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 4 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 8000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 4 × 2000."
+       ],
+       "corrige": [
+        "Q = 4 × 2000 = 8000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×2000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 8.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 8000 ÷ 1 000."
+       ],
+       "corrige": [
+        "8000 kJ = 8000 ÷ 1 000 = 8 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un combustible dégage 2500 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 5 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 12500.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 5 × 2500."
+       ],
+       "corrige": [
+        "Q = 5 × 2500 = 12500 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×2500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 12.5,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 12500 ÷ 1 000."
+       ],
+       "corrige": [
+        "12500 kJ = 12500 ÷ 1 000 = 12,5 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12500÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un combustible dégage 400 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 8 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 3200.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 8 × 400."
+       ],
+       "corrige": [
+        "Q = 8 × 400 = 3200 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8×400 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 3.2,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 3200 ÷ 1 000."
+       ],
+       "corrige": [
+        "3200 kJ = 3200 ÷ 1 000 = 3,2 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3200÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un combustible dégage 500 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 10 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 5000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 10 × 500."
+       ],
+       "corrige": [
+        "Q = 10 × 500 = 5000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10×500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 5.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 5000 ÷ 1 000."
+       ],
+       "corrige": [
+        "5000 kJ = 5000 ÷ 1 000 = 5 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un combustible dégage 800 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 12 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 9600.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 12 × 800."
+       ],
+       "corrige": [
+        "Q = 12 × 800 = 9600 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×800 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 9.6,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 9600 ÷ 1 000."
+       ],
+       "corrige": [
+        "9600 kJ = 9600 ÷ 1 000 = 9,6 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9600÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un combustible dégage 1000 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 500.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 0,5 × 1000."
+       ],
+       "corrige": [
+        "Q = 0,5 × 1000 = 500 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×1000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 0.5,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 500 ÷ 1 000."
+       ],
+       "corrige": [
+        "500 kJ = 500 ÷ 1 000 = 0,5 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500.0÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un combustible dégage 2000 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 1 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 2000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 1 × 2000."
+       ],
+       "corrige": [
+        "Q = 1 × 2000 = 2000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×2000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 2.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 2000 ÷ 1 000."
+       ],
+       "corrige": [
+        "2000 kJ = 2000 ÷ 1 000 = 2 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un combustible dégage 2500 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 2 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 5000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 2 × 2500."
+       ],
+       "corrige": [
+        "Q = 2 × 2500 = 5000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×2500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 5.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 5000 ÷ 1 000."
+       ],
+       "corrige": [
+        "5000 kJ = 5000 ÷ 1 000 = 5 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un combustible dégage 400 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 4 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 1600.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 4 × 400."
+       ],
+       "corrige": [
+        "Q = 4 × 400 = 1600 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×400 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 1.6,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 1600 ÷ 1 000."
+       ],
+       "corrige": [
+        "1600 kJ = 1600 ÷ 1 000 = 1,6 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un combustible dégage 500 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 5 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 2500.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 5 × 500."
+       ],
+       "corrige": [
+        "Q = 5 × 500 = 2500 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 2.5,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 2500 ÷ 1 000."
+       ],
+       "corrige": [
+        "2500 kJ = 2500 ÷ 1 000 = 2,5 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2500÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un combustible dégage 800 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 6 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 4800.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 6 × 800."
+       ],
+       "corrige": [
+        "Q = 6 × 800 = 4800 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×800 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 4.8,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 4800 ÷ 1 000."
+       ],
+       "corrige": [
+        "4800 kJ = 4800 ÷ 1 000 = 4,8 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4800÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un combustible dégage 1000 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 8 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 8000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 8 × 1000."
+       ],
+       "corrige": [
+        "Q = 8 × 1000 = 8000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8×1000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 8.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 8000 ÷ 1 000."
+       ],
+       "corrige": [
+        "8000 kJ = 8000 ÷ 1 000 = 8 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un combustible dégage 2000 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 10 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 20000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 10 × 2000."
+       ],
+       "corrige": [
+        "Q = 10 × 2000 = 20000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10×2000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 20.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 20000 ÷ 1 000."
+       ],
+       "corrige": [
+        "20000 kJ = 20000 ÷ 1 000 = 20 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un combustible dégage 2500 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 12 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 30000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 12 × 2500."
+       ],
+       "corrige": [
+        "Q = 12 × 2500 = 30000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×2500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 30.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 30000 ÷ 1 000."
+       ],
+       "corrige": [
+        "30000 kJ = 30000 ÷ 1 000 = 30 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un combustible dégage 400 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 1 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 400.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 1 × 400."
+       ],
+       "corrige": [
+        "Q = 1 × 400 = 400 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×400 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 0.4,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 400 ÷ 1 000."
+       ],
+       "corrige": [
+        "400 kJ = 400 ÷ 1 000 = 0,4 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un combustible dégage 500 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 2 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 1000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 2 × 500."
+       ],
+       "corrige": [
+        "Q = 2 × 500 = 1000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 1.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 1000 ÷ 1 000."
+       ],
+       "corrige": [
+        "1000 kJ = 1000 ÷ 1 000 = 1 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un combustible dégage 800 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 3 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 2400.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 3 × 800."
+       ],
+       "corrige": [
+        "Q = 3 × 800 = 2400 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×800 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 2.4,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 2400 ÷ 1 000."
+       ],
+       "corrige": [
+        "2400 kJ = 2400 ÷ 1 000 = 2,4 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un combustible dégage 1000 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 4 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 4000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 4 × 1000."
+       ],
+       "corrige": [
+        "Q = 4 × 1000 = 4000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×1000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 4.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 4000 ÷ 1 000."
+       ],
+       "corrige": [
+        "4000 kJ = 4000 ÷ 1 000 = 4 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un combustible dégage 2000 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 5 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 10000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 5 × 2000."
+       ],
+       "corrige": [
+        "Q = 5 × 2000 = 10000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×2000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 10.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 10000 ÷ 1 000."
+       ],
+       "corrige": [
+        "10000 kJ = 10000 ÷ 1 000 = 10 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un combustible dégage 2500 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 6 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 15000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 6 × 2500."
+       ],
+       "corrige": [
+        "Q = 6 × 2500 = 15000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×2500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 15.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 15000 ÷ 1 000."
+       ],
+       "corrige": [
+        "15000 kJ = 15000 ÷ 1 000 = 15 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un combustible dégage 400 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 10 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 4000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 10 × 400."
+       ],
+       "corrige": [
+        "Q = 10 × 400 = 4000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10×400 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 4.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 4000 ÷ 1 000."
+       ],
+       "corrige": [
+        "4000 kJ = 4000 ÷ 1 000 = 4 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un combustible dégage 500 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 12 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 6000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 12 × 500."
+       ],
+       "corrige": [
+        "Q = 12 × 500 = 6000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 6.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 6000 ÷ 1 000."
+       ],
+       "corrige": [
+        "6000 kJ = 6000 ÷ 1 000 = 6 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un combustible dégage 800 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 0,5 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 400.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 0,5 × 800."
+       ],
+       "corrige": [
+        "Q = 0,5 × 800 = 400 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5×800 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 0.4,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 400 ÷ 1 000."
+       ],
+       "corrige": [
+        "400 kJ = 400 ÷ 1 000 = 0,4 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400.0÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un combustible dégage 1000 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 1 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 1000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 1 × 1000."
+       ],
+       "corrige": [
+        "Q = 1 × 1000 = 1000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×1000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 1.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 1000 ÷ 1 000."
+       ],
+       "corrige": [
+        "1000 kJ = 1000 ÷ 1 000 = 1 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un combustible dégage 2000 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 2 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 4000.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 2 × 2000."
+       ],
+       "corrige": [
+        "Q = 2 × 2000 = 4000 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×2000 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 4.0,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 4000 ÷ 1 000."
+       ],
+       "corrige": [
+        "4000 kJ = 4000 ÷ 1 000 = 4 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4000÷1000 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un combustible dégage 2500 kJ par mole brûlée (pouvoir calorifique donné). On en brûle 3 mol.",
+     "questions": [
+      {
+       "texte": "Énergie dégagée",
+       "unite": "kJ",
+       "reponse": 7500.0,
+       "indices": [
+        "Énergie = quantité brûlée × énergie par mole.",
+        "Calcule 3 × 2500."
+       ],
+       "corrige": [
+        "Q = 3 × 2500 = 7500 kJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×2500 puis EXE/Entrée."
+      },
+      {
+       "texte": "Cette énergie en mégajoules",
+       "unite": "MJ",
+       "reponse": 7.5,
+       "indices": [
+        "1 MJ = 1 000 kJ : on divise par 1 000.",
+        "Calcule 7500 ÷ 1 000."
+       ],
+       "corrige": [
+        "7500 kJ = 7500 ÷ 1 000 = 7,5 MJ."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7500÷1000 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-combustion-propane",
+   "titre": "Brûler du propane",
+   "notion": "Coefficients stœchiométriques",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 0,2 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 1.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 0,2."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 0,2 = 1 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×0.2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 0.8,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 0,2."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 0,2 = 0,8 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 1,5 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 7.5,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 1,5."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 1,5 = 7,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×1.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 6.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 1,5."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 1,5 = 6 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×1.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 4 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 20.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 4."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 4 = 20 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 16.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 4."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 4 = 16 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 12 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 60.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 12."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 12 = 60 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×12 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 48.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 12."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 12 = 48 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×12 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 40 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 200.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 40."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 40 = 200 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×40 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 160.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 40."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 40 = 160 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×40 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 1 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 5.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 1."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 1 = 5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×1 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 4.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 1."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 1 = 4 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 3 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 15.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 3."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 3 = 15 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×3 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 12.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 3."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 3 = 12 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×3 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 8 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 40.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 8."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 8 = 40 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×8 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 32.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 8."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 8 = 32 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 25 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 125.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 25."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 25 = 125 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×25 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 100.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 25."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 25 = 100 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×25 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 0,6 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 3.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 0,6."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 0,6 = 3 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×0.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 2.4,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 0,6."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 0,6 = 2,4 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×0.6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 2,4 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 12.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 2,4."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 2,4 = 12 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×2.4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 9.6,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 2,4."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 2,4 = 9,6 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×2.4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 6 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 30.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 6."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 6 = 30 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 24.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 6."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 6 = 24 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 20 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 100.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 20."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 20 = 100 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×20 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 80.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 20."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 20 = 80 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×20 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 0,4 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 2.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 0,4."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 0,4 = 2 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×0.4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 1.6,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 0,4."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 0,4 = 1,6 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×0.4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 1,6 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 8.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 1,6."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 1,6 = 8 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×1.6 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 6.4,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 1,6."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 1,6 = 6,4 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×1.6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 4,8 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 24.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 4,8."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 4,8 = 24 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×4.8 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 19.2,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 4,8."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 4,8 = 19,2 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×4.8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 15 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 75.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 15."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 15 = 75 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×15 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 60.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 15."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 15 = 60 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×15 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 50 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 250.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 50."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 50 = 250 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×50 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 200.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 50."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 50 = 200 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×50 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 1,2 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 6.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 1,2."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 1,2 = 6 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×1.2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 4.8,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 1,2."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 1,2 = 4,8 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×1.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 3,2 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 16.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 3,2."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 3,2 = 16 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×3.2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 12.8,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 3,2."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 3,2 = 12,8 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×3.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 10 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 50.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 10."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 10 = 50 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×10 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 40.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 10."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 10 = 40 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×10 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 30 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 150.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 30."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 30 = 150 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×30 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 120.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 30."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 30 = 120 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×30 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 0,8 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 4.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 0,8."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 0,8 = 4 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×0.8 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 3.2,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 0,8."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 0,8 = 3,2 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×0.8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 2,5 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 12.5,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 2,5."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 2,5 = 12,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×2.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 10.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 2,5."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 2,5 = 10 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×2.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 6,4 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 32.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 6,4."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 6,4 = 32 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×6.4 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 25.6,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 6,4."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 6,4 = 25,6 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×6.4 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 24 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 120.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 24."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 24 = 120 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×24 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 96.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 24."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 24 = 96 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×24 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 0,5 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 2.5,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 0,5."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 0,5 = 2,5 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×0.5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 2.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 0,5."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 0,5 = 2 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 2 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 10.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 2."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 2 = 10 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×2 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 8.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 2."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 2 = 8 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 5 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 25.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 5."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 5 = 25 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×5 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 20.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 5."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 5 = 20 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Combustion complète du propane : C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. On brûle 16 mol de propane.",
+     "questions": [
+      {
+       "texte": "Quantité de dioxygène consommée",
+       "unite": "mol",
+       "reponse": 80.0,
+       "indices": [
+        "1 mol de propane consomme 5 mol de O₂.",
+        "Calcule 5 × 16."
+       ],
+       "corrige": [
+        "n(O₂) = 5 × 16 = 80 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×16 puis EXE/Entrée."
+      },
+      {
+       "texte": "Quantité d'eau formée",
+       "unite": "mol",
+       "reponse": 64.0,
+       "indices": [
+        "1 mol de propane forme 4 mol d'eau.",
+        "Calcule 4 × 16."
+       ],
+       "corrige": [
+        "n(H₂O) = 4 × 16 = 64 mol."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×16 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>

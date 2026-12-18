@@ -1,0 +1,3654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complément : Extraction liquide-liquide — Niveau 0 guidé | SEITZ FORMATION</title>
+<meta name="description" content="Niveau 0 guidé : une notion à la fois, valeurs rondes, indices progressifs, corrigé pas à pas.">
+<link rel="icon" href="https://seitzformation.fr/favicon.ico">
+<style>
+  /* Même habillage que la page d'accueil du site (polices hébergées sur le site, licence SIL OFL 1.1).
+     Les exercices gardent la charte des supports de cours : encadrés blancs, marine, or, vert. */
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(../../fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(../../fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
+  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(../../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
+  :root{
+    --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,0.09);
+    --chalk:#f4f2e9; --chalk-dim:#a9bccd; --amber:#f2b705; --amber-dim:#c99a1f;
+    /* charte des supports */
+    --marine:#1B3353; --or:#B88A2E; --orf:#FBF6E8; --vert:#2E7D5B; --vertf:#EEF6F1; --rouge:#B5502E; --rougef:#FBEFEA;
+    --txt:#1D2533; --gris:#5A6474; --bord:#DDE3EC;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy-deep); color:var(--chalk); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit; text-decoration:none;}
+  .grid-overlay{position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px), repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px); opacity:0.7;}
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:10; background:var(--navy-deep);}
+  .wrap{max-width:920px; margin:0 auto; padding-left:max(28px, env(safe-area-inset-left, 0px)); padding-right:max(28px, env(safe-area-inset-right, 0px)); position:relative; z-index:1;}
+  .topnav{display:flex; justify-content:space-between; align-items:center; position:sticky; top:env(safe-area-inset-top, 0px); z-index:5;
+    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:20px 0; border-bottom:1px solid var(--navy-line);
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;}
+  .topnav .brand{color:var(--amber); font-weight:600;}
+  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
+  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
+  .topnav-links a:hover{color:var(--amber);}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--amber); display:inline-block;}
+  section.bloc{position:relative; scroll-margin-top:72px; padding:64px 0 52px; border-bottom:1px solid var(--navy-line);}
+  .hero{padding-top:56px !important;}
+  .hero h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(2.3rem, 6.4vw, 4rem); letter-spacing:-0.01em; line-height:0.98;}
+  .hero .sub{font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:clamp(0.92rem, 2vw, 1.08rem); margin-top:18px; letter-spacing:0.02em;}
+  .hero p.lead{max-width:60ch; margin-top:24px; font-size:1.06rem; color:#dbe4ec;}
+  h2.t{text-wrap:balance; font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(1.5rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .specs{margin-top:30px; border-top:1px solid var(--navy-line);}
+  .spec-row{display:grid; grid-template-columns:200px 1fr; gap:24px; padding:14px 0; border-bottom:1px solid var(--navy-line);}
+  .spec-row .k{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; padding-top:3px;}
+  .spec-row .v{font-size:0.98rem; color:#e7edf2;}
+  .lead-p{max-width:64ch; color:#c9d5df;}
+  .actions-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center; margin-top:30px;}
+  .cta{display:inline-flex; align-items:center; gap:10px; padding:13px 20px; background:var(--amber); color:#1a1305; font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:0.9rem;
+    border:1px solid var(--amber); cursor:pointer; transition:background .15s ease, color .15s ease;}
+  .cta:hover{background:transparent; color:var(--amber);}
+  .cta.secondary{background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3);}
+  .cta.secondary:hover{border-color:var(--amber); color:var(--amber); background:rgba(242,183,5,0.08);}
+  .cta:focus-visible, a:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+
+  /* ----- l'exercice (charte des supports) ----- */
+  .note{font-size:0.9rem; color:var(--chalk-dim); margin:-4px 0 18px; max-width:64ch;}
+  nav.exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px; margin:0 0 16px;}
+  nav.exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); padding:11px 14px; cursor:pointer}
+  nav.exos button small{display:block; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px}
+  nav.exos button:hover{border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"]{background:var(--amber); color:#1a1305; border-color:var(--amber)}
+  nav.exos button[aria-pressed="true"] small{color:#4a3a08}
+  .carte{color-scheme:light; background:#fff; color:var(--txt); border:1px solid var(--bord); border-radius:3px; padding:18px; margin-bottom:14px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:1.45}
+  .chap{font-size:12px; color:var(--or); letter-spacing:1px; text-transform:uppercase; font-weight:700}
+  .carte h2{color:var(--marine); margin:2px 0 8px; font-size:20px; line-height:1.25}
+  .carte h3{color:var(--marine); margin:0 0 4px; font-size:17px}
+  .carte p{margin:0 0 6px}
+  .fig{max-width:560px; margin:8px auto 4px}
+  .fig svg{display:block; width:100%; height:auto}
+  table.don{border-collapse:collapse; width:100%; margin:10px 0 4px}
+  table.don th{background:var(--marine); color:#fff; text-align:left; padding:6px 10px; font-size:14px; font-weight:600}
+  table.don td{border-bottom:1px solid var(--bord); padding:6px 10px; font-size:15px; vertical-align:top}
+  table.don td:first-child{color:var(--gris); width:46%}
+  .jeu{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .jeu label{font-size:14px; color:var(--gris)}
+  select{font:inherit; font-size:14px; padding:4px 6px; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  button.p, button.s{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; cursor:pointer}
+  button.p{background:var(--marine); color:#fff; border:1.5px solid var(--marine)}
+  button.s{background:#fff; color:var(--marine); border:1.5px solid var(--marine)}
+  button.lien{font:inherit; font-size:13px; background:none; border:none; color:var(--marine); text-decoration:underline; cursor:pointer; padding:4px 0}
+  button:disabled{opacity:.45; cursor:default}
+  button:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .carte button:focus-visible, .carte input:focus-visible, .carte select:focus-visible{outline-color:var(--or)}
+  .q{border-top:1px solid var(--bord); padding:12px 0}
+  .q:first-of-type{border-top:none; padding-top:4px}
+  .q .lib{font-weight:700; color:var(--marine)}
+  .q .num{display:inline-block; min-width:1.7em; height:1.7em; line-height:1.7em; text-align:center; border-radius:50%; background:var(--marine); color:#fff; font-size:13px; margin-right:6px}
+  .saisie{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+  input.rep{font:inherit; font-size:17px; padding:7px 9px; width:9.5em; border:1.5px solid #9AA6B8; border-radius:6px; background:#fff; color:var(--txt)}
+  input.rep.juste{border-color:var(--vert); background:var(--vertf)}
+  input.rep.faux{border-color:var(--rouge); background:var(--rougef)}
+  .unit{color:var(--gris); min-width:3em}
+  .choix button.c{font:inherit; font-size:15px; min-width:5em; padding:7px 14px; border-radius:6px; border:1.5px solid #9AA6B8; background:#fff; color:var(--txt); cursor:pointer}
+  .choix button.c.juste{border-color:var(--vert); background:var(--vertf); font-weight:700}
+  .choix button.c.faux{border-color:var(--rouge); background:var(--rougef)}
+  .etat{margin-top:6px; font-weight:700; font-size:15px}
+  .etat.ok{color:var(--vert)} .etat.ko{color:var(--rouge)} .etat.info{color:var(--gris); font-weight:400}
+  .pouce{background:var(--orf); border:1.5px solid var(--or); border-radius:6px; padding:8px 12px; margin-top:8px; font-size:15px}
+  .pouce .t{font-weight:700; color:#8A6620; margin-right:4px}
+  .corr{background:var(--vertf); border:1.5px solid var(--vert); border-radius:6px; padding:6px 12px; margin-top:8px}
+  .corr .t{font-weight:700; color:var(--vert); font-size:13px; letter-spacing:.5px; text-transform:uppercase; margin:4px 0 2px}
+  .st{display:flex; gap:10px; align-items:center; margin:4px 0; flex-wrap:wrap}
+  .st .lab{min-width:100px; font-size:12px; font-weight:700; color:var(--vert); text-transform:uppercase; letter-spacing:.5px}
+  .st .v{max-width:100%; overflow-x:auto}
+  math{font-size:1.08em}
+  .bilan{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+  .score{font-weight:700; color:var(--marine)}
+  .bravo{margin-top:10px; padding:8px 12px; border-radius:6px; background:var(--vertf); border:1.5px solid var(--vert); font-weight:700; color:var(--vert); width:100%}
+  .aide{font-size:14px; color:var(--gris)}
+  .aide h3{font-size:15px}
+  .aide ul{margin:6px 0 0; padding-left:20px}
+  [hidden]{display:none!important}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  footer{padding:36px 0 56px; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); letter-spacing:0.04em; display:flex; flex-direction:column; gap:12px;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;}
+  footer a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
+  footer a:hover{color:var(--amber);}
+
+  @media (max-width:720px){
+    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
+    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none;}
+    .topnav-links::-webkit-scrollbar{display:none;}
+    .topnav-links a{white-space:nowrap; padding:4px 0;}
+    section.bloc{scroll-margin-top:100px; padding:48px 0 40px;}
+    .spec-row{grid-template-columns:1fr; gap:4px;}
+  }
+  @media (max-width:520px){
+    .wrap{padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));}
+    .carte{padding:12px}
+    .st{gap:2px} .st .lab{min-width:0; width:100%}
+    input.rep{width:8.5em}
+    table.don td:first-child{width:50%}
+    nav.exos{grid-template-columns:1fr; gap:6px}
+    nav.exos button{padding:9px 12px}
+  }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;} *{transition:none !important;}}
+
+  /* une couleur par matière */
+  .carte[data-mat=meca]{--marine:#1B3353;--or:#B88A2E}
+  nav.exos button.m-meca{border-left:6px solid #8FB4E8}
+  nav.exos button.m-meca[aria-pressed="true"]{background:#8FB4E8;border-color:#8FB4E8;color:#14110a}
+  nav.exos button.m-meca:hover{border-color:#8FB4E8}
+  .carte[data-mat=maths]{--marine:#4A2C82;--or:#C48A1A}
+  nav.exos button.m-maths{border-left:6px solid #BBA2F0}
+  nav.exos button.m-maths[aria-pressed="true"]{background:#BBA2F0;border-color:#BBA2F0;color:#14110a}
+  nav.exos button.m-maths:hover{border-color:#BBA2F0}
+  .carte[data-mat=pc]{--marine:#0E6B73;--or:#C9822B}
+  nav.exos button.m-pc{border-left:6px solid #6FD0D8}
+  nav.exos button.m-pc[aria-pressed="true"]{background:#6FD0D8;border-color:#6FD0D8;color:#14110a}
+  nav.exos button.m-pc:hover{border-color:#6FD0D8}
+  .carte[data-mat=si]{--marine:#8A4B12;--or:#1B6F8A}
+  nav.exos button.m-si{border-left:6px solid #E8B27A}
+  nav.exos button.m-si[aria-pressed="true"]{background:#E8B27A;border-color:#E8B27A;color:#14110a}
+  nav.exos button.m-si:hover{border-color:#E8B27A}
+
+  /* 07/12/2026 : pages par partie (corrigés des kits : marge des formules, formules entières à 320 px) */
+  .st .v{padding:0 .3em .3em 0}
+  @media (max-width:359px){math{font-size:.92em}.carte{padding:10px 8px}}
+  @media (max-width:400px){.wrap{padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px));}}
+  .fil{font-family:'IBM Plex Mono', monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--chalk-dim); margin-bottom:22px; line-height:1.9}
+  .fil a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4)}
+  .fil a:hover{color:var(--amber)}
+  .hero.p h1{font-size:clamp(2rem, 5.6vw, 3.2rem); line-height:1.05}
+  .filtre{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:24px; font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--chalk-dim)}
+  .filtre label{display:flex; gap:10px; align-items:center}
+  .filtre select{color-scheme:dark; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,.45); border-radius:0; font-family:inherit; font-size:.85rem; padding:7px 8px; max-width:100%}
+  .filtre .rien{color:var(--amber)}
+  .niv{display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:.64rem; letter-spacing:.06em; text-transform:uppercase; padding:0 5px; border:1px solid currentColor; line-height:1.6; white-space:nowrap}
+  .niv.n1{color:#8fd3a8} .niv.n2{color:#f2c14e} .niv.n3{color:#f4a07f}
+  .legende{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; margin-top:14px; font-size:.85rem; color:var(--chalk-dim)}
+  nav.chaps{margin:0 0 18px}
+  .ch{margin:0 0 20px; scroll-margin-top:96px}
+  #enonce{scroll-margin-top:96px}
+  @media (max-width:720px){.ch, #enonce{scroll-margin-top:128px}}
+  .ch h3{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:1.08rem; color:var(--chalk); margin:0 0 9px; display:flex; gap:12px; align-items:baseline; }
+  .ch h3 .cnum{font-family:'IBM Plex Mono', monospace; font-size:.8rem; color:var(--amber); flex:none}
+  .exos{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px}
+  .exos button{text-align:left; font:inherit; font-size:0.95rem; line-height:1.3; background:var(--navy-panel); color:var(--chalk); border:1px solid rgba(242,183,5,0.3); border-left:6px solid var(--c); padding:10px 13px; cursor:pointer}
+  .exos button small{display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center; font-family:'IBM Plex Mono', monospace; color:var(--chalk-dim); font-size:0.68rem; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px}
+  .exos button:hover{border-color:var(--c)}
+  .exos button[aria-pressed="true"]{background:var(--c); color:#14110a; border-color:var(--c)}
+  .exos button[aria-pressed="true"] small, .exos button[aria-pressed="true"] .niv{color:#3a2f12}
+  .suite-nav{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px}
+  .suite-nav a{display:block; padding:14px 16px; background:var(--navy-panel); border:1px solid var(--navy-line)}
+  .suite-nav a:hover{border-color:var(--amber)}
+  .suite-nav small{display:block; font-family:'IBM Plex Mono', monospace; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px}
+  .suite-nav .apres{text-align:right; grid-column:2}
+  @media (max-width:520px){.exos{grid-template-columns:1fr; gap:6px} .suite-nav{grid-template-columns:1fr} .suite-nav .apres{grid-column:1}}
+  .bts-boutons{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  a.hasard{font:inherit; font-size:15px; border-radius:6px; padding:7px 14px; background:var(--orf); color:#5a4310; border:1.5px solid var(--or); text-decoration:none; white-space:nowrap}
+  a.hasard:hover{background:#f6ead0}
+  body[data-mat=maths]{--c:#BBA2F0} body[data-mat=pc]{--c:#6FD0D8} body[data-mat=meca]{--c:#8FB4E8} body[data-mat=si]{--c:#E8B27A}
+
+
+  /* menu identique sur toutes les pages (25/11/2026) */
+  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
+  .topnav-links{align-items:center;}
+  .topnav-links a[aria-current="page"]{color:var(--amber);}
+  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
+  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
+  @media (max-width:720px){
+    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
+    section{scroll-margin-top:128px;}
+  }
+
+  /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
+  .niv.n0{color:#bfe3c0}
+  .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
+  .calc{margin-top:6px; font-size:14px; color:var(--gris)}
+</style>
+</head>
+<body data-mat="pc">
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="topnav">
+    <a class="brand" href="https://seitzformation.fr/">SEITZ FORMATION</a>
+    <nav class="topnav-links" aria-label="Menu principal">
+      <a href="https://seitzformation.fr/#offre">Formations</a>
+      <a href="https://seitzformation.fr/exercices.html" aria-current="page">Exercices</a>
+      <a href="https://seitzformation.fr/videos">Vidéos</a>
+      <a href="https://seitzformation.fr/boutique">Boutique</a>
+      <a class="nav-cta" href="https://seitzformation.fr/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+  <section class="bloc hero p">
+    <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
+    <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
+    <h1>Complément : Extraction liquide-liquide</h1>
+    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+  </section>
+
+  <section class="bloc" id="essai" aria-label="Exercices">
+    <nav class="chaps" id="nav" aria-label="Choix de l'exercice"><div class="ch"><h3><span>Pour commencer en douceur</span></h3><div class="exos"></div></div></nav>
+    <div class="carte" id="enonce" data-mat="pc" aria-live="polite"></div>
+    <div class="carte" id="questions" data-mat="pc"></div>
+    <div class="carte bilan" id="bilan" data-mat="pc">
+      <span class="score" id="score"></span>
+      <span class="bts-boutons"><button class="p" id="nouv2" type="button">Nouvelles valeurs</button></span>
+      <div class="bravo" id="bravo" hidden></div>
+    </div>
+    <div class="carte aide" data-mat="pc">
+      <h3>Mode d'emploi</h3>
+      <ul>
+        <li>Les nombres s'écrivent avec une virgule ou un point&#8239;: <b>156,7</b> ou <b>156.7</b>. Les espaces sont ignorés (<b>3&#160;750&#160;000</b> est accepté), l'écriture <b>5,2e-3</b> aussi.</li>
+        <li>Un résultat est accepté à 1&#160;% près, sauf indication&#8239;: garde les résultats intermédiaires dans la calculatrice et n'arrondis qu'à la fin.</li>
+        <li>La réponse se donne dans l'unité indiquée à droite de la case.</li>
+        <li>Première erreur&#8239;: un coup de pouce. Deuxième&#8239;: un deuxième indice, puis le corrigé pas à pas avec les touches calculatrice.</li>
+        <li>Pour le formateur&#8239;: chaque exercice a 30 jeux de données numérotés, toute la classe peut travailler sur les mêmes valeurs avec la liste «&#160;Jeu n°&#160;».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloc" aria-label="Autres pages">
+    <div class="actions-row"><a class="cta secondary" href="https://seitzformation.fr/exercices.html#tous">Tous les exercices <span aria-hidden="true">→</span></a></div>
+  </section>
+  </main>
+
+  <footer>
+    <div class="footer-row">
+      <span>© 2026 EURL SEITZ FORMATION — tous droits réservés</span>
+      <a href="https://seitzformation.fr/#mentions-legales">Mentions légales</a>
+    </div>
+    <div class="footer-row"><span>Niveau 0 guidé : une notion à la fois. Valeurs calculées et vérifiées à l'avance.</span></div>
+  </footer>
+</div>
+<script>const DATA={
+ "chapitre": "Complément : Extraction liquide-liquide",
+ "niveau": "Niveau 0 guidé",
+ "tolerance_relative": 0.01,
+ "exercices": [
+  {
+   "id": "n0-coefficient-partage",
+   "titre": "Le coefficient de partage D",
+   "notion": "D = C(organique) ÷ C(aqueuse)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Après extraction, un soluté est à la concentration 0,1 mol/L dans la phase organique et 0,01 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 10.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,1 ÷ 0,01."
+       ],
+       "corrige": [
+        "D = 0,1 ÷ 0,01 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Après extraction, un soluté est à la concentration 0,2 mol/L dans la phase organique et 0,05 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 4.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,2 ÷ 0,05."
+       ],
+       "corrige": [
+        "D = 0,2 ÷ 0,05 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Après extraction, un soluté est à la concentration 0,4 mol/L dans la phase organique et 0,2 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,4 ÷ 0,2."
+       ],
+       "corrige": [
+        "D = 0,4 ÷ 0,2 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.4÷0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Après extraction, un soluté est à la concentration 0,8 mol/L dans la phase organique et 0,02 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 40.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,8 ÷ 0,02."
+       ],
+       "corrige": [
+        "D = 0,8 ÷ 0,02 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.8÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Après extraction, un soluté est à la concentration 1 mol/L dans la phase organique et 0,1 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 10.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 1 ÷ 0,1."
+       ],
+       "corrige": [
+        "D = 1 ÷ 0,1 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Après extraction, un soluté est à la concentration 0,2 mol/L dans la phase organique et 0,01 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 20.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,2 ÷ 0,01."
+       ],
+       "corrige": [
+        "D = 0,2 ÷ 0,01 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Après extraction, un soluté est à la concentration 0,4 mol/L dans la phase organique et 0,05 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 8.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,4 ÷ 0,05."
+       ],
+       "corrige": [
+        "D = 0,4 ÷ 0,05 = 8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.4÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Après extraction, un soluté est à la concentration 0,5 mol/L dans la phase organique et 0,2 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 2.5,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,5 ÷ 0,2."
+       ],
+       "corrige": [
+        "D = 0,5 ÷ 0,2 = 2,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5÷0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Après extraction, un soluté est à la concentration 1 mol/L dans la phase organique et 0,02 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 50.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 1 ÷ 0,02."
+       ],
+       "corrige": [
+        "D = 1 ÷ 0,02 = 50."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Après extraction, un soluté est à la concentration 0,1 mol/L dans la phase organique et 0,1 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,1 ÷ 0,1."
+       ],
+       "corrige": [
+        "D = 0,1 ÷ 0,1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Après extraction, un soluté est à la concentration 0,4 mol/L dans la phase organique et 0,01 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 40.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,4 ÷ 0,01."
+       ],
+       "corrige": [
+        "D = 0,4 ÷ 0,01 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.4÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Après extraction, un soluté est à la concentration 0,5 mol/L dans la phase organique et 0,05 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 10.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,5 ÷ 0,05."
+       ],
+       "corrige": [
+        "D = 0,5 ÷ 0,05 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Après extraction, un soluté est à la concentration 0,8 mol/L dans la phase organique et 0,2 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 4.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,8 ÷ 0,2."
+       ],
+       "corrige": [
+        "D = 0,8 ÷ 0,2 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.8÷0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Après extraction, un soluté est à la concentration 0,1 mol/L dans la phase organique et 0,02 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 5.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,1 ÷ 0,02."
+       ],
+       "corrige": [
+        "D = 0,1 ÷ 0,02 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Après extraction, un soluté est à la concentration 0,2 mol/L dans la phase organique et 0,1 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,2 ÷ 0,1."
+       ],
+       "corrige": [
+        "D = 0,2 ÷ 0,1 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Après extraction, un soluté est à la concentration 0,5 mol/L dans la phase organique et 0,01 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 50.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,5 ÷ 0,01."
+       ],
+       "corrige": [
+        "D = 0,5 ÷ 0,01 = 50."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Après extraction, un soluté est à la concentration 0,8 mol/L dans la phase organique et 0,05 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 16.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,8 ÷ 0,05."
+       ],
+       "corrige": [
+        "D = 0,8 ÷ 0,05 = 16."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.8÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Après extraction, un soluté est à la concentration 1 mol/L dans la phase organique et 0,2 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 5.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 1 ÷ 0,2."
+       ],
+       "corrige": [
+        "D = 1 ÷ 0,2 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0÷0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Après extraction, un soluté est à la concentration 0,2 mol/L dans la phase organique et 0,02 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 10.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,2 ÷ 0,02."
+       ],
+       "corrige": [
+        "D = 0,2 ÷ 0,02 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Après extraction, un soluté est à la concentration 0,4 mol/L dans la phase organique et 0,1 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 4.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,4 ÷ 0,1."
+       ],
+       "corrige": [
+        "D = 0,4 ÷ 0,1 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.4÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Après extraction, un soluté est à la concentration 0,8 mol/L dans la phase organique et 0,01 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 80.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,8 ÷ 0,01."
+       ],
+       "corrige": [
+        "D = 0,8 ÷ 0,01 = 80."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.8÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Après extraction, un soluté est à la concentration 1 mol/L dans la phase organique et 0,05 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 20.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 1 ÷ 0,05."
+       ],
+       "corrige": [
+        "D = 1 ÷ 0,05 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Après extraction, un soluté est à la concentration 0,1 mol/L dans la phase organique et 0,2 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 0.5,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,1 ÷ 0,2."
+       ],
+       "corrige": [
+        "D = 0,1 ÷ 0,2 = 0,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1÷0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Après extraction, un soluté est à la concentration 0,4 mol/L dans la phase organique et 0,02 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 20.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,4 ÷ 0,02."
+       ],
+       "corrige": [
+        "D = 0,4 ÷ 0,02 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.4÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Après extraction, un soluté est à la concentration 0,5 mol/L dans la phase organique et 0,1 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 5.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,5 ÷ 0,1."
+       ],
+       "corrige": [
+        "D = 0,5 ÷ 0,1 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5÷0.1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Après extraction, un soluté est à la concentration 1 mol/L dans la phase organique et 0,01 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 100.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 1 ÷ 0,01."
+       ],
+       "corrige": [
+        "D = 1 ÷ 0,01 = 100."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.0÷0.01 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Après extraction, un soluté est à la concentration 0,1 mol/L dans la phase organique et 0,05 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,1 ÷ 0,05."
+       ],
+       "corrige": [
+        "D = 0,1 ÷ 0,05 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.1÷0.05 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Après extraction, un soluté est à la concentration 0,2 mol/L dans la phase organique et 0,2 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 1.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,2 ÷ 0,2."
+       ],
+       "corrige": [
+        "D = 0,2 ÷ 0,2 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.2÷0.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Après extraction, un soluté est à la concentration 0,5 mol/L dans la phase organique et 0,02 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 25.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,5 ÷ 0,02."
+       ],
+       "corrige": [
+        "D = 0,5 ÷ 0,02 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5÷0.02 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Après extraction, un soluté est à la concentration 0,8 mol/L dans la phase organique et 0,1 mol/L dans la phase aqueuse. Le coefficient de partage vaut D = C(organique) ÷ C(aqueuse) (définition donnée).",
+     "questions": [
+      {
+       "texte": "Coefficient de partage D",
+       "unite": "sans unité",
+       "reponse": 8.0,
+       "indices": [
+        "On divise la concentration en phase organique par celle en phase aqueuse.",
+        "Calcule 0,8 ÷ 0,1."
+       ],
+       "corrige": [
+        "D = 0,8 ÷ 0,1 = 8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.8÷0.1 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-rendement-extraction",
+   "titre": "Rendement d'une extraction",
+   "notion": "Fraction extraite = D×Vorg ÷ (D×Vorg + Vaq)",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un soluté a un coefficient de partage D = 1 entre un solvant organique et l'eau. On extrait 25 mL de phase aqueuse avec 25 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 1×25 ÷ (1×25 + 25) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 1 × 25 = 25.",
+        "Fraction extraite = 25 ÷ (25 + 25) = 0,5, soit 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×25÷(1×25+25)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un soluté a un coefficient de partage D = 1 entre un solvant organique et l'eau. On extrait 50 mL de phase aqueuse avec 100 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 66.6667,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 1×100 ÷ (1×100 + 50) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 1 × 100 = 100.",
+        "Fraction extraite = 100 ÷ (100 + 50) = 0,666667, soit 66,6667 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×100÷(1×100+50)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un soluté a un coefficient de partage D = 2 entre un solvant organique et l'eau. On extrait 100 mL de phase aqueuse avec 50 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 2×50 ÷ (2×50 + 100) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 2 × 50 = 100.",
+        "Fraction extraite = 100 ÷ (100 + 100) = 0,5, soit 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×50÷(2×50+100)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un soluté a un coefficient de partage D = 4 entre un solvant organique et l'eau. On extrait 25 mL de phase aqueuse avec 50 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 88.8889,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 4×50 ÷ (4×50 + 25) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 4 × 50 = 200.",
+        "Fraction extraite = 200 ÷ (200 + 25) = 0,888889, soit 88,8889 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×50÷(4×50+25)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un soluté a un coefficient de partage D = 9 entre un solvant organique et l'eau. On extrait 50 mL de phase aqueuse avec 25 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 81.8182,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 9×25 ÷ (9×25 + 50) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 9 × 25 = 225.",
+        "Fraction extraite = 225 ÷ (225 + 50) = 0,818182, soit 81,8182 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9×25÷(9×25+50)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un soluté a un coefficient de partage D = 9 entre un solvant organique et l'eau. On extrait 100 mL de phase aqueuse avec 100 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 90.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 9×100 ÷ (9×100 + 100) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 9 × 100 = 900.",
+        "Fraction extraite = 900 ÷ (900 + 100) = 0,9, soit 90 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9×100÷(9×100+100)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un soluté a un coefficient de partage D = 19 entre un solvant organique et l'eau. On extrait 25 mL de phase aqueuse avec 100 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 98.7013,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 19×100 ÷ (19×100 + 25) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 19 × 100 = 1900.",
+        "Fraction extraite = 1900 ÷ (1900 + 25) = 0,987013, soit 98,7013 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 19×100÷(19×100+25)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un soluté a un coefficient de partage D = 99 entre un solvant organique et l'eau. On extrait 50 mL de phase aqueuse avec 50 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 99.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 99×50 ÷ (99×50 + 50) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 99 × 50 = 4950.",
+        "Fraction extraite = 4950 ÷ (4950 + 50) = 0,99, soit 99 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 99×50÷(99×50+50)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un soluté a un coefficient de partage D = 1 entre un solvant organique et l'eau. On extrait 100 mL de phase aqueuse avec 25 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 1×25 ÷ (1×25 + 100) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 1 × 25 = 25.",
+        "Fraction extraite = 25 ÷ (25 + 100) = 0,2, soit 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×25÷(1×25+100)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un soluté a un coefficient de partage D = 2 entre un solvant organique et l'eau. On extrait 25 mL de phase aqueuse avec 25 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 66.6667,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 2×25 ÷ (2×25 + 25) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 2 × 25 = 50.",
+        "Fraction extraite = 50 ÷ (50 + 25) = 0,666667, soit 66,6667 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×25÷(2×25+25)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un soluté a un coefficient de partage D = 2 entre un solvant organique et l'eau. On extrait 50 mL de phase aqueuse avec 100 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 2×100 ÷ (2×100 + 50) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 2 × 100 = 200.",
+        "Fraction extraite = 200 ÷ (200 + 50) = 0,8, soit 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×100÷(2×100+50)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un soluté a un coefficient de partage D = 4 entre un solvant organique et l'eau. On extrait 100 mL de phase aqueuse avec 50 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 66.6667,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 4×50 ÷ (4×50 + 100) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 4 × 50 = 200.",
+        "Fraction extraite = 200 ÷ (200 + 100) = 0,666667, soit 66,6667 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×50÷(4×50+100)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un soluté a un coefficient de partage D = 9 entre un solvant organique et l'eau. On extrait 25 mL de phase aqueuse avec 50 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 94.7368,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 9×50 ÷ (9×50 + 25) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 9 × 50 = 450.",
+        "Fraction extraite = 450 ÷ (450 + 25) = 0,947368, soit 94,7368 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9×50÷(9×50+25)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un soluté a un coefficient de partage D = 19 entre un solvant organique et l'eau. On extrait 50 mL de phase aqueuse avec 25 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 90.4762,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 19×25 ÷ (19×25 + 50) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 19 × 25 = 475.",
+        "Fraction extraite = 475 ÷ (475 + 50) = 0,904762, soit 90,4762 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 19×25÷(19×25+50)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un soluté a un coefficient de partage D = 19 entre un solvant organique et l'eau. On extrait 100 mL de phase aqueuse avec 100 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 95.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 19×100 ÷ (19×100 + 100) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 19 × 100 = 1900.",
+        "Fraction extraite = 1900 ÷ (1900 + 100) = 0,95, soit 95 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 19×100÷(19×100+100)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un soluté a un coefficient de partage D = 99 entre un solvant organique et l'eau. On extrait 25 mL de phase aqueuse avec 100 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 99.7481,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 99×100 ÷ (99×100 + 25) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 99 × 100 = 9900.",
+        "Fraction extraite = 9900 ÷ (9900 + 25) = 0,997481, soit 99,7481 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 99×100÷(99×100+25)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un soluté a un coefficient de partage D = 1 entre un solvant organique et l'eau. On extrait 50 mL de phase aqueuse avec 50 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 1×50 ÷ (1×50 + 50) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 1 × 50 = 50.",
+        "Fraction extraite = 50 ÷ (50 + 50) = 0,5, soit 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×50÷(1×50+50)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un soluté a un coefficient de partage D = 2 entre un solvant organique et l'eau. On extrait 100 mL de phase aqueuse avec 25 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 33.3333,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 2×25 ÷ (2×25 + 100) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 2 × 25 = 50.",
+        "Fraction extraite = 50 ÷ (50 + 100) = 0,333333, soit 33,3333 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×25÷(2×25+100)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un soluté a un coefficient de partage D = 4 entre un solvant organique et l'eau. On extrait 25 mL de phase aqueuse avec 25 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 4×25 ÷ (4×25 + 25) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 4 × 25 = 100.",
+        "Fraction extraite = 100 ÷ (100 + 25) = 0,8, soit 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×25÷(4×25+25)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un soluté a un coefficient de partage D = 4 entre un solvant organique et l'eau. On extrait 50 mL de phase aqueuse avec 100 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 88.8889,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 4×100 ÷ (4×100 + 50) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 4 × 100 = 400.",
+        "Fraction extraite = 400 ÷ (400 + 50) = 0,888889, soit 88,8889 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×100÷(4×100+50)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un soluté a un coefficient de partage D = 9 entre un solvant organique et l'eau. On extrait 100 mL de phase aqueuse avec 50 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 81.8182,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 9×50 ÷ (9×50 + 100) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 9 × 50 = 450.",
+        "Fraction extraite = 450 ÷ (450 + 100) = 0,818182, soit 81,8182 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9×50÷(9×50+100)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un soluté a un coefficient de partage D = 19 entre un solvant organique et l'eau. On extrait 25 mL de phase aqueuse avec 50 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 97.4359,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 19×50 ÷ (19×50 + 25) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 19 × 50 = 950.",
+        "Fraction extraite = 950 ÷ (950 + 25) = 0,974359, soit 97,4359 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 19×50÷(19×50+25)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un soluté a un coefficient de partage D = 99 entre un solvant organique et l'eau. On extrait 50 mL de phase aqueuse avec 25 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 98.0198,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 99×25 ÷ (99×25 + 50) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 99 × 25 = 2475.",
+        "Fraction extraite = 2475 ÷ (2475 + 50) = 0,980198, soit 98,0198 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 99×25÷(99×25+50)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un soluté a un coefficient de partage D = 99 entre un solvant organique et l'eau. On extrait 100 mL de phase aqueuse avec 100 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 99.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 99×100 ÷ (99×100 + 100) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 99 × 100 = 9900.",
+        "Fraction extraite = 9900 ÷ (9900 + 100) = 0,99, soit 99 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 99×100÷(99×100+100)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un soluté a un coefficient de partage D = 1 entre un solvant organique et l'eau. On extrait 25 mL de phase aqueuse avec 100 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 1×100 ÷ (1×100 + 25) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 1 × 100 = 100.",
+        "Fraction extraite = 100 ÷ (100 + 25) = 0,8, soit 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×100÷(1×100+25)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un soluté a un coefficient de partage D = 2 entre un solvant organique et l'eau. On extrait 50 mL de phase aqueuse avec 50 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 66.6667,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 2×50 ÷ (2×50 + 50) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 2 × 50 = 100.",
+        "Fraction extraite = 100 ÷ (100 + 50) = 0,666667, soit 66,6667 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×50÷(2×50+50)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un soluté a un coefficient de partage D = 4 entre un solvant organique et l'eau. On extrait 100 mL de phase aqueuse avec 25 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 4×25 ÷ (4×25 + 100) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 4 × 25 = 100.",
+        "Fraction extraite = 100 ÷ (100 + 100) = 0,5, soit 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×25÷(4×25+100)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un soluté a un coefficient de partage D = 9 entre un solvant organique et l'eau. On extrait 25 mL de phase aqueuse avec 25 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 90.0,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 9×25 ÷ (9×25 + 25) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 9 × 25 = 225.",
+        "Fraction extraite = 225 ÷ (225 + 25) = 0,9, soit 90 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9×25÷(9×25+25)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un soluté a un coefficient de partage D = 9 entre un solvant organique et l'eau. On extrait 50 mL de phase aqueuse avec 100 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 94.7368,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 9×100 ÷ (9×100 + 50) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 9 × 100 = 900.",
+        "Fraction extraite = 900 ÷ (900 + 50) = 0,947368, soit 94,7368 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9×100÷(9×100+50)×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un soluté a un coefficient de partage D = 19 entre un solvant organique et l'eau. On extrait 100 mL de phase aqueuse avec 50 mL de solvant organique. Fraction extraite (relation donnée) : D×Vorg ÷ (D×Vorg + Vaq).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté extrait en une fois",
+       "unite": "%",
+       "reponse": 90.4762,
+       "indices": [
+        "Applique la relation donnée avec les volumes en mL.",
+        "Calcule 19×50 ÷ (19×50 + 100) × 100."
+       ],
+       "corrige": [
+        "D×Vorg = 19 × 50 = 950.",
+        "Fraction extraite = 950 ÷ (950 + 100) = 0,904762, soit 90,4762 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 19×50÷(19×50+100)×100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-masses-extraction",
+   "titre": "Masses extraite et restante",
+   "notion": "Pourcentage d'une masse",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une extraction récupère 50 % d'un soluté dont la phase aqueuse contenait 2 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 1.0,
+       "indices": [
+        "« 50 % de 2 » : on multiplie puis on divise par 100.",
+        "Calcule 2 × 50 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 2 × 50 ÷ 100 = 1 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×50÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 1.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 2 − 1."
+       ],
+       "corrige": [
+        "Masse restante = 2 − 1 = 1 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2-1.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une extraction récupère 90 % d'un soluté dont la phase aqueuse contenait 4 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 3.6,
+       "indices": [
+        "« 90 % de 4 » : on multiplie puis on divise par 100.",
+        "Calcule 4 × 90 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 4 × 90 ÷ 100 = 3,6 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×90÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.4,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 4 − 3,6."
+       ],
+       "corrige": [
+        "Masse restante = 4 − 3,6 = 0,4 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4-3.6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une extraction récupère 99 % d'un soluté dont la phase aqueuse contenait 5 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 4.95,
+       "indices": [
+        "« 99 % de 5 » : on multiplie puis on divise par 100.",
+        "Calcule 5 × 99 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 5 × 99 ÷ 100 = 4,95 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×99÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.05,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 5 − 4,95."
+       ],
+       "corrige": [
+        "Masse restante = 5 − 4,95 = 0,05 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-4.95 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une extraction récupère 80 % d'un soluté dont la phase aqueuse contenait 20 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 16.0,
+       "indices": [
+        "« 80 % de 20 » : on multiplie puis on divise par 100.",
+        "Calcule 20 × 80 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 20 × 80 ÷ 100 = 16 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20×80÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 4.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 20 − 16."
+       ],
+       "corrige": [
+        "Masse restante = 20 − 16 = 4 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20-16.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une extraction récupère 95 % d'un soluté dont la phase aqueuse contenait 50 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 47.5,
+       "indices": [
+        "« 95 % de 50 » : on multiplie puis on divise par 100.",
+        "Calcule 50 × 95 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 50 × 95 ÷ 100 = 47,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×95÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 2.5,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 50 − 47,5."
+       ],
+       "corrige": [
+        "Masse restante = 50 − 47,5 = 2,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50-47.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une extraction récupère 50 % d'un soluté dont la phase aqueuse contenait 4 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 2.0,
+       "indices": [
+        "« 50 % de 4 » : on multiplie puis on divise par 100.",
+        "Calcule 4 × 50 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 4 × 50 ÷ 100 = 2 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×50÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 2.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 4 − 2."
+       ],
+       "corrige": [
+        "Masse restante = 4 − 2 = 2 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4-2.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une extraction récupère 90 % d'un soluté dont la phase aqueuse contenait 5 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 4.5,
+       "indices": [
+        "« 90 % de 5 » : on multiplie puis on divise par 100.",
+        "Calcule 5 × 90 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 5 × 90 ÷ 100 = 4,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×90÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.5,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 5 − 4,5."
+       ],
+       "corrige": [
+        "Masse restante = 5 − 4,5 = 0,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-4.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une extraction récupère 99 % d'un soluté dont la phase aqueuse contenait 10 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 9.9,
+       "indices": [
+        "« 99 % de 10 » : on multiplie puis on divise par 100.",
+        "Calcule 10 × 99 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 10 × 99 ÷ 100 = 9,9 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10×99÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.1,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 10 − 9,9."
+       ],
+       "corrige": [
+        "Masse restante = 10 − 9,9 = 0,1 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-9.9 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une extraction récupère 80 % d'un soluté dont la phase aqueuse contenait 50 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 40.0,
+       "indices": [
+        "« 80 % de 50 » : on multiplie puis on divise par 100.",
+        "Calcule 50 × 80 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 50 × 80 ÷ 100 = 40 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×80÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 10.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 50 − 40."
+       ],
+       "corrige": [
+        "Masse restante = 50 − 40 = 10 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50-40.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une extraction récupère 95 % d'un soluté dont la phase aqueuse contenait 2 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 1.9,
+       "indices": [
+        "« 95 % de 2 » : on multiplie puis on divise par 100.",
+        "Calcule 2 × 95 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 2 × 95 ÷ 100 = 1,9 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×95÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.1,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 2 − 1,9."
+       ],
+       "corrige": [
+        "Masse restante = 2 − 1,9 = 0,1 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2-1.9 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une extraction récupère 50 % d'un soluté dont la phase aqueuse contenait 5 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 2.5,
+       "indices": [
+        "« 50 % de 5 » : on multiplie puis on divise par 100.",
+        "Calcule 5 × 50 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 5 × 50 ÷ 100 = 2,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×50÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 2.5,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 5 − 2,5."
+       ],
+       "corrige": [
+        "Masse restante = 5 − 2,5 = 2,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-2.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une extraction récupère 90 % d'un soluté dont la phase aqueuse contenait 10 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 9.0,
+       "indices": [
+        "« 90 % de 10 » : on multiplie puis on divise par 100.",
+        "Calcule 10 × 90 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 10 × 90 ÷ 100 = 9 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10×90÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 1.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 10 − 9."
+       ],
+       "corrige": [
+        "Masse restante = 10 − 9 = 1 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-9.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une extraction récupère 99 % d'un soluté dont la phase aqueuse contenait 20 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 19.8,
+       "indices": [
+        "« 99 % de 20 » : on multiplie puis on divise par 100.",
+        "Calcule 20 × 99 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 20 × 99 ÷ 100 = 19,8 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20×99÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.2,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 20 − 19,8."
+       ],
+       "corrige": [
+        "Masse restante = 20 − 19,8 = 0,2 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20-19.8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une extraction récupère 80 % d'un soluté dont la phase aqueuse contenait 2 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 1.6,
+       "indices": [
+        "« 80 % de 2 » : on multiplie puis on divise par 100.",
+        "Calcule 2 × 80 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 2 × 80 ÷ 100 = 1,6 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×80÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.4,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 2 − 1,6."
+       ],
+       "corrige": [
+        "Masse restante = 2 − 1,6 = 0,4 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2-1.6 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une extraction récupère 95 % d'un soluté dont la phase aqueuse contenait 4 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 3.8,
+       "indices": [
+        "« 95 % de 4 » : on multiplie puis on divise par 100.",
+        "Calcule 4 × 95 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 4 × 95 ÷ 100 = 3,8 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×95÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.2,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 4 − 3,8."
+       ],
+       "corrige": [
+        "Masse restante = 4 − 3,8 = 0,2 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4-3.8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une extraction récupère 50 % d'un soluté dont la phase aqueuse contenait 10 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 5.0,
+       "indices": [
+        "« 50 % de 10 » : on multiplie puis on divise par 100.",
+        "Calcule 10 × 50 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 10 × 50 ÷ 100 = 5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10×50÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 5.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 10 − 5."
+       ],
+       "corrige": [
+        "Masse restante = 10 − 5 = 5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-5.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une extraction récupère 90 % d'un soluté dont la phase aqueuse contenait 20 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 18.0,
+       "indices": [
+        "« 90 % de 20 » : on multiplie puis on divise par 100.",
+        "Calcule 20 × 90 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 20 × 90 ÷ 100 = 18 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20×90÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 2.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 20 − 18."
+       ],
+       "corrige": [
+        "Masse restante = 20 − 18 = 2 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20-18.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une extraction récupère 99 % d'un soluté dont la phase aqueuse contenait 50 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 49.5,
+       "indices": [
+        "« 99 % de 50 » : on multiplie puis on divise par 100.",
+        "Calcule 50 × 99 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 50 × 99 ÷ 100 = 49,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×99÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.5,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 50 − 49,5."
+       ],
+       "corrige": [
+        "Masse restante = 50 − 49,5 = 0,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50-49.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une extraction récupère 80 % d'un soluté dont la phase aqueuse contenait 4 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 3.2,
+       "indices": [
+        "« 80 % de 4 » : on multiplie puis on divise par 100.",
+        "Calcule 4 × 80 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 4 × 80 ÷ 100 = 3,2 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×80÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.8,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 4 − 3,2."
+       ],
+       "corrige": [
+        "Masse restante = 4 − 3,2 = 0,8 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4-3.2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une extraction récupère 95 % d'un soluté dont la phase aqueuse contenait 5 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 4.75,
+       "indices": [
+        "« 95 % de 5 » : on multiplie puis on divise par 100.",
+        "Calcule 5 × 95 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 5 × 95 ÷ 100 = 4,75 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×95÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.25,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 5 − 4,75."
+       ],
+       "corrige": [
+        "Masse restante = 5 − 4,75 = 0,25 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-4.75 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une extraction récupère 50 % d'un soluté dont la phase aqueuse contenait 20 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 10.0,
+       "indices": [
+        "« 50 % de 20 » : on multiplie puis on divise par 100.",
+        "Calcule 20 × 50 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 20 × 50 ÷ 100 = 10 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20×50÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 10.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 20 − 10."
+       ],
+       "corrige": [
+        "Masse restante = 20 − 10 = 10 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20-10.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une extraction récupère 90 % d'un soluté dont la phase aqueuse contenait 50 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 45.0,
+       "indices": [
+        "« 90 % de 50 » : on multiplie puis on divise par 100.",
+        "Calcule 50 × 90 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 50 × 90 ÷ 100 = 45 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×90÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 5.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 50 − 45."
+       ],
+       "corrige": [
+        "Masse restante = 50 − 45 = 5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50-45.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une extraction récupère 99 % d'un soluté dont la phase aqueuse contenait 2 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 1.98,
+       "indices": [
+        "« 99 % de 2 » : on multiplie puis on divise par 100.",
+        "Calcule 2 × 99 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 2 × 99 ÷ 100 = 1,98 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×99÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.02,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 2 − 1,98."
+       ],
+       "corrige": [
+        "Masse restante = 2 − 1,98 = 0,02 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2-1.98 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une extraction récupère 80 % d'un soluté dont la phase aqueuse contenait 5 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 4.0,
+       "indices": [
+        "« 80 % de 5 » : on multiplie puis on divise par 100.",
+        "Calcule 5 × 80 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 5 × 80 ÷ 100 = 4 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×80÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 1.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 5 − 4."
+       ],
+       "corrige": [
+        "Masse restante = 5 − 4 = 1 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-4.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une extraction récupère 95 % d'un soluté dont la phase aqueuse contenait 10 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 9.5,
+       "indices": [
+        "« 95 % de 10 » : on multiplie puis on divise par 100.",
+        "Calcule 10 × 95 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 10 × 95 ÷ 100 = 9,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10×95÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.5,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 10 − 9,5."
+       ],
+       "corrige": [
+        "Masse restante = 10 − 9,5 = 0,5 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-9.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une extraction récupère 50 % d'un soluté dont la phase aqueuse contenait 50 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 25.0,
+       "indices": [
+        "« 50 % de 50 » : on multiplie puis on divise par 100.",
+        "Calcule 50 × 50 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 50 × 50 ÷ 100 = 25 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50×50÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 25.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 50 − 25."
+       ],
+       "corrige": [
+        "Masse restante = 50 − 25 = 25 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50-25.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une extraction récupère 90 % d'un soluté dont la phase aqueuse contenait 2 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 1.8,
+       "indices": [
+        "« 90 % de 2 » : on multiplie puis on divise par 100.",
+        "Calcule 2 × 90 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 2 × 90 ÷ 100 = 1,8 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×90÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.2,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 2 − 1,8."
+       ],
+       "corrige": [
+        "Masse restante = 2 − 1,8 = 0,2 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2-1.8 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une extraction récupère 99 % d'un soluté dont la phase aqueuse contenait 4 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 3.96,
+       "indices": [
+        "« 99 % de 4 » : on multiplie puis on divise par 100.",
+        "Calcule 4 × 99 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 4 × 99 ÷ 100 = 3,96 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×99÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 0.04,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 4 − 3,96."
+       ],
+       "corrige": [
+        "Masse restante = 4 − 3,96 = 0,04 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4-3.96 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une extraction récupère 80 % d'un soluté dont la phase aqueuse contenait 10 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 8.0,
+       "indices": [
+        "« 80 % de 10 » : on multiplie puis on divise par 100.",
+        "Calcule 10 × 80 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 10 × 80 ÷ 100 = 8 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10×80÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 2.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 10 − 8."
+       ],
+       "corrige": [
+        "Masse restante = 10 − 8 = 2 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-8.0 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une extraction récupère 95 % d'un soluté dont la phase aqueuse contenait 20 g au départ.",
+     "questions": [
+      {
+       "texte": "Masse de soluté extraite",
+       "unite": "g",
+       "reponse": 19.0,
+       "indices": [
+        "« 95 % de 20 » : on multiplie puis on divise par 100.",
+        "Calcule 20 × 95 ÷ 100."
+       ],
+       "corrige": [
+        "Masse extraite = 20 × 95 ÷ 100 = 19 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20×95÷100 puis EXE/Entrée."
+      },
+      {
+       "texte": "Masse restant dans la phase aqueuse",
+       "unite": "g",
+       "reponse": 1.0,
+       "indices": [
+        "On enlève la masse extraite de la masse de départ.",
+        "Calcule 20 − 19."
+       ],
+       "corrige": [
+        "Masse restante = 20 − 19 = 1 g."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20-19.0 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-extractions-successives",
+   "titre": "Extractions successives",
+   "notion": "Fraction restante = (1 ÷ (1+D))^n",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "On extrait une phase aqueuse 1 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 0,5. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 66.6667,
+       "indices": [
+        "Après 1 extractions, la fraction restante vaut (1 ÷ (1 + 0,5))^1.",
+        "Calcule (1÷1,5)^1 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 1,5)^1 = 0,666667, soit 66,6667 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷1.5)^1×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "On extrait une phase aqueuse 4 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 1. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 6.25,
+       "indices": [
+        "Après 4 extractions, la fraction restante vaut (1 ÷ (1 + 1))^4.",
+        "Calcule (1÷2)^4 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 2)^4 = 0,0625, soit 6,25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷2)^4×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "On extrait une phase aqueuse 3 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 3. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 1.5625,
+       "indices": [
+        "Après 3 extractions, la fraction restante vaut (1 ÷ (1 + 3))^3.",
+        "Calcule (1÷4)^3 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 4)^3 = 0,015625, soit 1,5625 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷4)^3×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "On extrait une phase aqueuse 2 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 9. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Après 2 extractions, la fraction restante vaut (1 ÷ (1 + 9))^2.",
+        "Calcule (1÷10)^2 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 10)^2 = 0,01, soit 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷10)^2×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "On extrait une phase aqueuse 1 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 99. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 1.0,
+       "indices": [
+        "Après 1 extractions, la fraction restante vaut (1 ÷ (1 + 99))^1.",
+        "Calcule (1÷100)^1 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 100)^1 = 0,01, soit 1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷100)^1×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "On extrait une phase aqueuse 4 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 0,5. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 19.7531,
+       "indices": [
+        "Après 4 extractions, la fraction restante vaut (1 ÷ (1 + 0,5))^4.",
+        "Calcule (1÷1,5)^4 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 1,5)^4 = 0,197531, soit 19,7531 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷1.5)^4×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "On extrait une phase aqueuse 3 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 2. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 3.7037,
+       "indices": [
+        "Après 3 extractions, la fraction restante vaut (1 ÷ (1 + 2))^3.",
+        "Calcule (1÷3)^3 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 3)^3 = 0,037037, soit 3,7037 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷3)^3×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "On extrait une phase aqueuse 2 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 4. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 4.0,
+       "indices": [
+        "Après 2 extractions, la fraction restante vaut (1 ÷ (1 + 4))^2.",
+        "Calcule (1÷5)^2 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 5)^2 = 0,04, soit 4 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷5)^2×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "On extrait une phase aqueuse 1 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 19. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 5.0,
+       "indices": [
+        "Après 1 extractions, la fraction restante vaut (1 ÷ (1 + 19))^1.",
+        "Calcule (1÷20)^1 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 20)^1 = 0,05, soit 5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷20)^1×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "On extrait une phase aqueuse 4 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 99. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 1e-06,
+       "indices": [
+        "Après 4 extractions, la fraction restante vaut (1 ÷ (1 + 99))^4.",
+        "Calcule (1÷100)^4 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 100)^4 = 1×10⁻⁸, soit 1×10⁻⁶ %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷100)^4×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "On extrait une phase aqueuse 3 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 1. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 12.5,
+       "indices": [
+        "Après 3 extractions, la fraction restante vaut (1 ÷ (1 + 1))^3.",
+        "Calcule (1÷2)^3 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 2)^3 = 0,125, soit 12,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷2)^3×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "On extrait une phase aqueuse 2 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 3. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 6.25,
+       "indices": [
+        "Après 2 extractions, la fraction restante vaut (1 ÷ (1 + 3))^2.",
+        "Calcule (1÷4)^2 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 4)^2 = 0,0625, soit 6,25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷4)^2×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "On extrait une phase aqueuse 1 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 9. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 10.0,
+       "indices": [
+        "Après 1 extractions, la fraction restante vaut (1 ÷ (1 + 9))^1.",
+        "Calcule (1÷10)^1 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 10)^1 = 0,1, soit 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷10)^1×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "On extrait une phase aqueuse 4 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 19. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 0.000625,
+       "indices": [
+        "Après 4 extractions, la fraction restante vaut (1 ÷ (1 + 19))^4.",
+        "Calcule (1÷20)^4 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 20)^4 = 6,25×10⁻⁶, soit 6,25×10⁻⁴ %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷20)^4×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "On extrait une phase aqueuse 3 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 0,5. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 29.6296,
+       "indices": [
+        "Après 3 extractions, la fraction restante vaut (1 ÷ (1 + 0,5))^3.",
+        "Calcule (1÷1,5)^3 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 1,5)^3 = 0,296296, soit 29,6296 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷1.5)^3×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "On extrait une phase aqueuse 2 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 2. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 11.1111,
+       "indices": [
+        "Après 2 extractions, la fraction restante vaut (1 ÷ (1 + 2))^2.",
+        "Calcule (1÷3)^2 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 3)^2 = 0,111111, soit 11,1111 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷3)^2×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "On extrait une phase aqueuse 1 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 4. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Après 1 extractions, la fraction restante vaut (1 ÷ (1 + 4))^1.",
+        "Calcule (1÷5)^1 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 5)^1 = 0,2, soit 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷5)^1×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "On extrait une phase aqueuse 4 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 9. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 0.01,
+       "indices": [
+        "Après 4 extractions, la fraction restante vaut (1 ÷ (1 + 9))^4.",
+        "Calcule (1÷10)^4 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 10)^4 = 1×10⁻⁴, soit 0,01 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷10)^4×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "On extrait une phase aqueuse 3 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 99. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 0.0001,
+       "indices": [
+        "Après 3 extractions, la fraction restante vaut (1 ÷ (1 + 99))^3.",
+        "Calcule (1÷100)^3 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 100)^3 = 1×10⁻⁶, soit 1×10⁻⁴ %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷100)^3×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "On extrait une phase aqueuse 2 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 1. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "Après 2 extractions, la fraction restante vaut (1 ÷ (1 + 1))^2.",
+        "Calcule (1÷2)^2 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 2)^2 = 0,25, soit 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷2)^2×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "On extrait une phase aqueuse 1 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 3. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "Après 1 extractions, la fraction restante vaut (1 ÷ (1 + 3))^1.",
+        "Calcule (1÷4)^1 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 4)^1 = 0,25, soit 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷4)^1×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "On extrait une phase aqueuse 4 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 4. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 0.16,
+       "indices": [
+        "Après 4 extractions, la fraction restante vaut (1 ÷ (1 + 4))^4.",
+        "Calcule (1÷5)^4 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 5)^4 = 0,0016, soit 0,16 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷5)^4×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "On extrait une phase aqueuse 3 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 19. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 0.0125,
+       "indices": [
+        "Après 3 extractions, la fraction restante vaut (1 ÷ (1 + 19))^3.",
+        "Calcule (1÷20)^3 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 20)^3 = 1,25×10⁻⁴, soit 0,0125 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷20)^3×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "On extrait une phase aqueuse 2 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 0,5. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 44.4444,
+       "indices": [
+        "Après 2 extractions, la fraction restante vaut (1 ÷ (1 + 0,5))^2.",
+        "Calcule (1÷1,5)^2 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 1,5)^2 = 0,444444, soit 44,4444 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷1.5)^2×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "On extrait une phase aqueuse 1 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 2. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 33.3333,
+       "indices": [
+        "Après 1 extractions, la fraction restante vaut (1 ÷ (1 + 2))^1.",
+        "Calcule (1÷3)^1 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 3)^1 = 0,333333, soit 33,3333 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷3)^1×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "On extrait une phase aqueuse 4 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 3. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 0.390625,
+       "indices": [
+        "Après 4 extractions, la fraction restante vaut (1 ÷ (1 + 3))^4.",
+        "Calcule (1÷4)^4 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 4)^4 = 0,003906, soit 0,390625 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷4)^4×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "On extrait une phase aqueuse 3 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 9. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 0.1,
+       "indices": [
+        "Après 3 extractions, la fraction restante vaut (1 ÷ (1 + 9))^3.",
+        "Calcule (1÷10)^3 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 10)^3 = 0,001, soit 0,1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷10)^3×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "On extrait une phase aqueuse 2 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 99. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 0.01,
+       "indices": [
+        "Après 2 extractions, la fraction restante vaut (1 ÷ (1 + 99))^2.",
+        "Calcule (1÷100)^2 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 100)^2 = 1×10⁻⁴, soit 0,01 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷100)^2×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "On extrait une phase aqueuse 1 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 1. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Après 1 extractions, la fraction restante vaut (1 ÷ (1 + 1))^1.",
+        "Calcule (1÷2)^1 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 2)^1 = 0,5, soit 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷2)^1×100 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "On extrait une phase aqueuse 4 fois de suite, à chaque fois avec le même volume de solvant organique que de phase aqueuse. Le coefficient de partage vaut D = 2. Après chaque extraction, la fraction restant en phase aqueuse est divisée par (1 + D) (relation donnée).",
+     "questions": [
+      {
+       "texte": "Pourcentage de soluté restant en phase aqueuse",
+       "unite": "%",
+       "reponse": 1.23457,
+       "indices": [
+        "Après 4 extractions, la fraction restante vaut (1 ÷ (1 + 2))^4.",
+        "Calcule (1÷3)^4 × 100."
+       ],
+       "corrige": [
+        "Fraction restante = (1 ÷ 3)^4 = 0,012346, soit 1,23457 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1÷3)^4×100 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n0-selectivite-extraction",
+   "titre": "Facteur de séparation",
+   "notion": "α = D₁ ÷ D₂",
+   "niveau": "Niveau 0 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 10 et D₂ = 0,5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 20.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 10 ÷ 0,5."
+       ],
+       "corrige": [
+        "α = 10 ÷ 0,5 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 20 et D₂ = 5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 4.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 20 ÷ 5."
+       ],
+       "corrige": [
+        "α = 20 ÷ 5 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 50 et D₂ = 2 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 25.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 50 ÷ 2."
+       ],
+       "corrige": [
+        "α = 50 ÷ 2 = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 200 et D₂ = 1 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 200.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 200 ÷ 1."
+       ],
+       "corrige": [
+        "α = 200 ÷ 1 = 200."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 500 et D₂ = 0,5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 1000.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 500 ÷ 0,5."
+       ],
+       "corrige": [
+        "α = 500 ÷ 0,5 = 1000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 10 et D₂ = 5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 2.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 10 ÷ 5."
+       ],
+       "corrige": [
+        "α = 10 ÷ 5 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 40 et D₂ = 2 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 20.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 40 ÷ 2."
+       ],
+       "corrige": [
+        "α = 40 ÷ 2 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 100 et D₂ = 1 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 100.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 100 ÷ 1."
+       ],
+       "corrige": [
+        "α = 100 ÷ 1 = 100."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 250 et D₂ = 0,5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 500.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 250 ÷ 0,5."
+       ],
+       "corrige": [
+        "α = 250 ÷ 0,5 = 500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250÷0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 500 et D₂ = 5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 100.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 500 ÷ 5."
+       ],
+       "corrige": [
+        "α = 500 ÷ 5 = 100."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 20 et D₂ = 2 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 10.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 20 ÷ 2."
+       ],
+       "corrige": [
+        "α = 20 ÷ 2 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 50 et D₂ = 1 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 50.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 50 ÷ 1."
+       ],
+       "corrige": [
+        "α = 50 ÷ 1 = 50."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50÷1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 200 et D₂ = 0,5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 400.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 200 ÷ 0,5."
+       ],
+       "corrige": [
+        "α = 200 ÷ 0,5 = 400."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 250 et D₂ = 5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 50.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 250 ÷ 5."
+       ],
+       "corrige": [
+        "α = 250 ÷ 5 = 50."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250÷5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 10 et D₂ = 2 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 5.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 10 ÷ 2."
+       ],
+       "corrige": [
+        "α = 10 ÷ 2 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 40 et D₂ = 1 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 40.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 40 ÷ 1."
+       ],
+       "corrige": [
+        "α = 40 ÷ 1 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40÷1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 100 et D₂ = 0,5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 200.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 100 ÷ 0,5."
+       ],
+       "corrige": [
+        "α = 100 ÷ 0,5 = 200."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 200 et D₂ = 5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 40.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 200 ÷ 5."
+       ],
+       "corrige": [
+        "α = 200 ÷ 5 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 500 et D₂ = 2 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 250.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 500 ÷ 2."
+       ],
+       "corrige": [
+        "α = 500 ÷ 2 = 250."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 20 et D₂ = 1 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 20.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 20 ÷ 1."
+       ],
+       "corrige": [
+        "α = 20 ÷ 1 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 50 et D₂ = 0,5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 100.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 50 ÷ 0,5."
+       ],
+       "corrige": [
+        "α = 50 ÷ 0,5 = 100."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50÷0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 100 et D₂ = 5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 20.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 100 ÷ 5."
+       ],
+       "corrige": [
+        "α = 100 ÷ 5 = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100÷5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 250 et D₂ = 2 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 125.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 250 ÷ 2."
+       ],
+       "corrige": [
+        "α = 250 ÷ 2 = 125."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 250÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 10 et D₂ = 1 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 10.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 10 ÷ 1."
+       ],
+       "corrige": [
+        "α = 10 ÷ 1 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10÷1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 40 et D₂ = 0,5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 80.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 40 ÷ 0,5."
+       ],
+       "corrige": [
+        "α = 40 ÷ 0,5 = 80."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40÷0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 50 et D₂ = 5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 10.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 50 ÷ 5."
+       ],
+       "corrige": [
+        "α = 50 ÷ 5 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50÷5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 200 et D₂ = 2 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 100.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 200 ÷ 2."
+       ],
+       "corrige": [
+        "α = 200 ÷ 2 = 100."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200÷2 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 500 et D₂ = 1 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 500.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 500 ÷ 1."
+       ],
+       "corrige": [
+        "α = 500 ÷ 1 = 500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500÷1 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 20 et D₂ = 0,5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 40.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 20 ÷ 0,5."
+       ],
+       "corrige": [
+        "α = 20 ÷ 0,5 = 40."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20÷0.5 puis EXE/Entrée."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Deux solutés ont des coefficients de partage D₁ = 40 et D₂ = 5 entre le même solvant organique et l'eau. Le facteur de séparation vaut α = D₁ ÷ D₂ (définition donnée).",
+     "questions": [
+      {
+       "texte": "Facteur de séparation α",
+       "unite": "sans unité",
+       "reponse": 8.0,
+       "indices": [
+        "On divise le plus grand coefficient de partage par l'autre.",
+        "Calcule 40 ÷ 5."
+       ],
+       "corrige": [
+        "α = 40 ÷ 5 = 8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40÷5 puis EXE/Entrée."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+const app=document.getElementById('nav'), enonce=document.getElementById('enonce'),
+      questions=document.getElementById('questions'), score=document.getElementById('score'),
+      bravo=document.getElementById('bravo');
+let courant=0, jeuN=1, etats=[];
+const btns=[];
+DATA.exercices.forEach((ex,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='m-pc';
+  b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.onclick=()=>{courant=i; jeuN=1; render();};
+  app.querySelector('.exos').appendChild(b); btns.push(b);
+});
+function render(){
+  const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
+  btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
+  etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
+  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+    +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
+    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+  enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
+  questions.innerHTML='<h3>Questions</h3>';
+  jeu.questions.forEach((q,qi)=>{
+    const div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
+      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +'<div class="msg" aria-live="polite"></div>';
+    questions.appendChild(div);
+    const input=div.querySelector('input'), msg=div.querySelector('.msg');
+    function verifier(){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+        etats[qi].juste=true; input.className='rep juste';
+        msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
+      } else {
+        etats[qi].erreurs++; input.className='rep faux';
+        if(etats[qi].erreurs===1)
+          msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
+        else
+          msg.innerHTML='<p class="etat ko">On regarde ensemble.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+(q.indices[1]||q.indices[0])+'</div>'
+            +'<div class="corr"><p class="t">Corrigé</p>'+q.corrige.map(l=>'<p>'+l+'</p>').join('')
+            +'<p class="calc">Calculatrice — '+q.calculatrice+'</p></div>';
+      }
+      majScore();
+    }
+    div.querySelector('button').onclick=verifier;
+    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+  });
+  majScore();
+}
+function majScore(){
+  const n=etats.filter(e=>e.juste).length;
+  score.textContent='Score : '+n+' / '+etats.length;
+  bravo.hidden = n!==etats.length;
+  if(n===etats.length) bravo.textContent='Exercice terminé, bravo ! Essaie un autre jeu de valeurs.';
+}
+document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
+render();
+</script>
+</body>
+</html>
