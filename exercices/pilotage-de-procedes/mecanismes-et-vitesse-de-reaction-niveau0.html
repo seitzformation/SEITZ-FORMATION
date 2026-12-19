@@ -4330,7 +4330,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4340,25 +4340,27 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':ex.niveau==='Niveau 1 guidé'?'#1D4ED8':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
     const div=document.createElement('div'); div.className='q';
+    const choix=q.type==='choix';
     div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
-      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +(choix?'<div class="choix"><button class="c" type="button" data-v="oui">Oui</button> <button class="c" type="button" data-v="non">Non</button></div>'
+        :'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>')
       +'<div class="msg" aria-live="polite"></div>';
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
-    function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+    function verifier(val){
+      const v=choix?val:parseFloat(input.value.replace(/\s/g,'').replace(',','.')
         .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
       const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
-        etats[qi].juste=true; input.className='rep juste';
+      if(choix?v===q.reponse:(!isNaN(v)&&Math.abs(v-q.reponse)<=tol)){
+        etats[qi].juste=true; if(input)input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
-        etats[qi].erreurs++; input.className='rep faux';
+        etats[qi].erreurs++; if(input)input.className='rep faux';
         if(etats[qi].erreurs===1)
           msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
         else
@@ -4368,8 +4370,8 @@ function render(){
       }
       majScore();
     }
-    div.querySelector('button').onclick=verifier;
-    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+    if(choix)div.querySelectorAll('button.c').forEach(b=>b.onclick=()=>verifier(b.dataset.v));
+    else{div.querySelector('button').onclick=()=>verifier();input.onkeydown=e=>{if(e.key==='Enter')verifier();};}
   });
   majScore();
 }
