@@ -288,7 +288,7 @@
    "jeux": [
     {
      "jeu": 1,
-     "enonce": "Un atome de hydrogène H a pour numéro atomique Z = 1 et nombre de masse A = 1. On considère 2 atomes identiques.",
+     "enonce": "Un atome d'hydrogène H a pour numéro atomique Z = 1 et nombre de masse A = 1. On considère 2 atomes identiques.",
      "questions": [
       {
        "texte": "Nombre total de neutrons",
@@ -468,7 +468,7 @@
     },
     {
      "jeu": 10,
-     "enonce": "Un atome de hydrogène H a pour numéro atomique Z = 1 et nombre de masse A = 1. On considère 5 atomes identiques.",
+     "enonce": "Un atome d'hydrogène H a pour numéro atomique Z = 1 et nombre de masse A = 1. On considère 5 atomes identiques.",
      "questions": [
       {
        "texte": "Nombre total de neutrons",
@@ -548,7 +548,7 @@
     },
     {
      "jeu": 14,
-     "enonce": "Un atome de hydrogène H a pour numéro atomique Z = 1 et nombre de masse A = 1. On considère 3 atomes identiques.",
+     "enonce": "Un atome d'hydrogène H a pour numéro atomique Z = 1 et nombre de masse A = 1. On considère 3 atomes identiques.",
      "questions": [
       {
        "texte": "Nombre total de neutrons",
@@ -728,7 +728,7 @@
     },
     {
      "jeu": 23,
-     "enonce": "Un atome de hydrogène H a pour numéro atomique Z = 1 et nombre de masse A = 1. On considère 10 atomes identiques.",
+     "enonce": "Un atome d'hydrogène H a pour numéro atomique Z = 1 et nombre de masse A = 1. On considère 10 atomes identiques.",
      "questions": [
       {
        "texte": "Nombre total de neutrons",
@@ -808,7 +808,7 @@
     },
     {
      "jeu": 27,
-     "enonce": "Un atome de hydrogène H a pour numéro atomique Z = 1 et nombre de masse A = 1. On considère 4 atomes identiques.",
+     "enonce": "Un atome d'hydrogène H a pour numéro atomique Z = 1 et nombre de masse A = 1. On considère 4 atomes identiques.",
      "questions": [
       {
        "texte": "Nombre total de neutrons",
@@ -896,7 +896,7 @@
    "jeux": [
     {
      "jeu": 1,
-     "enonce": "Un atome de hydrogène H a pour numéro atomique Z = 1. On considère 2 atomes identiques.",
+     "enonce": "Un atome d'hydrogène H a pour numéro atomique Z = 1. On considère 2 atomes identiques.",
      "questions": [
       {
        "texte": "Nombre total de protons",
@@ -1076,7 +1076,7 @@
     },
     {
      "jeu": 10,
-     "enonce": "Un atome de hydrogène H a pour numéro atomique Z = 1. On considère 5 atomes identiques.",
+     "enonce": "Un atome d'hydrogène H a pour numéro atomique Z = 1. On considère 5 atomes identiques.",
      "questions": [
       {
        "texte": "Nombre total de protons",
@@ -1156,7 +1156,7 @@
     },
     {
      "jeu": 14,
-     "enonce": "Un atome de hydrogène H a pour numéro atomique Z = 1. On considère 3 atomes identiques.",
+     "enonce": "Un atome d'hydrogène H a pour numéro atomique Z = 1. On considère 3 atomes identiques.",
      "questions": [
       {
        "texte": "Nombre total de protons",
@@ -1336,7 +1336,7 @@
     },
     {
      "jeu": 23,
-     "enonce": "Un atome de hydrogène H a pour numéro atomique Z = 1. On considère 10 atomes identiques.",
+     "enonce": "Un atome d'hydrogène H a pour numéro atomique Z = 1. On considère 10 atomes identiques.",
      "questions": [
       {
        "texte": "Nombre total de protons",
@@ -1416,7 +1416,7 @@
     },
     {
      "jeu": 27,
-     "enonce": "Un atome de hydrogène H a pour numéro atomique Z = 1. On considère 4 atomes identiques.",
+     "enonce": "Un atome d'hydrogène H a pour numéro atomique Z = 1. On considère 4 atomes identiques.",
      "questions": [
       {
        "texte": "Nombre total de protons",
@@ -2743,8 +2743,10 @@ function render(){
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
     function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+        .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
+      const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
         etats[qi].juste=true; input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {

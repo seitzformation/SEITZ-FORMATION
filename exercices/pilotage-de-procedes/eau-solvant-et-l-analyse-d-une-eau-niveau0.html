@@ -4371,8 +4371,10 @@ function render(){
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
     function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+        .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
+      const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
         etats[qi].juste=true; input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
