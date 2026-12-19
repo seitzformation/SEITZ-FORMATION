@@ -241,7 +241,7 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
     <p class="eyebrow">Physique-chimie</p>
     <h1>Partie 6 · Oxydoréduction et corrosion</h1>
-    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <p class="sub">7 exercices · niveau 0 guidé, passerelle et niveau 1 guidé · 30 jeux de données chacun</p>
     <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
@@ -4801,6 +4801,1574 @@
     }
    ],
    "niveau": "Passerelle"
+  },
+  {
+   "id": "n1-pc-oxydo-epaisseur-restante",
+   "titre": "Niveau 1 guidé — Épaisseur restante après corrosion",
+   "notion": "Perte = vitesse × durée, épaisseur restante, minimum de sécurité",
+   "niveau": "Niveau 1 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "e0": 8,
+      "vitesse": 0.2,
+      "duree": 10,
+      "mini": 5.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 8 mm se corrode sur une face à la vitesse de 0,2 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 10 ans, l'épaisseur restante doit rester ≥ 5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 2.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,2 × 10."
+       ],
+       "corrige": [
+        "Perte = 0,2 × 10 = 2 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,2×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 6.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 8 − 2."
+       ],
+       "corrige": [
+        "Épaisseur restante = 8 − 2 = 6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 5 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 6 mm, minimum 5 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "e0": 6,
+      "vitesse": 0.1,
+      "duree": 20,
+      "mini": 4.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 6 mm se corrode sur une face à la vitesse de 0,1 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 20 ans, l'épaisseur restante doit rester ≥ 4,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 2.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,1 × 20."
+       ],
+       "corrige": [
+        "Perte = 0,1 × 20 = 2 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,1×20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 4.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 6 − 2."
+       ],
+       "corrige": [
+        "Épaisseur restante = 6 − 2 = 4 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 4,5 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 4 mm, minimum 4,5 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "e0": 10,
+      "vitesse": 0.3,
+      "duree": 15,
+      "mini": 4.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 10 mm se corrode sur une face à la vitesse de 0,3 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 15 ans, l'épaisseur restante doit rester ≥ 4,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 4.5,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,3 × 15."
+       ],
+       "corrige": [
+        "Perte = 0,3 × 15 = 4,5 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,3×15 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 5.5,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 10 − 4,5."
+       ],
+       "corrige": [
+        "Épaisseur restante = 10 − 4,5 = 5,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 4,5 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 5,5 mm, minimum 4,5 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "e0": 5,
+      "vitesse": 0.05,
+      "duree": 10,
+      "mini": 4.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 5 mm se corrode sur une face à la vitesse de 0,05 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 10 ans, l'épaisseur restante doit rester ≥ 4 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 0.5,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,05 × 10."
+       ],
+       "corrige": [
+        "Perte = 0,05 × 10 = 0,5 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,05×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 4.5,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 5 − 0,5."
+       ],
+       "corrige": [
+        "Épaisseur restante = 5 − 0,5 = 4,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 4 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 4,5 mm, minimum 4 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "e0": 12,
+      "vitesse": 0.4,
+      "duree": 10,
+      "mini": 9.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 12 mm se corrode sur une face à la vitesse de 0,4 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 10 ans, l'épaisseur restante doit rester ≥ 9,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 4.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,4 × 10."
+       ],
+       "corrige": [
+        "Perte = 0,4 × 10 = 4 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,4×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 8.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 12 − 4."
+       ],
+       "corrige": [
+        "Épaisseur restante = 12 − 4 = 8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 9,5 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 8 mm, minimum 9,5 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "e0": 7,
+      "vitesse": 0.15,
+      "duree": 20,
+      "mini": 4.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 7 mm se corrode sur une face à la vitesse de 0,15 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 20 ans, l'épaisseur restante doit rester ≥ 4,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 3.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,15 × 20."
+       ],
+       "corrige": [
+        "Perte = 0,15 × 20 = 3 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,15×20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 4.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 7 − 3."
+       ],
+       "corrige": [
+        "Épaisseur restante = 7 − 3 = 4 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 4,5 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 4 mm, minimum 4,5 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "e0": 9,
+      "vitesse": 0.25,
+      "duree": 12,
+      "mini": 5.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 9 mm se corrode sur une face à la vitesse de 0,25 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 12 ans, l'épaisseur restante doit rester ≥ 5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 3.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,25 × 12."
+       ],
+       "corrige": [
+        "Perte = 0,25 × 12 = 3 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,25×12 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 6.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 9 − 3."
+       ],
+       "corrige": [
+        "Épaisseur restante = 9 − 3 = 6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 5 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 6 mm, minimum 5 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "e0": 6,
+      "vitesse": 0.2,
+      "duree": 5,
+      "mini": 6.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 6 mm se corrode sur une face à la vitesse de 0,2 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 5 ans, l'épaisseur restante doit rester ≥ 6 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 1.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,2 × 5."
+       ],
+       "corrige": [
+        "Perte = 0,2 × 5 = 1 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,2×5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 5.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 6 − 1."
+       ],
+       "corrige": [
+        "Épaisseur restante = 6 − 1 = 5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 6 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 5 mm, minimum 6 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "e0": 11,
+      "vitesse": 0.35,
+      "duree": 20,
+      "mini": 3.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 11 mm se corrode sur une face à la vitesse de 0,35 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 20 ans, l'épaisseur restante doit rester ≥ 3,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 7.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,35 × 20."
+       ],
+       "corrige": [
+        "Perte = 0,35 × 20 = 7 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,35×20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 4.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 11 − 7."
+       ],
+       "corrige": [
+        "Épaisseur restante = 11 − 7 = 4 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 3,5 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 4 mm, minimum 3,5 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "e0": 8,
+      "vitesse": 0.1,
+      "duree": 30,
+      "mini": 6.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 8 mm se corrode sur une face à la vitesse de 0,1 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 30 ans, l'épaisseur restante doit rester ≥ 6 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 3.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,1 × 30."
+       ],
+       "corrige": [
+        "Perte = 0,1 × 30 = 3 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,1×30 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 5.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 8 − 3."
+       ],
+       "corrige": [
+        "Épaisseur restante = 8 − 3 = 5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 6 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 5 mm, minimum 6 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "e0": 5,
+      "vitesse": 0.08,
+      "duree": 25,
+      "mini": 3.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 5 mm se corrode sur une face à la vitesse de 0,08 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 25 ans, l'épaisseur restante doit rester ≥ 3,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 2.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,08 × 25."
+       ],
+       "corrige": [
+        "Perte = 0,08 × 25 = 2 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,08×25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 3.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 5 − 2."
+       ],
+       "corrige": [
+        "Épaisseur restante = 5 − 2 = 3 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 3,5 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 3 mm, minimum 3,5 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "e0": 10,
+      "vitesse": 0.2,
+      "duree": 25,
+      "mini": 4.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 10 mm se corrode sur une face à la vitesse de 0,2 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 25 ans, l'épaisseur restante doit rester ≥ 4 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 5.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,2 × 25."
+       ],
+       "corrige": [
+        "Perte = 0,2 × 25 = 5 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,2×25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 5.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 10 − 5."
+       ],
+       "corrige": [
+        "Épaisseur restante = 10 − 5 = 5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 4 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 5 mm, minimum 4 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "e0": 7,
+      "vitesse": 0.3,
+      "duree": 10,
+      "mini": 3.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 7 mm se corrode sur une face à la vitesse de 0,3 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 10 ans, l'épaisseur restante doit rester ≥ 3,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 3.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,3 × 10."
+       ],
+       "corrige": [
+        "Perte = 0,3 × 10 = 3 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,3×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 4.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 7 − 3."
+       ],
+       "corrige": [
+        "Épaisseur restante = 7 − 3 = 4 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 3,5 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 4 mm, minimum 3,5 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "e0": 9,
+      "vitesse": 0.12,
+      "duree": 20,
+      "mini": 8.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 9 mm se corrode sur une face à la vitesse de 0,12 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 20 ans, l'épaisseur restante doit rester ≥ 8 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 2.4,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,12 × 20."
+       ],
+       "corrige": [
+        "Perte = 0,12 × 20 = 2,4 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,12×20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 6.6,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 9 − 2,4."
+       ],
+       "corrige": [
+        "Épaisseur restante = 9 − 2,4 = 6,6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 8 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 6,6 mm, minimum 8 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "e0": 6,
+      "vitesse": 0.25,
+      "duree": 8,
+      "mini": 3.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 6 mm se corrode sur une face à la vitesse de 0,25 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 8 ans, l'épaisseur restante doit rester ≥ 3,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 2.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,25 × 8."
+       ],
+       "corrige": [
+        "Perte = 0,25 × 8 = 2 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,25×8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 4.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 6 − 2."
+       ],
+       "corrige": [
+        "Épaisseur restante = 6 − 2 = 4 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 3,5 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 4 mm, minimum 3,5 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "e0": 12,
+      "vitesse": 0.15,
+      "duree": 30,
+      "mini": 9.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 12 mm se corrode sur une face à la vitesse de 0,15 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 30 ans, l'épaisseur restante doit rester ≥ 9 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 4.5,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,15 × 30."
+       ],
+       "corrige": [
+        "Perte = 0,15 × 30 = 4,5 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,15×30 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 7.5,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 12 − 4,5."
+       ],
+       "corrige": [
+        "Épaisseur restante = 12 − 4,5 = 7,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 9 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 7,5 mm, minimum 9 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "e0": 8,
+      "vitesse": 0.4,
+      "duree": 5,
+      "mini": 5.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 8 mm se corrode sur une face à la vitesse de 0,4 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 5 ans, l'épaisseur restante doit rester ≥ 5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 2.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,4 × 5."
+       ],
+       "corrige": [
+        "Perte = 0,4 × 5 = 2 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,4×5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 6.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 8 − 2."
+       ],
+       "corrige": [
+        "Épaisseur restante = 8 − 2 = 6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 5 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 6 mm, minimum 5 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "e0": 5,
+      "vitesse": 0.1,
+      "duree": 15,
+      "mini": 4.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 5 mm se corrode sur une face à la vitesse de 0,1 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 15 ans, l'épaisseur restante doit rester ≥ 4 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 1.5,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,1 × 15."
+       ],
+       "corrige": [
+        "Perte = 0,1 × 15 = 1,5 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,1×15 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 3.5,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 5 − 1,5."
+       ],
+       "corrige": [
+        "Épaisseur restante = 5 − 1,5 = 3,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 4 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 3,5 mm, minimum 4 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "e0": 11,
+      "vitesse": 0.2,
+      "duree": 15,
+      "mini": 9.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 11 mm se corrode sur une face à la vitesse de 0,2 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 15 ans, l'épaisseur restante doit rester ≥ 9,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 3.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,2 × 15."
+       ],
+       "corrige": [
+        "Perte = 0,2 × 15 = 3 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,2×15 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 8.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 11 − 3."
+       ],
+       "corrige": [
+        "Épaisseur restante = 11 − 3 = 8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 9,5 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 8 mm, minimum 9,5 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "e0": 7,
+      "vitesse": 0.05,
+      "duree": 40,
+      "mini": 4.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 7 mm se corrode sur une face à la vitesse de 0,05 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 40 ans, l'épaisseur restante doit rester ≥ 4 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 2.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,05 × 40."
+       ],
+       "corrige": [
+        "Perte = 0,05 × 40 = 2 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,05×40 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 5.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 7 − 2."
+       ],
+       "corrige": [
+        "Épaisseur restante = 7 − 2 = 5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 4 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 5 mm, minimum 4 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "e0": 10,
+      "vitesse": 0.45,
+      "duree": 10,
+      "mini": 6.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 10 mm se corrode sur une face à la vitesse de 0,45 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 10 ans, l'épaisseur restante doit rester ≥ 6,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 4.5,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,45 × 10."
+       ],
+       "corrige": [
+        "Perte = 0,45 × 10 = 4,5 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,45×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 5.5,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 10 − 4,5."
+       ],
+       "corrige": [
+        "Épaisseur restante = 10 − 4,5 = 5,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 6,5 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 5,5 mm, minimum 6,5 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "e0": 6,
+      "vitesse": 0.18,
+      "duree": 20,
+      "mini": 2.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 6 mm se corrode sur une face à la vitesse de 0,18 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 20 ans, l'épaisseur restante doit rester ≥ 2 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 3.6,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,18 × 20."
+       ],
+       "corrige": [
+        "Perte = 0,18 × 20 = 3,6 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,18×20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 2.4,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 6 − 3,6."
+       ],
+       "corrige": [
+        "Épaisseur restante = 6 − 3,6 = 2,4 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 2 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 2,4 mm, minimum 2 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "e0": 9,
+      "vitesse": 0.3,
+      "duree": 20,
+      "mini": 2.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 9 mm se corrode sur une face à la vitesse de 0,3 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 20 ans, l'épaisseur restante doit rester ≥ 2,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 6.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,3 × 20."
+       ],
+       "corrige": [
+        "Perte = 0,3 × 20 = 6 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,3×20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 3.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 9 − 6."
+       ],
+       "corrige": [
+        "Épaisseur restante = 9 − 6 = 3 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 2,5 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 3 mm, minimum 2,5 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "e0": 8,
+      "vitesse": 0.22,
+      "duree": 15,
+      "mini": 5.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 8 mm se corrode sur une face à la vitesse de 0,22 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 15 ans, l'épaisseur restante doit rester ≥ 5,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 3.3,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,22 × 15."
+       ],
+       "corrige": [
+        "Perte = 0,22 × 15 = 3,3 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,22×15 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 4.7,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 8 − 3,3."
+       ],
+       "corrige": [
+        "Épaisseur restante = 8 − 3,3 = 4,7 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 5,5 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 4,7 mm, minimum 5,5 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "e0": 12,
+      "vitesse": 0.28,
+      "duree": 25,
+      "mini": 6.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 12 mm se corrode sur une face à la vitesse de 0,28 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 25 ans, l'épaisseur restante doit rester ≥ 6 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 7.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,28 × 25."
+       ],
+       "corrige": [
+        "Perte = 0,28 × 25 = 7 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,28×25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 5.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 12 − 7."
+       ],
+       "corrige": [
+        "Épaisseur restante = 12 − 7 = 5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 6 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 5 mm, minimum 6 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "e0": 5,
+      "vitesse": 0.12,
+      "duree": 10,
+      "mini": 3.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 5 mm se corrode sur une face à la vitesse de 0,12 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 10 ans, l'épaisseur restante doit rester ≥ 3 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 1.2,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,12 × 10."
+       ],
+       "corrige": [
+        "Perte = 0,12 × 10 = 1,2 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,12×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 3.8,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 5 − 1,2."
+       ],
+       "corrige": [
+        "Épaisseur restante = 5 − 1,2 = 3,8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 3 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 3,8 mm, minimum 3 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "e0": 11,
+      "vitesse": 0.16,
+      "duree": 25,
+      "mini": 8.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 11 mm se corrode sur une face à la vitesse de 0,16 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 25 ans, l'épaisseur restante doit rester ≥ 8,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 4.0,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,16 × 25."
+       ],
+       "corrige": [
+        "Perte = 0,16 × 25 = 4 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,16×25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 7.0,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 11 − 4."
+       ],
+       "corrige": [
+        "Épaisseur restante = 11 − 4 = 7 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 8,5 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 7 mm, minimum 8,5 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "e0": 7,
+      "vitesse": 0.35,
+      "duree": 12,
+      "mini": 2.5
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 7 mm se corrode sur une face à la vitesse de 0,35 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 12 ans, l'épaisseur restante doit rester ≥ 2,5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 4.2,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,35 × 12."
+       ],
+       "corrige": [
+        "Perte = 0,35 × 12 = 4,2 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,35×12 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 2.8,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 7 − 4,2."
+       ],
+       "corrige": [
+        "Épaisseur restante = 7 − 4,2 = 2,8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 2,5 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 2,8 mm, minimum 2,5 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "e0": 10,
+      "vitesse": 0.14,
+      "duree": 20,
+      "mini": 6.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 10 mm se corrode sur une face à la vitesse de 0,14 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 20 ans, l'épaisseur restante doit rester ≥ 6 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 2.8,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,14 × 20."
+       ],
+       "corrige": [
+        "Perte = 0,14 × 20 = 2,8 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,14×20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 7.2,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 10 − 2,8."
+       ],
+       "corrige": [
+        "Épaisseur restante = 10 − 2,8 = 7,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 6 mm ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 7,2 mm, minimum 6 mm : oui, tôle encore dans la limite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "e0": 6,
+      "vitesse": 0.3,
+      "duree": 6,
+      "mini": 5.0
+     },
+     "enonce": "Une tôle d'épaisseur initiale e₀ = 6 mm se corrode sur une face à la vitesse de 0,3 mm/an. Formules données : perte d'épaisseur = vitesse × durée, puis épaisseur restante = e₀ − perte. Après 6 ans, l'épaisseur restante doit rester ≥ 5 mm (minimum de sécurité).",
+     "questions": [
+      {
+       "texte": "Perte d'épaisseur par corrosion",
+       "unite": "mm",
+       "reponse": 1.8,
+       "indices": [
+        "La corrosion avance à vitesse constante : vitesse fois durée, comme une distance.",
+        "Calcule 0,3 × 6."
+       ],
+       "corrige": [
+        "Perte = 0,3 × 6 = 1,8 mm sur une face."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,3×6 puis Entrée/EXE."
+      },
+      {
+       "texte": "Épaisseur restante de la tôle",
+       "unite": "mm",
+       "reponse": 4.2,
+       "indices": [
+        "On retire la perte de l'épaisseur de départ.",
+        "Calcule 6 − 1,8."
+       ],
+       "corrige": [
+        "Épaisseur restante = 6 − 1,8 = 4,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6-Ans puis Entrée/EXE (Ans = perte)."
+      },
+      {
+       "texte": "L'épaisseur restante respecte-t-elle le minimum de 5 mm ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur restante au minimum de sécurité.",
+        "En dessous, la tôle est à remplacer : réponse non."
+       ],
+       "corrige": [
+        "Restante 4,2 mm, minimum 5 mm : non, tôle à remplacer."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -4812,7 +6380,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4822,7 +6390,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Partie 6 · Oxydoréduction et corrosion · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':ex.niveau==='Niveau 1 guidé'?'#1D4ED8':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

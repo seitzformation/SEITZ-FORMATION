@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
     <p class="eyebrow">Mécanique appliquée</p>
     <h1>Torsion et sollicitations composées</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">8 exercices · niveau 0 guidé, passerelle et niveau 1 guidé · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4369,6 +4371,4650 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-meca-torsion-wt",
+   "titre": "Passerelle — Du moment polaire au module de torsion",
+   "notion": "Wt = π × d³ ÷ 16, τ = Mt ÷ Wt, décision Rpg",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un arbre plein de diamètre d = 30 mm transmet un moment de torsion Mt = 186 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 35.1,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 30³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 30³ ÷ 16 = 5301 mm³.",
+        "τ = Mt ÷ Wt = 186000 ÷ 5301 = 35,1 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 186000/(π×30^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 35,1 MPa, Rpg = 40 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un arbre plein de diamètre d = 40 mm transmet un moment de torsion Mt = 440 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 30 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 35.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 40³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 40³ ÷ 16 = 12566 mm³.",
+        "τ = Mt ÷ Wt = 440000 ÷ 12566 = 35 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 440000/(π×40^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 30 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 35 MPa, Rpg = 30 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un arbre plein de diamètre d = 50 mm transmet un moment de torsion Mt = 859 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 35.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 50³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 50³ ÷ 16 = 24544 mm³.",
+        "τ = Mt ÷ Wt = 859000 ÷ 24544 = 35 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 859000/(π×50^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 35 MPa, Rpg = 40 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un arbre plein de diamètre d = 60 mm transmet un moment de torsion Mt = 1484 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 30 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 35.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 60³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 60³ ÷ 16 = 42412 mm³.",
+        "τ = Mt ÷ Wt = 1484000 ÷ 42412 = 35 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1484000/(π×60^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 30 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 35 MPa, Rpg = 30 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un arbre plein de diamètre d = 35 mm transmet un moment de torsion Mt = 295 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 35.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 35³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 35³ ÷ 16 = 8418 mm³.",
+        "τ = Mt ÷ Wt = 295000 ÷ 8418 = 35 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 295000/(π×35^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 35 MPa, Rpg = 40 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un arbre plein de diamètre d = 45 mm transmet un moment de torsion Mt = 626 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 30 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 35.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 45³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 45³ ÷ 16 = 17892 mm³.",
+        "τ = Mt ÷ Wt = 626000 ÷ 17892 = 35 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 626000/(π×45^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 30 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 35 MPa, Rpg = 30 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un arbre plein de diamètre d = 30 mm transmet un moment de torsion Mt = 239 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 45.1,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 30³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 30³ ÷ 16 = 5301 mm³.",
+        "τ = Mt ÷ Wt = 239000 ÷ 5301 = 45,1 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 239000/(π×30^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 45,1 MPa, Rpg = 55 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un arbre plein de diamètre d = 40 mm transmet un moment de torsion Mt = 565 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 45.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 40³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 40³ ÷ 16 = 12566 mm³.",
+        "τ = Mt ÷ Wt = 565000 ÷ 12566 = 45 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 565000/(π×40^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 45 MPa, Rpg = 40 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un arbre plein de diamètre d = 50 mm transmet un moment de torsion Mt = 1104 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 45.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 50³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 50³ ÷ 16 = 24544 mm³.",
+        "τ = Mt ÷ Wt = 1104000 ÷ 24544 = 45 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1104000/(π×50^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 45 MPa, Rpg = 55 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un arbre plein de diamètre d = 60 mm transmet un moment de torsion Mt = 1909 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 45.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 60³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 60³ ÷ 16 = 42412 mm³.",
+        "τ = Mt ÷ Wt = 1909000 ÷ 42412 = 45 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1909000/(π×60^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 45 MPa, Rpg = 40 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un arbre plein de diamètre d = 35 mm transmet un moment de torsion Mt = 379 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 45.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 35³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 35³ ÷ 16 = 8418 mm³.",
+        "τ = Mt ÷ Wt = 379000 ÷ 8418 = 45 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 379000/(π×35^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 45 MPa, Rpg = 55 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un arbre plein de diamètre d = 45 mm transmet un moment de torsion Mt = 805 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 45.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 45³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 45³ ÷ 16 = 17892 mm³.",
+        "τ = Mt ÷ Wt = 805000 ÷ 17892 = 45 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 805000/(π×45^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 45 MPa, Rpg = 40 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un arbre plein de diamètre d = 30 mm transmet un moment de torsion Mt = 292 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 65 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 55.1,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 30³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 30³ ÷ 16 = 5301 mm³.",
+        "τ = Mt ÷ Wt = 292000 ÷ 5301 = 55,1 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 292000/(π×30^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 65 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 55,1 MPa, Rpg = 65 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un arbre plein de diamètre d = 40 mm transmet un moment de torsion Mt = 691 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 45 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 55.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 40³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 40³ ÷ 16 = 12566 mm³.",
+        "τ = Mt ÷ Wt = 691000 ÷ 12566 = 55 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 691000/(π×40^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 45 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 55 MPa, Rpg = 45 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un arbre plein de diamètre d = 50 mm transmet un moment de torsion Mt = 1350 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 65 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 55.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 50³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 50³ ÷ 16 = 24544 mm³.",
+        "τ = Mt ÷ Wt = 1350000 ÷ 24544 = 55 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1350000/(π×50^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 65 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 55 MPa, Rpg = 65 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un arbre plein de diamètre d = 60 mm transmet un moment de torsion Mt = 2333 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 45 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 55.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 60³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 60³ ÷ 16 = 42412 mm³.",
+        "τ = Mt ÷ Wt = 2333000 ÷ 42412 = 55 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2333000/(π×60^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 45 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 55 MPa, Rpg = 45 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un arbre plein de diamètre d = 35 mm transmet un moment de torsion Mt = 463 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 65 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 55.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 35³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 35³ ÷ 16 = 8418 mm³.",
+        "τ = Mt ÷ Wt = 463000 ÷ 8418 = 55 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 463000/(π×35^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 65 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 55 MPa, Rpg = 65 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un arbre plein de diamètre d = 45 mm transmet un moment de torsion Mt = 984 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 45 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 55.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 45³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 45³ ÷ 16 = 17892 mm³.",
+        "τ = Mt ÷ Wt = 984000 ÷ 17892 = 55 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 984000/(π×45^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 45 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 55 MPa, Rpg = 45 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un arbre plein de diamètre d = 30 mm transmet un moment de torsion Mt = 345 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 75 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 65.1,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 30³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 30³ ÷ 16 = 5301 mm³.",
+        "τ = Mt ÷ Wt = 345000 ÷ 5301 = 65,1 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 345000/(π×30^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 75 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 65,1 MPa, Rpg = 75 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un arbre plein de diamètre d = 40 mm transmet un moment de torsion Mt = 817 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 65.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 40³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 40³ ÷ 16 = 12566 mm³.",
+        "τ = Mt ÷ Wt = 817000 ÷ 12566 = 65 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 817000/(π×40^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 65 MPa, Rpg = 55 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un arbre plein de diamètre d = 50 mm transmet un moment de torsion Mt = 1595 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 75 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 65.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 50³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 50³ ÷ 16 = 24544 mm³.",
+        "τ = Mt ÷ Wt = 1595000 ÷ 24544 = 65 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1595000/(π×50^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 75 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 65 MPa, Rpg = 75 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un arbre plein de diamètre d = 60 mm transmet un moment de torsion Mt = 2757 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 65.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 60³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 60³ ÷ 16 = 42412 mm³.",
+        "τ = Mt ÷ Wt = 2757000 ÷ 42412 = 65 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2757000/(π×60^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 65 MPa, Rpg = 55 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un arbre plein de diamètre d = 35 mm transmet un moment de torsion Mt = 547 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 75 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 65.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 35³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 35³ ÷ 16 = 8418 mm³.",
+        "τ = Mt ÷ Wt = 547000 ÷ 8418 = 65 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 547000/(π×35^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 75 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 65 MPa, Rpg = 75 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un arbre plein de diamètre d = 45 mm transmet un moment de torsion Mt = 1163 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 65.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 45³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 45³ ÷ 16 = 17892 mm³.",
+        "τ = Mt ÷ Wt = 1163000 ÷ 17892 = 65 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1163000/(π×45^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 65 MPa, Rpg = 55 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un arbre plein de diamètre d = 30 mm transmet un moment de torsion Mt = 318 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 70 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 60.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 30³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 30³ ÷ 16 = 5301 mm³.",
+        "τ = Mt ÷ Wt = 318000 ÷ 5301 = 60 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 318000/(π×30^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 70 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 60 MPa, Rpg = 70 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un arbre plein de diamètre d = 40 mm transmet un moment de torsion Mt = 528 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 35 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 42.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 40³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 40³ ÷ 16 = 12566 mm³.",
+        "τ = Mt ÷ Wt = 528000 ÷ 12566 = 42 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 528000/(π×40^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 35 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 42 MPa, Rpg = 35 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un arbre plein de diamètre d = 50 mm transmet un moment de torsion Mt = 1276 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 60 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 52.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 50³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 50³ ÷ 16 = 24544 mm³.",
+        "τ = Mt ÷ Wt = 1276000 ÷ 24544 = 52 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1276000/(π×50^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 60 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 52 MPa, Rpg = 60 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un arbre plein de diamètre d = 60 mm transmet un moment de torsion Mt = 1612 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 30 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 38.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 60³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 60³ ÷ 16 = 42412 mm³.",
+        "τ = Mt ÷ Wt = 1612000 ÷ 42412 = 38 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1612000/(π×60^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 30 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 38 MPa, Rpg = 30 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un arbre plein de diamètre d = 35 mm transmet un moment de torsion Mt = 488 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 70 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 58.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 35³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 35³ ÷ 16 = 8418 mm³.",
+        "τ = Mt ÷ Wt = 488000 ÷ 8418 = 58 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 488000/(π×35^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 70 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 58 MPa, Rpg = 70 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un arbre plein de diamètre d = 45 mm transmet un moment de torsion Mt = 859 N·m. Formules données : module de torsion Wt = π × d³ ÷ 16 (c'est Ip ÷ (d ÷ 2)), puis τ = Mt ÷ Wt avec Mt en N·mm. La contrainte admissible en torsion vaut Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 48.0,
+       "indices": [
+        "Commence par Wt : le diamètre est au cube, c'est lui qui fait la résistance en torsion.",
+        "Convertis Mt en N·mm (× 1000), puis divise par Wt = π × 45³ ÷ 16."
+       ],
+       "corrige": [
+        "Wt = π × 45³ ÷ 16 = 17892 mm³.",
+        "τ = Mt ÷ Wt = 859000 ÷ 17892 = 48 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 859000/(π×45^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il en torsion (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible Rpg.",
+        "Au-dessus de Rpg, on augmente le diamètre : Wt grimpe en d³."
+       ],
+       "corrige": [
+        "τ = 48 MPa, Rpg = 40 MPa : non, il faut un arbre plus gros."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n1g-torsion-puissance-couple",
+   "titre": "Niveau 1 guidé — De la puissance du moteur à la contrainte",
+   "notion": "ω = 2πN ÷ 60, Mt = P ÷ ω, τ = Mt ÷ Wt",
+   "niveau": "Niveau 1 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un moteur de puissance P = 5 kW tourne à N = 1500 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 25 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 157.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1500 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1500 ÷ 60 = 157 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 31.8,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 5000 ÷ 157 = 31,8 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000/157 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 20.3,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 31831 ÷ 1571 = 20,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 31831/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 25 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 20,3 MPa, Rpg = 25 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un moteur de puissance P = 10 kW tourne à N = 1500 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 35 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 157.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1500 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1500 ÷ 60 = 157 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 63.7,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 10000 ÷ 157 = 63,7 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000/157 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 40.5,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 63662 ÷ 1571 = 40,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 63662/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 35 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 40,5 MPa, Rpg = 35 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un moteur de puissance P = 15 kW tourne à N = 1000 tr/min et entraîne un arbre plein de diamètre d = 25 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 105.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1000 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1000 ÷ 60 = 105 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 143.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 15000 ÷ 105 = 143 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000/105 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 46.7,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 25³ ÷ 16 = 3068 mm³.",
+        "τ = 143239 ÷ 3068 = 46,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 143239/(π×25^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 46,7 MPa, Rpg = 55 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un moteur de puissance P = 20 kW tourne à N = 1000 tr/min et entraîne un arbre plein de diamètre d = 25 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 105.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1000 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1000 ÷ 60 = 105 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 191.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 20000 ÷ 105 = 191 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000/105 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 62.3,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 25³ ÷ 16 = 3068 mm³.",
+        "τ = 190986 ÷ 3068 = 62,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 190986/(π×25^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 62,3 MPa, Rpg = 55 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un moteur de puissance P = 7,5 kW tourne à N = 750 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 70 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 78.5,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 750 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 750 ÷ 60 = 78,5 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×750/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 95.5,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 7500 ÷ 78,5 = 95,5 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7500/78,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 60.8,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 95493 ÷ 1571 = 60,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95493/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 70 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 60,8 MPa, Rpg = 70 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un moteur de puissance P = 30 kW tourne à N = 750 tr/min et entraîne un arbre plein de diamètre d = 35 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 78.5,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 750 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 750 ÷ 60 = 78,5 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×750/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 382.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 30000 ÷ 78,5 = 382 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/78,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 45.4,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 35³ ÷ 16 = 8418 mm³.",
+        "τ = 381972 ÷ 8418 = 45,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 381972/(π×35^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 45,4 MPa, Rpg = 40 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un moteur de puissance P = 5 kW tourne à N = 3000 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 10 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 314.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 3000 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 3000 ÷ 60 = 314 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×3000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 15.9,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 5000 ÷ 314 = 15,9 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000/314 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 10.1,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 15915 ÷ 1571 = 10,1 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15915/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 10 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 10,1 MPa, Rpg = 10 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un moteur de puissance P = 10 kW tourne à N = 3000 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 15 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 314.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 3000 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 3000 ÷ 60 = 314 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×3000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 31.8,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 10000 ÷ 314 = 31,8 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000/314 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 20.3,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 31831 ÷ 1571 = 20,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 31831/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 15 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 20,3 MPa, Rpg = 15 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un moteur de puissance P = 15 kW tourne à N = 1450 tr/min et entraîne un arbre plein de diamètre d = 25 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 152.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1450 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1450 ÷ 60 = 152 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1450/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 98.8,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 15000 ÷ 152 = 98,8 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000/152 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 32.2,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 25³ ÷ 16 = 3068 mm³.",
+        "τ = 98786 ÷ 3068 = 32,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 98786/(π×25^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 32,2 MPa, Rpg = 40 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un moteur de puissance P = 20 kW tourne à N = 1450 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 70 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 152.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1450 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1450 ÷ 60 = 152 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1450/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 132.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 20000 ÷ 152 = 132 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000/152 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 83.9,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 131714 ÷ 1571 = 83,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 131714/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 70 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 83,9 MPa, Rpg = 70 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un moteur de puissance P = 7,5 kW tourne à N = 500 tr/min et entraîne un arbre plein de diamètre d = 25 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 52.4,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 500 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 500 ÷ 60 = 52,4 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 143.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 7500 ÷ 52,4 = 143 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7500/52,4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 46.7,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 25³ ÷ 16 = 3068 mm³.",
+        "τ = 143239 ÷ 3068 = 46,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 143239/(π×25^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 46,7 MPa, Rpg = 55 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un moteur de puissance P = 30 kW tourne à N = 500 tr/min et entraîne un arbre plein de diamètre d = 35 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 60 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 52.4,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 500 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 500 ÷ 60 = 52,4 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 573.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 30000 ÷ 52,4 = 573 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/52,4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 68.1,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 35³ ÷ 16 = 8418 mm³.",
+        "τ = 572958 ÷ 8418 = 68,1 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 572958/(π×35^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 68,1 MPa, Rpg = 60 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un moteur de puissance P = 5 kW tourne à N = 1500 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 25 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 157.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1500 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1500 ÷ 60 = 157 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 31.8,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 5000 ÷ 157 = 31,8 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000/157 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 20.3,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 31831 ÷ 1571 = 20,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 31831/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 25 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 20,3 MPa, Rpg = 25 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un moteur de puissance P = 10 kW tourne à N = 1500 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 35 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 157.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1500 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1500 ÷ 60 = 157 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 63.7,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 10000 ÷ 157 = 63,7 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000/157 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 40.5,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 63662 ÷ 1571 = 40,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 63662/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 35 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 40,5 MPa, Rpg = 35 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un moteur de puissance P = 15 kW tourne à N = 1000 tr/min et entraîne un arbre plein de diamètre d = 25 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 105.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1000 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1000 ÷ 60 = 105 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 143.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 15000 ÷ 105 = 143 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000/105 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 46.7,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 25³ ÷ 16 = 3068 mm³.",
+        "τ = 143239 ÷ 3068 = 46,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 143239/(π×25^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 46,7 MPa, Rpg = 55 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un moteur de puissance P = 20 kW tourne à N = 1000 tr/min et entraîne un arbre plein de diamètre d = 25 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 105.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1000 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1000 ÷ 60 = 105 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 191.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 20000 ÷ 105 = 191 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000/105 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 62.3,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 25³ ÷ 16 = 3068 mm³.",
+        "τ = 190986 ÷ 3068 = 62,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 190986/(π×25^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 62,3 MPa, Rpg = 55 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un moteur de puissance P = 7,5 kW tourne à N = 750 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 70 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 78.5,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 750 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 750 ÷ 60 = 78,5 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×750/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 95.5,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 7500 ÷ 78,5 = 95,5 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7500/78,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 60.8,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 95493 ÷ 1571 = 60,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95493/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 70 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 60,8 MPa, Rpg = 70 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un moteur de puissance P = 30 kW tourne à N = 750 tr/min et entraîne un arbre plein de diamètre d = 35 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 78.5,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 750 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 750 ÷ 60 = 78,5 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×750/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 382.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 30000 ÷ 78,5 = 382 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/78,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 45.4,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 35³ ÷ 16 = 8418 mm³.",
+        "τ = 381972 ÷ 8418 = 45,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 381972/(π×35^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 45,4 MPa, Rpg = 40 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un moteur de puissance P = 5 kW tourne à N = 3000 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 10 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 314.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 3000 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 3000 ÷ 60 = 314 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×3000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 15.9,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 5000 ÷ 314 = 15,9 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000/314 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 10.1,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 15915 ÷ 1571 = 10,1 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15915/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 10 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 10,1 MPa, Rpg = 10 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un moteur de puissance P = 10 kW tourne à N = 3000 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 15 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 314.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 3000 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 3000 ÷ 60 = 314 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×3000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 31.8,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 10000 ÷ 314 = 31,8 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000/314 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 20.3,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 31831 ÷ 1571 = 20,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 31831/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 15 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 20,3 MPa, Rpg = 15 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un moteur de puissance P = 15 kW tourne à N = 1450 tr/min et entraîne un arbre plein de diamètre d = 25 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 152.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1450 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1450 ÷ 60 = 152 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1450/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 98.8,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 15000 ÷ 152 = 98,8 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000/152 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 32.2,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 25³ ÷ 16 = 3068 mm³.",
+        "τ = 98786 ÷ 3068 = 32,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 98786/(π×25^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 32,2 MPa, Rpg = 40 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un moteur de puissance P = 20 kW tourne à N = 1450 tr/min et entraîne un arbre plein de diamètre d = 25 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 35 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 152.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1450 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1450 ÷ 60 = 152 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1450/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 132.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 20000 ÷ 152 = 132 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000/152 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 42.9,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 25³ ÷ 16 = 3068 mm³.",
+        "τ = 131714 ÷ 3068 = 42,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 131714/(π×25^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 35 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 42,9 MPa, Rpg = 35 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un moteur de puissance P = 7,5 kW tourne à N = 500 tr/min et entraîne un arbre plein de diamètre d = 25 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 52.4,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 500 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 500 ÷ 60 = 52,4 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 143.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 7500 ÷ 52,4 = 143 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7500/52,4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 46.7,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 25³ ÷ 16 = 3068 mm³.",
+        "τ = 143239 ÷ 3068 = 46,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 143239/(π×25^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 46,7 MPa, Rpg = 55 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un moteur de puissance P = 30 kW tourne à N = 500 tr/min et entraîne un arbre plein de diamètre d = 40 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 40 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 52.4,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 500 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 500 ÷ 60 = 52,4 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 573.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 30000 ÷ 52,4 = 573 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/52,4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 45.6,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 40³ ÷ 16 = 12566 mm³.",
+        "τ = 572958 ÷ 12566 = 45,6 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 572958/(π×40^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 40 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 45,6 MPa, Rpg = 40 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un moteur de puissance P = 5 kW tourne à N = 1500 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 25 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 157.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1500 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1500 ÷ 60 = 157 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 31.8,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 5000 ÷ 157 = 31,8 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5000/157 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 20.3,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 31831 ÷ 1571 = 20,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 31831/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 25 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 20,3 MPa, Rpg = 25 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un moteur de puissance P = 10 kW tourne à N = 1500 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 35 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 157.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1500 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1500 ÷ 60 = 157 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 63.7,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 10000 ÷ 157 = 63,7 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000/157 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 40.5,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 63662 ÷ 1571 = 40,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 63662/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 35 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 40,5 MPa, Rpg = 35 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un moteur de puissance P = 15 kW tourne à N = 1000 tr/min et entraîne un arbre plein de diamètre d = 30 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 30 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 105.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1000 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1000 ÷ 60 = 105 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 143.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 15000 ÷ 105 = 143 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000/105 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 27.0,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 30³ ÷ 16 = 5301 mm³.",
+        "τ = 143239 ÷ 5301 = 27 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 143239/(π×30^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 30 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 27 MPa, Rpg = 30 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un moteur de puissance P = 20 kW tourne à N = 1000 tr/min et entraîne un arbre plein de diamètre d = 25 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 55 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 105.0,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 1000 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 1000 ÷ 60 = 105 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×1000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 191.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 20000 ÷ 105 = 191 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000/105 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 62.3,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 25³ ÷ 16 = 3068 mm³.",
+        "τ = 190986 ÷ 3068 = 62,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 190986/(π×25^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 55 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 62,3 MPa, Rpg = 55 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un moteur de puissance P = 7,5 kW tourne à N = 750 tr/min et entraîne un arbre plein de diamètre d = 20 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 70 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 78.5,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 750 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 750 ÷ 60 = 78,5 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×750/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 95.5,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 7500 ÷ 78,5 = 95,5 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7500/78,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 60.8,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 20³ ÷ 16 = 1571 mm³.",
+        "τ = 95493 ÷ 1571 = 60,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95493/(π×20^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 70 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 60,8 MPa, Rpg = 70 MPa : oui, l’arbre résiste."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un moteur de puissance P = 30 kW tourne à N = 750 tr/min et entraîne un arbre plein de diamètre d = 30 mm. Formules données : vitesse angulaire ω = 2 × π × N ÷ 60 (en rad/s), moment de torsion Mt = P ÷ ω (P en watts), module de torsion Wt = π × d³ ÷ 16, contrainte τ = Mt ÷ Wt (Mt en N·mm). Contrainte admissible Rpg = 60 MPa.",
+     "questions": [
+      {
+       "texte": "Vitesse angulaire ω de l'arbre",
+       "unite": "rad/s",
+       "reponse": 78.5,
+       "indices": [
+        "ω = 2 × π × N ÷ 60 : le 60 convertit les tours par minute en tours par seconde.",
+        "Remplace : 2 × π × 750 ÷ 60."
+       ],
+       "corrige": [
+        "ω = 2 × π × 750 ÷ 60 = 78,5 rad/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×π×750/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Moment de torsion Mt transmis",
+       "unite": "N·m",
+       "reponse": 382.0,
+       "indices": [
+        "Mt = P ÷ ω, avec P convertie en watts (kW × 1000).",
+        "À puissance égale, un arbre lent transmet un gros moment."
+       ],
+       "corrige": [
+        "Mt = 30000 ÷ 78,5 = 382 N·m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/78,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ dans l'arbre",
+       "unite": "MPa",
+       "reponse": 72.1,
+       "indices": [
+        "Enchaîne : Wt = π × d³ ÷ 16, puis τ = Mt ÷ Wt avec Mt en N·mm (× 1000).",
+        "Le diamètre au cube : un petit gain de diamètre fait beaucoup."
+       ],
+       "corrige": [
+        "Wt = π × 30³ ÷ 16 = 5301 mm³.",
+        "τ = 381972 ÷ 5301 = 72,1 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 381972/(π×30^3/16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'arbre résiste-t-il (τ inférieur ou égal à Rpg = 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte à la contrainte admissible.",
+        "Au-dessus, on augmente le diamètre ou on tourne plus vite à puissance égale."
+       ],
+       "corrige": [
+        "τ = 72,1 MPa, Rpg = 60 MPa : non, arbre sous-dimensionné."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n1g-torsion-tube-angle",
+   "titre": "Niveau 1 guidé — Tube en torsion : résistance et angle",
+   "notion": "Ip = π(D⁴ − d⁴) ÷ 32, τ et θ, double critère",
+   "niveau": "Niveau 1 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un tube d'extérieur D = 50 mm et d'épaisseur 5 mm (diamètre intérieur d = 40 mm), de longueur L = 800 mm, transmet Mt = 300 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 362265.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (50⁴ − 40⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (50⁴ − 40⁴) ÷ 32 = 362265 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(50^4-40^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 20.7,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 300000 × 25 ÷ 362265 = 20,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300000×25/362265 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.474,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 300000 × 800 ÷ (80000 × 362265) = 0,008281 rad.",
+        "θ = 0,008281 × 180 ÷ π = 0,474°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300000×800/(80000×362265)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 20,7 MPa (limite 25), θ = 0,474° (limite 0,5°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un tube d'extérieur D = 60 mm et d'épaisseur 5 mm (diamètre intérieur d = 50 mm), de longueur L = 800 mm, transmet Mt = 500 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 20 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 658753.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (60⁴ − 50⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (60⁴ − 50⁴) ÷ 32 = 658753 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(60^4-50^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 22.8,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 500000 × 30 ÷ 658753 = 22,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000×30/658753 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.435,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 500000 × 800 ÷ (80000 × 658753) = 0,00759 rad.",
+        "θ = 0,00759 × 180 ÷ π = 0,435°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000×800/(80000×658753)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 22,8 MPa (limite 20), θ = 0,435° (limite 0,5°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un tube d'extérieur D = 40 mm et d'épaisseur 6 mm (diamètre intérieur d = 28 mm), de longueur L = 800 mm, transmet Mt = 200 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 190984.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (40⁴ − 28⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (40⁴ − 28⁴) ÷ 32 = 190984 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(40^4-28^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 20.9,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 200000 × 20 ÷ 190984 = 20,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000×20/190984 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.6,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 200000 × 800 ÷ (80000 × 190984) = 0,010472 rad.",
+        "θ = 0,010472 × 180 ÷ π = 0,6°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000×800/(80000×190984)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 20,9 MPa (limite 25), θ = 0,6° (limite 0,5°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un tube d'extérieur D = 80 mm et d'épaisseur 6 mm (diamètre intérieur d = 68 mm), de longueur L = 1000 mm, transmet Mt = 1000 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 1922127.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (80⁴ − 68⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (80⁴ − 68⁴) ÷ 32 = 1922127 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(80^4-68^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 20.8,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 1000000 × 40 ÷ 1922127 = 20,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000×40/1922127 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.373,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 1000000 × 1000 ÷ (80000 × 1922127) = 0,006503 rad.",
+        "θ = 0,006503 × 180 ÷ π = 0,373°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000×1000/(80000×1922127)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 20,8 MPa (limite 25), θ = 0,373° (limite 0,5°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un tube d'extérieur D = 60 mm et d'épaisseur 4 mm (diamètre intérieur d = 52 mm), de longueur L = 1000 mm, transmet Mt = 600 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 40 MPa et θ maximal = 1° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 554529.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (60⁴ − 52⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (60⁴ − 52⁴) ÷ 32 = 554529 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(60^4-52^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 32.5,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 600000 × 30 ÷ 554529 = 32,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600000×30/554529 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.775,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 600000 × 1000 ÷ (80000 × 554529) = 0,013525 rad.",
+        "θ = 0,013525 × 180 ÷ π = 0,775°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600000×1000/(80000×554529)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 32,5 MPa (limite 40), θ = 0,775° (limite 1°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un tube d'extérieur D = 50 mm et d'épaisseur 4 mm (diamètre intérieur d = 42 mm), de longueur L = 1000 mm, transmet Mt = 350 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 1° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 308102.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (50⁴ − 42⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (50⁴ − 42⁴) ÷ 32 = 308102 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(50^4-42^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 28.4,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 350000 × 25 ÷ 308102 = 28,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 350000×25/308102 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.814,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 350000 × 1000 ÷ (80000 × 308102) = 0,0142 rad.",
+        "θ = 0,0142 × 180 ÷ π = 0,814°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 350000×1000/(80000×308102)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 28,4 MPa (limite 25), θ = 0,814° (limite 1°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un tube d'extérieur D = 50 mm et d'épaisseur 8 mm (diamètre intérieur d = 34 mm), de longueur L = 600 mm, transmet Mt = 300 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 20 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 482398.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (50⁴ − 34⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (50⁴ − 34⁴) ÷ 32 = 482398 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(50^4-34^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 15.5,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 300000 × 25 ÷ 482398 = 15,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300000×25/482398 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.267,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 300000 × 600 ÷ (80000 × 482398) = 0,004664 rad.",
+        "θ = 0,004664 × 180 ÷ π = 0,267°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300000×600/(80000×482398)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 15,5 MPa (limite 20), θ = 0,267° (limite 0,5°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un tube d'extérieur D = 60 mm et d'épaisseur 8 mm (diamètre intérieur d = 44 mm), de longueur L = 600 mm, transmet Mt = 500 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 20 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 904377.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (60⁴ − 44⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (60⁴ − 44⁴) ÷ 32 = 904377 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(60^4-44^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 16.6,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 500000 × 30 ÷ 904377 = 16,6 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000×30/904377 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.238,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 500000 × 600 ÷ (80000 × 904377) = 0,004147 rad.",
+        "θ = 0,004147 × 180 ÷ π = 0,238°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000×600/(80000×904377)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 16,6 MPa (limite 20), θ = 0,238° (limite 0,5°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un tube d'extérieur D = 40 mm et d'épaisseur 5 mm (diamètre intérieur d = 30 mm), de longueur L = 600 mm, transmet Mt = 200 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 171806.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (40⁴ − 30⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (40⁴ − 30⁴) ÷ 32 = 171806 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(40^4-30^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 23.3,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 200000 × 20 ÷ 171806 = 23,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000×20/171806 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.5,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 200000 × 600 ÷ (80000 × 171806) = 0,008731 rad.",
+        "θ = 0,008731 × 180 ÷ π = 0,5°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000×600/(80000×171806)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 23,3 MPa (limite 25), θ = 0,5° (limite 0,5°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un tube d'extérieur D = 80 mm et d'épaisseur 5 mm (diamètre intérieur d = 70 mm), de longueur L = 1200 mm, transmet Mt = 1000 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 20 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 1664062.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (80⁴ − 70⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (80⁴ − 70⁴) ÷ 32 = 1664062 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(80^4-70^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 24.0,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 1000000 × 40 ÷ 1664062 = 24 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000×40/1664062 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.516,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 1000000 × 1200 ÷ (80000 × 1664062) = 0,009014 rad.",
+        "θ = 0,009014 × 180 ÷ π = 0,516°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000×1200/(80000×1664062)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 24 MPa (limite 20), θ = 0,516° (limite 0,5°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un tube d'extérieur D = 60 mm et d'épaisseur 4 mm (diamètre intérieur d = 52 mm), de longueur L = 1200 mm, transmet Mt = 600 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 40 MPa et θ maximal = 1° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 554529.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (60⁴ − 52⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (60⁴ − 52⁴) ÷ 32 = 554529 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(60^4-52^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 32.5,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 600000 × 30 ÷ 554529 = 32,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600000×30/554529 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.93,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 600000 × 1200 ÷ (80000 × 554529) = 0,01623 rad.",
+        "θ = 0,01623 × 180 ÷ π = 0,93°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600000×1200/(80000×554529)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 32,5 MPa (limite 40), θ = 0,93° (limite 1°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un tube d'extérieur D = 50 mm et d'épaisseur 4 mm (diamètre intérieur d = 42 mm), de longueur L = 1200 mm, transmet Mt = 350 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 35 MPa et θ maximal = 1° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 308102.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (50⁴ − 42⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (50⁴ − 42⁴) ÷ 32 = 308102 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(50^4-42^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 28.4,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 350000 × 25 ÷ 308102 = 28,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 350000×25/308102 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.976,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 350000 × 1200 ÷ (80000 × 308102) = 0,01704 rad.",
+        "θ = 0,01704 × 180 ÷ π = 0,976°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 350000×1200/(80000×308102)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 28,4 MPa (limite 35), θ = 0,976° (limite 1°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un tube d'extérieur D = 50 mm et d'épaisseur 5 mm (diamètre intérieur d = 40 mm), de longueur L = 900 mm, transmet Mt = 300 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 362265.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (50⁴ − 40⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (50⁴ − 40⁴) ÷ 32 = 362265 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(50^4-40^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 20.7,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 300000 × 25 ÷ 362265 = 20,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300000×25/362265 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.534,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 300000 × 900 ÷ (80000 × 362265) = 0,009316 rad.",
+        "θ = 0,009316 × 180 ÷ π = 0,534°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300000×900/(80000×362265)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 20,7 MPa (limite 25), θ = 0,534° (limite 0,5°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un tube d'extérieur D = 60 mm et d'épaisseur 5 mm (diamètre intérieur d = 50 mm), de longueur L = 900 mm, transmet Mt = 500 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 20 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 658753.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (60⁴ − 50⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (60⁴ − 50⁴) ÷ 32 = 658753 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(60^4-50^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 22.8,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 500000 × 30 ÷ 658753 = 22,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000×30/658753 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.489,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 500000 × 900 ÷ (80000 × 658753) = 0,008539 rad.",
+        "θ = 0,008539 × 180 ÷ π = 0,489°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000×900/(80000×658753)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 22,8 MPa (limite 20), θ = 0,489° (limite 0,5°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un tube d'extérieur D = 40 mm et d'épaisseur 6 mm (diamètre intérieur d = 28 mm), de longueur L = 900 mm, transmet Mt = 200 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 1° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 190984.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (40⁴ − 28⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (40⁴ − 28⁴) ÷ 32 = 190984 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(40^4-28^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 20.9,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 200000 × 20 ÷ 190984 = 20,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000×20/190984 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.675,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 200000 × 900 ÷ (80000 × 190984) = 0,011781 rad.",
+        "θ = 0,011781 × 180 ÷ π = 0,675°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000×900/(80000×190984)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 20,9 MPa (limite 25), θ = 0,675° (limite 1°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un tube d'extérieur D = 80 mm et d'épaisseur 6 mm (diamètre intérieur d = 68 mm), de longueur L = 700 mm, transmet Mt = 1000 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 1922127.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (80⁴ − 68⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (80⁴ − 68⁴) ÷ 32 = 1922127 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(80^4-68^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 20.8,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 1000000 × 40 ÷ 1922127 = 20,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000×40/1922127 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.261,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 1000000 × 700 ÷ (80000 × 1922127) = 0,004552 rad.",
+        "θ = 0,004552 × 180 ÷ π = 0,261°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000×700/(80000×1922127)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 20,8 MPa (limite 25), θ = 0,261° (limite 0,5°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un tube d'extérieur D = 60 mm et d'épaisseur 4 mm (diamètre intérieur d = 52 mm), de longueur L = 700 mm, transmet Mt = 600 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 40 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 554529.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (60⁴ − 52⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (60⁴ − 52⁴) ÷ 32 = 554529 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(60^4-52^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 32.5,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 600000 × 30 ÷ 554529 = 32,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600000×30/554529 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.542,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 600000 × 700 ÷ (80000 × 554529) = 0,009467 rad.",
+        "θ = 0,009467 × 180 ÷ π = 0,542°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600000×700/(80000×554529)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 32,5 MPa (limite 40), θ = 0,542° (limite 0,5°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un tube d'extérieur D = 50 mm et d'épaisseur 4 mm (diamètre intérieur d = 42 mm), de longueur L = 700 mm, transmet Mt = 350 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 308102.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (50⁴ − 42⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (50⁴ − 42⁴) ÷ 32 = 308102 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(50^4-42^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 28.4,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 350000 × 25 ÷ 308102 = 28,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 350000×25/308102 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.57,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 350000 × 700 ÷ (80000 × 308102) = 0,00994 rad.",
+        "θ = 0,00994 × 180 ÷ π = 0,57°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 350000×700/(80000×308102)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 28,4 MPa (limite 25), θ = 0,57° (limite 0,5°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un tube d'extérieur D = 50 mm et d'épaisseur 8 mm (diamètre intérieur d = 34 mm), de longueur L = 800 mm, transmet Mt = 300 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 20 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 482398.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (50⁴ − 34⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (50⁴ − 34⁴) ÷ 32 = 482398 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(50^4-34^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 15.5,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 300000 × 25 ÷ 482398 = 15,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300000×25/482398 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.356,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 300000 × 800 ÷ (80000 × 482398) = 0,006219 rad.",
+        "θ = 0,006219 × 180 ÷ π = 0,356°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300000×800/(80000×482398)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 15,5 MPa (limite 20), θ = 0,356° (limite 0,5°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un tube d'extérieur D = 60 mm et d'épaisseur 8 mm (diamètre intérieur d = 44 mm), de longueur L = 800 mm, transmet Mt = 500 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 20 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 904377.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (60⁴ − 44⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (60⁴ − 44⁴) ÷ 32 = 904377 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(60^4-44^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 16.6,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 500000 × 30 ÷ 904377 = 16,6 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000×30/904377 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.317,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 500000 × 800 ÷ (80000 × 904377) = 0,005529 rad.",
+        "θ = 0,005529 × 180 ÷ π = 0,317°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000×800/(80000×904377)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 16,6 MPa (limite 20), θ = 0,317° (limite 0,5°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un tube d'extérieur D = 40 mm et d'épaisseur 5 mm (diamètre intérieur d = 30 mm), de longueur L = 800 mm, transmet Mt = 200 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 1° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 171806.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (40⁴ − 30⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (40⁴ − 30⁴) ÷ 32 = 171806 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(40^4-30^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 23.3,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 200000 × 20 ÷ 171806 = 23,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000×20/171806 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.667,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 200000 × 800 ÷ (80000 × 171806) = 0,011641 rad.",
+        "θ = 0,011641 × 180 ÷ π = 0,667°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000×800/(80000×171806)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 23,3 MPa (limite 25), θ = 0,667° (limite 1°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un tube d'extérieur D = 80 mm et d'épaisseur 5 mm (diamètre intérieur d = 70 mm), de longueur L = 1000 mm, transmet Mt = 1000 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 20 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 1664062.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (80⁴ − 70⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (80⁴ − 70⁴) ÷ 32 = 1664062 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(80^4-70^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 24.0,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 1000000 × 40 ÷ 1664062 = 24 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000×40/1664062 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.43,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 1000000 × 1000 ÷ (80000 × 1664062) = 0,007512 rad.",
+        "θ = 0,007512 × 180 ÷ π = 0,43°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000×1000/(80000×1664062)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 24 MPa (limite 20), θ = 0,43° (limite 0,5°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un tube d'extérieur D = 60 mm et d'épaisseur 4 mm (diamètre intérieur d = 52 mm), de longueur L = 1000 mm, transmet Mt = 600 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 40 MPa et θ maximal = 1° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 554529.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (60⁴ − 52⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (60⁴ − 52⁴) ÷ 32 = 554529 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(60^4-52^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 32.5,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 600000 × 30 ÷ 554529 = 32,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600000×30/554529 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.775,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 600000 × 1000 ÷ (80000 × 554529) = 0,013525 rad.",
+        "θ = 0,013525 × 180 ÷ π = 0,775°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600000×1000/(80000×554529)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 32,5 MPa (limite 40), θ = 0,775° (limite 1°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un tube d'extérieur D = 50 mm et d'épaisseur 4 mm (diamètre intérieur d = 42 mm), de longueur L = 1000 mm, transmet Mt = 350 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 35 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 308102.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (50⁴ − 42⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (50⁴ − 42⁴) ÷ 32 = 308102 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(50^4-42^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 28.4,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 350000 × 25 ÷ 308102 = 28,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 350000×25/308102 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.814,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 350000 × 1000 ÷ (80000 × 308102) = 0,0142 rad.",
+        "θ = 0,0142 × 180 ÷ π = 0,814°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 350000×1000/(80000×308102)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 28,4 MPa (limite 35), θ = 0,814° (limite 0,5°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un tube d'extérieur D = 50 mm et d'épaisseur 5 mm (diamètre intérieur d = 40 mm), de longueur L = 600 mm, transmet Mt = 300 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 362265.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (50⁴ − 40⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (50⁴ − 40⁴) ÷ 32 = 362265 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(50^4-40^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 20.7,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 300000 × 25 ÷ 362265 = 20,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300000×25/362265 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.356,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 300000 × 600 ÷ (80000 × 362265) = 0,006211 rad.",
+        "θ = 0,006211 × 180 ÷ π = 0,356°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300000×600/(80000×362265)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 20,7 MPa (limite 25), θ = 0,356° (limite 0,5°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un tube d'extérieur D = 60 mm et d'épaisseur 5 mm (diamètre intérieur d = 50 mm), de longueur L = 600 mm, transmet Mt = 500 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 20 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 658753.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (60⁴ − 50⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (60⁴ − 50⁴) ÷ 32 = 658753 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(60^4-50^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 22.8,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 500000 × 30 ÷ 658753 = 22,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000×30/658753 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.326,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 500000 × 600 ÷ (80000 × 658753) = 0,005693 rad.",
+        "θ = 0,005693 × 180 ÷ π = 0,326°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000×600/(80000×658753)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 22,8 MPa (limite 20), θ = 0,326° (limite 0,5°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un tube d'extérieur D = 40 mm et d'épaisseur 6 mm (diamètre intérieur d = 28 mm), de longueur L = 600 mm, transmet Mt = 200 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 190984.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (40⁴ − 28⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (40⁴ − 28⁴) ÷ 32 = 190984 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(40^4-28^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 20.9,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 200000 × 20 ÷ 190984 = 20,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000×20/190984 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.45,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 200000 × 600 ÷ (80000 × 190984) = 0,007854 rad.",
+        "θ = 0,007854 × 180 ÷ π = 0,45°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000×600/(80000×190984)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 20,9 MPa (limite 25), θ = 0,45° (limite 0,5°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un tube d'extérieur D = 80 mm et d'épaisseur 6 mm (diamètre intérieur d = 68 mm), de longueur L = 1200 mm, transmet Mt = 1000 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 0,5° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 1922127.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (80⁴ − 68⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (80⁴ − 68⁴) ÷ 32 = 1922127 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(80^4-68^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 20.8,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 1000000 × 40 ÷ 1922127 = 20,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000×40/1922127 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.447,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 1000000 × 1200 ÷ (80000 × 1922127) = 0,007804 rad.",
+        "θ = 0,007804 × 180 ÷ π = 0,447°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000×1200/(80000×1922127)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 20,8 MPa (limite 25), θ = 0,447° (limite 0,5°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un tube d'extérieur D = 60 mm et d'épaisseur 4 mm (diamètre intérieur d = 52 mm), de longueur L = 1200 mm, transmet Mt = 600 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 40 MPa et θ maximal = 1° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 554529.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (60⁴ − 52⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (60⁴ − 52⁴) ÷ 32 = 554529 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(60^4-52^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 32.5,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 600000 × 30 ÷ 554529 = 32,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600000×30/554529 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.93,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 600000 × 1200 ÷ (80000 × 554529) = 0,01623 rad.",
+        "θ = 0,01623 × 180 ÷ π = 0,93°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600000×1200/(80000×554529)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 32,5 MPa (limite 40), θ = 0,93° (limite 1°) : oui, les deux critères passent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un tube d'extérieur D = 50 mm et d'épaisseur 4 mm (diamètre intérieur d = 42 mm), de longueur L = 1200 mm, transmet Mt = 350 N·m. Formules données : moment polaire du tube Ip = π × (D⁴ − d⁴) ÷ 32, contrainte τ = Mt × (D ÷ 2) ÷ Ip (Mt en N·mm), angle de torsion θ = Mt × L ÷ (G × Ip) en radians, avec G = 80 000 MPa ; degrés = radians × 180 ÷ π. Limites : Rpg = 25 MPa et θ maximal = 1° sur la longueur.",
+     "questions": [
+      {
+       "texte": "Moment polaire Ip du tube",
+       "unite": "mm⁴",
+       "reponse": 308102.0,
+       "indices": [
+        "Ip = π × (D⁴ − d⁴) ÷ 32 : la matière loin de l'axe compte le plus, d'où les puissances 4.",
+        "Remplace : π × (50⁴ − 42⁴) ÷ 32."
+       ],
+       "corrige": [
+        "Ip = π × (50⁴ − 42⁴) ÷ 32 = 308102 mm⁴."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×(50^4-42^4)/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de torsion τ à la surface du tube",
+       "unite": "MPa",
+       "reponse": 28.4,
+       "indices": [
+        "τ = Mt × (D ÷ 2) ÷ Ip, Mt converti en N·mm.",
+        "La contrainte est maximale à la surface extérieure."
+       ],
+       "corrige": [
+        "τ = 350000 × 25 ÷ 308102 = 28,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 350000×25/308102 puis Entrée/EXE."
+      },
+      {
+       "texte": "Angle de torsion θ sur la longueur",
+       "unite": "°",
+       "reponse": 0.976,
+       "indices": [
+        "θ = Mt × L ÷ (G × Ip) donne des radians : convertis en degrés avec × 180 ÷ π.",
+        "Mt en N·mm, L en mm, G en MPa, Ip en mm⁴."
+       ],
+       "corrige": [
+        "θ = 350000 × 1200 ÷ (80000 × 308102) = 0,01704 rad.",
+        "θ = 0,01704 × 180 ÷ π = 0,976°."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 350000×1200/(80000×308102)×180/π puis Entrée/EXE."
+      },
+      {
+       "texte": "Les deux critères sont-ils respectés (τ ≤ Rpg et θ ≤ θ maximal) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux limites : la résistance (τ) et la rigidité (θ).",
+        "Un tube peut résister mais trop se tordre, ou l'inverse."
+       ],
+       "corrige": [
+        "τ = 28,4 MPa (limite 25), θ = 0,976° (limite 1°) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -4380,7 +9026,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-meca';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4388,27 +9034,29 @@ function render(){
   const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
   btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
-  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+  enonce.innerHTML='<p class="chap">'+DATA.chapitre+' · '+(ex.niveau||'Niveau 0 guidé')+'</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':ex.niveau==='Niveau 1 guidé'?'#1D4ED8':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
     const div=document.createElement('div'); div.className='q';
+    const choix=q.type==='choix';
     div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
-      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +(choix?'<div class="choix"><button class="c" type="button" data-v="oui">Oui</button> <button class="c" type="button" data-v="non">Non</button></div>'
+        :'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>')
       +'<div class="msg" aria-live="polite"></div>';
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
-    function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+    function verifier(val){
+      const v=choix?val:parseFloat(input.value.replace(/\s/g,'').replace(',','.')
         .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
       const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
-        etats[qi].juste=true; input.className='rep juste';
+      if(choix?v===q.reponse:(!isNaN(v)&&Math.abs(v-q.reponse)<=tol)){
+        etats[qi].juste=true; if(input)input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
-        etats[qi].erreurs++; input.className='rep faux';
+        etats[qi].erreurs++; if(input)input.className='rep faux';
         if(etats[qi].erreurs===1)
           msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
         else
@@ -4418,8 +9066,8 @@ function render(){
       }
       majScore();
     }
-    div.querySelector('button').onclick=verifier;
-    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+    if(choix)div.querySelectorAll('button.c').forEach(b=>b.onclick=()=>verifier(b.dataset.v));
+    else{div.querySelector('button').onclick=()=>verifier();input.onkeydown=e=>{if(e.key==='Enter')verifier();};}
   });
   majScore();
 }

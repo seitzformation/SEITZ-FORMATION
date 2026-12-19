@@ -241,7 +241,7 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
     <p class="eyebrow">Mécanique appliquée</p>
     <h1>Traction et cisaillement</h1>
-    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <p class="sub">8 exercices · niveau 0 guidé, passerelle et niveau 1 guidé · 30 jeux de données chacun</p>
     <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
@@ -5671,6 +5671,3952 @@
     }
    ],
    "niveau": "Passerelle"
+  },
+  {
+   "id": "n1g-traction-tirant-complet",
+   "titre": "Niveau 1 guidé — Un tirant : contrainte, Rpe et allongement",
+   "notion": "S = πd² ÷ 4, σ = F ÷ S, Rpe = Re ÷ n, ΔL = σL ÷ E",
+   "niveau": "Niveau 1 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Un tirant rond de diamètre d = 12 mm et de longueur L = 1000 mm reprend un effort de traction F = 10000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,5 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 113.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 12² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 12² ÷ 4 = 113 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×12^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 88.4,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 10000 ÷ 113."
+       ],
+       "corrige": [
+        "σ = 10000 ÷ 113 = 88,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000/113 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.442,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 88,4 × 1000 ÷ 200000 = 0,44 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 88,4×1000/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 88,4 MPa (Rpe 118), ΔL = 0,44 mm (admissible 0,5) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Un tirant rond de diamètre d = 16 mm et de longueur L = 1500 mm reprend un effort de traction F = 18000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,6 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 201.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 16² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 16² ÷ 4 = 201 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×16^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 89.5,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 18000 ÷ 201."
+       ],
+       "corrige": [
+        "σ = 18000 ÷ 201 = 89,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18000/201 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.671,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 89,5 × 1500 ÷ 200000 = 0,67 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 89,5×1500/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 89,5 MPa (Rpe 118), ΔL = 0,67 mm (admissible 0,6) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Un tirant rond de diamètre d = 20 mm et de longueur L = 2000 mm reprend un effort de traction F = 35000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 1,3 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 314.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 20² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 20² ÷ 4 = 314 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×20^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 111.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 35000 ÷ 314."
+       ],
+       "corrige": [
+        "σ = 35000 ÷ 314 = 111 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35000/314 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 1.11,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 111 × 2000 ÷ 200000 = 1,11 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 111×2000/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 111 MPa (Rpe 118), ΔL = 1,11 mm (admissible 1,3) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Un tirant rond de diamètre d = 10 mm et de longueur L = 800 mm reprend un effort de traction F = 9000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,4 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 78.5,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 10² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 10² ÷ 4 = 78,5 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×10^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 115.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 9000 ÷ 78,5."
+       ],
+       "corrige": [
+        "σ = 9000 ÷ 78,5 = 115 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9000/78,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.458,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 115 × 800 ÷ 200000 = 0,46 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 115×800/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 115 MPa (Rpe 178), ΔL = 0,46 mm (admissible 0,4) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Un tirant rond de diamètre d = 14 mm et de longueur L = 1200 mm reprend un effort de traction F = 12000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,6 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 154.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 14² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 14² ÷ 4 = 154 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×14^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 78.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 12000 ÷ 154."
+       ],
+       "corrige": [
+        "σ = 12000 ÷ 154 = 78 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12000/154 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.468,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 78 × 1200 ÷ 200000 = 0,47 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 78×1200/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 78 MPa (Rpe 178), ΔL = 0,47 mm (admissible 0,6) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Un tirant rond de diamètre d = 24 mm et de longueur L = 2500 mm reprend un effort de traction F = 36000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,8 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 452.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 24² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 24² ÷ 4 = 452 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×24^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 79.6,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 36000 ÷ 452."
+       ],
+       "corrige": [
+        "σ = 36000 ÷ 452 = 79,6 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36000/452 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.995,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 79,6 × 2500 ÷ 200000 = 0,99 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 79,6×2500/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 79,6 MPa (Rpe 178), ΔL = 0,99 mm (admissible 0,8) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Un tirant rond de diamètre d = 12 mm et de longueur L = 1000 mm reprend un effort de traction F = 15000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,8 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 113.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 12² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 12² ÷ 4 = 113 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×12^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 133.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 15000 ÷ 113."
+       ],
+       "corrige": [
+        "σ = 15000 ÷ 113 = 133 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000/113 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.663,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 133 × 1000 ÷ 200000 = 0,66 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 133×1000/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 133 MPa (Rpe 118), ΔL = 0,66 mm (admissible 0,8) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Un tirant rond de diamètre d = 16 mm et de longueur L = 1500 mm reprend un effort de traction F = 26000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,8 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 201.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 16² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 16² ÷ 4 = 201 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×16^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 129.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 26000 ÷ 201."
+       ],
+       "corrige": [
+        "σ = 26000 ÷ 201 = 129 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 26000/201 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.97,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 129 × 1500 ÷ 200000 = 0,97 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 129×1500/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 129 MPa (Rpe 118), ΔL = 0,97 mm (admissible 0,8) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Un tirant rond de diamètre d = 20 mm et de longueur L = 2000 mm reprend un effort de traction F = 31000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 1,2 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 314.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 20² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 20² ÷ 4 = 314 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×20^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 98.7,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 31000 ÷ 314."
+       ],
+       "corrige": [
+        "σ = 31000 ÷ 314 = 98,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 31000/314 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.987,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 98,7 × 2000 ÷ 200000 = 0,99 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 98,7×2000/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 98,7 MPa (Rpe 118), ΔL = 0,99 mm (admissible 1,2) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Un tirant rond de diamètre d = 10 mm et de longueur L = 800 mm reprend un effort de traction F = 8000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,3 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 78.5,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 10² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 10² ÷ 4 = 78,5 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×10^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 102.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 8000 ÷ 78,5."
+       ],
+       "corrige": [
+        "σ = 8000 ÷ 78,5 = 102 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8000/78,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.407,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 102 × 800 ÷ 200000 = 0,41 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 102×800/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 102 MPa (Rpe 178), ΔL = 0,41 mm (admissible 0,3) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Un tirant rond de diamètre d = 14 mm et de longueur L = 1200 mm reprend un effort de traction F = 18000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,8 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 154.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 14² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 14² ÷ 4 = 154 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×14^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 117.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 18000 ÷ 154."
+       ],
+       "corrige": [
+        "σ = 18000 ÷ 154 = 117 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18000/154 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.702,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 117 × 1200 ÷ 200000 = 0,7 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 117×1200/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 117 MPa (Rpe 178), ΔL = 0,7 mm (admissible 0,8) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Un tirant rond de diamètre d = 24 mm et de longueur L = 2500 mm reprend un effort de traction F = 54000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 1,3 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 452.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 24² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 24² ÷ 4 = 452 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×24^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 119.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 54000 ÷ 452."
+       ],
+       "corrige": [
+        "σ = 54000 ÷ 452 = 119 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 54000/452 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 1.49,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 119 × 2500 ÷ 200000 = 1,49 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 119×2500/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 119 MPa (Rpe 178), ΔL = 1,49 mm (admissible 1,3) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Un tirant rond de diamètre d = 12 mm et de longueur L = 1000 mm reprend un effort de traction F = 10000 N. Acier : Re = 275 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,5 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 113.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 12² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 12² ÷ 4 = 113 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×12^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 88.4,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 10000 ÷ 113."
+       ],
+       "corrige": [
+        "σ = 10000 ÷ 113 = 88,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000/113 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 138.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 275 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 275 ÷ 2 = 138 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 275/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.442,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 88,4 × 1000 ÷ 200000 = 0,44 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 88,4×1000/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 88,4 MPa (Rpe 138), ΔL = 0,44 mm (admissible 0,5) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Un tirant rond de diamètre d = 16 mm et de longueur L = 1500 mm reprend un effort de traction F = 18000 N. Acier : Re = 275 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,6 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 201.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 16² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 16² ÷ 4 = 201 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×16^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 89.5,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 18000 ÷ 201."
+       ],
+       "corrige": [
+        "σ = 18000 ÷ 201 = 89,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18000/201 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 138.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 275 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 275 ÷ 2 = 138 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 275/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.671,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 89,5 × 1500 ÷ 200000 = 0,67 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 89,5×1500/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 89,5 MPa (Rpe 138), ΔL = 0,67 mm (admissible 0,6) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Un tirant rond de diamètre d = 20 mm et de longueur L = 2000 mm reprend un effort de traction F = 35000 N. Acier : Re = 275 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 1,3 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 314.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 20² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 20² ÷ 4 = 314 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×20^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 111.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 35000 ÷ 314."
+       ],
+       "corrige": [
+        "σ = 35000 ÷ 314 = 111 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35000/314 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 138.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 275 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 275 ÷ 2 = 138 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 275/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 1.11,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 111 × 2000 ÷ 200000 = 1,11 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 111×2000/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 111 MPa (Rpe 138), ΔL = 1,11 mm (admissible 1,3) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Un tirant rond de diamètre d = 10 mm et de longueur L = 800 mm reprend un effort de traction F = 9000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,4 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 78.5,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 10² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 10² ÷ 4 = 78,5 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×10^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 115.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 9000 ÷ 78,5."
+       ],
+       "corrige": [
+        "σ = 9000 ÷ 78,5 = 115 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9000/78,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.458,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 115 × 800 ÷ 200000 = 0,46 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 115×800/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 115 MPa (Rpe 178), ΔL = 0,46 mm (admissible 0,4) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Un tirant rond de diamètre d = 14 mm et de longueur L = 1200 mm reprend un effort de traction F = 12000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,6 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 154.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 14² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 14² ÷ 4 = 154 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×14^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 78.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 12000 ÷ 154."
+       ],
+       "corrige": [
+        "σ = 12000 ÷ 154 = 78 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12000/154 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.468,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 78 × 1200 ÷ 200000 = 0,47 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 78×1200/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 78 MPa (Rpe 178), ΔL = 0,47 mm (admissible 0,6) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Un tirant rond de diamètre d = 24 mm et de longueur L = 2500 mm reprend un effort de traction F = 36000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,8 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 452.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 24² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 24² ÷ 4 = 452 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×24^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 79.6,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 36000 ÷ 452."
+       ],
+       "corrige": [
+        "σ = 36000 ÷ 452 = 79,6 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36000/452 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.995,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 79,6 × 2500 ÷ 200000 = 0,99 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 79,6×2500/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 79,6 MPa (Rpe 178), ΔL = 0,99 mm (admissible 0,8) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Un tirant rond de diamètre d = 12 mm et de longueur L = 1000 mm reprend un effort de traction F = 15000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,8 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 113.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 12² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 12² ÷ 4 = 113 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×12^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 133.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 15000 ÷ 113."
+       ],
+       "corrige": [
+        "σ = 15000 ÷ 113 = 133 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15000/113 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.663,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 133 × 1000 ÷ 200000 = 0,66 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 133×1000/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 133 MPa (Rpe 118), ΔL = 0,66 mm (admissible 0,8) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Un tirant rond de diamètre d = 16 mm et de longueur L = 1500 mm reprend un effort de traction F = 26000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,8 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 201.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 16² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 16² ÷ 4 = 201 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×16^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 129.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 26000 ÷ 201."
+       ],
+       "corrige": [
+        "σ = 26000 ÷ 201 = 129 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 26000/201 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.97,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 129 × 1500 ÷ 200000 = 0,97 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 129×1500/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 129 MPa (Rpe 118), ΔL = 0,97 mm (admissible 0,8) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Un tirant rond de diamètre d = 20 mm et de longueur L = 2000 mm reprend un effort de traction F = 31000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 1,2 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 314.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 20² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 20² ÷ 4 = 314 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×20^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 98.7,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 31000 ÷ 314."
+       ],
+       "corrige": [
+        "σ = 31000 ÷ 314 = 98,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 31000/314 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.987,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 98,7 × 2000 ÷ 200000 = 0,99 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 98,7×2000/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 98,7 MPa (Rpe 118), ΔL = 0,99 mm (admissible 1,2) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Un tirant rond de diamètre d = 10 mm et de longueur L = 800 mm reprend un effort de traction F = 8000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,3 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 78.5,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 10² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 10² ÷ 4 = 78,5 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×10^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 102.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 8000 ÷ 78,5."
+       ],
+       "corrige": [
+        "σ = 8000 ÷ 78,5 = 102 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8000/78,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.407,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 102 × 800 ÷ 200000 = 0,41 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 102×800/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 102 MPa (Rpe 178), ΔL = 0,41 mm (admissible 0,3) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Un tirant rond de diamètre d = 14 mm et de longueur L = 1200 mm reprend un effort de traction F = 18000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,8 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 154.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 14² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 14² ÷ 4 = 154 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×14^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 117.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 18000 ÷ 154."
+       ],
+       "corrige": [
+        "σ = 18000 ÷ 154 = 117 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18000/154 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.702,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 117 × 1200 ÷ 200000 = 0,7 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 117×1200/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 117 MPa (Rpe 178), ΔL = 0,7 mm (admissible 0,8) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Un tirant rond de diamètre d = 24 mm et de longueur L = 2500 mm reprend un effort de traction F = 54000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 1,3 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 452.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 24² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 24² ÷ 4 = 452 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×24^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 119.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 54000 ÷ 452."
+       ],
+       "corrige": [
+        "σ = 54000 ÷ 452 = 119 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 54000/452 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 1.49,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 119 × 2500 ÷ 200000 = 1,49 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 119×2500/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 119 MPa (Rpe 178), ΔL = 1,49 mm (admissible 1,3) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Un tirant rond de diamètre d = 12 mm et de longueur L = 1000 mm reprend un effort de traction F = 10000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,5 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 113.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 12² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 12² ÷ 4 = 113 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×12^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 88.4,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 10000 ÷ 113."
+       ],
+       "corrige": [
+        "σ = 10000 ÷ 113 = 88,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10000/113 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.442,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 88,4 × 1000 ÷ 200000 = 0,44 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 88,4×1000/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 88,4 MPa (Rpe 118), ΔL = 0,44 mm (admissible 0,5) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Un tirant rond de diamètre d = 16 mm et de longueur L = 1500 mm reprend un effort de traction F = 18000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,6 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 201.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 16² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 16² ÷ 4 = 201 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×16^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 89.5,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 18000 ÷ 201."
+       ],
+       "corrige": [
+        "σ = 18000 ÷ 201 = 89,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18000/201 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.671,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 89,5 × 1500 ÷ 200000 = 0,67 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 89,5×1500/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 89,5 MPa (Rpe 118), ΔL = 0,67 mm (admissible 0,6) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Un tirant rond de diamètre d = 20 mm et de longueur L = 2000 mm reprend un effort de traction F = 35000 N. Acier : Re = 235 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 1,3 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 314.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 20² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 20² ÷ 4 = 314 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×20^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 111.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 35000 ÷ 314."
+       ],
+       "corrige": [
+        "σ = 35000 ÷ 314 = 111 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35000/314 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 118.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 235 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 235 ÷ 2 = 118 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 235/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 1.11,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 111 × 2000 ÷ 200000 = 1,11 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 111×2000/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 111 MPa (Rpe 118), ΔL = 1,11 mm (admissible 1,3) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Un tirant rond de diamètre d = 10 mm et de longueur L = 800 mm reprend un effort de traction F = 9000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,4 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 78.5,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 10² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 10² ÷ 4 = 78,5 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×10^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 115.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 9000 ÷ 78,5."
+       ],
+       "corrige": [
+        "σ = 9000 ÷ 78,5 = 115 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9000/78,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.458,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 115 × 800 ÷ 200000 = 0,46 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 115×800/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 115 MPa (Rpe 178), ΔL = 0,46 mm (admissible 0,4) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Un tirant rond de diamètre d = 14 mm et de longueur L = 1200 mm reprend un effort de traction F = 12000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,6 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 154.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 14² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 14² ÷ 4 = 154 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×14^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 78.0,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 12000 ÷ 154."
+       ],
+       "corrige": [
+        "σ = 12000 ÷ 154 = 78 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12000/154 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.468,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 78 × 1200 ÷ 200000 = 0,47 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 78×1200/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 78 MPa (Rpe 178), ΔL = 0,47 mm (admissible 0,6) : oui, le tirant convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Un tirant rond de diamètre d = 24 mm et de longueur L = 2500 mm reprend un effort de traction F = 36000 N. Acier : Re = 355 MPa, coefficient de sécurité n = 2, E = 200 000 MPa. Allongement admissible : 0,8 mm. Formules données : S = π × d² ÷ 4, σ = F ÷ S, résistance pratique Rpe = Re ÷ n, allongement ΔL = σ × L ÷ E.",
+     "questions": [
+      {
+       "texte": "Section S du tirant",
+       "unite": "mm²",
+       "reponse": 452.0,
+       "indices": [
+        "S = π × d² ÷ 4 pour une barre ronde.",
+        "Remplace : π × 24² ÷ 4."
+       ],
+       "corrige": [
+        "S = π × 24² ÷ 4 = 452 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape π×24^2/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ",
+       "unite": "MPa",
+       "reponse": 79.6,
+       "indices": [
+        "σ = F ÷ S : des newtons divisés par des mm² donnent des MPa.",
+        "Remplace : 36000 ÷ 452."
+       ],
+       "corrige": [
+        "σ = 36000 ÷ 452 = 79,6 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36000/452 puis Entrée/EXE."
+      },
+      {
+       "texte": "Résistance pratique Rpe (Re ÷ n)",
+       "unite": "MPa",
+       "reponse": 178.0,
+       "indices": [
+        "Rpe, c'est la limite élastique divisée par le coefficient de sécurité : la contrainte à ne pas dépasser en service.",
+        "Remplace : 355 ÷ 2."
+       ],
+       "corrige": [
+        "Rpe = 355 ÷ 2 = 178 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 355/2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Allongement ΔL du tirant sous charge",
+       "unite": "mm",
+       "reponse": 0.995,
+       "indices": [
+        "ΔL = σ × L ÷ E : plus le tirant est long, plus il s'allonge à contrainte égale.",
+        "σ et E en MPa, L en mm : ΔL sort en mm."
+       ],
+       "corrige": [
+        "ΔL = 79,6 × 2500 ÷ 200000 = 0,99 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 79,6×2500/200000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le tirant convient-il (σ ≤ Rpe et ΔL ≤ allongement admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : la résistance (σ) et la déformation (ΔL).",
+        "Un tirant peut résister mais trop s'allonger pour le montage."
+       ],
+       "corrige": [
+        "σ = 79,6 MPa (Rpe 178), ΔL = 0,99 mm (admissible 0,8) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n1g-traction-oreille-nette",
+   "titre": "Niveau 1 guidé — Oreille de levage : section nette et matage",
+   "notion": "Snette = (b − d) × e, σ = F ÷ Snette, pmat = F ÷ (d × e)",
+   "niveau": "Niveau 1 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Une oreille de levage de largeur b = 80 mm et d'épaisseur e = 10 mm est percée d'un alésage de diamètre d = 25 mm et reprend un effort F = 30000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 60 MPa et pression de matage admissible = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 550,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (80 − 25) × 10."
+       ],
+       "corrige": [
+        "Snette = (80 − 25) × 10 = 550 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (80-25)×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 54.5,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 30000 ÷ 550."
+       ],
+       "corrige": [
+        "σ = 30000 ÷ 550 = 54,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/550 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 120.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 30000 ÷ (25 × 10)."
+       ],
+       "corrige": [
+        "pmat = 30000 ÷ (25 × 10) = 120 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/(25×10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 54,5 MPa (Rpe 60), pmat = 120 MPa (admissible 140) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Une oreille de levage de largeur b = 100 mm et d'épaisseur e = 10 mm est percée d'un alésage de diamètre d = 25 mm et reprend un effort F = 38000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 40 MPa et pression de matage admissible = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 750,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (100 − 25) × 10."
+       ],
+       "corrige": [
+        "Snette = (100 − 25) × 10 = 750 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (100-25)×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 50.7,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 38000 ÷ 750."
+       ],
+       "corrige": [
+        "σ = 38000 ÷ 750 = 50,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 38000/750 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 152.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 38000 ÷ (25 × 10)."
+       ],
+       "corrige": [
+        "pmat = 38000 ÷ (25 × 10) = 152 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 38000/(25×10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 50,7 MPa (Rpe 40), pmat = 152 MPa (admissible 180) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Une oreille de levage de largeur b = 60 mm et d'épaisseur e = 10 mm est percée d'un alésage de diamètre d = 30 mm et reprend un effort F = 30000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 120 MPa et pression de matage admissible = 120 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 300,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (60 − 30) × 10."
+       ],
+       "corrige": [
+        "Snette = (60 − 30) × 10 = 300 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (60-30)×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 30000 ÷ 300."
+       ],
+       "corrige": [
+        "σ = 30000 ÷ 300 = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/300 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 30000 ÷ (30 × 10)."
+       ],
+       "corrige": [
+        "pmat = 30000 ÷ (30 × 10) = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/(30×10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 100 MPa (Rpe 120), pmat = 100 MPa (admissible 120) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Une oreille de levage de largeur b = 120 mm et d'épaisseur e = 12 mm est percée d'un alésage de diamètre d = 30 mm et reprend un effort F = 50000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 50 MPa et pression de matage admissible = 120 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 1080.0,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (120 − 30) × 12."
+       ],
+       "corrige": [
+        "Snette = (120 − 30) × 12 = 1080 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (120-30)×12 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 46.3,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 50000 ÷ 1080."
+       ],
+       "corrige": [
+        "σ = 50000 ÷ 1080 = 46,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50000/1080 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 139.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 50000 ÷ (30 × 12)."
+       ],
+       "corrige": [
+        "pmat = 50000 ÷ (30 × 12) = 139 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50000/(30×12) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 46,3 MPa (Rpe 50), pmat = 139 MPa (admissible 120) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Une oreille de levage de largeur b = 90 mm et d'épaisseur e = 12 mm est percée d'un alésage de diamètre d = 20 mm et reprend un effort F = 26000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 40 MPa et pression de matage admissible = 130 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 840,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (90 − 20) × 12."
+       ],
+       "corrige": [
+        "Snette = (90 − 20) × 12 = 840 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (90-20)×12 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 31.0,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 26000 ÷ 840."
+       ],
+       "corrige": [
+        "σ = 26000 ÷ 840 = 31 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 26000/840 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 108.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 26000 ÷ (20 × 12)."
+       ],
+       "corrige": [
+        "pmat = 26000 ÷ (20 × 12) = 108 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 26000/(20×12) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 31 MPa (Rpe 40), pmat = 108 MPa (admissible 130) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Une oreille de levage de largeur b = 70 mm et d'épaisseur e = 12 mm est percée d'un alésage de diamètre d = 20 mm et reprend un effort F = 38000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 50 MPa et pression de matage admissible = 190 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 600,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (70 − 20) × 12."
+       ],
+       "corrige": [
+        "Snette = (70 − 20) × 12 = 600 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (70-20)×12 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 63.3,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 38000 ÷ 600."
+       ],
+       "corrige": [
+        "σ = 38000 ÷ 600 = 63,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 38000/600 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 158.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 38000 ÷ (20 × 12)."
+       ],
+       "corrige": [
+        "pmat = 38000 ÷ (20 × 12) = 158 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 38000/(20×12) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 63,3 MPa (Rpe 50), pmat = 158 MPa (admissible 190) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Une oreille de levage de largeur b = 80 mm et d'épaisseur e = 8 mm est percée d'un alésage de diamètre d = 40 mm et reprend un effort F = 38000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 140 MPa et pression de matage admissible = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 320,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (80 − 40) × 8."
+       ],
+       "corrige": [
+        "Snette = (80 − 40) × 8 = 320 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (80-40)×8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 119.0,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 38000 ÷ 320."
+       ],
+       "corrige": [
+        "σ = 38000 ÷ 320 = 119 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 38000/320 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 119.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 38000 ÷ (40 × 8)."
+       ],
+       "corrige": [
+        "pmat = 38000 ÷ (40 × 8) = 119 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 38000/(40×8) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 119 MPa (Rpe 140), pmat = 119 MPa (admissible 140) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Une oreille de levage de largeur b = 100 mm et d'épaisseur e = 8 mm est percée d'un alésage de diamètre d = 40 mm et reprend un effort F = 48000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 120 MPa et pression de matage admissible = 130 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 480,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (100 − 40) × 8."
+       ],
+       "corrige": [
+        "Snette = (100 − 40) × 8 = 480 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (100-40)×8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 48000 ÷ 480."
+       ],
+       "corrige": [
+        "σ = 48000 ÷ 480 = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48000/480 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 150.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 48000 ÷ (40 × 8)."
+       ],
+       "corrige": [
+        "pmat = 48000 ÷ (40 × 8) = 150 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48000/(40×8) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 100 MPa (Rpe 120), pmat = 150 MPa (admissible 130) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Une oreille de levage de largeur b = 60 mm et d'épaisseur e = 8 mm est percée d'un alésage de diamètre d = 28 mm et reprend un effort F = 22000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 100 MPa et pression de matage admissible = 120 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 256,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (60 − 28) × 8."
+       ],
+       "corrige": [
+        "Snette = (60 − 28) × 8 = 256 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (60-28)×8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 85.9,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 22000 ÷ 256."
+       ],
+       "corrige": [
+        "σ = 22000 ÷ 256 = 85,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 22000/256 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 98.2,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 22000 ÷ (28 × 8)."
+       ],
+       "corrige": [
+        "pmat = 22000 ÷ (28 × 8) = 98,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 22000/(28×8) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 85,9 MPa (Rpe 100), pmat = 98,2 MPa (admissible 120) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Une oreille de levage de largeur b = 120 mm et d'épaisseur e = 16 mm est percée d'un alésage de diamètre d = 28 mm et reprend un effort F = 63000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 40 MPa et pression de matage admissible = 170 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 1472.0,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (120 − 28) × 16."
+       ],
+       "corrige": [
+        "Snette = (120 − 28) × 16 = 1472 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (120-28)×16 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 42.8,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 63000 ÷ 1472."
+       ],
+       "corrige": [
+        "σ = 63000 ÷ 1472 = 42,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 63000/1472 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 141.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 63000 ÷ (28 × 16)."
+       ],
+       "corrige": [
+        "pmat = 63000 ÷ (28 × 16) = 141 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 63000/(28×16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 42,8 MPa (Rpe 40), pmat = 141 MPa (admissible 170) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Une oreille de levage de largeur b = 90 mm et d'épaisseur e = 16 mm est percée d'un alésage de diamètre d = 22 mm et reprend un effort F = 39000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 40 MPa et pression de matage admissible = 130 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 1088.0,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (90 − 22) × 16."
+       ],
+       "corrige": [
+        "Snette = (90 − 22) × 16 = 1088 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (90-22)×16 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 35.8,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 39000 ÷ 1088."
+       ],
+       "corrige": [
+        "σ = 39000 ÷ 1088 = 35,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 39000/1088 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 111.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 39000 ÷ (22 × 16)."
+       ],
+       "corrige": [
+        "pmat = 39000 ÷ (22 × 16) = 111 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 39000/(22×16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 35,8 MPa (Rpe 40), pmat = 111 MPa (admissible 130) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Une oreille de levage de largeur b = 70 mm et d'épaisseur e = 16 mm est percée d'un alésage de diamètre d = 22 mm et reprend un effort F = 56000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 90 MPa et pression de matage admissible = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 768,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (70 − 22) × 16."
+       ],
+       "corrige": [
+        "Snette = (70 − 22) × 16 = 768 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (70-22)×16 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 72.9,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 56000 ÷ 768."
+       ],
+       "corrige": [
+        "σ = 56000 ÷ 768 = 72,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56000/768 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 159.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 56000 ÷ (22 × 16)."
+       ],
+       "corrige": [
+        "pmat = 56000 ÷ (22 × 16) = 159 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 56000/(22×16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 72,9 MPa (Rpe 90), pmat = 159 MPa (admissible 140) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Une oreille de levage de largeur b = 80 mm et d'épaisseur e = 10 mm est percée d'un alésage de diamètre d = 25 mm et reprend un effort F = 30000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 60 MPa et pression de matage admissible = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 550,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (80 − 25) × 10."
+       ],
+       "corrige": [
+        "Snette = (80 − 25) × 10 = 550 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (80-25)×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 54.5,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 30000 ÷ 550."
+       ],
+       "corrige": [
+        "σ = 30000 ÷ 550 = 54,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/550 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 120.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 30000 ÷ (25 × 10)."
+       ],
+       "corrige": [
+        "pmat = 30000 ÷ (25 × 10) = 120 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/(25×10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 54,5 MPa (Rpe 60), pmat = 120 MPa (admissible 140) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Une oreille de levage de largeur b = 100 mm et d'épaisseur e = 10 mm est percée d'un alésage de diamètre d = 25 mm et reprend un effort F = 38000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 40 MPa et pression de matage admissible = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 750,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (100 − 25) × 10."
+       ],
+       "corrige": [
+        "Snette = (100 − 25) × 10 = 750 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (100-25)×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 50.7,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 38000 ÷ 750."
+       ],
+       "corrige": [
+        "σ = 38000 ÷ 750 = 50,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 38000/750 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 152.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 38000 ÷ (25 × 10)."
+       ],
+       "corrige": [
+        "pmat = 38000 ÷ (25 × 10) = 152 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 38000/(25×10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 50,7 MPa (Rpe 40), pmat = 152 MPa (admissible 180) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Une oreille de levage de largeur b = 60 mm et d'épaisseur e = 10 mm est percée d'un alésage de diamètre d = 30 mm et reprend un effort F = 30000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 120 MPa et pression de matage admissible = 120 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 300,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (60 − 30) × 10."
+       ],
+       "corrige": [
+        "Snette = (60 − 30) × 10 = 300 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (60-30)×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 30000 ÷ 300."
+       ],
+       "corrige": [
+        "σ = 30000 ÷ 300 = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/300 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 30000 ÷ (30 × 10)."
+       ],
+       "corrige": [
+        "pmat = 30000 ÷ (30 × 10) = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/(30×10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 100 MPa (Rpe 120), pmat = 100 MPa (admissible 120) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Une oreille de levage de largeur b = 120 mm et d'épaisseur e = 8 mm est percée d'un alésage de diamètre d = 30 mm et reprend un effort F = 34000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 60 MPa et pression de matage admissible = 120 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 720,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (120 − 30) × 8."
+       ],
+       "corrige": [
+        "Snette = (120 − 30) × 8 = 720 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (120-30)×8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 47.2,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 34000 ÷ 720."
+       ],
+       "corrige": [
+        "σ = 34000 ÷ 720 = 47,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 34000/720 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 142.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 34000 ÷ (30 × 8)."
+       ],
+       "corrige": [
+        "pmat = 34000 ÷ (30 × 8) = 142 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 34000/(30×8) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 47,2 MPa (Rpe 60), pmat = 142 MPa (admissible 120) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Une oreille de levage de largeur b = 90 mm et d'épaisseur e = 8 mm est percée d'un alésage de diamètre d = 20 mm et reprend un effort F = 18000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 40 MPa et pression de matage admissible = 130 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 560,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (90 − 20) × 8."
+       ],
+       "corrige": [
+        "Snette = (90 − 20) × 8 = 560 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (90-20)×8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 32.1,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 18000 ÷ 560."
+       ],
+       "corrige": [
+        "σ = 18000 ÷ 560 = 32,1 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18000/560 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 112.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 18000 ÷ (20 × 8)."
+       ],
+       "corrige": [
+        "pmat = 18000 ÷ (20 × 8) = 112 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18000/(20×8) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 32,1 MPa (Rpe 40), pmat = 112 MPa (admissible 130) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Une oreille de levage de largeur b = 70 mm et d'épaisseur e = 8 mm est percée d'un alésage de diamètre d = 20 mm et reprend un effort F = 26000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 60 MPa et pression de matage admissible = 190 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 400,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (70 − 20) × 8."
+       ],
+       "corrige": [
+        "Snette = (70 − 20) × 8 = 400 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (70-20)×8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 65.0,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 26000 ÷ 400."
+       ],
+       "corrige": [
+        "σ = 26000 ÷ 400 = 65 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 26000/400 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 162.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 26000 ÷ (20 × 8)."
+       ],
+       "corrige": [
+        "pmat = 26000 ÷ (20 × 8) = 162 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 26000/(20×8) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 65 MPa (Rpe 60), pmat = 162 MPa (admissible 190) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Une oreille de levage de largeur b = 80 mm et d'épaisseur e = 10 mm est percée d'un alésage de diamètre d = 40 mm et reprend un effort F = 48000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 140 MPa et pression de matage admissible = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 400,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (80 − 40) × 10."
+       ],
+       "corrige": [
+        "Snette = (80 − 40) × 10 = 400 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (80-40)×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 120.0,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 48000 ÷ 400."
+       ],
+       "corrige": [
+        "σ = 48000 ÷ 400 = 120 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48000/400 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 120.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 48000 ÷ (40 × 10)."
+       ],
+       "corrige": [
+        "pmat = 48000 ÷ (40 × 10) = 120 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48000/(40×10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 120 MPa (Rpe 140), pmat = 120 MPa (admissible 140) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Une oreille de levage de largeur b = 100 mm et d'épaisseur e = 10 mm est percée d'un alésage de diamètre d = 40 mm et reprend un effort F = 60000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 120 MPa et pression de matage admissible = 130 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 600,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (100 − 40) × 10."
+       ],
+       "corrige": [
+        "Snette = (100 − 40) × 10 = 600 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (100-40)×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 60000 ÷ 600."
+       ],
+       "corrige": [
+        "σ = 60000 ÷ 600 = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60000/600 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 150.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 60000 ÷ (40 × 10)."
+       ],
+       "corrige": [
+        "pmat = 60000 ÷ (40 × 10) = 150 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60000/(40×10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 100 MPa (Rpe 120), pmat = 150 MPa (admissible 130) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Une oreille de levage de largeur b = 60 mm et d'épaisseur e = 10 mm est percée d'un alésage de diamètre d = 28 mm et reprend un effort F = 28000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 100 MPa et pression de matage admissible = 120 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 320,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (60 − 28) × 10."
+       ],
+       "corrige": [
+        "Snette = (60 − 28) × 10 = 320 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (60-28)×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 87.5,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 28000 ÷ 320."
+       ],
+       "corrige": [
+        "σ = 28000 ÷ 320 = 87,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 28000/320 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 28000 ÷ (28 × 10)."
+       ],
+       "corrige": [
+        "pmat = 28000 ÷ (28 × 10) = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 28000/(28×10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 87,5 MPa (Rpe 100), pmat = 100 MPa (admissible 120) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Une oreille de levage de largeur b = 120 mm et d'épaisseur e = 12 mm est percée d'un alésage de diamètre d = 28 mm et reprend un effort F = 47000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 40 MPa et pression de matage admissible = 170 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 1104.0,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (120 − 28) × 12."
+       ],
+       "corrige": [
+        "Snette = (120 − 28) × 12 = 1104 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (120-28)×12 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 42.6,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 47000 ÷ 1104."
+       ],
+       "corrige": [
+        "σ = 47000 ÷ 1104 = 42,6 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47000/1104 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 140.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 47000 ÷ (28 × 12)."
+       ],
+       "corrige": [
+        "pmat = 47000 ÷ (28 × 12) = 140 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47000/(28×12) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 42,6 MPa (Rpe 40), pmat = 140 MPa (admissible 170) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Une oreille de levage de largeur b = 90 mm et d'épaisseur e = 12 mm est percée d'un alésage de diamètre d = 22 mm et reprend un effort F = 29000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 40 MPa et pression de matage admissible = 130 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 816,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (90 − 22) × 12."
+       ],
+       "corrige": [
+        "Snette = (90 − 22) × 12 = 816 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (90-22)×12 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 35.5,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 29000 ÷ 816."
+       ],
+       "corrige": [
+        "σ = 29000 ÷ 816 = 35,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 29000/816 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 110.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 29000 ÷ (22 × 12)."
+       ],
+       "corrige": [
+        "pmat = 29000 ÷ (22 × 12) = 110 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 29000/(22×12) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 35,5 MPa (Rpe 40), pmat = 110 MPa (admissible 130) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Une oreille de levage de largeur b = 70 mm et d'épaisseur e = 12 mm est percée d'un alésage de diamètre d = 22 mm et reprend un effort F = 42000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 90 MPa et pression de matage admissible = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 576,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (70 − 22) × 12."
+       ],
+       "corrige": [
+        "Snette = (70 − 22) × 12 = 576 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (70-22)×12 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 72.9,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 42000 ÷ 576."
+       ],
+       "corrige": [
+        "σ = 42000 ÷ 576 = 72,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 42000/576 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 159.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 42000 ÷ (22 × 12)."
+       ],
+       "corrige": [
+        "pmat = 42000 ÷ (22 × 12) = 159 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 42000/(22×12) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 72,9 MPa (Rpe 90), pmat = 159 MPa (admissible 140) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Une oreille de levage de largeur b = 80 mm et d'épaisseur e = 8 mm est percée d'un alésage de diamètre d = 25 mm et reprend un effort F = 24000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 60 MPa et pression de matage admissible = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 440,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (80 − 25) × 8."
+       ],
+       "corrige": [
+        "Snette = (80 − 25) × 8 = 440 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (80-25)×8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 54.5,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 24000 ÷ 440."
+       ],
+       "corrige": [
+        "σ = 24000 ÷ 440 = 54,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24000/440 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 120.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 24000 ÷ (25 × 8)."
+       ],
+       "corrige": [
+        "pmat = 24000 ÷ (25 × 8) = 120 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24000/(25×8) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 54,5 MPa (Rpe 60), pmat = 120 MPa (admissible 140) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Une oreille de levage de largeur b = 100 mm et d'épaisseur e = 8 mm est percée d'un alésage de diamètre d = 25 mm et reprend un effort F = 30000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 40 MPa et pression de matage admissible = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 600,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (100 − 25) × 8."
+       ],
+       "corrige": [
+        "Snette = (100 − 25) × 8 = 600 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (100-25)×8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 50.0,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 30000 ÷ 600."
+       ],
+       "corrige": [
+        "σ = 30000 ÷ 600 = 50 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/600 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 150.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 30000 ÷ (25 × 8)."
+       ],
+       "corrige": [
+        "pmat = 30000 ÷ (25 × 8) = 150 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/(25×8) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 50 MPa (Rpe 40), pmat = 150 MPa (admissible 180) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Une oreille de levage de largeur b = 60 mm et d'épaisseur e = 8 mm est percée d'un alésage de diamètre d = 30 mm et reprend un effort F = 24000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 120 MPa et pression de matage admissible = 120 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 240,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (60 − 30) × 8."
+       ],
+       "corrige": [
+        "Snette = (60 − 30) × 8 = 240 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (60-30)×8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 24000 ÷ 240."
+       ],
+       "corrige": [
+        "σ = 24000 ÷ 240 = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24000/240 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 24000 ÷ (30 × 8)."
+       ],
+       "corrige": [
+        "pmat = 24000 ÷ (30 × 8) = 100 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24000/(30×8) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 100 MPa (Rpe 120), pmat = 100 MPa (admissible 120) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Une oreille de levage de largeur b = 120 mm et d'épaisseur e = 16 mm est percée d'un alésage de diamètre d = 30 mm et reprend un effort F = 67000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 50 MPa et pression de matage admissible = 120 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 1440.0,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (120 − 30) × 16."
+       ],
+       "corrige": [
+        "Snette = (120 − 30) × 16 = 1440 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (120-30)×16 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 46.5,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 67000 ÷ 1440."
+       ],
+       "corrige": [
+        "σ = 67000 ÷ 1440 = 46,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 67000/1440 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 140.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 67000 ÷ (30 × 16)."
+       ],
+       "corrige": [
+        "pmat = 67000 ÷ (30 × 16) = 140 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 67000/(30×16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 46,5 MPa (Rpe 50), pmat = 140 MPa (admissible 120) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Une oreille de levage de largeur b = 90 mm et d'épaisseur e = 16 mm est percée d'un alésage de diamètre d = 20 mm et reprend un effort F = 35000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 40 MPa et pression de matage admissible = 130 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 1120.0,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (90 − 20) × 16."
+       ],
+       "corrige": [
+        "Snette = (90 − 20) × 16 = 1120 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (90-20)×16 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 31.2,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 35000 ÷ 1120."
+       ],
+       "corrige": [
+        "σ = 35000 ÷ 1120 = 31,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35000/1120 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 109.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 35000 ÷ (20 × 16)."
+       ],
+       "corrige": [
+        "pmat = 35000 ÷ (20 × 16) = 109 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35000/(20×16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 31,2 MPa (Rpe 40), pmat = 109 MPa (admissible 130) : oui, l’oreille convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Une oreille de levage de largeur b = 70 mm et d'épaisseur e = 16 mm est percée d'un alésage de diamètre d = 20 mm et reprend un effort F = 51000 N par l'axe. Vérification simplifiée donnée (concentration de contrainte et déchirement négligés) : section nette Snette = (b − d) × e, contrainte σ = F ÷ Snette, pression de matage pmat = F ÷ (d × e). Limites : Rpe = 50 MPa et pression de matage admissible = 190 MPa.",
+     "questions": [
+      {
+       "texte": "Section nette Snette au droit de l'alésage",
+       "unite": "mm²",
+       "reponse": 800,
+       "indices": [
+        "Le trou retire de la matière : il reste (b − d) de largeur, fois l'épaisseur.",
+        "Remplace : (70 − 20) × 16."
+       ],
+       "corrige": [
+        "Snette = (70 − 20) × 16 = 800 mm²."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (70-20)×16 puis Entrée/EXE."
+      },
+      {
+       "texte": "Contrainte de traction σ dans la section nette",
+       "unite": "MPa",
+       "reponse": 63.8,
+       "indices": [
+        "σ = F ÷ Snette : c'est au droit du trou que la contrainte est la plus forte.",
+        "Remplace : 51000 ÷ 800."
+       ],
+       "corrige": [
+        "σ = 51000 ÷ 800 = 63,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 51000/800 puis Entrée/EXE."
+      },
+      {
+       "texte": "Pression de matage pmat entre l'axe et l'oreille",
+       "unite": "MPa",
+       "reponse": 159.0,
+       "indices": [
+        "Le matage se calcule sur la surface projetée de l'axe : d × e.",
+        "Remplace : 51000 ÷ (20 × 16)."
+       ],
+       "corrige": [
+        "pmat = 51000 ÷ (20 × 16) = 159 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 51000/(20×16) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'oreille convient-elle (σ ≤ Rpe et pmat ≤ pression admissible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Vérifie les deux critères : traction nette et matage.",
+        "Élargir b aide la traction ; épaissir e aide les deux."
+       ],
+       "corrige": [
+        "σ = 63,8 MPa (Rpe 50), pmat = 159 MPa (admissible 190) : non, au moins un critère est dépassé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare les résultats précédents aux seuils donnés.",
+       "type": "choix"
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -5682,7 +9628,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-meca';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -5690,27 +9636,29 @@ function render(){
   const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
   btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
-  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+  enonce.innerHTML='<p class="chap">'+DATA.chapitre+' · '+(ex.niveau||'Niveau 0 guidé')+'</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':ex.niveau==='Niveau 1 guidé'?'#1D4ED8':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
     const div=document.createElement('div'); div.className='q';
+    const choix=q.type==='choix';
     div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
-      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +(choix?'<div class="choix"><button class="c" type="button" data-v="oui">Oui</button> <button class="c" type="button" data-v="non">Non</button></div>'
+        :'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>')
       +'<div class="msg" aria-live="polite"></div>';
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
-    function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+    function verifier(val){
+      const v=choix?val:parseFloat(input.value.replace(/\s/g,'').replace(',','.')
         .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
       const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
-        etats[qi].juste=true; input.className='rep juste';
+      if(choix?v===q.reponse:(!isNaN(v)&&Math.abs(v-q.reponse)<=tol)){
+        etats[qi].juste=true; if(input)input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
-        etats[qi].erreurs++; input.className='rep faux';
+        etats[qi].erreurs++; if(input)input.className='rep faux';
         if(etats[qi].erreurs===1)
           msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
         else
@@ -5720,8 +9668,8 @@ function render(){
       }
       majScore();
     }
-    div.querySelector('button').onclick=verifier;
-    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+    if(choix)div.querySelectorAll('button.c').forEach(b=>b.onclick=()=>verifier(b.dataset.v));
+    else{div.querySelector('button').onclick=()=>verifier();input.onkeydown=e=>{if(e.key==='Enter')verifier();};}
   });
   majScore();
 }

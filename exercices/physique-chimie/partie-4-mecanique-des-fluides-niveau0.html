@@ -239,7 +239,7 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
     <p class="eyebrow">Physique-chimie</p>
     <h1>Partie 4 · Mécanique des fluides</h1>
-    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <p class="sub">8 exercices · niveau 0 guidé, passerelle et niveau 1 guidé · 30 jeux de données chacun</p>
     <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
@@ -6127,6 +6127,1574 @@
     }
    ],
    "niveau": "Passerelle"
+  },
+  {
+   "id": "n1-pc-fluides-reynolds",
+   "titre": "Niveau 1 guidé — Laminaire ou turbulent ?",
+   "notion": "v = Q/S puis Re = vD/ν (huile hydraulique), seuil 2 300",
+   "niveau": "Niveau 1 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "Q": 0.001,
+      "S": 0.002,
+      "D": 0.02,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,02 m et de section S = 0,002 m², avec un débit Q = 0,001 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.5,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,001 ÷ 0,002."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,001 ÷ 0,002 = 0,5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,001/0,002 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 500.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,5 × 0,02 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,5 × 0,02 ÷ (2×10⁻⁵) = 500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5×0,02/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 500, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "Q": 0.01,
+      "S": 0.005,
+      "D": 0.05,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,05 m et de section S = 0,005 m², avec un débit Q = 0,01 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 2.0,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,01 ÷ 0,005."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,01 ÷ 0,005 = 2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,01/0,005 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 10000.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 2 × 0,05 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 2 × 0,05 ÷ (1×10⁻⁵) = 10000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×0,05/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 10000, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "Q": 0.0002,
+      "S": 0.001,
+      "D": 0.04,
+      "nu": 3.0000000000000004e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 3×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,04 m et de section S = 0,001 m², avec un débit Q = 0,0002 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.2,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0002 ÷ 0,001."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0002 ÷ 0,001 = 0,2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0002/0,001 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 266.666667,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,2 × 0,04 ÷ (3×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,2 × 0,04 ÷ (3×10⁻⁵) = 267."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,2×0,04/(3e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 267, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "Q": 0.006,
+      "S": 0.004,
+      "D": 0.08,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,08 m et de section S = 0,004 m², avec un débit Q = 0,006 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 1.5,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,006 ÷ 0,004."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,006 ÷ 0,004 = 1,5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,006/0,004 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 12000.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 1,5 × 0,08 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 1,5 × 0,08 ÷ (1×10⁻⁵) = 12000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,5×0,08/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 12000, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "Q": 0.002,
+      "S": 0.0025,
+      "D": 0.025,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,025 m et de section S = 0,0025 m², avec un débit Q = 0,002 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.8,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,002 ÷ 0,0025."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,002 ÷ 0,0025 = 0,8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,002/0,0025 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 1000.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,8 × 0,025 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,8 × 0,025 ÷ (2×10⁻⁵) = 1000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,8×0,025/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 1000, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "Q": 0.006,
+      "S": 0.002,
+      "D": 0.02,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,02 m et de section S = 0,002 m², avec un débit Q = 0,006 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 3.0,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,006 ÷ 0,002."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,006 ÷ 0,002 = 3 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,006/0,002 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 3000.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 3 × 0,02 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 3 × 0,02 ÷ (2×10⁻⁵) = 3000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×0,02/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 3000, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "Q": 0.002,
+      "S": 0.005,
+      "D": 0.05,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,05 m et de section S = 0,005 m², avec un débit Q = 0,002 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.4,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,002 ÷ 0,005."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,002 ÷ 0,005 = 0,4 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,002/0,005 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 2000.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,4 × 0,05 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,4 × 0,05 ÷ (1×10⁻⁵) = 2000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,4×0,05/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 2000, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "Q": 0.001,
+      "S": 0.001,
+      "D": 0.04,
+      "nu": 3.0000000000000004e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 3×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,04 m et de section S = 0,001 m², avec un débit Q = 0,001 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 1.0,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,001 ÷ 0,001."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,001 ÷ 0,001 = 1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,001/0,001 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 1333.333333,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 1 × 0,04 ÷ (3×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 1 × 0,04 ÷ (3×10⁻⁵) = 1333."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×0,04/(3e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 1333, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "Q": 0.0024,
+      "S": 0.004,
+      "D": 0.08,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,08 m et de section S = 0,004 m², avec un débit Q = 0,0024 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.6,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0024 ÷ 0,004."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0024 ÷ 0,004 = 0,6 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0024/0,004 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 4800.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,6 × 0,08 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,6 × 0,08 ÷ (1×10⁻⁵) = 4800."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,6×0,08/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 4800, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "Q": 0.00625,
+      "S": 0.0025,
+      "D": 0.025,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,025 m et de section S = 0,0025 m², avec un débit Q = 0,00625 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 2.5,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,00625 ÷ 0,0025."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,00625 ÷ 0,0025 = 2,5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,00625/0,0025 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 3125.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 2,5 × 0,025 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 2,5 × 0,025 ÷ (2×10⁻⁵) = 3125."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,5×0,025/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 3125, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "Q": 0.0006,
+      "S": 0.002,
+      "D": 0.02,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,02 m et de section S = 0,002 m², avec un débit Q = 0,0006 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.3,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0006 ÷ 0,002."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0006 ÷ 0,002 = 0,3 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0006/0,002 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 300.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,3 × 0,02 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,3 × 0,02 ÷ (2×10⁻⁵) = 300."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,3×0,02/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 300, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "Q": 0.009,
+      "S": 0.005,
+      "D": 0.05,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,05 m et de section S = 0,005 m², avec un débit Q = 0,009 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 1.8,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,009 ÷ 0,005."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,009 ÷ 0,005 = 1,8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,009/0,005 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 9000.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 1,8 × 0,05 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 1,8 × 0,05 ÷ (1×10⁻⁵) = 9000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,8×0,05/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 9000, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "Q": 0.0007,
+      "S": 0.001,
+      "D": 0.04,
+      "nu": 3.0000000000000004e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 3×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,04 m et de section S = 0,001 m², avec un débit Q = 0,0007 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.7,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0007 ÷ 0,001."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0007 ÷ 0,001 = 0,7 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0007/0,001 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 933.333333,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,7 × 0,04 ÷ (3×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,7 × 0,04 ÷ (3×10⁻⁵) = 933."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,7×0,04/(3e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 933, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "Q": 0.0088,
+      "S": 0.004,
+      "D": 0.08,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,08 m et de section S = 0,004 m², avec un débit Q = 0,0088 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 2.2,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0088 ÷ 0,004."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0088 ÷ 0,004 = 2,2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0088/0,004 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 17600.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 2,2 × 0,08 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 2,2 × 0,08 ÷ (1×10⁻⁵) = 17600."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,2×0,08/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 17600, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "Q": 0.00225,
+      "S": 0.0025,
+      "D": 0.025,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,025 m et de section S = 0,0025 m², avec un débit Q = 0,00225 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.9,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,00225 ÷ 0,0025."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,00225 ÷ 0,0025 = 0,9 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,00225/0,0025 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 1125.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,9 × 0,025 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,9 × 0,025 ÷ (2×10⁻⁵) = 1125."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,9×0,025/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 1125, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "Q": 0.0024,
+      "S": 0.002,
+      "D": 0.02,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,02 m et de section S = 0,002 m², avec un débit Q = 0,0024 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 1.2,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0024 ÷ 0,002."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0024 ÷ 0,002 = 1,2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0024/0,002 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 1200.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 1,2 × 0,02 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 1,2 × 0,02 ÷ (2×10⁻⁵) = 1200."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,2×0,02/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 1200, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "Q": 0.00125,
+      "S": 0.005,
+      "D": 0.05,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,05 m et de section S = 0,005 m², avec un débit Q = 0,00125 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.25,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,00125 ÷ 0,005."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,00125 ÷ 0,005 = 0,25 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,00125/0,005 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 1250.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,25 × 0,05 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,25 × 0,05 ÷ (1×10⁻⁵) = 1250."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,25×0,05/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 1250, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "Q": 0.0028,
+      "S": 0.001,
+      "D": 0.04,
+      "nu": 3.0000000000000004e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 3×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,04 m et de section S = 0,001 m², avec un débit Q = 0,0028 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 2.8,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0028 ÷ 0,001."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0028 ÷ 0,001 = 2,8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0028/0,001 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 3733.333333,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 2,8 × 0,04 ÷ (3×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 2,8 × 0,04 ÷ (3×10⁻⁵) = 3733."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,8×0,04/(3e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 3733, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "Q": 0.0022,
+      "S": 0.004,
+      "D": 0.08,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,08 m et de section S = 0,004 m², avec un débit Q = 0,0022 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.55,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0022 ÷ 0,004."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0022 ÷ 0,004 = 0,55 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0022/0,004 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 4400.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,55 × 0,08 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,55 × 0,08 ÷ (1×10⁻⁵) = 4400."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,55×0,08/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 4400, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "Q": 0.004,
+      "S": 0.0025,
+      "D": 0.025,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,025 m et de section S = 0,0025 m², avec un débit Q = 0,004 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 1.6,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,004 ÷ 0,0025."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,004 ÷ 0,0025 = 1,6 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,004/0,0025 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 2000.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 1,6 × 0,025 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 1,6 × 0,025 ÷ (2×10⁻⁵) = 2000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,6×0,025/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 2000, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "Q": 0.0009,
+      "S": 0.002,
+      "D": 0.02,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,02 m et de section S = 0,002 m², avec un débit Q = 0,0009 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.45,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0009 ÷ 0,002."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0009 ÷ 0,002 = 0,45 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0009/0,002 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 450.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,45 × 0,02 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,45 × 0,02 ÷ (2×10⁻⁵) = 450."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,45×0,02/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 450, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "Q": 0.012,
+      "S": 0.005,
+      "D": 0.05,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,05 m et de section S = 0,005 m², avec un débit Q = 0,012 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 2.4,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,012 ÷ 0,005."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,012 ÷ 0,005 = 2,4 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,012/0,005 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 12000.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 2,4 × 0,05 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 2,4 × 0,05 ÷ (1×10⁻⁵) = 12000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,4×0,05/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 12000, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "Q": 0.00065,
+      "S": 0.001,
+      "D": 0.04,
+      "nu": 3.0000000000000004e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 3×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,04 m et de section S = 0,001 m², avec un débit Q = 0,00065 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.65,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,00065 ÷ 0,001."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,00065 ÷ 0,001 = 0,65 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,00065/0,001 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 866.666667,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,65 × 0,04 ÷ (3×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,65 × 0,04 ÷ (3×10⁻⁵) = 867."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,65×0,04/(3e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 867, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "Q": 0.0056,
+      "S": 0.004,
+      "D": 0.08,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,08 m et de section S = 0,004 m², avec un débit Q = 0,0056 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 1.4,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0056 ÷ 0,004."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0056 ÷ 0,004 = 1,4 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0056/0,004 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 11200.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 1,4 × 0,08 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 1,4 × 0,08 ÷ (1×10⁻⁵) = 11200."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,4×0,08/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 11200, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "Q": 0.000875,
+      "S": 0.0025,
+      "D": 0.025,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,025 m et de section S = 0,0025 m², avec un débit Q = 0,00088 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.35,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,00088 ÷ 0,0025."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,00088 ÷ 0,0025 = 0,35 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,00088/0,0025 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 437.5,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,35 × 0,025 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,35 × 0,025 ÷ (2×10⁻⁵) = 437."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,35×0,025/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 437, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "Q": 0.0052,
+      "S": 0.002,
+      "D": 0.02,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,02 m et de section S = 0,002 m², avec un débit Q = 0,0052 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 2.6,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0052 ÷ 0,002."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0052 ÷ 0,002 = 2,6 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0052/0,002 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 2600.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 2,6 × 0,02 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 2,6 × 0,02 ÷ (2×10⁻⁵) = 2600."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,6×0,02/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 2600, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "Q": 0.00375,
+      "S": 0.005,
+      "D": 0.05,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,05 m et de section S = 0,005 m², avec un débit Q = 0,00375 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.75,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,00375 ÷ 0,005."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,00375 ÷ 0,005 = 0,75 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,00375/0,005 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 3750.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,75 × 0,05 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,75 × 0,05 ÷ (1×10⁻⁵) = 3750."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,75×0,05/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 3750, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "Q": 0.0011,
+      "S": 0.001,
+      "D": 0.04,
+      "nu": 3.0000000000000004e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 3×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,04 m et de section S = 0,001 m², avec un débit Q = 0,0011 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 1.1,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0011 ÷ 0,001."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0011 ÷ 0,001 = 1,1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0011/0,001 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 1466.666667,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 1,1 × 0,04 ÷ (3×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 1,1 × 0,04 ÷ (3×10⁻⁵) = 1467."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,1×0,04/(3e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 1467, seuil 2 300 : oui, écoulement laminaire."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "Q": 0.0034,
+      "S": 0.004,
+      "D": 0.08,
+      "nu": 1e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 1×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,08 m et de section S = 0,004 m², avec un débit Q = 0,0034 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 0.85,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,0034 ÷ 0,004."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,0034 ÷ 0,004 = 0,85 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,0034/0,004 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 6800.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 0,85 × 0,08 ÷ (1×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 0,85 × 0,08 ÷ (1×10⁻⁵) = 6800."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,85×0,08/(1e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 6800, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "Q": 0.00525,
+      "S": 0.0025,
+      "D": 0.025,
+      "nu": 2e-05
+     },
+     "enonce": "De l'huile hydraulique (viscosité cinématique ν = 2×10⁻⁵ m²/s) circule dans une conduite de diamètre D = 0,025 m et de section S = 0,0025 m², avec un débit Q = 0,00525 m³/s. Formules données : v = Q ÷ S, puis nombre de Reynolds Re = v × D ÷ ν. Écoulement laminaire si Re < 2 300.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'huile",
+       "unite": "m/s",
+       "reponse": 2.1,
+       "indices": [
+        "Le débit, c'est la vitesse fois la section : on divise pour isoler la vitesse.",
+        "Calcule 0,00525 ÷ 0,0025."
+       ],
+       "corrige": [
+        "v = Q ÷ S = 0,00525 ÷ 0,0025 = 2,1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,00525/0,0025 puis Entrée/EXE."
+      },
+      {
+       "texte": "Nombre de Reynolds Re",
+       "unite": "",
+       "reponse": 2625.0,
+       "indices": [
+        "Re compare l'inertie à la viscosité : vitesse fois diamètre, divisé par ν.",
+        "Calcule 2,1 × 0,025 ÷ (2×10⁻⁵) avec la touche EE/×10ˣ pour ν."
+       ],
+       "corrige": [
+        "Re = v × D ÷ ν = 2,1 × 0,025 ÷ (2×10⁻⁵) = 2625."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,1×0,025/(2e-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il laminaire (Re < 2 300) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare ton Re au seuil 2 300 : en dessous, l'huile glisse en couches régulières.",
+        "Au-dessus, écoulement turbulent : réponse non."
+       ],
+       "corrige": [
+        "Re = 2625, seuil 2 300 : non, écoulement turbulent (ou de transition)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -6138,7 +7706,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -6148,25 +7716,27 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':ex.niveau==='Niveau 1 guidé'?'#1D4ED8':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
     const div=document.createElement('div'); div.className='q';
+    const choix=q.type==='choix';
     div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
-      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +(choix?'<div class="choix"><button class="c" type="button" data-v="oui">Oui</button> <button class="c" type="button" data-v="non">Non</button></div>'
+        :'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>')
       +'<div class="msg" aria-live="polite"></div>';
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
-    function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+    function verifier(val){
+      const v=choix?val:parseFloat(input.value.replace(/\s/g,'').replace(',','.')
         .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
       const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
-        etats[qi].juste=true; input.className='rep juste';
+      if(choix?v===q.reponse:(!isNaN(v)&&Math.abs(v-q.reponse)<=tol)){
+        etats[qi].juste=true; if(input)input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
-        etats[qi].erreurs++; input.className='rep faux';
+        etats[qi].erreurs++; if(input)input.className='rep faux';
         if(etats[qi].erreurs===1)
           msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
         else
@@ -6176,8 +7746,8 @@ function render(){
       }
       majScore();
     }
-    div.querySelector('button').onclick=verifier;
-    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+    if(choix)div.querySelectorAll('button.c').forEach(b=>b.onclick=()=>verifier(b.dataset.v));
+    else{div.querySelector('button').onclick=()=>verifier();input.onkeydown=e=>{if(e.key==='Enter')verifier();};}
   });
   majScore();
 }
