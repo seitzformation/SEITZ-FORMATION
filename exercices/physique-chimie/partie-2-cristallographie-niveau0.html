@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -239,8 +241,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
     <p class="eyebrow">Physique-chimie</p>
     <h1>Partie 2 · Cristallographie</h1>
-    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4529,6 +4531,1154 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pc-cristallo-rho-maille",
+   "titre": "Passerelle — Peser une maille : la masse volumique",
+   "notion": "ρ = masse de la maille ÷ a³, touche EE",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "a_pm": 360,
+      "masse_mantisse": 4.25
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 360 pm, soit a = 360×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 4,25×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 9109,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (360×10⁻¹²)³ = 4,666×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 4,25×10⁻²⁵ ÷ (360×10⁻¹²)³ = 9109 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 4,25e-25/(360e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 9109 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "a_pm": 405,
+      "masse_mantisse": 1.79
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 405 pm, soit a = 405×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 1,79×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 2695,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (405×10⁻¹²)³ = 6,643×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 1,79×10⁻²⁵ ÷ (405×10⁻¹²)³ = 2695 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 1,79e-25/(405e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 2695 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "a_pm": 286,
+      "masse_mantisse": 1.84
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 286 pm, soit a = 286×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 1,84×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 7865,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (286×10⁻¹²)³ = 2,339×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 1,84×10⁻²⁵ ÷ (286×10⁻¹²)³ = 7865 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 1,84e-25/(286e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 7865 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "a_pm": 361,
+      "masse_mantisse": 4.22
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 361 pm, soit a = 361×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 4,22×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 8970,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (361×10⁻¹²)³ = 4,705×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 4,22×10⁻²⁵ ÷ (361×10⁻¹²)³ = 8970 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 4,22e-25/(361e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 8970 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "a_pm": 352,
+      "masse_mantisse": 3.88
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 352 pm, soit a = 352×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,88×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 8896,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (352×10⁻¹²)³ = 4,361×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,88×10⁻²⁵ ÷ (352×10⁻¹²)³ = 8896 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,88e-25/(352e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 8896 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "a_pm": 495,
+      "masse_mantisse": 2.83
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 495 pm, soit a = 495×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 2,83×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 2333,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (495×10⁻¹²)³ = 12,129×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 2,83×10⁻²⁵ ÷ (495×10⁻¹²)³ = 2333 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 2,83e-25/(495e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 2333 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "a_pm": 330,
+      "masse_mantisse": 3.77
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 330 pm, soit a = 330×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,77×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 10491,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (330×10⁻¹²)³ = 3,594×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,77×10⁻²⁵ ÷ (330×10⁻¹²)³ = 10491 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,77e-25/(330e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 10491 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "a_pm": 408,
+      "masse_mantisse": 7.13
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 408 pm, soit a = 408×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 7,13×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 10498,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (408×10⁻¹²)³ = 6,792×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 7,13×10⁻²⁵ ÷ (408×10⁻¹²)³ = 10498 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 7,13e-25/(408e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 10498 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "a_pm": 389,
+      "masse_mantisse": 12.63
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 389 pm, soit a = 389×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 12,63×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 21456,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (389×10⁻¹²)³ = 5,886×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 12,63×10⁻²⁵ ÷ (389×10⁻¹²)³ = 21456 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 12,63e-25/(389e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 21456 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "a_pm": 462,
+      "masse_mantisse": 19.03
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 462 pm, soit a = 462×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 19,03×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 19298,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (462×10⁻¹²)³ = 9,861×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 19,03×10⁻²⁵ ÷ (462×10⁻¹²)³ = 19298 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 19,03e-25/(462e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 19298 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "a_pm": 320,
+      "masse_mantisse": 2.13
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 320 pm, soit a = 320×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 2,13×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 6500,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (320×10⁻¹²)³ = 3,277×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 2,13×10⁻²⁵ ÷ (320×10⁻¹²)³ = 6500 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 2,13e-25/(320e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 6500 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "a_pm": 440,
+      "masse_mantisse": 3.58
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 440 pm, soit a = 440×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,58×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 4203,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (440×10⁻¹²)³ = 8,518×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,58×10⁻²⁵ ÷ (440×10⁻¹²)³ = 4203 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,58e-25/(440e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 4203 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "a_pm": 375,
+      "masse_mantisse": 3.8
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 375 pm, soit a = 375×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,8×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 7206,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (375×10⁻¹²)³ = 5,273×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,8×10⁻²⁵ ÷ (375×10⁻¹²)³ = 7206 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,8e-25/(375e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 7206 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "a_pm": 415,
+      "masse_mantisse": 2.22
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 415 pm, soit a = 415×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 2,22×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 3106,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (415×10⁻¹²)³ = 7,147×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 2,22×10⁻²⁵ ÷ (415×10⁻¹²)³ = 3106 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 2,22e-25/(415e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 3106 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "a_pm": 345,
+      "masse_mantisse": 4.02
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 345 pm, soit a = 345×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 4,02×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 9790,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (345×10⁻¹²)³ = 4,106×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 4,02×10⁻²⁵ ÷ (345×10⁻¹²)³ = 9790 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 4,02e-25/(345e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 9790 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "a_pm": 480,
+      "masse_mantisse": 2.88
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 480 pm, soit a = 480×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 2,88×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 2604,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (480×10⁻¹²)³ = 11,059×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 2,88×10⁻²⁵ ÷ (480×10⁻¹²)³ = 2604 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 2,88e-25/(480e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 2604 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "a_pm": 300,
+      "masse_mantisse": 3.05
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 300 pm, soit a = 300×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,05×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 11296,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (300×10⁻¹²)³ = 2,7×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,05×10⁻²⁵ ÷ (300×10⁻¹²)³ = 11296 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,05e-25/(300e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 11296 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "a_pm": 425,
+      "masse_mantisse": 4.3
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 425 pm, soit a = 425×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 4,3×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 5601,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (425×10⁻¹²)³ = 7,677×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 4,3×10⁻²⁵ ÷ (425×10⁻¹²)³ = 5601 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 4,3e-25/(425e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 5601 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "a_pm": 390,
+      "masse_mantisse": 4.98
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 390 pm, soit a = 390×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 4,98×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 8395,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (390×10⁻¹²)³ = 5,932×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 4,98×10⁻²⁵ ÷ (390×10⁻¹²)³ = 8395 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 4,98e-25/(390e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 8395 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "a_pm": 455,
+      "masse_mantisse": 3.58
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 455 pm, soit a = 455×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,58×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 3801,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (455×10⁻¹²)³ = 9,42×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,58×10⁻²⁵ ÷ (455×10⁻¹²)³ = 3801 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,58e-25/(455e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 3801 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "a_pm": 335,
+      "masse_mantisse": 3.83
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 335 pm, soit a = 335×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,83×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 10187,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (335×10⁻¹²)³ = 3,76×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,83×10⁻²⁵ ÷ (335×10⁻¹²)³ = 10187 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,83e-25/(335e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 10187 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "a_pm": 470,
+      "masse_mantisse": 3.01
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 470 pm, soit a = 470×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,01×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 2899,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (470×10⁻¹²)³ = 10,382×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,01×10⁻²⁵ ÷ (470×10⁻¹²)³ = 2899 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,01e-25/(470e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 2899 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "a_pm": 365,
+      "masse_mantisse": 3.7000000000000006
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 365 pm, soit a = 365×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,7×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 7609,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (365×10⁻¹²)³ = 4,863×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,7×10⁻²⁵ ÷ (365×10⁻¹²)³ = 7609 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,7e-25/(365e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 7609 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "a_pm": 410,
+      "masse_mantisse": 2.34
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 410 pm, soit a = 410×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 2,34×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 3395,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (410×10⁻¹²)³ = 6,892×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 2,34×10⁻²⁵ ÷ (410×10⁻¹²)³ = 3395 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 2,34e-25/(410e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 3395 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "a_pm": 355,
+      "masse_mantisse": 4.12
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 355 pm, soit a = 355×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 4,12×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 9209,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (355×10⁻¹²)³ = 4,474×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 4,12×10⁻²⁵ ÷ (355×10⁻¹²)³ = 9209 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 4,12e-25/(355e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 9209 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "a_pm": 490,
+      "masse_mantisse": 2.82
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 490 pm, soit a = 490×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 2,82×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 2397,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (490×10⁻¹²)³ = 11,765×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 2,82×10⁻²⁵ ÷ (490×10⁻¹²)³ = 2397 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 2,82e-25/(490e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 2397 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "a_pm": 315,
+      "masse_mantisse": 3.38
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 315 pm, soit a = 315×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,38×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 10814,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (315×10⁻¹²)³ = 3,126×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,38×10⁻²⁵ ÷ (315×10⁻¹²)³ = 10814 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,38e-25/(315e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 10814 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "a_pm": 435,
+      "masse_mantisse": 3.95
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 435 pm, soit a = 435×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,95×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 4799,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (435×10⁻¹²)³ = 8,231×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,95×10⁻²⁵ ÷ (435×10⁻¹²)³ = 4799 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,95e-25/(435e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 4799 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "a_pm": 385,
+      "masse_mantisse": 4.62
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 385 pm, soit a = 385×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 4,62×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 8096,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (385×10⁻¹²)³ = 5,707×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 4,62×10⁻²⁵ ÷ (385×10⁻¹²)³ = 8096 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 4,62e-25/(385e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 8096 kg/m³ : oui, plus dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "a_pm": 450,
+      "masse_mantisse": 3.64
+     },
+     "enonce": "Un métal cristallise en maille cubique d'arête a = 450 pm, soit a = 450×10⁻¹² m. La masse de la maille (déjà calculée à partir du nombre d'atomes) vaut m = 3,64×10⁻²⁵ kg. Formule donnée : ρ = m ÷ a³. L'acier a une masse volumique de 7850 kg/m³.",
+     "questions": [
+      {
+       "texte": "Masse volumique ρ du métal",
+       "unite": "kg/m³",
+       "reponse": 3995,
+       "indices": [
+        "La maille est une petite boîte : on divise la masse qu'elle contient par son volume a³.",
+        "Garde les puissances de 10 dans la calculatrice avec la touche EE (ou ×10ˣ), sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "Volume de la maille : a³ = (450×10⁻¹²)³ = 9,113×10⁻²⁹ m³.",
+        "ρ = m ÷ a³ = 3,64×10⁻²⁵ ÷ (450×10⁻¹²)³ = 3995 kg/m³."
+       ],
+       "calculatrice": "NumWorks : tape 3,64e-25/(450e-12)^3 puis Entrée. Casio : touche ×10ˣ pour chaque puissance de 10."
+      },
+      {
+       "texte": "Ce métal est-il plus dense que l'acier (7850 kg/m³) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la masse volumique trouvée à la question 1 à celle de l'acier.",
+        "Au-dessus de 7850 kg/m³, le métal est plus dense que l'acier."
+       ],
+       "corrige": [
+        "ρ = 3995 kg/m³ : non, moins dense que l'acier."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -4540,7 +5690,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4550,7 +5700,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Partie 2 · Cristallographie · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

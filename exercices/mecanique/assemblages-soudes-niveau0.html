@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
     <p class="eyebrow">Mécanique appliquée</p>
     <h1>Assemblages soudés</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -3949,6 +3951,1244 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-meca-soudure-gorge-utile",
+   "titre": "Passerelle — De la jambe au cordon qui tient",
+   "notion": "Gorge a ≈ 0,7 × jambe, longueur utile, τ = F ÷ S",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "jambe": 6,
+      "l": 90,
+      "F": 50000,
+      "Rpg": 90.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 6 mm et de longueur réalisée l = 90 mm chacun reprennent un effort F = 50000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 90 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 72.9,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 6 = 4,2 mm et lu = 90 − 2 × 4,2 = 81,6 mm.",
+        "S = 2 × 4,2 × 81,6 = 685,4 mm².",
+        "τ = 50000 ÷ 685,4 = 72,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50000/(2×4,2×81,6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 90 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 72,9 MPa, Rpg = 90 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "jambe": 5,
+      "l": 80,
+      "F": 35000,
+      "Rpg": 50.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 5 mm et de longueur réalisée l = 80 mm chacun reprennent un effort F = 35000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 50 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 68.5,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 5 = 3,5 mm et lu = 80 − 2 × 3,5 = 73 mm.",
+        "S = 2 × 3,5 × 73 = 511 mm².",
+        "τ = 35000 ÷ 511 = 68,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35000/(2×3,5×73) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 50 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 68,5 MPa, Rpg = 50 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "jambe": 8,
+      "l": 100,
+      "F": 80000,
+      "Rpg": 100.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 8 mm et de longueur réalisée l = 100 mm chacun reprennent un effort F = 80000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 100 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 80.4,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 8 = 5,6 mm et lu = 100 − 2 × 5,6 = 88,8 mm.",
+        "S = 2 × 5,6 × 88,8 = 994,6 mm².",
+        "τ = 80000 ÷ 994,6 = 80,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80000/(2×5,6×88,8) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 100 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 80,4 MPa, Rpg = 100 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "jambe": 4,
+      "l": 60,
+      "F": 20000,
+      "Rpg": 80.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 4 mm et de longueur réalisée l = 60 mm chacun reprennent un effort F = 20000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 80 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 65.7,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 4 = 2,8 mm et lu = 60 − 2 × 2,8 = 54,4 mm.",
+        "S = 2 × 2,8 × 54,4 = 304,6 mm².",
+        "τ = 20000 ÷ 304,6 = 65,7 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20000/(2×2,8×54,4) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 80 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 65,7 MPa, Rpg = 80 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "jambe": 6,
+      "l": 120,
+      "F": 60000,
+      "Rpg": 50.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 6 mm et de longueur réalisée l = 120 mm chacun reprennent un effort F = 60000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 50 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 64.0,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 6 = 4,2 mm et lu = 120 − 2 × 4,2 = 111,6 mm.",
+        "S = 2 × 4,2 × 111,6 = 937,4 mm².",
+        "τ = 60000 ÷ 937,4 = 64 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60000/(2×4,2×111,6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 50 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 64 MPa, Rpg = 50 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "jambe": 10,
+      "l": 110,
+      "F": 120000,
+      "Rpg": 70.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 10 mm et de longueur réalisée l = 110 mm chacun reprennent un effort F = 120000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 70 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 89.3,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 10 = 7 mm et lu = 110 − 2 × 7 = 96 mm.",
+        "S = 2 × 7 × 96 = 1344 mm².",
+        "τ = 120000 ÷ 1344 = 89,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120000/(2×7×96) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 70 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 89,3 MPa, Rpg = 70 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "jambe": 5,
+      "l": 100,
+      "F": 40000,
+      "Rpg": 80.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 5 mm et de longueur réalisée l = 100 mm chacun reprennent un effort F = 40000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 80 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 61.4,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 5 = 3,5 mm et lu = 100 − 2 × 3,5 = 93 mm.",
+        "S = 2 × 3,5 × 93 = 651 mm².",
+        "τ = 40000 ÷ 651 = 61,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40000/(2×3,5×93) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 80 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 61,4 MPa, Rpg = 80 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "jambe": 7,
+      "l": 95,
+      "F": 65000,
+      "Rpg": 60.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 7 mm et de longueur réalisée l = 95 mm chacun reprennent un effort F = 65000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 60 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 77.8,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 7 = 4,9 mm et lu = 95 − 2 × 4,9 = 85,2 mm.",
+        "S = 2 × 4,9 × 85,2 = 835 mm².",
+        "τ = 65000 ÷ 835 = 77,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 65000/(2×4,9×85,2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 77,8 MPa, Rpg = 60 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "jambe": 6,
+      "l": 70,
+      "F": 45000,
+      "Rpg": 110.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 6 mm et de longueur réalisée l = 70 mm chacun reprennent un effort F = 45000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 110 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 87.0,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 6 = 4,2 mm et lu = 70 − 2 × 4,2 = 61,6 mm.",
+        "S = 2 × 4,2 × 61,6 = 517,4 mm².",
+        "τ = 45000 ÷ 517,4 = 87 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45000/(2×4,2×61,6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 110 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 87 MPa, Rpg = 110 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "jambe": 8,
+      "l": 90,
+      "F": 70000,
+      "Rpg": 60.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 8 mm et de longueur réalisée l = 90 mm chacun reprennent un effort F = 70000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 60 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 79.3,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 8 = 5,6 mm et lu = 90 − 2 × 5,6 = 78,8 mm.",
+        "S = 2 × 5,6 × 78,8 = 882,6 mm².",
+        "τ = 70000 ÷ 882,6 = 79,3 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70000/(2×5,6×78,8) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 79,3 MPa, Rpg = 60 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "jambe": 4,
+      "l": 80,
+      "F": 25000,
+      "Rpg": 50.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 4 mm et de longueur réalisée l = 80 mm chacun reprennent un effort F = 25000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 50 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 60.0,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 4 = 2,8 mm et lu = 80 − 2 × 2,8 = 74,4 mm.",
+        "S = 2 × 2,8 × 74,4 = 416,6 mm².",
+        "τ = 25000 ÷ 416,6 = 60 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25000/(2×2,8×74,4) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 50 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 60 MPa, Rpg = 50 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "jambe": 9,
+      "l": 105,
+      "F": 95000,
+      "Rpg": 100.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 9 mm et de longueur réalisée l = 105 mm chacun reprennent un effort F = 95000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 100 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 81.6,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 9 = 6,3 mm et lu = 105 − 2 × 6,3 = 92,4 mm.",
+        "S = 2 × 6,3 × 92,4 = 1164,2 mm².",
+        "τ = 95000 ÷ 1164,2 = 81,6 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95000/(2×6,3×92,4) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 100 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 81,6 MPa, Rpg = 100 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "jambe": 6,
+      "l": 100,
+      "F": 55000,
+      "Rpg": 90.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 6 mm et de longueur réalisée l = 100 mm chacun reprennent un effort F = 55000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 90 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 71.5,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 6 = 4,2 mm et lu = 100 − 2 × 4,2 = 91,6 mm.",
+        "S = 2 × 4,2 × 91,6 = 769,4 mm².",
+        "τ = 55000 ÷ 769,4 = 71,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 55000/(2×4,2×91,6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 90 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 71,5 MPa, Rpg = 90 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "jambe": 5,
+      "l": 70,
+      "F": 30000,
+      "Rpg": 50.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 5 mm et de longueur réalisée l = 70 mm chacun reprennent un effort F = 30000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 50 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 68.0,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 5 = 3,5 mm et lu = 70 − 2 × 3,5 = 63 mm.",
+        "S = 2 × 3,5 × 63 = 441 mm².",
+        "τ = 30000 ÷ 441 = 68 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30000/(2×3,5×63) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 50 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 68 MPa, Rpg = 50 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "jambe": 10,
+      "l": 90,
+      "F": 100000,
+      "Rpg": 120.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 10 mm et de longueur réalisée l = 90 mm chacun reprennent un effort F = 100000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 120 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 94.0,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 10 = 7 mm et lu = 90 − 2 × 7 = 76 mm.",
+        "S = 2 × 7 × 76 = 1064 mm².",
+        "τ = 100000 ÷ 1064 = 94 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100000/(2×7×76) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 120 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 94 MPa, Rpg = 120 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "jambe": 7,
+      "l": 110,
+      "F": 75000,
+      "Rpg": 60.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 7 mm et de longueur réalisée l = 110 mm chacun reprennent un effort F = 75000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 60 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 76.4,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 7 = 4,9 mm et lu = 110 − 2 × 4,9 = 100,2 mm.",
+        "S = 2 × 4,9 × 100,2 = 982 mm².",
+        "τ = 75000 ÷ 982 = 76,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 75000/(2×4,9×100,2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 76,4 MPa, Rpg = 60 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "jambe": 8,
+      "l": 120,
+      "F": 90000,
+      "Rpg": 90.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 8 mm et de longueur réalisée l = 120 mm chacun reprennent un effort F = 90000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 90 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 73.9,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 8 = 5,6 mm et lu = 120 − 2 × 5,6 = 108,8 mm.",
+        "S = 2 × 5,6 × 108,8 = 1218,6 mm².",
+        "τ = 90000 ÷ 1218,6 = 73,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90000/(2×5,6×108,8) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 90 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 73,9 MPa, Rpg = 90 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "jambe": 6,
+      "l": 85,
+      "F": 48000,
+      "Rpg": 60.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 6 mm et de longueur réalisée l = 85 mm chacun reprennent un effort F = 48000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 60 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 74.6,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 6 = 4,2 mm et lu = 85 − 2 × 4,2 = 76,6 mm.",
+        "S = 2 × 4,2 × 76,6 = 643,4 mm².",
+        "τ = 48000 ÷ 643,4 = 74,6 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48000/(2×4,2×76,6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 74,6 MPa, Rpg = 60 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "jambe": 5,
+      "l": 90,
+      "F": 38000,
+      "Rpg": 50.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 5 mm et de longueur réalisée l = 90 mm chacun reprennent un effort F = 38000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 50 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 65.4,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 5 = 3,5 mm et lu = 90 − 2 × 3,5 = 83 mm.",
+        "S = 2 × 3,5 × 83 = 581 mm².",
+        "τ = 38000 ÷ 581 = 65,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 38000/(2×3,5×83) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 50 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 65,4 MPa, Rpg = 50 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "jambe": 9,
+      "l": 90,
+      "F": 85000,
+      "Rpg": 110.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 9 mm et de longueur réalisée l = 90 mm chacun reprennent un effort F = 85000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 110 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 87.2,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 9 = 6,3 mm et lu = 90 − 2 × 6,3 = 77,4 mm.",
+        "S = 2 × 6,3 × 77,4 = 975,2 mm².",
+        "τ = 85000 ÷ 975,2 = 87,2 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 85000/(2×6,3×77,4) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 110 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 87,2 MPa, Rpg = 110 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "jambe": 4,
+      "l": 70,
+      "F": 22000,
+      "Rpg": 50.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 4 mm et de longueur réalisée l = 70 mm chacun reprennent un effort F = 22000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 50 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 61.0,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 4 = 2,8 mm et lu = 70 − 2 × 2,8 = 64,4 mm.",
+        "S = 2 × 2,8 × 64,4 = 360,6 mm².",
+        "τ = 22000 ÷ 360,6 = 61 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 22000/(2×2,8×64,4) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 50 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 61 MPa, Rpg = 50 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "jambe": 11,
+      "l": 100,
+      "F": 130000,
+      "Rpg": 120.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 11 mm et de longueur réalisée l = 100 mm chacun reprennent un effort F = 130000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 120 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 99.8,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 11 = 7,7 mm et lu = 100 − 2 × 7,7 = 84,6 mm.",
+        "S = 2 × 7,7 × 84,6 = 1302,8 mm².",
+        "τ = 130000 ÷ 1302,8 = 99,8 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130000/(2×7,7×84,6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 120 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 99,8 MPa, Rpg = 120 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "jambe": 6,
+      "l": 110,
+      "F": 58000,
+      "Rpg": 80.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 6 mm et de longueur réalisée l = 110 mm chacun reprennent un effort F = 58000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 80 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 68.0,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 6 = 4,2 mm et lu = 110 − 2 × 4,2 = 101,6 mm.",
+        "S = 2 × 4,2 × 101,6 = 853,4 mm².",
+        "τ = 58000 ÷ 853,4 = 68 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 58000/(2×4,2×101,6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 80 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 68 MPa, Rpg = 80 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "jambe": 7,
+      "l": 85,
+      "F": 62000,
+      "Rpg": 60.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 7 mm et de longueur réalisée l = 85 mm chacun reprennent un effort F = 62000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 60 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 84.1,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 7 = 4,9 mm et lu = 85 − 2 × 4,9 = 75,2 mm.",
+        "S = 2 × 4,9 × 75,2 = 737 mm².",
+        "τ = 62000 ÷ 737 = 84,1 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 62000/(2×4,9×75,2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 84,1 MPa, Rpg = 60 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "jambe": 8,
+      "l": 95,
+      "F": 76000,
+      "Rpg": 60.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 8 mm et de longueur réalisée l = 95 mm chacun reprennent un effort F = 76000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 60 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 81.0,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 8 = 5,6 mm et lu = 95 − 2 × 5,6 = 83,8 mm.",
+        "S = 2 × 5,6 × 83,8 = 938,6 mm².",
+        "τ = 76000 ÷ 938,6 = 81 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 76000/(2×5,6×83,8) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 81 MPa, Rpg = 60 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "jambe": 5,
+      "l": 85,
+      "F": 36000,
+      "Rpg": 80.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 5 mm et de longueur réalisée l = 85 mm chacun reprennent un effort F = 36000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 80 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 65.9,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 5 = 3,5 mm et lu = 85 − 2 × 3,5 = 78 mm.",
+        "S = 2 × 3,5 × 78 = 546 mm².",
+        "τ = 36000 ÷ 546 = 65,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 36000/(2×3,5×78) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 80 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 65,9 MPa, Rpg = 80 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "jambe": 10,
+      "l": 100,
+      "F": 110000,
+      "Rpg": 70.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 10 mm et de longueur réalisée l = 100 mm chacun reprennent un effort F = 110000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 70 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 91.4,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 10 = 7 mm et lu = 100 − 2 × 7 = 86 mm.",
+        "S = 2 × 7 × 86 = 1204 mm².",
+        "τ = 110000 ÷ 1204 = 91,4 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110000/(2×7×86) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 70 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 91,4 MPa, Rpg = 70 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "jambe": 6,
+      "l": 95,
+      "F": 52000,
+      "Rpg": 90.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 6 mm et de longueur réalisée l = 95 mm chacun reprennent un effort F = 52000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 90 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 71.5,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 6 = 4,2 mm et lu = 95 − 2 × 4,2 = 86,6 mm.",
+        "S = 2 × 4,2 × 86,6 = 727,4 mm².",
+        "τ = 52000 ÷ 727,4 = 71,5 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 52000/(2×4,2×86,6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 90 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 71,5 MPa, Rpg = 90 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "jambe": 7,
+      "l": 100,
+      "F": 68000,
+      "Rpg": 100.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 7 mm et de longueur réalisée l = 100 mm chacun reprennent un effort F = 68000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 100 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 76.9,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 7 = 4,9 mm et lu = 100 − 2 × 4,9 = 90,2 mm.",
+        "S = 2 × 4,9 × 90,2 = 884 mm².",
+        "τ = 68000 ÷ 884 = 76,9 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 68000/(2×4,9×90,2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 100 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 76,9 MPa, Rpg = 100 MPa : oui, les cordons résistent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "jambe": 9,
+      "l": 115,
+      "F": 98000,
+      "Rpg": 60.0
+     },
+     "enonce": "Deux cordons d'angle de jambe 9 mm et de longueur réalisée l = 115 mm chacun reprennent un effort F = 98000 N. Formules données : gorge a ≈ 0,7 × jambe, longueur utile lu = l − 2a, section S = 2 × a × lu, τ = F ÷ S. La contrainte admissible vaut Rpg = 60 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte τ dans les cordons",
+       "unite": "MPa",
+       "reponse": 76.0,
+       "indices": [
+        "Enchaîne dans l'ordre : gorge a, longueur utile (on retire les cratères), section des deux cordons, puis τ = F ÷ S.",
+        "Garde les valeurs en mémoire sans arrondir entre les étapes."
+       ],
+       "corrige": [
+        "a ≈ 0,7 × 9 = 6,3 mm et lu = 115 − 2 × 6,3 = 102,4 mm.",
+        "S = 2 × 6,3 × 102,4 = 1290,2 mm².",
+        "τ = 98000 ÷ 1290,2 = 76 MPa."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 98000/(2×6,3×102,4) puis Entrée/EXE."
+      },
+      {
+       "texte": "Les cordons résistent-ils (τ inférieur ou égal à Rpg = 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpg, on allonge les cordons ou on augmente la jambe."
+       ],
+       "corrige": [
+        "τ = 76 MPa, Rpg = 60 MPa : non, cordons insuffisants."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -3960,7 +5200,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-meca';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -3970,7 +5210,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Assemblages soudés · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

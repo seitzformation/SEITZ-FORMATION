@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
     <p class="eyebrow">Physique-chimie</p>
     <h1>Partie 10 · Vibrations</h1>
-    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4227,6 +4229,1154 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pc-vibrations-resonance",
+   "titre": "Passerelle — Le moteur tourne-t-il loin de la résonance ?",
+   "notion": "tr/min → Hz, rapport f ÷ f₀, seuil d'isolation",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "f0": 5,
+      "N": 1500
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 5 Hz. Le moteur tourne à N = 1500 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 5 Hz."
+       ],
+       "corrige": [
+        "f = 1500 ÷ 60 = 25 Hz.",
+        "f ÷ f₀ = 25 ÷ 5 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500/60/5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 5 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "f0": 5,
+      "N": 600
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 5 Hz. Le moteur tourne à N = 600 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 5 Hz."
+       ],
+       "corrige": [
+        "f = 600 ÷ 60 = 10 Hz.",
+        "f ÷ f₀ = 10 ÷ 5 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600/60/5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 2 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "f0": 4,
+      "N": 1440
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 4 Hz. Le moteur tourne à N = 1440 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 6.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 4 Hz."
+       ],
+       "corrige": [
+        "f = 1440 ÷ 60 = 24 Hz.",
+        "f ÷ f₀ = 24 ÷ 4 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1440/60/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 6 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "f0": 6,
+      "N": 720
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 6 Hz. Le moteur tourne à N = 720 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 6 Hz."
+       ],
+       "corrige": [
+        "f = 720 ÷ 60 = 12 Hz.",
+        "f ÷ f₀ = 12 ÷ 6 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 720/60/6 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 2 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "f0": 8,
+      "N": 2880
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 8 Hz. Le moteur tourne à N = 2880 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 6.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 8 Hz."
+       ],
+       "corrige": [
+        "f = 2880 ÷ 60 = 48 Hz.",
+        "f ÷ f₀ = 48 ÷ 8 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2880/60/8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 6 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "f0": 3,
+      "N": 360
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 3 Hz. Le moteur tourne à N = 360 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 3 Hz."
+       ],
+       "corrige": [
+        "f = 360 ÷ 60 = 6 Hz.",
+        "f ÷ f₀ = 6 ÷ 3 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 360/60/3 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 2 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "f0": 10,
+      "N": 2700
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 10 Hz. Le moteur tourne à N = 2700 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 4.5,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 10 Hz."
+       ],
+       "corrige": [
+        "f = 2700 ÷ 60 = 45 Hz.",
+        "f ÷ f₀ = 45 ÷ 10 = 4,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2700/60/10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 4,5 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "f0": 4,
+      "N": 600
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 4 Hz. Le moteur tourne à N = 600 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 2.5,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 4 Hz."
+       ],
+       "corrige": [
+        "f = 600 ÷ 60 = 10 Hz.",
+        "f ÷ f₀ = 10 ÷ 4 = 2,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600/60/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 2,5 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "f0": 5,
+      "N": 900
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 5 Hz. Le moteur tourne à N = 900 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 5 Hz."
+       ],
+       "corrige": [
+        "f = 900 ÷ 60 = 15 Hz.",
+        "f ÷ f₀ = 15 ÷ 5 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 900/60/5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 3 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "f0": 6,
+      "N": 1800
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 6 Hz. Le moteur tourne à N = 1800 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 6 Hz."
+       ],
+       "corrige": [
+        "f = 1800 ÷ 60 = 30 Hz.",
+        "f ÷ f₀ = 30 ÷ 6 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1800/60/6 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 5 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "f0": 7,
+      "N": 840
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 7 Hz. Le moteur tourne à N = 840 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 7 Hz."
+       ],
+       "corrige": [
+        "f = 840 ÷ 60 = 14 Hz.",
+        "f ÷ f₀ = 14 ÷ 7 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 840/60/7 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 2 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "f0": 3,
+      "N": 900
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 3 Hz. Le moteur tourne à N = 900 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 3 Hz."
+       ],
+       "corrige": [
+        "f = 900 ÷ 60 = 15 Hz.",
+        "f ÷ f₀ = 15 ÷ 3 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 900/60/3 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 5 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "f0": 9,
+      "N": 1620
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 9 Hz. Le moteur tourne à N = 1620 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 9 Hz."
+       ],
+       "corrige": [
+        "f = 1620 ÷ 60 = 27 Hz.",
+        "f ÷ f₀ = 27 ÷ 9 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1620/60/9 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 3 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "f0": 5,
+      "N": 300
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 5 Hz. Le moteur tourne à N = 300 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 5 Hz."
+       ],
+       "corrige": [
+        "f = 300 ÷ 60 = 5 Hz.",
+        "f ÷ f₀ = 5 ÷ 5 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300/60/5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 1 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "f0": 4,
+      "N": 1200
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 4 Hz. Le moteur tourne à N = 1200 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 4 Hz."
+       ],
+       "corrige": [
+        "f = 1200 ÷ 60 = 20 Hz.",
+        "f ÷ f₀ = 20 ÷ 4 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200/60/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 5 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "f0": 8,
+      "N": 960
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 8 Hz. Le moteur tourne à N = 960 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 8 Hz."
+       ],
+       "corrige": [
+        "f = 960 ÷ 60 = 16 Hz.",
+        "f ÷ f₀ = 16 ÷ 8 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 960/60/8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 2 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "f0": 6,
+      "N": 1080
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 6 Hz. Le moteur tourne à N = 1080 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 6 Hz."
+       ],
+       "corrige": [
+        "f = 1080 ÷ 60 = 18 Hz.",
+        "f ÷ f₀ = 18 ÷ 6 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1080/60/6 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 3 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "f0": 10,
+      "N": 1200
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 10 Hz. Le moteur tourne à N = 1200 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 10 Hz."
+       ],
+       "corrige": [
+        "f = 1200 ÷ 60 = 20 Hz.",
+        "f ÷ f₀ = 20 ÷ 10 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200/60/10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 2 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "f0": 3,
+      "N": 480
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 3 Hz. Le moteur tourne à N = 480 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 2.67,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 3 Hz."
+       ],
+       "corrige": [
+        "f = 480 ÷ 60 = 8 Hz.",
+        "f ÷ f₀ = 8 ÷ 3 = 2,67."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 480/60/3 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 2,67 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "f0": 7,
+      "N": 2100
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 7 Hz. Le moteur tourne à N = 2100 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 7 Hz."
+       ],
+       "corrige": [
+        "f = 2100 ÷ 60 = 35 Hz.",
+        "f ÷ f₀ = 35 ÷ 7 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2100/60/7 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 5 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "f0": 5,
+      "N": 1320
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 5 Hz. Le moteur tourne à N = 1320 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 4.4,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 5 Hz."
+       ],
+       "corrige": [
+        "f = 1320 ÷ 60 = 22 Hz.",
+        "f ÷ f₀ = 22 ÷ 5 = 4,4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1320/60/5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 4,4 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "f0": 4,
+      "N": 480
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 4 Hz. Le moteur tourne à N = 480 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 4 Hz."
+       ],
+       "corrige": [
+        "f = 480 ÷ 60 = 8 Hz.",
+        "f ÷ f₀ = 8 ÷ 4 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 480/60/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 2 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "f0": 9,
+      "N": 2700
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 9 Hz. Le moteur tourne à N = 2700 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 9 Hz."
+       ],
+       "corrige": [
+        "f = 2700 ÷ 60 = 45 Hz.",
+        "f ÷ f₀ = 45 ÷ 9 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2700/60/9 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 5 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "f0": 6,
+      "N": 540
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 6 Hz. Le moteur tourne à N = 540 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 1.5,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 6 Hz."
+       ],
+       "corrige": [
+        "f = 540 ÷ 60 = 9 Hz.",
+        "f ÷ f₀ = 9 ÷ 6 = 1,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 540/60/6 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 1,5 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "f0": 8,
+      "N": 1920
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 8 Hz. Le moteur tourne à N = 1920 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 8 Hz."
+       ],
+       "corrige": [
+        "f = 1920 ÷ 60 = 32 Hz.",
+        "f ÷ f₀ = 32 ÷ 8 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1920/60/8 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 4 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "f0": 5,
+      "N": 780
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 5 Hz. Le moteur tourne à N = 780 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 2.6,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 5 Hz."
+       ],
+       "corrige": [
+        "f = 780 ÷ 60 = 13 Hz.",
+        "f ÷ f₀ = 13 ÷ 5 = 2,6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 780/60/5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 2,6 : non, trop près de f₀, les vibrations sont mal isolées (voire amplifiées)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "f0": 10,
+      "N": 2400
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 10 Hz. Le moteur tourne à N = 2400 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 10 Hz."
+       ],
+       "corrige": [
+        "f = 2400 ÷ 60 = 40 Hz.",
+        "f ÷ f₀ = 40 ÷ 10 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400/60/10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 4 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "f0": 3,
+      "N": 720
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 3 Hz. Le moteur tourne à N = 720 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 3 Hz."
+       ],
+       "corrige": [
+        "f = 720 ÷ 60 = 12 Hz.",
+        "f ÷ f₀ = 12 ÷ 3 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 720/60/3 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 4 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "f0": 7,
+      "N": 1470
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 7 Hz. Le moteur tourne à N = 1470 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 3.5,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 7 Hz."
+       ],
+       "corrige": [
+        "f = 1470 ÷ 60 = 24,5 Hz.",
+        "f ÷ f₀ = 24,5 ÷ 7 = 3,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1470/60/7 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 3,5 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "f0": 4,
+      "N": 1020
+     },
+     "enonce": "Un ventilateur est posé sur des plots. Sa fréquence propre est donnée : f₀ = 4 Hz. Le moteur tourne à N = 1020 tr/min. Formule donnée : f = N ÷ 60. Les plots isolent correctement si f est au moins 3 fois f₀.",
+     "questions": [
+      {
+       "texte": "Rapport f ÷ f₀",
+       "unite": "",
+       "reponse": 4.25,
+       "indices": [
+        "Commence par convertir la vitesse de rotation en hertz : on divise les tours par minute par 60.",
+        "Divise ensuite cette fréquence par f₀ = 4 Hz."
+       ],
+       "corrige": [
+        "f = 1020 ÷ 60 = 17 Hz.",
+        "f ÷ f₀ = 17 ÷ 4 = 4,25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1020/60/4 puis Entrée/EXE."
+      },
+      {
+       "texte": "Les plots isolent-ils correctement (f au moins 3 fois f₀) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le rapport trouvé à la question 1 au seuil de 3.",
+        "En dessous de 3, on est trop près de la résonance : la réponse est non."
+       ],
+       "corrige": [
+        "Rapport f ÷ f₀ = 4,25 : oui, on est loin de la résonance, les plots isolent."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -4238,7 +5388,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4248,7 +5398,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

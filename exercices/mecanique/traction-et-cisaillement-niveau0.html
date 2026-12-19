@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -239,8 +241,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
     <p class="eyebrow">Mécanique appliquée</p>
     <h1>Traction et cisaillement</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4371,6 +4373,1304 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-meca-clavette-matage",
+   "titre": "Passerelle — Clavette : la pression de matage",
+   "notion": "F = 2C ÷ d, matage sur (h ÷ 2) × l",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "d": 40,
+      "C": 400,
+      "h": 8,
+      "l": 50,
+      "p_adm": 120.0
+     },
+     "enonce": "Un arbre de diamètre d = 40 mm transmet un couple C = 400 N·m par une clavette de hauteur h = 8 mm et de longueur l = 50 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 120 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 100.0,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 400000 ÷ 40 = 20000 N.",
+        "Surface de matage = (8 ÷ 2) × 50 = 200 mm².",
+        "p = 20000 ÷ 200 = 100 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×400000/40)/(8/2×50) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 120 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 100 MPa, admissible 120 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "d": 30,
+      "C": 180,
+      "h": 7,
+      "l": 40,
+      "p_adm": 60.0
+     },
+     "enonce": "Un arbre de diamètre d = 30 mm transmet un couple C = 180 N·m par une clavette de hauteur h = 7 mm et de longueur l = 40 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 60 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 85.7,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 180000 ÷ 30 = 12000 N.",
+        "Surface de matage = (7 ÷ 2) × 40 = 140 mm².",
+        "p = 12000 ÷ 140 = 85,7 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×180000/30)/(7/2×40) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 85,7 MPa, admissible 60 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "d": 50,
+      "C": 625,
+      "h": 9,
+      "l": 60,
+      "p_adm": 120.0
+     },
+     "enonce": "Un arbre de diamètre d = 50 mm transmet un couple C = 625 N·m par une clavette de hauteur h = 9 mm et de longueur l = 60 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 120 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 92.6,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 625000 ÷ 50 = 25000 N.",
+        "Surface de matage = (9 ÷ 2) × 60 = 270 mm².",
+        "p = 25000 ÷ 270 = 92,6 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×625000/50)/(9/2×60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 120 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 92,6 MPa, admissible 120 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "d": 25,
+      "C": 100,
+      "h": 7,
+      "l": 35,
+      "p_adm": 80.0
+     },
+     "enonce": "Un arbre de diamètre d = 25 mm transmet un couple C = 100 N·m par une clavette de hauteur h = 7 mm et de longueur l = 35 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 80 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 65.3,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 100000 ÷ 25 = 8000 N.",
+        "Surface de matage = (7 ÷ 2) × 35 = 122 mm².",
+        "p = 8000 ÷ 122 = 65,3 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×100000/25)/(7/2×35) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 80 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 65,3 MPa, admissible 80 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "d": 45,
+      "C": 450,
+      "h": 9,
+      "l": 55,
+      "p_adm": 60.0
+     },
+     "enonce": "Un arbre de diamètre d = 45 mm transmet un couple C = 450 N·m par une clavette de hauteur h = 9 mm et de longueur l = 55 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 60 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 80.8,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 450000 ÷ 45 = 20000 N.",
+        "Surface de matage = (9 ÷ 2) × 55 = 248 mm².",
+        "p = 20000 ÷ 248 = 80,8 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×450000/45)/(9/2×55) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 80,8 MPa, admissible 60 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "d": 35,
+      "C": 245,
+      "h": 8,
+      "l": 45,
+      "p_adm": 60.0
+     },
+     "enonce": "Un arbre de diamètre d = 35 mm transmet un couple C = 245 N·m par une clavette de hauteur h = 8 mm et de longueur l = 45 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 60 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 77.8,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 245000 ÷ 35 = 14000 N.",
+        "Surface de matage = (8 ÷ 2) × 45 = 180 mm².",
+        "p = 14000 ÷ 180 = 77,8 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×245000/35)/(8/2×45) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 77,8 MPa, admissible 60 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "d": 60,
+      "C": 900,
+      "h": 11,
+      "l": 70,
+      "p_adm": 100.0
+     },
+     "enonce": "Un arbre de diamètre d = 60 mm transmet un couple C = 900 N·m par une clavette de hauteur h = 11 mm et de longueur l = 70 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 100 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 77.9,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 900000 ÷ 60 = 30000 N.",
+        "Surface de matage = (11 ÷ 2) × 70 = 385 mm².",
+        "p = 30000 ÷ 385 = 77,9 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×900000/60)/(11/2×70) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 100 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 77,9 MPa, admissible 100 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "d": 28,
+      "C": 140,
+      "h": 8,
+      "l": 40,
+      "p_adm": 50.0
+     },
+     "enonce": "Un arbre de diamètre d = 28 mm transmet un couple C = 140 N·m par une clavette de hauteur h = 8 mm et de longueur l = 40 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 50 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 62.5,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 140000 ÷ 28 = 10000 N.",
+        "Surface de matage = (8 ÷ 2) × 40 = 160 mm².",
+        "p = 10000 ÷ 160 = 62,5 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×140000/28)/(8/2×40) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 50 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 62,5 MPa, admissible 50 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "d": 42,
+      "C": 378,
+      "h": 8,
+      "l": 52,
+      "p_adm": 110.0
+     },
+     "enonce": "Un arbre de diamètre d = 42 mm transmet un couple C = 378 N·m par une clavette de hauteur h = 8 mm et de longueur l = 52 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 110 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 86.5,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 378000 ÷ 42 = 18000 N.",
+        "Surface de matage = (8 ÷ 2) × 52 = 208 mm².",
+        "p = 18000 ÷ 208 = 86,5 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×378000/42)/(8/2×52) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 110 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 86,5 MPa, admissible 110 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "d": 32,
+      "C": 192,
+      "h": 7,
+      "l": 42,
+      "p_adm": 60.0
+     },
+     "enonce": "Un arbre de diamètre d = 32 mm transmet un couple C = 192 N·m par une clavette de hauteur h = 7 mm et de longueur l = 42 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 60 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 81.6,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 192000 ÷ 32 = 12000 N.",
+        "Surface de matage = (7 ÷ 2) × 42 = 147 mm².",
+        "p = 12000 ÷ 147 = 81,6 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×192000/32)/(7/2×42) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 81,6 MPa, admissible 60 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "d": 48,
+      "C": 576,
+      "h": 9,
+      "l": 58,
+      "p_adm": 70.0
+     },
+     "enonce": "Un arbre de diamètre d = 48 mm transmet un couple C = 576 N·m par une clavette de hauteur h = 9 mm et de longueur l = 58 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 70 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 92.0,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 576000 ÷ 48 = 24000 N.",
+        "Surface de matage = (9 ÷ 2) × 58 = 261 mm².",
+        "p = 24000 ÷ 261 = 92 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×576000/48)/(9/2×58) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 70 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 92 MPa, admissible 70 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "d": 38,
+      "C": 304,
+      "h": 8,
+      "l": 48,
+      "p_adm": 100.0
+     },
+     "enonce": "Un arbre de diamètre d = 38 mm transmet un couple C = 304 N·m par une clavette de hauteur h = 8 mm et de longueur l = 48 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 100 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 83.3,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 304000 ÷ 38 = 16000 N.",
+        "Surface de matage = (8 ÷ 2) × 48 = 192 mm².",
+        "p = 16000 ÷ 192 = 83,3 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×304000/38)/(8/2×48) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 100 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 83,3 MPa, admissible 100 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "d": 55,
+      "C": 605,
+      "h": 10,
+      "l": 65,
+      "p_adm": 80.0
+     },
+     "enonce": "Un arbre de diamètre d = 55 mm transmet un couple C = 605 N·m par une clavette de hauteur h = 10 mm et de longueur l = 65 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 80 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 67.7,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 605000 ÷ 55 = 22000 N.",
+        "Surface de matage = (10 ÷ 2) × 65 = 325 mm².",
+        "p = 22000 ÷ 325 = 67,7 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×605000/55)/(10/2×65) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 80 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 67,7 MPa, admissible 80 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "d": 26,
+      "C": 104,
+      "h": 7,
+      "l": 36,
+      "p_adm": 50.0
+     },
+     "enonce": "Un arbre de diamètre d = 26 mm transmet un couple C = 104 N·m par une clavette de hauteur h = 7 mm et de longueur l = 36 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 50 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 63.5,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 104000 ÷ 26 = 8000 N.",
+        "Surface de matage = (7 ÷ 2) × 36 = 126 mm².",
+        "p = 8000 ÷ 126 = 63,5 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×104000/26)/(7/2×36) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 50 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 63,5 MPa, admissible 50 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "d": 44,
+      "C": 440,
+      "h": 9,
+      "l": 54,
+      "p_adm": 100.0
+     },
+     "enonce": "Un arbre de diamètre d = 44 mm transmet un couple C = 440 N·m par une clavette de hauteur h = 9 mm et de longueur l = 54 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 100 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 82.3,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 440000 ÷ 44 = 20000 N.",
+        "Surface de matage = (9 ÷ 2) × 54 = 243 mm².",
+        "p = 20000 ÷ 243 = 82,3 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×440000/44)/(9/2×54) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 100 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 82,3 MPa, admissible 100 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "d": 36,
+      "C": 252,
+      "h": 8,
+      "l": 46,
+      "p_adm": 60.0
+     },
+     "enonce": "Un arbre de diamètre d = 36 mm transmet un couple C = 252 N·m par une clavette de hauteur h = 8 mm et de longueur l = 46 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 60 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 76.1,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 252000 ÷ 36 = 14000 N.",
+        "Surface de matage = (8 ÷ 2) × 46 = 184 mm².",
+        "p = 14000 ÷ 184 = 76,1 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×252000/36)/(8/2×46) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 76,1 MPa, admissible 60 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "d": 52,
+      "C": 676,
+      "h": 10,
+      "l": 62,
+      "p_adm": 100.0
+     },
+     "enonce": "Un arbre de diamètre d = 52 mm transmet un couple C = 676 N·m par une clavette de hauteur h = 10 mm et de longueur l = 62 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 100 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 83.9,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 676000 ÷ 52 = 26000 N.",
+        "Surface de matage = (10 ÷ 2) × 62 = 310 mm².",
+        "p = 26000 ÷ 310 = 83,9 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×676000/52)/(10/2×62) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 100 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 83,9 MPa, admissible 100 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "d": 34,
+      "C": 204,
+      "h": 8,
+      "l": 44,
+      "p_adm": 50.0
+     },
+     "enonce": "Un arbre de diamètre d = 34 mm transmet un couple C = 204 N·m par une clavette de hauteur h = 8 mm et de longueur l = 44 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 50 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 68.2,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 204000 ÷ 34 = 12000 N.",
+        "Surface de matage = (8 ÷ 2) × 44 = 176 mm².",
+        "p = 12000 ÷ 176 = 68,2 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×204000/34)/(8/2×44) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 50 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 68,2 MPa, admissible 50 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "d": 58,
+      "C": 812,
+      "h": 11,
+      "l": 68,
+      "p_adm": 60.0
+     },
+     "enonce": "Un arbre de diamètre d = 58 mm transmet un couple C = 812 N·m par une clavette de hauteur h = 11 mm et de longueur l = 68 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 60 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 74.9,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 812000 ÷ 58 = 28000 N.",
+        "Surface de matage = (11 ÷ 2) × 68 = 374 mm².",
+        "p = 28000 ÷ 374 = 74,9 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×812000/58)/(11/2×68) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 74,9 MPa, admissible 60 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "d": 24,
+      "C": 96,
+      "h": 7,
+      "l": 34,
+      "p_adm": 80.0
+     },
+     "enonce": "Un arbre de diamètre d = 24 mm transmet un couple C = 96 N·m par une clavette de hauteur h = 7 mm et de longueur l = 34 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 80 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 67.2,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 96000 ÷ 24 = 8000 N.",
+        "Surface de matage = (7 ÷ 2) × 34 = 119 mm².",
+        "p = 8000 ÷ 119 = 67,2 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×96000/24)/(7/2×34) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 80 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 67,2 MPa, admissible 80 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "d": 46,
+      "C": 506,
+      "h": 9,
+      "l": 56,
+      "p_adm": 70.0
+     },
+     "enonce": "Un arbre de diamètre d = 46 mm transmet un couple C = 506 N·m par une clavette de hauteur h = 9 mm et de longueur l = 56 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 70 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 87.3,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 506000 ÷ 46 = 22000 N.",
+        "Surface de matage = (9 ÷ 2) × 56 = 252 mm².",
+        "p = 22000 ÷ 252 = 87,3 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×506000/46)/(9/2×56) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 70 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 87,3 MPa, admissible 70 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "d": 39,
+      "C": 312,
+      "h": 8,
+      "l": 49,
+      "p_adm": 100.0
+     },
+     "enonce": "Un arbre de diamètre d = 39 mm transmet un couple C = 312 N·m par une clavette de hauteur h = 8 mm et de longueur l = 49 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 100 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 81.6,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 312000 ÷ 39 = 16000 N.",
+        "Surface de matage = (8 ÷ 2) × 49 = 196 mm².",
+        "p = 16000 ÷ 196 = 81,6 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×312000/39)/(8/2×49) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 100 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 81,6 MPa, admissible 100 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "d": 54,
+      "C": 702,
+      "h": 10,
+      "l": 64,
+      "p_adm": 100.0
+     },
+     "enonce": "Un arbre de diamètre d = 54 mm transmet un couple C = 702 N·m par une clavette de hauteur h = 10 mm et de longueur l = 64 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 100 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 81.2,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 702000 ÷ 54 = 26000 N.",
+        "Surface de matage = (10 ÷ 2) × 64 = 320 mm².",
+        "p = 26000 ÷ 320 = 81,2 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×702000/54)/(10/2×64) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 100 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 81,2 MPa, admissible 100 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "d": 31,
+      "C": 155,
+      "h": 7,
+      "l": 41,
+      "p_adm": 50.0
+     },
+     "enonce": "Un arbre de diamètre d = 31 mm transmet un couple C = 155 N·m par une clavette de hauteur h = 7 mm et de longueur l = 41 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 50 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 69.7,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 155000 ÷ 31 = 10000 N.",
+        "Surface de matage = (7 ÷ 2) × 41 = 144 mm².",
+        "p = 10000 ÷ 144 = 69,7 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×155000/31)/(7/2×41) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 50 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 69,7 MPa, admissible 50 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "d": 41,
+      "C": 369,
+      "h": 8,
+      "l": 51,
+      "p_adm": 70.0
+     },
+     "enonce": "Un arbre de diamètre d = 41 mm transmet un couple C = 369 N·m par une clavette de hauteur h = 8 mm et de longueur l = 51 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 70 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 88.2,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 369000 ÷ 41 = 18000 N.",
+        "Surface de matage = (8 ÷ 2) × 51 = 204 mm².",
+        "p = 18000 ÷ 204 = 88,2 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×369000/41)/(8/2×51) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 70 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 88,2 MPa, admissible 70 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "d": 47,
+      "C": 517,
+      "h": 9,
+      "l": 57,
+      "p_adm": 110.0
+     },
+     "enonce": "Un arbre de diamètre d = 47 mm transmet un couple C = 517 N·m par une clavette de hauteur h = 9 mm et de longueur l = 57 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 110 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 85.8,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 517000 ÷ 47 = 22000 N.",
+        "Surface de matage = (9 ÷ 2) × 57 = 256 mm².",
+        "p = 22000 ÷ 256 = 85,8 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×517000/47)/(9/2×57) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 110 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 85,8 MPa, admissible 110 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "d": 33,
+      "C": 198,
+      "h": 7,
+      "l": 43,
+      "p_adm": 60.0
+     },
+     "enonce": "Un arbre de diamètre d = 33 mm transmet un couple C = 198 N·m par une clavette de hauteur h = 7 mm et de longueur l = 43 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 60 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 79.7,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 198000 ÷ 33 = 12000 N.",
+        "Surface de matage = (7 ÷ 2) × 43 = 150 mm².",
+        "p = 12000 ÷ 150 = 79,7 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×198000/33)/(7/2×43) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 79,7 MPa, admissible 60 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "d": 57,
+      "C": 741,
+      "h": 10,
+      "l": 66,
+      "p_adm": 100.0
+     },
+     "enonce": "Un arbre de diamètre d = 57 mm transmet un couple C = 741 N·m par une clavette de hauteur h = 10 mm et de longueur l = 66 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 100 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 78.8,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 741000 ÷ 57 = 26000 N.",
+        "Surface de matage = (10 ÷ 2) × 66 = 330 mm².",
+        "p = 26000 ÷ 330 = 78,8 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×741000/57)/(10/2×66) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 100 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 78,8 MPa, admissible 100 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "d": 27,
+      "C": 121.5,
+      "h": 7,
+      "l": 38,
+      "p_adm": 80.0
+     },
+     "enonce": "Un arbre de diamètre d = 27 mm transmet un couple C = 121.5 N·m par une clavette de hauteur h = 7 mm et de longueur l = 38 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 80 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 67.7,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 121500.0 ÷ 27 = 9000 N.",
+        "Surface de matage = (7 ÷ 2) × 38 = 133 mm².",
+        "p = 9000 ÷ 133 = 67,7 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×121500.0/27)/(7/2×38) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 80 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 67,7 MPa, admissible 80 MPa : oui, matage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "d": 43,
+      "C": 430,
+      "h": 9,
+      "l": 53,
+      "p_adm": 60.0
+     },
+     "enonce": "Un arbre de diamètre d = 43 mm transmet un couple C = 430 N·m par une clavette de hauteur h = 9 mm et de longueur l = 53 mm. Formules données : effort tangentiel F = 2C ÷ d (C en N·mm), surface de matage = (h ÷ 2) × l, pression p = F ÷ surface. La pression admissible vaut 60 MPa.",
+     "questions": [
+      {
+       "texte": "Pression de matage p sur la clavette",
+       "unite": "MPa",
+       "reponse": 83.9,
+       "indices": [
+        "Commence par l'effort tangentiel à la surface de l'arbre : F = 2C ÷ d, avec C converti en N·mm (× 1000).",
+        "La surface de matage, c'est la moitié de la hauteur de clavette fois sa longueur."
+       ],
+       "corrige": [
+        "F = 2 × 430000 ÷ 43 = 20000 N.",
+        "Surface de matage = (9 ÷ 2) × 53 = 238 mm².",
+        "p = 20000 ÷ 238 = 83,9 MPa.",
+        "Il resterait à vérifier aussi le cisaillement de la clavette : c'est l'étape suivante."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2×430000/43)/(9/2×53) puis Entrée/EXE."
+      },
+      {
+       "texte": "La pression de matage est-elle admissible (p inférieur ou égal à 60 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la pression trouvée à la question 1 à la pression admissible.",
+        "Au-dessus, la clavette ou le moyeu se matent : on allonge la clavette."
+       ],
+       "corrige": [
+        "p = 83,9 MPa, admissible 60 MPa : non, pression trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -4382,7 +5682,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-meca';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4392,7 +5692,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

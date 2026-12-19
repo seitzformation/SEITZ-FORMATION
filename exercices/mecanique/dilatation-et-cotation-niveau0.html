@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -239,8 +241,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
     <p class="eyebrow">Mécanique appliquée</p>
     <h1>Dilatation et cotation</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4401,6 +4403,1304 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-meca-cotation-jeu-min",
+   "titre": "Passerelle — Trois maillons, un jeu",
+   "notion": "Chaîne de cotes, jeu minimal au pire des cas",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "A": 50,
+      "tA": 0.1,
+      "B": 20,
+      "tB": 0.05,
+      "C": 29.7,
+      "tC": 0.05
+     },
+     "enonce": "Un logement A = 50 ± 0,1 mm reçoit deux pièces B = 20 ± 0,05 mm et C = 29,7 ± 0,05 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.1,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (50 − 0,1) − (20 + 0,05) − (29,7 + 0,05)."
+       ],
+       "corrige": [
+        "Amin = 49,9 mm, Bmax = 20,05 mm, Cmax = 29,75 mm.",
+        "Jmin = 49,9 − 20,05 − 29,75 = 0,1 mm.",
+        "Jeu nominal : 50 − 20 − 29,7 = 0,3 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (50-0,1)-(20+0,05)-(29,7+0,05) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,1 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "A": 40,
+      "tA": 0.08,
+      "B": 15,
+      "tB": 0.04,
+      "C": 24.75,
+      "tC": 0.04
+     },
+     "enonce": "Un logement A = 40 ± 0,08 mm reçoit deux pièces B = 15 ± 0,04 mm et C = 24,75 ± 0,04 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.09,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (40 − 0,08) − (15 + 0,04) − (24,75 + 0,04)."
+       ],
+       "corrige": [
+        "Amin = 39,92 mm, Bmax = 15,04 mm, Cmax = 24,79 mm.",
+        "Jmin = 39,92 − 15,04 − 24,79 = 0,09 mm.",
+        "Jeu nominal : 40 − 15 − 24,75 = 0,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (40-0,08)-(15+0,04)-(24,75+0,04) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,09 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "A": 60,
+      "tA": 0.12,
+      "B": 25,
+      "tB": 0.06,
+      "C": 34.85,
+      "tC": 0.06
+     },
+     "enonce": "Un logement A = 60 ± 0,12 mm reçoit deux pièces B = 25 ± 0,06 mm et C = 34,85 ± 0,06 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.09,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (60 − 0,12) − (25 + 0,06) − (34,85 + 0,06)."
+       ],
+       "corrige": [
+        "Amin = 59,88 mm, Bmax = 25,06 mm, Cmax = 34,91 mm.",
+        "Jmin = 59,88 − 25,06 − 34,91 = −0,09 mm.",
+        "Jeu nominal : 60 − 25 − 34,85 = 0,15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (60-0,12)-(25+0,06)-(34,85+0,06) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,09 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "A": 35,
+      "tA": 0.06,
+      "B": 12,
+      "tB": 0.03,
+      "C": 22.8,
+      "tC": 0.03
+     },
+     "enonce": "Un logement A = 35 ± 0,06 mm reçoit deux pièces B = 12 ± 0,03 mm et C = 22,8 ± 0,03 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.08,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (35 − 0,06) − (12 + 0,03) − (22,8 + 0,03)."
+       ],
+       "corrige": [
+        "Amin = 34,94 mm, Bmax = 12,03 mm, Cmax = 22,83 mm.",
+        "Jmin = 34,94 − 12,03 − 22,83 = 0,08 mm.",
+        "Jeu nominal : 35 − 12 − 22,8 = 0,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (35-0,06)-(12+0,03)-(22,8+0,03) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,08 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "A": 80,
+      "tA": 0.15,
+      "B": 30,
+      "tB": 0.08,
+      "C": 49.8,
+      "tC": 0.08
+     },
+     "enonce": "Un logement A = 80 ± 0,15 mm reçoit deux pièces B = 30 ± 0,08 mm et C = 49,8 ± 0,08 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.11,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (80 − 0,15) − (30 + 0,08) − (49,8 + 0,08)."
+       ],
+       "corrige": [
+        "Amin = 79,85 mm, Bmax = 30,08 mm, Cmax = 49,88 mm.",
+        "Jmin = 79,85 − 30,08 − 49,88 = −0,11 mm.",
+        "Jeu nominal : 80 − 30 − 49,8 = 0,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (80-0,15)-(30+0,08)-(49,8+0,08) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,11 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "A": 45,
+      "tA": 0.09,
+      "B": 18,
+      "tB": 0.05,
+      "C": 26.7,
+      "tC": 0.05
+     },
+     "enonce": "Un logement A = 45 ± 0,09 mm reçoit deux pièces B = 18 ± 0,05 mm et C = 26,7 ± 0,05 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.11,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (45 − 0,09) − (18 + 0,05) − (26,7 + 0,05)."
+       ],
+       "corrige": [
+        "Amin = 44,91 mm, Bmax = 18,05 mm, Cmax = 26,75 mm.",
+        "Jmin = 44,91 − 18,05 − 26,75 = 0,11 mm.",
+        "Jeu nominal : 45 − 18 − 26,7 = 0,3 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (45-0,09)-(18+0,05)-(26,7+0,05) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,11 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "A": 55,
+      "tA": 0.1,
+      "B": 22,
+      "tB": 0.05,
+      "C": 32.9,
+      "tC": 0.05
+     },
+     "enonce": "Un logement A = 55 ± 0,1 mm reçoit deux pièces B = 22 ± 0,05 mm et C = 32,9 ± 0,05 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.1,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (55 − 0,1) − (22 + 0,05) − (32,9 + 0,05)."
+       ],
+       "corrige": [
+        "Amin = 54,9 mm, Bmax = 22,05 mm, Cmax = 32,95 mm.",
+        "Jmin = 54,9 − 22,05 − 32,95 = −0,1 mm.",
+        "Jeu nominal : 55 − 22 − 32,9 = 0,1 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (55-0,1)-(22+0,05)-(32,9+0,05) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,1 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "A": 70,
+      "tA": 0.14,
+      "B": 28,
+      "tB": 0.07,
+      "C": 41.6,
+      "tC": 0.07
+     },
+     "enonce": "Un logement A = 70 ± 0,14 mm reçoit deux pièces B = 28 ± 0,07 mm et C = 41,6 ± 0,07 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.12,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (70 − 0,14) − (28 + 0,07) − (41,6 + 0,07)."
+       ],
+       "corrige": [
+        "Amin = 69,86 mm, Bmax = 28,07 mm, Cmax = 41,67 mm.",
+        "Jmin = 69,86 − 28,07 − 41,67 = 0,12 mm.",
+        "Jeu nominal : 70 − 28 − 41,6 = 0,4 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (70-0,14)-(28+0,07)-(41,6+0,07) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,12 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "A": 38,
+      "tA": 0.07,
+      "B": 14,
+      "tB": 0.04,
+      "C": 23.92,
+      "tC": 0.04
+     },
+     "enonce": "Un logement A = 38 ± 0,07 mm reçoit deux pièces B = 14 ± 0,04 mm et C = 23,92 ± 0,04 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.07,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (38 − 0,07) − (14 + 0,04) − (23,92 + 0,04)."
+       ],
+       "corrige": [
+        "Amin = 37,93 mm, Bmax = 14,04 mm, Cmax = 23,96 mm.",
+        "Jmin = 37,93 − 14,04 − 23,96 = −0,07 mm.",
+        "Jeu nominal : 38 − 14 − 23,92 = 0,08 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (38-0,07)-(14+0,04)-(23,92+0,04) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,07 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "A": 65,
+      "tA": 0.13,
+      "B": 26,
+      "tB": 0.06,
+      "C": 38.65,
+      "tC": 0.06
+     },
+     "enonce": "Un logement A = 65 ± 0,13 mm reçoit deux pièces B = 26 ± 0,06 mm et C = 38,65 ± 0,06 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.1,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (65 − 0,13) − (26 + 0,06) − (38,65 + 0,06)."
+       ],
+       "corrige": [
+        "Amin = 64,87 mm, Bmax = 26,06 mm, Cmax = 38,71 mm.",
+        "Jmin = 64,87 − 26,06 − 38,71 = 0,1 mm.",
+        "Jeu nominal : 65 − 26 − 38,65 = 0,35 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (65-0,13)-(26+0,06)-(38,65+0,06) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,1 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "A": 42,
+      "tA": 0.08,
+      "B": 16,
+      "tB": 0.04,
+      "C": 25.9,
+      "tC": 0.04
+     },
+     "enonce": "Un logement A = 42 ± 0,08 mm reçoit deux pièces B = 16 ± 0,04 mm et C = 25,9 ± 0,04 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.06,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (42 − 0,08) − (16 + 0,04) − (25,9 + 0,04)."
+       ],
+       "corrige": [
+        "Amin = 41,92 mm, Bmax = 16,04 mm, Cmax = 25,94 mm.",
+        "Jmin = 41,92 − 16,04 − 25,94 = −0,06 mm.",
+        "Jeu nominal : 42 − 16 − 25,9 = 0,1 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (42-0,08)-(16+0,04)-(25,9+0,04) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,06 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "A": 75,
+      "tA": 0.15,
+      "B": 32,
+      "tB": 0.08,
+      "C": 42.55,
+      "tC": 0.08
+     },
+     "enonce": "Un logement A = 75 ± 0,15 mm reçoit deux pièces B = 32 ± 0,08 mm et C = 42,55 ± 0,08 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.14,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (75 − 0,15) − (32 + 0,08) − (42,55 + 0,08)."
+       ],
+       "corrige": [
+        "Amin = 74,85 mm, Bmax = 32,08 mm, Cmax = 42,63 mm.",
+        "Jmin = 74,85 − 32,08 − 42,63 = 0,14 mm.",
+        "Jeu nominal : 75 − 32 − 42,55 = 0,45 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (75-0,15)-(32+0,08)-(42,55+0,08) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,14 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "A": 48,
+      "tA": 0.1,
+      "B": 19,
+      "tB": 0.05,
+      "C": 28.85,
+      "tC": 0.05
+     },
+     "enonce": "Un logement A = 48 ± 0,1 mm reçoit deux pièces B = 19 ± 0,05 mm et C = 28,85 ± 0,05 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.05,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (48 − 0,1) − (19 + 0,05) − (28,85 + 0,05)."
+       ],
+       "corrige": [
+        "Amin = 47,9 mm, Bmax = 19,05 mm, Cmax = 28,9 mm.",
+        "Jmin = 47,9 − 19,05 − 28,9 = −0,05 mm.",
+        "Jeu nominal : 48 − 19 − 28,85 = 0,15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (48-0,1)-(19+0,05)-(28,85+0,05) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,05 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "A": 58,
+      "tA": 0.11,
+      "B": 23,
+      "tB": 0.06,
+      "C": 34.65,
+      "tC": 0.06
+     },
+     "enonce": "Un logement A = 58 ± 0,11 mm reçoit deux pièces B = 23 ± 0,06 mm et C = 34,65 ± 0,06 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.12,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (58 − 0,11) − (23 + 0,06) − (34,65 + 0,06)."
+       ],
+       "corrige": [
+        "Amin = 57,89 mm, Bmax = 23,06 mm, Cmax = 34,71 mm.",
+        "Jmin = 57,89 − 23,06 − 34,71 = 0,12 mm.",
+        "Jeu nominal : 58 − 23 − 34,65 = 0,35 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (58-0,11)-(23+0,06)-(34,65+0,06) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,12 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "A": 33,
+      "tA": 0.06,
+      "B": 13,
+      "tB": 0.03,
+      "C": 19.94,
+      "tC": 0.03
+     },
+     "enonce": "Un logement A = 33 ± 0,06 mm reçoit deux pièces B = 13 ± 0,03 mm et C = 19,94 ± 0,03 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.06,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (33 − 0,06) − (13 + 0,03) − (19,94 + 0,03)."
+       ],
+       "corrige": [
+        "Amin = 32,94 mm, Bmax = 13,03 mm, Cmax = 19,97 mm.",
+        "Jmin = 32,94 − 13,03 − 19,97 = −0,06 mm.",
+        "Jeu nominal : 33 − 13 − 19,94 = 0,06 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (33-0,06)-(13+0,03)-(19,94+0,03) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,06 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "A": 85,
+      "tA": 0.16,
+      "B": 35,
+      "tB": 0.08,
+      "C": 49.8,
+      "tC": 0.08
+     },
+     "enonce": "Un logement A = 85 ± 0,16 mm reçoit deux pièces B = 35 ± 0,08 mm et C = 49,8 ± 0,08 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.12,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (85 − 0,16) − (35 + 0,08) − (49,8 + 0,08)."
+       ],
+       "corrige": [
+        "Amin = 84,84 mm, Bmax = 35,08 mm, Cmax = 49,88 mm.",
+        "Jmin = 84,84 − 35,08 − 49,88 = −0,12 mm.",
+        "Jeu nominal : 85 − 35 − 49,8 = 0,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (85-0,16)-(35+0,08)-(49,8+0,08) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,12 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "A": 52,
+      "tA": 0.1,
+      "B": 21,
+      "tB": 0.05,
+      "C": 30.7,
+      "tC": 0.05
+     },
+     "enonce": "Un logement A = 52 ± 0,1 mm reçoit deux pièces B = 21 ± 0,05 mm et C = 30,7 ± 0,05 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.1,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (52 − 0,1) − (21 + 0,05) − (30,7 + 0,05)."
+       ],
+       "corrige": [
+        "Amin = 51,9 mm, Bmax = 21,05 mm, Cmax = 30,75 mm.",
+        "Jmin = 51,9 − 21,05 − 30,75 = 0,1 mm.",
+        "Jeu nominal : 52 − 21 − 30,7 = 0,3 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (52-0,1)-(21+0,05)-(30,7+0,05) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,1 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "A": 68,
+      "tA": 0.13,
+      "B": 27,
+      "tB": 0.07,
+      "C": 40.85,
+      "tC": 0.07
+     },
+     "enonce": "Un logement A = 68 ± 0,13 mm reçoit deux pièces B = 27 ± 0,07 mm et C = 40,85 ± 0,07 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.12,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (68 − 0,13) − (27 + 0,07) − (40,85 + 0,07)."
+       ],
+       "corrige": [
+        "Amin = 67,87 mm, Bmax = 27,07 mm, Cmax = 40,92 mm.",
+        "Jmin = 67,87 − 27,07 − 40,92 = −0,12 mm.",
+        "Jeu nominal : 68 − 27 − 40,85 = 0,15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (68-0,13)-(27+0,07)-(40,85+0,07) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,12 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "A": 44,
+      "tA": 0.09,
+      "B": 17,
+      "tB": 0.04,
+      "C": 26.75,
+      "tC": 0.04
+     },
+     "enonce": "Un logement A = 44 ± 0,09 mm reçoit deux pièces B = 17 ± 0,04 mm et C = 26,75 ± 0,04 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.08,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (44 − 0,09) − (17 + 0,04) − (26,75 + 0,04)."
+       ],
+       "corrige": [
+        "Amin = 43,91 mm, Bmax = 17,04 mm, Cmax = 26,79 mm.",
+        "Jmin = 43,91 − 17,04 − 26,79 = 0,08 mm.",
+        "Jeu nominal : 44 − 17 − 26,75 = 0,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (44-0,09)-(17+0,04)-(26,75+0,04) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,08 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "A": 62,
+      "tA": 0.12,
+      "B": 24,
+      "tB": 0.06,
+      "C": 37.8,
+      "tC": 0.06
+     },
+     "enonce": "Un logement A = 62 ± 0,12 mm reçoit deux pièces B = 24 ± 0,06 mm et C = 37,8 ± 0,06 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.04,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (62 − 0,12) − (24 + 0,06) − (37,8 + 0,06)."
+       ],
+       "corrige": [
+        "Amin = 61,88 mm, Bmax = 24,06 mm, Cmax = 37,86 mm.",
+        "Jmin = 61,88 − 24,06 − 37,86 = −0,04 mm.",
+        "Jeu nominal : 62 − 24 − 37,8 = 0,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (62-0,12)-(24+0,06)-(37,8+0,06) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,04 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "A": 36,
+      "tA": 0.07,
+      "B": 15,
+      "tB": 0.04,
+      "C": 20.75,
+      "tC": 0.04
+     },
+     "enonce": "Un logement A = 36 ± 0,07 mm reçoit deux pièces B = 15 ± 0,04 mm et C = 20,75 ± 0,04 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.1,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (36 − 0,07) − (15 + 0,04) − (20,75 + 0,04)."
+       ],
+       "corrige": [
+        "Amin = 35,93 mm, Bmax = 15,04 mm, Cmax = 20,79 mm.",
+        "Jmin = 35,93 − 15,04 − 20,79 = 0,1 mm.",
+        "Jeu nominal : 36 − 15 − 20,75 = 0,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (36-0,07)-(15+0,04)-(20,75+0,04) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,1 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "A": 78,
+      "tA": 0.15,
+      "B": 31,
+      "tB": 0.07,
+      "C": 46.85,
+      "tC": 0.07
+     },
+     "enonce": "Un logement A = 78 ± 0,15 mm reçoit deux pièces B = 31 ± 0,07 mm et C = 46,85 ± 0,07 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.14,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (78 − 0,15) − (31 + 0,07) − (46,85 + 0,07)."
+       ],
+       "corrige": [
+        "Amin = 77,85 mm, Bmax = 31,07 mm, Cmax = 46,92 mm.",
+        "Jmin = 77,85 − 31,07 − 46,92 = −0,14 mm.",
+        "Jeu nominal : 78 − 31 − 46,85 = 0,15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (78-0,15)-(31+0,07)-(46,85+0,07) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,14 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "A": 46,
+      "tA": 0.09,
+      "B": 18,
+      "tB": 0.05,
+      "C": 27.7,
+      "tC": 0.05
+     },
+     "enonce": "Un logement A = 46 ± 0,09 mm reçoit deux pièces B = 18 ± 0,05 mm et C = 27,7 ± 0,05 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.11,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (46 − 0,09) − (18 + 0,05) − (27,7 + 0,05)."
+       ],
+       "corrige": [
+        "Amin = 45,91 mm, Bmax = 18,05 mm, Cmax = 27,75 mm.",
+        "Jmin = 45,91 − 18,05 − 27,75 = 0,11 mm.",
+        "Jeu nominal : 46 − 18 − 27,7 = 0,3 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (46-0,09)-(18+0,05)-(27,7+0,05) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,11 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "A": 72,
+      "tA": 0.14,
+      "B": 29,
+      "tB": 0.07,
+      "C": 42.85,
+      "tC": 0.07
+     },
+     "enonce": "Un logement A = 72 ± 0,14 mm reçoit deux pièces B = 29 ± 0,07 mm et C = 42,85 ± 0,07 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.13,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (72 − 0,14) − (29 + 0,07) − (42,85 + 0,07)."
+       ],
+       "corrige": [
+        "Amin = 71,86 mm, Bmax = 29,07 mm, Cmax = 42,92 mm.",
+        "Jmin = 71,86 − 29,07 − 42,92 = −0,13 mm.",
+        "Jeu nominal : 72 − 29 − 42,85 = 0,15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (72-0,14)-(29+0,07)-(42,85+0,07) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,13 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "A": 39,
+      "tA": 0.08,
+      "B": 14,
+      "tB": 0.04,
+      "C": 24.9,
+      "tC": 0.04
+     },
+     "enonce": "Un logement A = 39 ± 0,08 mm reçoit deux pièces B = 14 ± 0,04 mm et C = 24,9 ± 0,04 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.06,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (39 − 0,08) − (14 + 0,04) − (24,9 + 0,04)."
+       ],
+       "corrige": [
+        "Amin = 38,92 mm, Bmax = 14,04 mm, Cmax = 24,94 mm.",
+        "Jmin = 38,92 − 14,04 − 24,94 = −0,06 mm.",
+        "Jeu nominal : 39 − 14 − 24,9 = 0,1 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (39-0,08)-(14+0,04)-(24,9+0,04) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,06 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "A": 66,
+      "tA": 0.13,
+      "B": 26,
+      "tB": 0.06,
+      "C": 39.65,
+      "tC": 0.06
+     },
+     "enonce": "Un logement A = 66 ± 0,13 mm reçoit deux pièces B = 26 ± 0,06 mm et C = 39,65 ± 0,06 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.1,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (66 − 0,13) − (26 + 0,06) − (39,65 + 0,06)."
+       ],
+       "corrige": [
+        "Amin = 65,87 mm, Bmax = 26,06 mm, Cmax = 39,71 mm.",
+        "Jmin = 65,87 − 26,06 − 39,71 = 0,1 mm.",
+        "Jeu nominal : 66 − 26 − 39,65 = 0,35 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (66-0,13)-(26+0,06)-(39,65+0,06) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,1 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "A": 54,
+      "tA": 0.11,
+      "B": 22,
+      "tB": 0.05,
+      "C": 31.9,
+      "tC": 0.05
+     },
+     "enonce": "Un logement A = 54 ± 0,11 mm reçoit deux pièces B = 22 ± 0,05 mm et C = 31,9 ± 0,05 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.11,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (54 − 0,11) − (22 + 0,05) − (31,9 + 0,05)."
+       ],
+       "corrige": [
+        "Amin = 53,89 mm, Bmax = 22,05 mm, Cmax = 31,95 mm.",
+        "Jmin = 53,89 − 22,05 − 31,95 = −0,11 mm.",
+        "Jeu nominal : 54 − 22 − 31,9 = 0,1 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (54-0,11)-(22+0,05)-(31,9+0,05) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,11 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "A": 82,
+      "tA": 0.16,
+      "B": 34,
+      "tB": 0.08,
+      "C": 47.55,
+      "tC": 0.08
+     },
+     "enonce": "Un logement A = 82 ± 0,16 mm reçoit deux pièces B = 34 ± 0,08 mm et C = 47,55 ± 0,08 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.13,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (82 − 0,16) − (34 + 0,08) − (47,55 + 0,08)."
+       ],
+       "corrige": [
+        "Amin = 81,84 mm, Bmax = 34,08 mm, Cmax = 47,63 mm.",
+        "Jmin = 81,84 − 34,08 − 47,63 = 0,13 mm.",
+        "Jeu nominal : 82 − 34 − 47,55 = 0,45 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (82-0,16)-(34+0,08)-(47,55+0,08) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,13 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "A": 41,
+      "tA": 0.08,
+      "B": 16,
+      "tB": 0.04,
+      "C": 24.75,
+      "tC": 0.04
+     },
+     "enonce": "Un logement A = 41 ± 0,08 mm reçoit deux pièces B = 16 ± 0,04 mm et C = 24,75 ± 0,04 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": 0.09,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (41 − 0,08) − (16 + 0,04) − (24,75 + 0,04)."
+       ],
+       "corrige": [
+        "Amin = 40,92 mm, Bmax = 16,04 mm, Cmax = 24,79 mm.",
+        "Jmin = 40,92 − 16,04 − 24,79 = 0,09 mm.",
+        "Jeu nominal : 41 − 16 − 24,75 = 0,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (41-0,08)-(16+0,04)-(24,75+0,04) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = 0,09 mm : oui, le montage reste possible dans tous les cas."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "A": 64,
+      "tA": 0.12,
+      "B": 25,
+      "tB": 0.06,
+      "C": 38.85,
+      "tC": 0.06
+     },
+     "enonce": "Un logement A = 64 ± 0,12 mm reçoit deux pièces B = 25 ± 0,06 mm et C = 38,85 ± 0,06 mm. Le jeu vaut J = A − B − C. Le pire des cas pour le jeu : logement au plus petit, pièces au plus grand.",
+     "questions": [
+      {
+       "texte": "Jeu minimal Jmin dans le pire des cas",
+       "unite": "mm",
+       "reponse": -0.09,
+       "indices": [
+        "Pire cas : A minimal, B maximal, C maximal. Écris les trois cotes extrêmes avant de soustraire.",
+        "Enchaîne : (64 − 0,12) − (25 + 0,06) − (38,85 + 0,06)."
+       ],
+       "corrige": [
+        "Amin = 63,88 mm, Bmax = 25,06 mm, Cmax = 38,91 mm.",
+        "Jmin = 63,88 − 25,06 − 38,91 = −0,09 mm.",
+        "Jeu nominal : 64 − 25 − 38,85 = 0,15 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (64-0,12)-(25+0,06)-(38,85+0,06) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le jeu reste-t-il positif dans le pire des cas (montage toujours possible) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe du jeu minimal trouvé à la question 1.",
+        "Jmin négatif : dans le pire des cas, les pièces ne rentrent pas."
+       ],
+       "corrige": [
+        "Jmin = −0,09 mm : non, risque de serrage : il faut resserrer les tolérances ou augmenter le jeu nominal."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -4412,7 +5712,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-meca';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4422,7 +5722,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

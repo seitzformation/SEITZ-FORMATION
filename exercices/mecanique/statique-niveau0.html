@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -239,8 +241,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
     <p class="eyebrow">Mécanique appliquée</p>
     <h1>Statique : moment, équilibre, centre de gravité</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4371,6 +4373,1214 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-meca-statique-elingues",
+   "titre": "Passerelle — Deux brins d'élingue : pourquoi l'angle coûte cher",
+   "notion": "Décomposition d'une force, T = (P ÷ 2) ÷ cos β",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "m": 1000,
+      "beta": 60,
+      "limite": 12000.0
+     },
+     "enonce": "Une charge de masse m = 1000 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 60° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 12000 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 10000.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1000 × 10 = 10000 N, soit 5000 N de part verticale par brin.",
+        "T = 5000 ÷ cos 60° = 10000 N.",
+        "À 60°, cos β = 0,5 : chaque brin porte le poids entier, doubler les brins ne divise rien."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 5000/cos(60) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 12000 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 10000 N, limite 12000 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "m": 500,
+      "beta": 30,
+      "limite": 2300.0
+     },
+     "enonce": "Une charge de masse m = 500 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 30° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 2300 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 2886.8,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 500 × 10 = 5000 N, soit 2500 N de part verticale par brin.",
+        "T = 2500 ÷ cos 30° = 2886,8 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 2500/cos(30) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 2300 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 2886,8 N, limite 2300 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "m": 800,
+      "beta": 45,
+      "limite": 6800.0
+     },
+     "enonce": "Une charge de masse m = 800 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 45° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 6800 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 5656.9,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 800 × 10 = 8000 N, soit 4000 N de part verticale par brin.",
+        "T = 4000 ÷ cos 45° = 5656,9 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 4000/cos(45) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 6800 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 5656,9 N, limite 6800 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "m": 1200,
+      "beta": 60,
+      "limite": 14400.0
+     },
+     "enonce": "Une charge de masse m = 1200 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 60° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 14400 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 12000.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1200 × 10 = 12000 N, soit 6000 N de part verticale par brin.",
+        "T = 6000 ÷ cos 60° = 12000 N.",
+        "À 60°, cos β = 0,5 : chaque brin porte le poids entier, doubler les brins ne divise rien."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 6000/cos(60) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 14400 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 12000 N, limite 14400 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "m": 400,
+      "beta": 0,
+      "limite": 1500.0
+     },
+     "enonce": "Une charge de masse m = 400 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 0° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 1500 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 2000.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 400 × 10 = 4000 N, soit 2000 N de part verticale par brin.",
+        "T = 2000 ÷ cos 0° = 2000 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 2000/cos(0) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 1500 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 2000 N, limite 1500 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "m": 1500,
+      "beta": 45,
+      "limite": 8500.0
+     },
+     "enonce": "Une charge de masse m = 1500 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 45° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 8500 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 10606.6,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1500 × 10 = 15000 N, soit 7500 N de part verticale par brin.",
+        "T = 7500 ÷ cos 45° = 10606,6 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 7500/cos(45) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 8500 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 10606,6 N, limite 8500 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "m": 600,
+      "beta": 60,
+      "limite": 7200.0
+     },
+     "enonce": "Une charge de masse m = 600 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 60° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 7200 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 6000.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 600 × 10 = 6000 N, soit 3000 N de part verticale par brin.",
+        "T = 3000 ÷ cos 60° = 6000 N.",
+        "À 60°, cos β = 0,5 : chaque brin porte le poids entier, doubler les brins ne divise rien."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 3000/cos(60) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 7200 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 6000 N, limite 7200 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "m": 900,
+      "beta": 30,
+      "limite": 4200.0
+     },
+     "enonce": "Une charge de masse m = 900 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 30° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 4200 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 5196.2,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 900 × 10 = 9000 N, soit 4500 N de part verticale par brin.",
+        "T = 4500 ÷ cos 30° = 5196,2 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 4500/cos(30) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 4200 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 5196,2 N, limite 4200 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "m": 2000,
+      "beta": 45,
+      "limite": 17000.0
+     },
+     "enonce": "Une charge de masse m = 2000 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 45° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 17000 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 14142.1,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 2000 × 10 = 20000 N, soit 10000 N de part verticale par brin.",
+        "T = 10000 ÷ cos 45° = 14142,1 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 10000/cos(45) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 17000 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 14142,1 N, limite 17000 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "m": 750,
+      "beta": 60,
+      "limite": 6000.0
+     },
+     "enonce": "Une charge de masse m = 750 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 60° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 6000 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 7500.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 750 × 10 = 7500 N, soit 3750 N de part verticale par brin.",
+        "T = 3750 ÷ cos 60° = 7500 N.",
+        "À 60°, cos β = 0,5 : chaque brin porte le poids entier, doubler les brins ne divise rien."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 3750/cos(60) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 6000 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 7500 N, limite 6000 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "m": 1100,
+      "beta": 30,
+      "limite": 5100.0
+     },
+     "enonce": "Une charge de masse m = 1100 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 30° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 5100 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 6350.9,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1100 × 10 = 11000 N, soit 5500 N de part verticale par brin.",
+        "T = 5500 ÷ cos 30° = 6350,9 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 5500/cos(30) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 5100 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 6350,9 N, limite 5100 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "m": 650,
+      "beta": 45,
+      "limite": 5500.0
+     },
+     "enonce": "Une charge de masse m = 650 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 45° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 5500 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 4596.2,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 650 × 10 = 6500 N, soit 3250 N de part verticale par brin.",
+        "T = 3250 ÷ cos 45° = 4596,2 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 3250/cos(45) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 5500 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 4596,2 N, limite 5500 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "m": 1800,
+      "beta": 60,
+      "limite": 21600.0
+     },
+     "enonce": "Une charge de masse m = 1800 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 60° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 21600 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 18000.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1800 × 10 = 18000 N, soit 9000 N de part verticale par brin.",
+        "T = 9000 ÷ cos 60° = 18000 N.",
+        "À 60°, cos β = 0,5 : chaque brin porte le poids entier, doubler les brins ne divise rien."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 9000/cos(60) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 21600 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 18000 N, limite 21600 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "m": 450,
+      "beta": 30,
+      "limite": 2100.0
+     },
+     "enonce": "Une charge de masse m = 450 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 30° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 2100 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 2598.1,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 450 × 10 = 4500 N, soit 2250 N de part verticale par brin.",
+        "T = 2250 ÷ cos 30° = 2598,1 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 2250/cos(30) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 2100 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 2598,1 N, limite 2100 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "m": 1300,
+      "beta": 45,
+      "limite": 11000.0
+     },
+     "enonce": "Une charge de masse m = 1300 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 45° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 11000 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 9192.4,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1300 × 10 = 13000 N, soit 6500 N de part verticale par brin.",
+        "T = 6500 ÷ cos 45° = 9192,4 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 6500/cos(45) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 11000 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 9192,4 N, limite 11000 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "m": 950,
+      "beta": 60,
+      "limite": 7600.0
+     },
+     "enonce": "Une charge de masse m = 950 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 60° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 7600 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 9500.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 950 × 10 = 9500 N, soit 4750 N de part verticale par brin.",
+        "T = 4750 ÷ cos 60° = 9500 N.",
+        "À 60°, cos β = 0,5 : chaque brin porte le poids entier, doubler les brins ne divise rien."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 4750/cos(60) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 7600 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 9500 N, limite 7600 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "m": 700,
+      "beta": 0,
+      "limite": 4200.0
+     },
+     "enonce": "Une charge de masse m = 700 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 0° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 4200 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 3500.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 700 × 10 = 7000 N, soit 3500 N de part verticale par brin.",
+        "T = 3500 ÷ cos 0° = 3500 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 3500/cos(0) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 4200 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 3500 N, limite 4200 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "m": 1600,
+      "beta": 30,
+      "limite": 7400.0
+     },
+     "enonce": "Une charge de masse m = 1600 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 30° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 7400 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 9237.6,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1600 × 10 = 16000 N, soit 8000 N de part verticale par brin.",
+        "T = 8000 ÷ cos 30° = 9237,6 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 8000/cos(30) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 7400 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 9237,6 N, limite 7400 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "m": 850,
+      "beta": 45,
+      "limite": 4800.0
+     },
+     "enonce": "Une charge de masse m = 850 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 45° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 4800 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 6010.4,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 850 × 10 = 8500 N, soit 4250 N de part verticale par brin.",
+        "T = 4250 ÷ cos 45° = 6010,4 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 4250/cos(45) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 4800 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 6010,4 N, limite 4800 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "m": 1050,
+      "beta": 60,
+      "limite": 12600.0
+     },
+     "enonce": "Une charge de masse m = 1050 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 60° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 12600 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 10500.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1050 × 10 = 10500 N, soit 5250 N de part verticale par brin.",
+        "T = 5250 ÷ cos 60° = 10500 N.",
+        "À 60°, cos β = 0,5 : chaque brin porte le poids entier, doubler les brins ne divise rien."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 5250/cos(60) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 12600 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 10500 N, limite 12600 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "m": 550,
+      "beta": 45,
+      "limite": 3100.0
+     },
+     "enonce": "Une charge de masse m = 550 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 45° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 3100 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 3889.1,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 550 × 10 = 5500 N, soit 2750 N de part verticale par brin.",
+        "T = 2750 ÷ cos 45° = 3889,1 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 2750/cos(45) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 3100 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 3889,1 N, limite 3100 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "m": 1400,
+      "beta": 30,
+      "limite": 9700.0
+     },
+     "enonce": "Une charge de masse m = 1400 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 30° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 9700 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 8082.9,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1400 × 10 = 14000 N, soit 7000 N de part verticale par brin.",
+        "T = 7000 ÷ cos 30° = 8082,9 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 7000/cos(30) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 9700 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 8082,9 N, limite 9700 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "m": 1250,
+      "beta": 60,
+      "limite": 15000.0
+     },
+     "enonce": "Une charge de masse m = 1250 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 60° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 15000 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 12500.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1250 × 10 = 12500 N, soit 6250 N de part verticale par brin.",
+        "T = 6250 ÷ cos 60° = 12500 N.",
+        "À 60°, cos β = 0,5 : chaque brin porte le poids entier, doubler les brins ne divise rien."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 6250/cos(60) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 15000 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 12500 N, limite 15000 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "m": 480,
+      "beta": 45,
+      "limite": 2700.0
+     },
+     "enonce": "Une charge de masse m = 480 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 45° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 2700 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 3394.1,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 480 × 10 = 4800 N, soit 2400 N de part verticale par brin.",
+        "T = 2400 ÷ cos 45° = 3394,1 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 2400/cos(45) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 2700 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 3394,1 N, limite 2700 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "m": 1700,
+      "beta": 45,
+      "limite": 9600.0
+     },
+     "enonce": "Une charge de masse m = 1700 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 45° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 9600 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 12020.8,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1700 × 10 = 17000 N, soit 8500 N de part verticale par brin.",
+        "T = 8500 ÷ cos 45° = 12020,8 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 8500/cos(45) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 9600 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 12020,8 N, limite 9600 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "m": 720,
+      "beta": 30,
+      "limite": 5000.0
+     },
+     "enonce": "Une charge de masse m = 720 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 30° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 5000 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 4156.9,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 720 × 10 = 7200 N, soit 3600 N de part verticale par brin.",
+        "T = 3600 ÷ cos 30° = 4156,9 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 3600/cos(30) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 5000 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 4156,9 N, limite 5000 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "m": 980,
+      "beta": 60,
+      "limite": 7800.0
+     },
+     "enonce": "Une charge de masse m = 980 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 60° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 7800 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 9800.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 980 × 10 = 9800 N, soit 4900 N de part verticale par brin.",
+        "T = 4900 ÷ cos 60° = 9800 N.",
+        "À 60°, cos β = 0,5 : chaque brin porte le poids entier, doubler les brins ne divise rien."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 4900/cos(60) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 7800 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 9800 N, limite 7800 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "m": 1150,
+      "beta": 45,
+      "limite": 9800.0
+     },
+     "enonce": "Une charge de masse m = 1150 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 45° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 9800 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 8131.7,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1150 × 10 = 11500 N, soit 5750 N de part verticale par brin.",
+        "T = 5750 ÷ cos 45° = 8131,7 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 5750/cos(45) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 9800 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 8131,7 N, limite 9800 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "m": 620,
+      "beta": 60,
+      "limite": 7400.0
+     },
+     "enonce": "Une charge de masse m = 620 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 60° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 7400 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 6200.0,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 620 × 10 = 6200 N, soit 3100 N de part verticale par brin.",
+        "T = 3100 ÷ cos 60° = 6200 N.",
+        "À 60°, cos β = 0,5 : chaque brin porte le poids entier, doubler les brins ne divise rien."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 3100/cos(60) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 7400 N ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 6200 N, limite 7400 N : oui, levage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "m": 1550,
+      "beta": 30,
+      "limite": 7200.0
+     },
+     "enonce": "Une charge de masse m = 1550 kg est levée par 2 brins d'élingue symétriques, inclinés de β = 30° sur la verticale. On prend g = 10 N/kg. Formules données : P = m × g, part verticale par brin = P ÷ 2, tension d'un brin T = (P ÷ 2) ÷ cos β. Chaque brin est limité à 7200 N de tension.",
+     "questions": [
+      {
+       "texte": "Tension T dans un brin d'élingue",
+       "unite": "N",
+       "reponse": 8948.9,
+       "indices": [
+        "Chaque brin ne porte verticalement que la moitié du poids, mais il est incliné : on divise par cos β.",
+        "Vérifie que la calculatrice est en mode degré avant de taper cos."
+       ],
+       "corrige": [
+        "P = 1550 × 10 = 15500 N, soit 7750 N de part verticale par brin.",
+        "T = 7750 ÷ cos 30° = 8948,9 N.",
+        "Plus l'angle grandit, plus la tension dépasse la simple moitié du poids."
+       ],
+       "calculatrice": "NumWorks/Casio (mode degré) : tape 7750/cos(30) puis Entrée/EXE."
+      },
+      {
+       "texte": "Chaque brin respecte-t-il sa limite de 7200 N ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la tension trouvée à la question 1 à la limite d'un brin.",
+        "Au-dessus, il faut des brins plus gros ou un angle plus faible."
+       ],
+       "corrige": [
+        "T = 8948,9 N, limite 7200 N : non, brins surchargés : réduire l'angle ou changer d'élingue."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -4382,7 +5592,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-meca';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4392,7 +5602,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

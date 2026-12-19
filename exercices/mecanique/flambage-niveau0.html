@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
     <p class="eyebrow">Mécanique appliquée</p>
     <h1>Flambage</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4339,6 +4341,1184 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-meca-flambage-domaine-euler",
+   "titre": "Passerelle — Euler ou pas Euler ?",
+   "notion": "Élancement λ = Lf ÷ i, domaine λ > λc",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "Lf": 2000,
+      "i": 20,
+      "lambda_c": 75
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2000 mm et un rayon de giration i = 20 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 75 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 100.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2000 ÷ 20."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2000 ÷ 20 = 100.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000/20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 75) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 100 et λc = 75 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "Lf": 1500,
+      "i": 25,
+      "lambda_c": 92
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1500 mm et un rayon de giration i = 25 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 92 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 60.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1500 ÷ 25."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1500 ÷ 25 = 60.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1500/25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 92) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 60 et λc = 92 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "Lf": 2400,
+      "i": 16,
+      "lambda_c": 75
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2400 mm et un rayon de giration i = 16 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 75 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 150.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2400 ÷ 16."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2400 ÷ 16 = 150.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400/16 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 75) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 150 et λc = 75 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "Lf": 1000,
+      "i": 20,
+      "lambda_c": 92
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1000 mm et un rayon de giration i = 20 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 92 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1000 ÷ 20."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1000 ÷ 20 = 50.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000/20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 92) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 50 et λc = 92 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "Lf": 2750,
+      "i": 25,
+      "lambda_c": 75
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2750 mm et un rayon de giration i = 25 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 75 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 110.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2750 ÷ 25."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2750 ÷ 25 = 110.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2750/25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 75) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 110 et λc = 75 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "Lf": 1800,
+      "i": 30,
+      "lambda_c": 92
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1800 mm et un rayon de giration i = 30 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 92 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 60.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1800 ÷ 30."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1800 ÷ 30 = 60.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1800/30 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 92) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 60 et λc = 92 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "Lf": 2200,
+      "i": 22,
+      "lambda_c": 80
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2200 mm et un rayon de giration i = 22 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 80 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 100.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2200 ÷ 22."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2200 ÷ 22 = 100.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2200/22 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 80) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 100 et λc = 80 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "Lf": 900,
+      "i": 15,
+      "lambda_c": 75
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 900 mm et un rayon de giration i = 15 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 75 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 60.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 900 ÷ 15."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 900 ÷ 15 = 60.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 900/15 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 75) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 60 et λc = 75 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "Lf": 2600,
+      "i": 20,
+      "lambda_c": 92
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2600 mm et un rayon de giration i = 20 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 92 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 130.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2600 ÷ 20."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2600 ÷ 20 = 130.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2600/20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 92) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 130 et λc = 92 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "Lf": 1400,
+      "i": 28,
+      "lambda_c": 80
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1400 mm et un rayon de giration i = 28 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 80 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1400 ÷ 28."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1400 ÷ 28 = 50.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1400/28 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 80) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 50 et λc = 80 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "Lf": 3200,
+      "i": 32,
+      "lambda_c": 75
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 3200 mm et un rayon de giration i = 32 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 75 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 100.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 3200 ÷ 32."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 3200 ÷ 32 = 100.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3200/32 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 75) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 100 et λc = 75 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "Lf": 1100,
+      "i": 11,
+      "lambda_c": 92
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1100 mm et un rayon de giration i = 11 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 92 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 100.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1100 ÷ 11."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1100 ÷ 11 = 100.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1100/11 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 92) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 100 et λc = 92 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "Lf": 2000,
+      "i": 40,
+      "lambda_c": 75
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2000 mm et un rayon de giration i = 40 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 75 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2000 ÷ 40."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2000 ÷ 40 = 50.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000/40 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 75) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 50 et λc = 75 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "Lf": 1750,
+      "i": 25,
+      "lambda_c": 80
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1750 mm et un rayon de giration i = 25 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 80 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 70.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1750 ÷ 25."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1750 ÷ 25 = 70.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1750/25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 80) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 70 et λc = 80 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "Lf": 2800,
+      "i": 28,
+      "lambda_c": 92
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2800 mm et un rayon de giration i = 28 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 92 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 100.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2800 ÷ 28."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2800 ÷ 28 = 100.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2800/28 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 92) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 100 et λc = 92 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "Lf": 1250,
+      "i": 25,
+      "lambda_c": 75
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1250 mm et un rayon de giration i = 25 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 75 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1250 ÷ 25."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1250 ÷ 25 = 50.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1250/25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 75) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 50 et λc = 75 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "Lf": 2100,
+      "i": 21,
+      "lambda_c": 92
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2100 mm et un rayon de giration i = 21 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 92 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 100.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2100 ÷ 21."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2100 ÷ 21 = 100.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2100/21 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 92) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 100 et λc = 92 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "Lf": 1600,
+      "i": 20,
+      "lambda_c": 80
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1600 mm et un rayon de giration i = 20 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 80 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 80.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1600 ÷ 20."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1600 ÷ 20 = 80.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600/20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 80) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 80 et λc = 80 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "Lf": 3570,
+      "i": 34,
+      "lambda_c": 75
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 3570 mm et un rayon de giration i = 34 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 75 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 105.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 3570 ÷ 34."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 3570 ÷ 34 = 105.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3570/34 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 75) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 105 et λc = 75 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "Lf": 950,
+      "i": 19,
+      "lambda_c": 92
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 950 mm et un rayon de giration i = 19 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 92 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 950 ÷ 19."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 950 ÷ 19 = 50.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 950/19 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 92) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 50 et λc = 92 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "Lf": 2300,
+      "i": 23,
+      "lambda_c": 80
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2300 mm et un rayon de giration i = 23 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 80 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 100.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2300 ÷ 23."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2300 ÷ 23 = 100.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2300/23 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 80) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 100 et λc = 80 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "Lf": 1350,
+      "i": 27,
+      "lambda_c": 75
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1350 mm et un rayon de giration i = 27 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 75 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1350 ÷ 27."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1350 ÷ 27 = 50.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1350/27 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 75) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 50 et λc = 75 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "Lf": 2900,
+      "i": 29,
+      "lambda_c": 92
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2900 mm et un rayon de giration i = 29 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 92 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 100.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2900 ÷ 29."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2900 ÷ 29 = 100.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2900/29 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 92) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 100 et λc = 92 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "Lf": 1050,
+      "i": 21,
+      "lambda_c": 80
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1050 mm et un rayon de giration i = 21 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 80 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1050 ÷ 21."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1050 ÷ 21 = 50.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1050/21 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 80) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 50 et λc = 80 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "Lf": 2550,
+      "i": 25,
+      "lambda_c": 75
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2550 mm et un rayon de giration i = 25 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 75 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 102.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2550 ÷ 25."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2550 ÷ 25 = 102.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2550/25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 75) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 102 et λc = 75 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "Lf": 1900,
+      "i": 19,
+      "lambda_c": 92
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1900 mm et un rayon de giration i = 19 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 92 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 100.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1900 ÷ 19."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1900 ÷ 19 = 100.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1900/19 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 92) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 100 et λc = 92 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "Lf": 3100,
+      "i": 31,
+      "lambda_c": 80
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 3100 mm et un rayon de giration i = 31 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 80 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 100.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 3100 ÷ 31."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 3100 ÷ 31 = 100.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3100/31 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 80) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 100 et λc = 80 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "Lf": 1150,
+      "i": 23,
+      "lambda_c": 75
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1150 mm et un rayon de giration i = 23 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 75 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1150 ÷ 23."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1150 ÷ 23 = 50.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1150/23 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 75) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 50 et λc = 75 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "Lf": 2700,
+      "i": 27,
+      "lambda_c": 92
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 2700 mm et un rayon de giration i = 27 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 92 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 100.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 2700 ÷ 27."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 2700 ÷ 27 = 100.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2700/27 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 92) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 100 et λc = 92 : oui, domaine d'Euler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "Lf": 1550,
+      "i": 31,
+      "lambda_c": 80
+     },
+     "enonce": "Un poteau a une longueur de flambement Lf = 1550 mm et un rayon de giration i = 31 mm. Formule donnée : λ = Lf ÷ i. Pour cet acier, l'élancement critique vaut λc = 80 : la formule d'Euler ne s'applique que si λ dépasse λc.",
+     "questions": [
+      {
+       "texte": "Élancement λ du poteau",
+       "unite": "",
+       "reponse": 50.0,
+       "indices": [
+        "L'élancement compare la longueur de flambement au rayon de giration : une simple division, sans unité.",
+        "Remplace : 1550 ÷ 31."
+       ],
+       "corrige": [
+        "λ = Lf ÷ i = 1550 ÷ 31 = 50.",
+        "λ est sans unité : c'est un rapport de deux longueurs en millimètres."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1550/31 puis Entrée/EXE."
+      },
+      {
+       "texte": "Peut-on appliquer la formule d'Euler (λ supérieur à λc = 80) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'élancement trouvé à la question 1 à l'élancement critique λc.",
+        "En dessous de λc, Euler surestime la charge critique : on utilise une autre formule (type Rankine)."
+       ],
+       "corrige": [
+        "λ = 50 et λc = 80 : non, hors domaine d'Euler : ne pas appliquer Euler tel quel."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -4350,7 +5530,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-meca';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4360,7 +5540,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

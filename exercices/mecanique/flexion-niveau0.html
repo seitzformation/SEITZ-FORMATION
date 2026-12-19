@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
     <p class="eyebrow">Mécanique appliquée</p>
     <h1>Flexion</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -3949,6 +3951,1244 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-meca-flexion-plat",
+   "titre": "Passerelle — Le même plat, sur chant ou à plat",
+   "notion": "W = b × h² ÷ 6, σ = M ÷ W, rôle de la hauteur",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "b": 100,
+      "h": 10,
+      "M": 1000,
+      "Rpe": 140
+     },
+     "enonce": "Un plat de 100 × 10 mm est posé à plat (hauteur de flexion h = 10 mm, largeur b = 100 mm) et reprend un moment M = 1000 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 600.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 100 × 10² ÷ 6 = 1666,7 mm³.",
+        "σ = M ÷ W = 1000000 ÷ 1666,7 = 600 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000000/(100×10^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 140 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 600 MPa, Rpe = 140 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "b": 80,
+      "h": 8,
+      "M": 240.0,
+      "Rpe": 180
+     },
+     "enonce": "Un plat de 80 × 8 mm est posé à plat (hauteur de flexion h = 8 mm, largeur b = 80 mm) et reprend un moment M = 240.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 281.2,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 80 × 8² ÷ 6 = 853,3 mm³.",
+        "σ = M ÷ W = 240000.0 ÷ 853,3 = 281,2 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 240000.0/(80×8^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 180 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 281,2 MPa, Rpe = 180 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "b": 120,
+      "h": 12,
+      "M": 300.0,
+      "Rpe": 160
+     },
+     "enonce": "Un plat de 120 × 12 mm est posé à plat (hauteur de flexion h = 12 mm, largeur b = 120 mm) et reprend un moment M = 300.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 160 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 104.2,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 120 × 12² ÷ 6 = 2880 mm³.",
+        "σ = M ÷ W = 300000.0 ÷ 2880 = 104,2 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300000.0/(120×12^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 160 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 104,2 MPa, Rpe = 160 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "b": 60,
+      "h": 6,
+      "M": 50.0,
+      "Rpe": 140
+     },
+     "enonce": "Un plat de 60 × 6 mm est posé à plat (hauteur de flexion h = 6 mm, largeur b = 60 mm) et reprend un moment M = 50.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 138.9,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 60 × 6² ÷ 6 = 360 mm³.",
+        "σ = M ÷ W = 50000.0 ÷ 360 = 138,9 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50000.0/(60×6^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 140 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 138,9 MPa, Rpe = 140 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "b": 100,
+      "h": 12,
+      "M": 600.0,
+      "Rpe": 180
+     },
+     "enonce": "Un plat de 100 × 12 mm est posé à plat (hauteur de flexion h = 12 mm, largeur b = 100 mm) et reprend un moment M = 600.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 250.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 100 × 12² ÷ 6 = 2400 mm³.",
+        "σ = M ÷ W = 600000.0 ÷ 2400 = 250 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 600000.0/(100×12^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 180 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 250 MPa, Rpe = 180 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "b": 90,
+      "h": 10,
+      "M": 360.0,
+      "Rpe": 160
+     },
+     "enonce": "Un plat de 90 × 10 mm est posé à plat (hauteur de flexion h = 10 mm, largeur b = 90 mm) et reprend un moment M = 360.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 160 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 240.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 90 × 10² ÷ 6 = 1500 mm³.",
+        "σ = M ÷ W = 360000.0 ÷ 1500 = 240 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 360000.0/(90×10^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 160 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 240 MPa, Rpe = 160 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "b": 150,
+      "h": 15,
+      "M": 500.0,
+      "Rpe": 140
+     },
+     "enonce": "Un plat de 150 × 15 mm est posé à plat (hauteur de flexion h = 15 mm, largeur b = 150 mm) et reprend un moment M = 500.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 88.9,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 150 × 15² ÷ 6 = 5625 mm³.",
+        "σ = M ÷ W = 500000.0 ÷ 5625 = 88,9 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500000.0/(150×15^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 140 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 88,9 MPa, Rpe = 140 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "b": 70,
+      "h": 7,
+      "M": 170.0,
+      "Rpe": 180
+     },
+     "enonce": "Un plat de 70 × 7 mm est posé à plat (hauteur de flexion h = 7 mm, largeur b = 70 mm) et reprend un moment M = 170.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 297.4,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 70 × 7² ÷ 6 = 571,7 mm³.",
+        "σ = M ÷ W = 170000.0 ÷ 571,7 = 297,4 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 170000.0/(70×7^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 180 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 297,4 MPa, Rpe = 180 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "b": 110,
+      "h": 11,
+      "M": 220.0,
+      "Rpe": 160
+     },
+     "enonce": "Un plat de 110 × 11 mm est posé à plat (hauteur de flexion h = 11 mm, largeur b = 110 mm) et reprend un moment M = 220.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 160 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 99.2,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 110 × 11² ÷ 6 = 2218,3 mm³.",
+        "σ = M ÷ W = 220000.0 ÷ 2218,3 = 99,2 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 220000.0/(110×11^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 160 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 99,2 MPa, Rpe = 160 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "b": 100,
+      "h": 8,
+      "M": 320.0,
+      "Rpe": 140
+     },
+     "enonce": "Un plat de 100 × 8 mm est posé à plat (hauteur de flexion h = 8 mm, largeur b = 100 mm) et reprend un moment M = 320.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 300.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 100 × 8² ÷ 6 = 1066,7 mm³.",
+        "σ = M ÷ W = 320000.0 ÷ 1066,7 = 300 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 320000.0/(100×8^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 140 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 300 MPa, Rpe = 140 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "b": 80,
+      "h": 10,
+      "M": 400.0,
+      "Rpe": 180
+     },
+     "enonce": "Un plat de 80 × 10 mm est posé à plat (hauteur de flexion h = 10 mm, largeur b = 80 mm) et reprend un moment M = 400.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 300.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 80 × 10² ÷ 6 = 1333,3 mm³.",
+        "σ = M ÷ W = 400000.0 ÷ 1333,3 = 300 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400000.0/(80×10^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 180 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 300 MPa, Rpe = 180 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "b": 130,
+      "h": 13,
+      "M": 370.0,
+      "Rpe": 160
+     },
+     "enonce": "Un plat de 130 × 13 mm est posé à plat (hauteur de flexion h = 13 mm, largeur b = 130 mm) et reprend un moment M = 370.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 160 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 101.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 130 × 13² ÷ 6 = 3661,7 mm³.",
+        "σ = M ÷ W = 370000.0 ÷ 3661,7 = 101 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 370000.0/(130×13^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 160 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 101 MPa, Rpe = 160 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "b": 60,
+      "h": 10,
+      "M": 80.0,
+      "Rpe": 140
+     },
+     "enonce": "Un plat de 60 × 10 mm est posé à plat (hauteur de flexion h = 10 mm, largeur b = 60 mm) et reprend un moment M = 80.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 80.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 60 × 10² ÷ 6 = 1000 mm³.",
+        "σ = M ÷ W = 80000.0 ÷ 1000 = 80 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80000.0/(60×10^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 140 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 80 MPa, Rpe = 140 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "b": 140,
+      "h": 14,
+      "M": 1120.0,
+      "Rpe": 180
+     },
+     "enonce": "Un plat de 140 × 14 mm est posé à plat (hauteur de flexion h = 14 mm, largeur b = 140 mm) et reprend un moment M = 1120.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 244.9,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 140 × 14² ÷ 6 = 4573,3 mm³.",
+        "σ = M ÷ W = 1120000.0 ÷ 4573,3 = 244,9 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1120000.0/(140×14^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 180 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 244,9 MPa, Rpe = 180 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "b": 90,
+      "h": 9,
+      "M": 140.0,
+      "Rpe": 160
+     },
+     "enonce": "Un plat de 90 × 9 mm est posé à plat (hauteur de flexion h = 9 mm, largeur b = 90 mm) et reprend un moment M = 140.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 160 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 115.2,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 90 × 9² ÷ 6 = 1215 mm³.",
+        "σ = M ÷ W = 140000.0 ÷ 1215 = 115,2 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 140000.0/(90×9^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 160 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 115,2 MPa, Rpe = 160 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "b": 120,
+      "h": 10,
+      "M": 480.0,
+      "Rpe": 140
+     },
+     "enonce": "Un plat de 120 × 10 mm est posé à plat (hauteur de flexion h = 10 mm, largeur b = 120 mm) et reprend un moment M = 480.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 240.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 120 × 10² ÷ 6 = 2000 mm³.",
+        "σ = M ÷ W = 480000.0 ÷ 2000 = 240 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 480000.0/(120×10^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 140 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 240 MPa, Rpe = 140 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "b": 100,
+      "h": 15,
+      "M": 380.0,
+      "Rpe": 180
+     },
+     "enonce": "Un plat de 100 × 15 mm est posé à plat (hauteur de flexion h = 15 mm, largeur b = 100 mm) et reprend un moment M = 380.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 101.3,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 100 × 15² ÷ 6 = 3750 mm³.",
+        "σ = M ÷ W = 380000.0 ÷ 3750 = 101,3 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 380000.0/(100×15^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 180 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 101,3 MPa, Rpe = 180 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "b": 75,
+      "h": 5,
+      "M": 120.0,
+      "Rpe": 160
+     },
+     "enonce": "Un plat de 75 × 5 mm est posé à plat (hauteur de flexion h = 5 mm, largeur b = 75 mm) et reprend un moment M = 120.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 160 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 384.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 75 × 5² ÷ 6 = 312,5 mm³.",
+        "σ = M ÷ W = 120000.0 ÷ 312,5 = 384 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120000.0/(75×5^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 160 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 384 MPa, Rpe = 160 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "b": 85,
+      "h": 17,
+      "M": 680.0,
+      "Rpe": 140
+     },
+     "enonce": "Un plat de 85 × 17 mm est posé à plat (hauteur de flexion h = 17 mm, largeur b = 85 mm) et reprend un moment M = 680.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 166.1,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 85 × 17² ÷ 6 = 4094,2 mm³.",
+        "σ = M ÷ W = 680000.0 ÷ 4094,2 = 166,1 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 680000.0/(85×17^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 140 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 166,1 MPa, Rpe = 140 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "b": 95,
+      "h": 19,
+      "M": 320.0,
+      "Rpe": 180
+     },
+     "enonce": "Un plat de 95 × 19 mm est posé à plat (hauteur de flexion h = 19 mm, largeur b = 95 mm) et reprend un moment M = 320.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 56.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 95 × 19² ÷ 6 = 5715,8 mm³.",
+        "σ = M ÷ W = 320000.0 ÷ 5715,8 = 56 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 320000.0/(95×19^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 180 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 56 MPa, Rpe = 180 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "b": 105,
+      "h": 7,
+      "M": 290.0,
+      "Rpe": 160
+     },
+     "enonce": "Un plat de 105 × 7 mm est posé à plat (hauteur de flexion h = 7 mm, largeur b = 105 mm) et reprend un moment M = 290.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 160 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 338.2,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 105 × 7² ÷ 6 = 857,5 mm³.",
+        "σ = M ÷ W = 290000.0 ÷ 857,5 = 338,2 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 290000.0/(105×7^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 160 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 338,2 MPa, Rpe = 160 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "b": 115,
+      "h": 23,
+      "M": 380.0,
+      "Rpe": 140
+     },
+     "enonce": "Un plat de 115 × 23 mm est posé à plat (hauteur de flexion h = 23 mm, largeur b = 115 mm) et reprend un moment M = 380.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 37.5,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 115 × 23² ÷ 6 = 10139,2 mm³.",
+        "σ = M ÷ W = 380000.0 ÷ 10139,2 = 37,5 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 380000.0/(115×23^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 140 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 37,5 MPa, Rpe = 140 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "b": 65,
+      "h": 13,
+      "M": 140.0,
+      "Rpe": 180
+     },
+     "enonce": "Un plat de 65 × 13 mm est posé à plat (hauteur de flexion h = 13 mm, largeur b = 65 mm) et reprend un moment M = 140.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 76.5,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 65 × 13² ÷ 6 = 1830,8 mm³.",
+        "σ = M ÷ W = 140000.0 ÷ 1830,8 = 76,5 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 140000.0/(65×13^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 180 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 76,5 MPa, Rpe = 180 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "b": 125,
+      "h": 25,
+      "M": 1250.0,
+      "Rpe": 160
+     },
+     "enonce": "Un plat de 125 × 25 mm est posé à plat (hauteur de flexion h = 25 mm, largeur b = 125 mm) et reprend un moment M = 1250.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 160 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 96.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 125 × 25² ÷ 6 = 13020,8 mm³.",
+        "σ = M ÷ W = 1250000.0 ÷ 13020,8 = 96 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1250000.0/(125×25^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 160 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 96 MPa, Rpe = 160 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "b": 55,
+      "h": 11,
+      "M": 240.0,
+      "Rpe": 140
+     },
+     "enonce": "Un plat de 55 × 11 mm est posé à plat (hauteur de flexion h = 11 mm, largeur b = 55 mm) et reprend un moment M = 240.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 216.4,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 55 × 11² ÷ 6 = 1109,2 mm³.",
+        "σ = M ÷ W = 240000.0 ÷ 1109,2 = 216,4 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 240000.0/(55×11^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 140 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 216,4 MPa, Rpe = 140 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "b": 135,
+      "h": 9,
+      "M": 200.0,
+      "Rpe": 180
+     },
+     "enonce": "Un plat de 135 × 9 mm est posé à plat (hauteur de flexion h = 9 mm, largeur b = 135 mm) et reprend un moment M = 200.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 109.7,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 135 × 9² ÷ 6 = 1822,5 mm³.",
+        "σ = M ÷ W = 200000.0 ÷ 1822,5 = 109,7 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200000.0/(135×9^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 180 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 109,7 MPa, Rpe = 180 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "b": 145,
+      "h": 29,
+      "M": 1740.0,
+      "Rpe": 160
+     },
+     "enonce": "Un plat de 145 × 29 mm est posé à plat (hauteur de flexion h = 29 mm, largeur b = 145 mm) et reprend un moment M = 1740.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 160 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 85.6,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 145 × 29² ÷ 6 = 20324,2 mm³.",
+        "σ = M ÷ W = 1740000.0 ÷ 20324,2 = 85,6 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1740000.0/(145×29^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 160 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 85,6 MPa, Rpe = 160 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "b": 95,
+      "h": 5,
+      "M": 60.0,
+      "Rpe": 140
+     },
+     "enonce": "Un plat de 95 × 5 mm est posé à plat (hauteur de flexion h = 5 mm, largeur b = 95 mm) et reprend un moment M = 60.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 140 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 151.6,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 95 × 5² ÷ 6 = 395,8 mm³.",
+        "σ = M ÷ W = 60000.0 ÷ 395,8 = 151,6 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60000.0/(95×5^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 140 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 151,6 MPa, Rpe = 140 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "b": 85,
+      "h": 10,
+      "M": 110.0,
+      "Rpe": 180
+     },
+     "enonce": "Un plat de 85 × 10 mm est posé à plat (hauteur de flexion h = 10 mm, largeur b = 85 mm) et reprend un moment M = 110.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 180 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 77.6,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 85 × 10² ÷ 6 = 1416,7 mm³.",
+        "σ = M ÷ W = 110000.0 ÷ 1416,7 = 77,6 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110000.0/(85×10^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 180 MPa) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 77,6 MPa, Rpe = 180 MPa : oui, le plat à plat suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "b": 115,
+      "h": 10,
+      "M": 460.0,
+      "Rpe": 160
+     },
+     "enonce": "Un plat de 115 × 10 mm est posé à plat (hauteur de flexion h = 10 mm, largeur b = 115 mm) et reprend un moment M = 460.0 N·m. Formules données : W = b × h² ÷ 6 et σ = M ÷ W, avec M en N·mm et W en mm³ pour obtenir σ en MPa. La contrainte admissible vaut Rpe = 160 MPa.",
+     "questions": [
+      {
+       "texte": "Contrainte de flexion σ dans le plat à plat",
+       "unite": "MPa",
+       "reponse": 240.0,
+       "indices": [
+        "Commence par le module de flexion W : c'est la hauteur h qui compte, au carré. À plat, h est la petite dimension.",
+        "Convertis le moment en N·mm (× 1000) avant de diviser par W."
+       ],
+       "corrige": [
+        "W = 115 × 10² ÷ 6 = 1916,7 mm³.",
+        "σ = M ÷ W = 460000.0 ÷ 1916,7 = 240 MPa.",
+        "Sur chant, la hauteur serait la grande dimension : W et la résistance grimperaient fortement."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 460000.0/(115×10^2/6) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le plat à plat résiste-t-il (σ inférieur ou égal à Rpe = 160 MPa) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la contrainte trouvée à la question 1 à la contrainte admissible.",
+        "Au-dessus de Rpe, on met le plat sur chant ou on change de section."
+       ],
+       "corrige": [
+        "σ = 240 MPa, Rpe = 160 MPa : non, il faut mettre le plat sur chant."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -3960,7 +5200,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-meca';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -3970,7 +5210,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
