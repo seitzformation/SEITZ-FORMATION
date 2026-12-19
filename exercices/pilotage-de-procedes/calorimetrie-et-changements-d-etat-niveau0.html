@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>Calorimétrie et changements d'état</h1>
-    <p class="sub">4 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">5 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -2711,6 +2713,1064 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pp-vapeur-cuve",
+   "titre": "Combien de vapeur pour chauffer la cuve ?",
+   "notion": "Passerelle thermique : bilan d'une double enveloppe",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Chauffe d'une cuve d'eau de 100 kg de 20 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 4.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 100 × 4 × 20 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 100 × 4 × 20 = 8000 kJ.",
+        "Donc masse de vapeur nécessaire = 4 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 * 4 * 20 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 4 kg pour 10 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Chauffe d'une cuve d'eau de 200 kg de 30 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 12.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 200 × 4 × 30 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 200 × 4 × 30 = 24000 kJ.",
+        "Donc masse de vapeur nécessaire = 12 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 * 4 * 30 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 12 kg pour 10 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Chauffe d'une cuve d'eau de 100 kg de 30 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 6.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 100 × 4 × 30 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 100 × 4 × 30 = 12000 kJ.",
+        "Donc masse de vapeur nécessaire = 6 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 * 4 * 30 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 6 kg pour 10 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Chauffe d'une cuve d'eau de 200 kg de 40 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 16.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 200 × 4 × 40 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 200 × 4 × 40 = 32000 kJ.",
+        "Donc masse de vapeur nécessaire = 16 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 * 4 * 40 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 16 kg pour 10 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Chauffe d'une cuve d'eau de 100 kg de 40 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 8.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 100 × 4 × 40 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 100 × 4 × 40 = 16000 kJ.",
+        "Donc masse de vapeur nécessaire = 8 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 * 4 * 40 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 8 kg pour 10 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Chauffe d'une cuve d'eau de 200 kg de 50 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 20.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 200 × 4 × 50 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 200 × 4 × 50 = 40000 kJ.",
+        "Donc masse de vapeur nécessaire = 20 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 * 4 * 50 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 20 kg pour 10 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Chauffe d'une cuve d'eau de 100 kg de 50 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 10.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 100 × 4 × 50 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 100 × 4 × 50 = 20000 kJ.",
+        "Donc masse de vapeur nécessaire = 10 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 * 4 * 50 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 10 kg pour 10 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Chauffe d'une cuve d'eau de 300 kg de 30 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 18.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 300 × 4 × 30 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 300 × 4 × 30 = 36000 kJ.",
+        "Donc masse de vapeur nécessaire = 18 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 * 4 * 30 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 18 kg pour 10 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Chauffe d'une cuve d'eau de 200 kg de 30 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 15 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 12.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 200 × 4 × 30 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 200 × 4 × 30 = 24000 kJ.",
+        "Donc masse de vapeur nécessaire = 12 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 * 4 * 30 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 12 kg pour 15 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Chauffe d'une cuve d'eau de 300 kg de 40 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 24.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 300 × 4 × 40 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 300 × 4 × 40 = 48000 kJ.",
+        "Donc masse de vapeur nécessaire = 24 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 * 4 * 40 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 24 kg pour 10 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Chauffe d'une cuve d'eau de 200 kg de 40 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 25 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 16.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 200 × 4 × 40 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 200 × 4 × 40 = 32000 kJ.",
+        "Donc masse de vapeur nécessaire = 16 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 * 4 * 40 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 16 kg pour 25 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Chauffe d'une cuve d'eau de 300 kg de 50 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 30.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 300 × 4 × 50 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 300 × 4 × 50 = 60000 kJ.",
+        "Donc masse de vapeur nécessaire = 30 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 * 4 * 50 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 30 kg pour 10 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Chauffe d'une cuve d'eau de 200 kg de 50 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 25 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 20.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 200 × 4 × 50 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 200 × 4 × 50 = 40000 kJ.",
+        "Donc masse de vapeur nécessaire = 20 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 * 4 * 50 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 20 kg pour 25 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Chauffe d'une cuve d'eau de 400 kg de 40 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 32.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 400 × 4 × 40 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 400 × 4 × 40 = 64000 kJ.",
+        "Donc masse de vapeur nécessaire = 32 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 * 4 * 40 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 32 kg pour 10 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Chauffe d'une cuve d'eau de 300 kg de 30 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 25 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 18.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 300 × 4 × 30 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 300 × 4 × 30 = 36000 kJ.",
+        "Donc masse de vapeur nécessaire = 18 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 * 4 * 30 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 18 kg pour 25 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Chauffe d'une cuve d'eau de 400 kg de 50 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 40.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 400 × 4 × 50 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 400 × 4 × 50 = 80000 kJ.",
+        "Donc masse de vapeur nécessaire = 40 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 * 4 * 50 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 40 kg pour 10 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Chauffe d'une cuve d'eau de 300 kg de 40 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 25 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 24.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 300 × 4 × 40 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 300 × 4 × 40 = 48000 kJ.",
+        "Donc masse de vapeur nécessaire = 24 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 * 4 * 40 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 24 kg pour 25 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Chauffe d'une cuve d'eau de 500 kg de 50 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 50.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 500 × 4 × 50 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 500 × 4 × 50 = 100000 kJ.",
+        "Donc masse de vapeur nécessaire = 50 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 500 * 4 * 50 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 50 kg pour 10 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Chauffe d'une cuve d'eau de 300 kg de 50 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 40 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 30.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 300 × 4 × 50 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 300 × 4 × 50 = 60000 kJ.",
+        "Donc masse de vapeur nécessaire = 30 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 * 4 * 50 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 30 kg pour 40 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Chauffe d'une cuve d'eau de 200 kg de 40 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 15 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 16.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 200 × 4 × 40 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 200 × 4 × 40 = 32000 kJ.",
+        "Donc masse de vapeur nécessaire = 16 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 * 4 * 40 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 16 kg pour 15 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Chauffe d'une cuve d'eau de 400 kg de 40 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 40 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 32.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 400 × 4 × 40 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 400 × 4 × 40 = 64000 kJ.",
+        "Donc masse de vapeur nécessaire = 32 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 * 4 * 40 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 32 kg pour 40 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Chauffe d'une cuve d'eau de 200 kg de 50 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 15 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 20.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 200 × 4 × 50 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 200 × 4 × 50 = 40000 kJ.",
+        "Donc masse de vapeur nécessaire = 20 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200 * 4 * 50 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 20 kg pour 15 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Chauffe d'une cuve d'eau de 400 kg de 50 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 40 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 40.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 400 × 4 × 50 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 400 × 4 × 50 = 80000 kJ.",
+        "Donc masse de vapeur nécessaire = 40 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 400 * 4 * 50 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 40 kg pour 40 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Chauffe d'une cuve d'eau de 300 kg de 20 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 10 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 12.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 300 × 4 × 20 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 300 × 4 × 20 = 24000 kJ.",
+        "Donc masse de vapeur nécessaire = 12 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 * 4 * 20 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 12 kg pour 10 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Chauffe d'une cuve d'eau de 100 kg de 20 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 15 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 4.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 100 × 4 × 20 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 100 × 4 × 20 = 8000 kJ.",
+        "Donc masse de vapeur nécessaire = 4 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 * 4 * 20 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 4 kg pour 15 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Chauffe d'une cuve d'eau de 300 kg de 30 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 15 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 18.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 300 × 4 × 30 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 300 × 4 × 30 = 36000 kJ.",
+        "Donc masse de vapeur nécessaire = 18 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 * 4 * 30 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 18 kg pour 15 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Chauffe d'une cuve d'eau de 100 kg de 20 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 25 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 4.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 100 × 4 × 20 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 100 × 4 × 20 = 8000 kJ.",
+        "Donc masse de vapeur nécessaire = 4 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 * 4 * 20 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 4 kg pour 25 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Chauffe d'une cuve d'eau de 300 kg de 40 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 15 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 24.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 300 × 4 × 40 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 300 × 4 × 40 = 48000 kJ.",
+        "Donc masse de vapeur nécessaire = 24 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 * 4 * 40 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 24 kg pour 15 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Chauffe d'une cuve d'eau de 100 kg de 20 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 40 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 4.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 100 × 4 × 20 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 100 × 4 × 20 = 8000 kJ.",
+        "Donc masse de vapeur nécessaire = 4 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 * 4 * 20 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 4 kg pour 40 kg disponibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Chauffe d'une cuve d'eau de 300 kg de 50 °C par injection de vapeur. Données arrondies du poste : c = 4 kJ/(kg·K) pour l'eau, chaleur latente de la vapeur L = 2 000 kJ/kg. Le réseau peut fournir 15 kg de vapeur sur la chauffe. Formule donnée : masse de vapeur = m × c × Δθ ÷ L.",
+     "questions": [
+      {
+       "texte": "Masse de vapeur nécessaire",
+       "unite": "kg",
+       "reponse": 30.0,
+       "indices": [
+        "Énergie à fournir m × c × Δθ, divisée par l'énergie apportée par chaque kg de vapeur.",
+        "Calcule : 300 × 4 × 50 ÷ 2000."
+       ],
+       "corrige": [
+        "Énergie : 300 × 4 × 50 = 60000 kJ.",
+        "Donc masse de vapeur nécessaire = 30 kg."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 300 * 4 * 50 / 2000 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le réseau vapeur suffit-il pour cette chauffe ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la masse de vapeur trouvée à ce que le réseau peut fournir, donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Besoin 30 kg pour 15 kg disponibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -2722,7 +3782,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -2732,7 +3792,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

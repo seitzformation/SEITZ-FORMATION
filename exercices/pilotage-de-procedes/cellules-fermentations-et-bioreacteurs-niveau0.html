@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>Cellules, fermentations et bioréacteurs</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -3589,6 +3591,1064 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pp-chemostat",
+   "titre": "Le chemostat tient-il ?",
+   "notion": "Passerelle bioréacteurs : valider une consigne de débit",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 1 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.2,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 1 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 1 = 5 h.",
+        "Donc taux de dilution D = 0,2 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,2 h⁻¹ pour μmax = 0,25 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 2 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.4,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 2 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 2 = 2,5 h.",
+        "Donc taux de dilution D = 0,4 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,4 h⁻¹ pour μmax = 0,25 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Chemostat de volume utile 10 m³ alimenté en continu à 1 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.1,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 1 ÷ 10."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 10 ÷ 1 = 10 h.",
+        "Donc taux de dilution D = 0,1 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 / 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,1 h⁻¹ pour μmax = 0,25 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 3 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.6,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 3 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 3 = 1,67 h.",
+        "Donc taux de dilution D = 0,6 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,6 h⁻¹ pour μmax = 0,25 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Chemostat de volume utile 10 m³ alimenté en continu à 3 m³/h. La souche a un taux de croissance maximal μmax = 0,35 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.3,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 3 ÷ 10."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 10 ÷ 3 = 3,33 h.",
+        "Donc taux de dilution D = 0,3 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 / 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,3 h⁻¹ pour μmax = 0,35 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 4 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.8,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 4 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 4 = 1,25 h.",
+        "Donc taux de dilution D = 0,8 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,8 h⁻¹ pour μmax = 0,25 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Chemostat de volume utile 20 m³ alimenté en continu à 1 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.05,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 1 ÷ 20."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 20 ÷ 1 = 20 h.",
+        "Donc taux de dilution D = 0,05 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 / 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,05 h⁻¹ pour μmax = 0,25 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 5 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 1.0,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 5 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 5 = 1 h.",
+        "Donc taux de dilution D = 1 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 1 h⁻¹ pour μmax = 0,25 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Chemostat de volume utile 20 m³ alimenté en continu à 3 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.15,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 3 ÷ 20."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 20 ÷ 3 = 6,67 h.",
+        "Donc taux de dilution D = 0,15 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 / 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,15 h⁻¹ pour μmax = 0,25 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 8 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 1.6,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 8 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 8 = 0,62 h.",
+        "Donc taux de dilution D = 1,6 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 1,6 h⁻¹ pour μmax = 0,25 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Chemostat de volume utile 20 m³ alimenté en continu à 5 m³/h. La souche a un taux de croissance maximal μmax = 0,35 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.25,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 5 ÷ 20."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 20 ÷ 5 = 4 h.",
+        "Donc taux de dilution D = 0,25 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 / 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,25 h⁻¹ pour μmax = 0,35 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 10 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 2.0,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 10 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 10 = 0,5 h.",
+        "Donc taux de dilution D = 2 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 2 h⁻¹ pour μmax = 0,25 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Chemostat de volume utile 25 m³ alimenté en continu à 1 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.04,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 1 ÷ 25."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 25 ÷ 1 = 25 h.",
+        "Donc taux de dilution D = 0,04 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 / 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,04 h⁻¹ pour μmax = 0,25 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Chemostat de volume utile 10 m³ alimenté en continu à 3 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.3,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 3 ÷ 10."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 10 ÷ 3 = 3,33 h.",
+        "Donc taux de dilution D = 0,3 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 / 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,3 h⁻¹ pour μmax = 0,25 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Chemostat de volume utile 25 m³ alimenté en continu à 2 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.08,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 2 ÷ 25."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 25 ÷ 2 = 12,5 h.",
+        "Donc taux de dilution D = 0,08 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 / 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,08 h⁻¹ pour μmax = 0,25 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Chemostat de volume utile 10 m³ alimenté en continu à 5 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.5,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 5 ÷ 10."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 10 ÷ 5 = 2 h.",
+        "Donc taux de dilution D = 0,5 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 / 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,5 h⁻¹ pour μmax = 0,25 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Chemostat de volume utile 25 m³ alimenté en continu à 3 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.12,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 3 ÷ 25."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 25 ÷ 3 = 8,33 h.",
+        "Donc taux de dilution D = 0,12 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 / 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,12 h⁻¹ pour μmax = 0,25 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Chemostat de volume utile 20 m³ alimenté en continu à 5 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.25,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 5 ÷ 20."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 20 ÷ 5 = 4 h.",
+        "Donc taux de dilution D = 0,25 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 / 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,25 h⁻¹ pour μmax = 0,25 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Chemostat de volume utile 25 m³ alimenté en continu à 4 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.16,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 4 ÷ 25."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 25 ÷ 4 = 6,25 h.",
+        "Donc taux de dilution D = 0,16 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 / 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,16 h⁻¹ pour μmax = 0,25 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Chemostat de volume utile 25 m³ alimenté en continu à 8 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.32,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 8 ÷ 25."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 25 ÷ 8 = 3,12 h.",
+        "Donc taux de dilution D = 0,32 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 / 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,32 h⁻¹ pour μmax = 0,25 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Chemostat de volume utile 25 m³ alimenté en continu à 8 m³/h. La souche a un taux de croissance maximal μmax = 0,35 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.32,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 8 ÷ 25."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 25 ÷ 8 = 3,12 h.",
+        "Donc taux de dilution D = 0,32 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 / 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,32 h⁻¹ pour μmax = 0,35 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 2 m³/h. La souche a un taux de croissance maximal μmax = 0,35 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.4,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 2 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 2 = 2,5 h.",
+        "Donc taux de dilution D = 0,4 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,4 h⁻¹ pour μmax = 0,35 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 1 m³/h. La souche a un taux de croissance maximal μmax = 0,35 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.2,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 1 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 1 = 5 h.",
+        "Donc taux de dilution D = 0,2 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,2 h⁻¹ pour μmax = 0,35 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 3 m³/h. La souche a un taux de croissance maximal μmax = 0,35 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.6,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 3 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 3 = 1,67 h.",
+        "Donc taux de dilution D = 0,6 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,6 h⁻¹ pour μmax = 0,35 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Chemostat de volume utile 10 m³ alimenté en continu à 1 m³/h. La souche a un taux de croissance maximal μmax = 0,35 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.1,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 1 ÷ 10."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 10 ÷ 1 = 10 h.",
+        "Donc taux de dilution D = 0,1 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 / 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,1 h⁻¹ pour μmax = 0,35 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 4 m³/h. La souche a un taux de croissance maximal μmax = 0,35 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.8,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 4 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 4 = 1,25 h.",
+        "Donc taux de dilution D = 0,8 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,8 h⁻¹ pour μmax = 0,35 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Chemostat de volume utile 10 m³ alimenté en continu à 2 m³/h. La souche a un taux de croissance maximal μmax = 0,25 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.2,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 2 ÷ 10."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 10 ÷ 2 = 5 h.",
+        "Donc taux de dilution D = 0,2 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 / 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,2 h⁻¹ pour μmax = 0,25 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 5 m³/h. La souche a un taux de croissance maximal μmax = 0,35 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 1.0,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 5 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 5 = 1 h.",
+        "Donc taux de dilution D = 1 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 1 h⁻¹ pour μmax = 0,35 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Chemostat de volume utile 10 m³ alimenté en continu à 2 m³/h. La souche a un taux de croissance maximal μmax = 0,35 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 0.2,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 2 ÷ 10."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 10 ÷ 2 = 5 h.",
+        "Donc taux de dilution D = 0,2 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 / 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 0,2 h⁻¹ pour μmax = 0,35 h⁻¹ : culture stable.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Chemostat de volume utile 5 m³ alimenté en continu à 8 m³/h. La souche a un taux de croissance maximal μmax = 0,35 h⁻¹. Si le taux de dilution D dépasse μmax, les cellules sont lessivées. Formule donnée : D = débit ÷ volume.",
+     "questions": [
+      {
+       "texte": "Taux de dilution D",
+       "unite": "h⁻¹",
+       "reponse": 1.6,
+       "indices": [
+        "Divise le débit d'alimentation par le volume utile du fermenteur.",
+        "Calcule : 8 ÷ 5."
+       ],
+       "corrige": [
+        "Temps de séjour moyen : 5 ÷ 8 = 0,62 h.",
+        "Donc taux de dilution D = 1,6 h⁻¹."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 / 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le chemostat tient-il sans lessivage ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux de dilution trouvé à μmax donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "D = 1,6 h⁻¹ pour μmax = 0,35 h⁻¹ : lessivage, réduire le débit d'alimentation.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -3600,7 +4660,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -3610,7 +4670,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

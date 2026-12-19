@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>L'eau solvant et l'analyse d'une eau</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4339,6 +4341,1064 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pp-purge-chaudiere",
+   "titre": "Purge de déconcentration de la chaudière",
+   "notion": "Passerelle eau : régler la purge d'après l'analyse",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 80 µS/cm, conductivité mesurée en chaudière 800 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 800 ÷ 80."
+       ],
+       "corrige": [
+        "Chaudière 800 µS/cm, appoint 80 µS/cm.",
+        "Donc taux de concentration = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 / 80 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 10 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 80 µS/cm, conductivité mesurée en chaudière 1200 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 15.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 1200 ÷ 80."
+       ],
+       "corrige": [
+        "Chaudière 1200 µS/cm, appoint 80 µS/cm.",
+        "Donc taux de concentration = 15."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 / 80 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 15 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 100 µS/cm, conductivité mesurée en chaudière 800 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 8.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 800 ÷ 100."
+       ],
+       "corrige": [
+        "Chaudière 800 µS/cm, appoint 100 µS/cm.",
+        "Donc taux de concentration = 8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 / 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 8 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 100 µS/cm, conductivité mesurée en chaudière 1200 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 12.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 1200 ÷ 100."
+       ],
+       "corrige": [
+        "Chaudière 1200 µS/cm, appoint 100 µS/cm.",
+        "Donc taux de concentration = 12."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 / 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 12 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 160 µS/cm, conductivité mesurée en chaudière 800 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 800 ÷ 160."
+       ],
+       "corrige": [
+        "Chaudière 800 µS/cm, appoint 160 µS/cm.",
+        "Donc taux de concentration = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 / 160 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 5 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 80 µS/cm, conductivité mesurée en chaudière 1600 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 20.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 1600 ÷ 80."
+       ],
+       "corrige": [
+        "Chaudière 1600 µS/cm, appoint 80 µS/cm.",
+        "Donc taux de concentration = 20."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 / 80 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 20 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 200 µS/cm, conductivité mesurée en chaudière 800 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 800 ÷ 200."
+       ],
+       "corrige": [
+        "Chaudière 800 µS/cm, appoint 200 µS/cm.",
+        "Donc taux de concentration = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 / 200 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 4 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 100 µS/cm, conductivité mesurée en chaudière 1600 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 16.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 1600 ÷ 100."
+       ],
+       "corrige": [
+        "Chaudière 1600 µS/cm, appoint 100 µS/cm.",
+        "Donc taux de concentration = 16."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 / 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 16 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 250 µS/cm, conductivité mesurée en chaudière 800 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 3.2,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 800 ÷ 250."
+       ],
+       "corrige": [
+        "Chaudière 800 µS/cm, appoint 250 µS/cm.",
+        "Donc taux de concentration = 3,2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 / 250 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 3,2 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 80 µS/cm, conductivité mesurée en chaudière 2000 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 25.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 2000 ÷ 80."
+       ],
+       "corrige": [
+        "Chaudière 2000 µS/cm, appoint 80 µS/cm.",
+        "Donc taux de concentration = 25."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 / 80 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 25 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 400 µS/cm, conductivité mesurée en chaudière 800 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 800 ÷ 400."
+       ],
+       "corrige": [
+        "Chaudière 800 µS/cm, appoint 400 µS/cm.",
+        "Donc taux de concentration = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 / 400 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 2 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 160 µS/cm, conductivité mesurée en chaudière 2000 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 12.5,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 2000 ÷ 160."
+       ],
+       "corrige": [
+        "Chaudière 2000 µS/cm, appoint 160 µS/cm.",
+        "Donc taux de concentration = 12,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2000 / 160 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 12,5 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 500 µS/cm, conductivité mesurée en chaudière 800 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 1.6,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 800 ÷ 500."
+       ],
+       "corrige": [
+        "Chaudière 800 µS/cm, appoint 500 µS/cm.",
+        "Donc taux de concentration = 1,6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 800 / 500 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 1,6 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 80 µS/cm, conductivité mesurée en chaudière 2400 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 30.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 2400 ÷ 80."
+       ],
+       "corrige": [
+        "Chaudière 2400 µS/cm, appoint 80 µS/cm.",
+        "Donc taux de concentration = 30."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400 / 80 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 30 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 160 µS/cm, conductivité mesurée en chaudière 1200 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 7.5,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 1200 ÷ 160."
+       ],
+       "corrige": [
+        "Chaudière 1200 µS/cm, appoint 160 µS/cm.",
+        "Donc taux de concentration = 7,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 / 160 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 7,5 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 100 µS/cm, conductivité mesurée en chaudière 2400 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 24.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 2400 ÷ 100."
+       ],
+       "corrige": [
+        "Chaudière 2400 µS/cm, appoint 100 µS/cm.",
+        "Donc taux de concentration = 24."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400 / 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 24 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 200 µS/cm, conductivité mesurée en chaudière 1200 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 6.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 1200 ÷ 200."
+       ],
+       "corrige": [
+        "Chaudière 1200 µS/cm, appoint 200 µS/cm.",
+        "Donc taux de concentration = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 / 200 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 6 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 80 µS/cm, conductivité mesurée en chaudière 3000 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 37.5,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 3000 ÷ 80."
+       ],
+       "corrige": [
+        "Chaudière 3000 µS/cm, appoint 80 µS/cm.",
+        "Donc taux de concentration = 37,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3000 / 80 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 37,5 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 250 µS/cm, conductivité mesurée en chaudière 1200 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 4.8,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 1200 ÷ 250."
+       ],
+       "corrige": [
+        "Chaudière 1200 µS/cm, appoint 250 µS/cm.",
+        "Donc taux de concentration = 4,8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 / 250 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 4,8 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 160 µS/cm, conductivité mesurée en chaudière 3000 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 18.75,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 3000 ÷ 160."
+       ],
+       "corrige": [
+        "Chaudière 3000 µS/cm, appoint 160 µS/cm.",
+        "Donc taux de concentration = 18,75."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3000 / 160 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 18,75 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 400 µS/cm, conductivité mesurée en chaudière 1200 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 1200 ÷ 400."
+       ],
+       "corrige": [
+        "Chaudière 1200 µS/cm, appoint 400 µS/cm.",
+        "Donc taux de concentration = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 / 400 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 3 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 80 µS/cm, conductivité mesurée en chaudière 3600 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 45.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 3600 ÷ 80."
+       ],
+       "corrige": [
+        "Chaudière 3600 µS/cm, appoint 80 µS/cm.",
+        "Donc taux de concentration = 45."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3600 / 80 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 45 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 500 µS/cm, conductivité mesurée en chaudière 1200 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 2.4,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 1200 ÷ 500."
+       ],
+       "corrige": [
+        "Chaudière 1200 µS/cm, appoint 500 µS/cm.",
+        "Donc taux de concentration = 2,4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1200 / 500 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 2,4 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 100 µS/cm, conductivité mesurée en chaudière 3600 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 36.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 3600 ÷ 100."
+       ],
+       "corrige": [
+        "Chaudière 3600 µS/cm, appoint 100 µS/cm.",
+        "Donc taux de concentration = 36."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3600 / 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 36 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 250 µS/cm, conductivité mesurée en chaudière 1600 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 6.4,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 1600 ÷ 250."
+       ],
+       "corrige": [
+        "Chaudière 1600 µS/cm, appoint 250 µS/cm.",
+        "Donc taux de concentration = 6,4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1600 / 250 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 6,4 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 160 µS/cm, conductivité mesurée en chaudière 3600 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 22.5,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 3600 ÷ 160."
+       ],
+       "corrige": [
+        "Chaudière 3600 µS/cm, appoint 160 µS/cm.",
+        "Donc taux de concentration = 22,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3600 / 160 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 22,5 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 250 µS/cm, conductivité mesurée en chaudière 2400 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 9.6,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 2400 ÷ 250."
+       ],
+       "corrige": [
+        "Chaudière 2400 µS/cm, appoint 250 µS/cm.",
+        "Donc taux de concentration = 9,6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2400 / 250 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 9,6 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 200 µS/cm, conductivité mesurée en chaudière 3600 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 18.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 3600 ÷ 200."
+       ],
+       "corrige": [
+        "Chaudière 3600 µS/cm, appoint 200 µS/cm.",
+        "Donc taux de concentration = 18."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3600 / 200 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 18 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 400 µS/cm, conductivité mesurée en chaudière 3600 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 3600 ÷ 400."
+       ],
+       "corrige": [
+        "Chaudière 3600 µS/cm, appoint 400 µS/cm.",
+        "Donc taux de concentration = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3600 / 400 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 9 pour une consigne de 10 au plus : purge suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Chaudière : conductivité de l'eau d'appoint 250 µS/cm, conductivité mesurée en chaudière 3600 µS/cm. La consigne limite le taux de concentration à 10 au plus, sinon on augmente la purge continue. Formule donnée : taux = conductivité chaudière ÷ conductivité appoint.",
+     "questions": [
+      {
+       "texte": "Taux de concentration",
+       "unite": "",
+       "reponse": 14.4,
+       "indices": [
+        "Rapport des deux conductivités lues sur les bulletins d'analyse.",
+        "Calcule : 3600 ÷ 250."
+       ],
+       "corrige": [
+        "Chaudière 3600 µS/cm, appoint 250 µS/cm.",
+        "Donc taux de concentration = 14,4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3600 / 250 puis Entrée/EXE."
+      },
+      {
+       "texte": "La purge actuelle suffit-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le taux trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Taux 14,4 pour une consigne de 10 au plus : augmenter la purge continue.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -4350,7 +5410,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4358,9 +5418,9 @@ function render(){
   const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
   btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
-  enonce.innerHTML='<p class="chap">L'eau solvant et l'analyse d'une eau · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+  enonce.innerHTML='<p class="chap">L’eau solvant et l’analyse d’une eau · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

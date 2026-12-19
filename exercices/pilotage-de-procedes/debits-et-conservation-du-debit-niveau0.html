@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>Débits et conservation du débit</h1>
-    <p class="sub">4 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">5 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -2711,6 +2713,1064 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pp-remplissage-cuve",
+   "titre": "Temps de remplissage d'une cuve",
+   "notion": "Passerelle débits : estimer une durée de transfert",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Remplissage d'une cuve de 6 m³ par la pompe de transfert à 4 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 1.5,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 6 ÷ 4."
+       ],
+       "corrige": [
+        "Volume 6 m³, débit 4 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 1,5 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 / 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 1,5 h pour un délai de 1,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Remplissage d'une cuve de 12 m³ par la pompe de transfert à 4 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 3.0,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 12 ÷ 4."
+       ],
+       "corrige": [
+        "Volume 12 m³, débit 4 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 3 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 / 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 3 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Remplissage d'une cuve de 6 m³ par la pompe de transfert à 6 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 1.0,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 6 ÷ 6."
+       ],
+       "corrige": [
+        "Volume 6 m³, débit 6 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 1 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 / 6 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 1 h pour un délai de 1,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Remplissage d'une cuve de 12 m³ par la pompe de transfert à 6 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 2.0,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 12 ÷ 6."
+       ],
+       "corrige": [
+        "Volume 12 m³, débit 6 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 2 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 / 6 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 2 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Remplissage d'une cuve de 6 m³ par la pompe de transfert à 8 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 0.75,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 6 ÷ 8."
+       ],
+       "corrige": [
+        "Volume 6 m³, débit 8 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 0,75 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 / 8 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 0,75 h pour un délai de 1,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Remplissage d'une cuve de 18 m³ par la pompe de transfert à 4 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 4.5,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 18 ÷ 4."
+       ],
+       "corrige": [
+        "Volume 18 m³, débit 4 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 4,5 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 / 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 4,5 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Remplissage d'une cuve de 6 m³ par la pompe de transfert à 12 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 0.5,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 6 ÷ 12."
+       ],
+       "corrige": [
+        "Volume 6 m³, débit 12 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 0,5 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 / 12 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 0,5 h pour un délai de 1,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Remplissage d'une cuve de 18 m³ par la pompe de transfert à 8 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 2.25,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 18 ÷ 8."
+       ],
+       "corrige": [
+        "Volume 18 m³, débit 8 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 2,25 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 / 8 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 2,25 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Remplissage d'une cuve de 6 m³ par la pompe de transfert à 15 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 0.4,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 6 ÷ 15."
+       ],
+       "corrige": [
+        "Volume 6 m³, débit 15 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 0,4 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 / 15 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 0,4 h pour un délai de 1,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Remplissage d'une cuve de 24 m³ par la pompe de transfert à 4 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 6.0,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 24 ÷ 4."
+       ],
+       "corrige": [
+        "Volume 24 m³, débit 4 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 6 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 / 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 6 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Remplissage d'une cuve de 6 m³ par la pompe de transfert à 20 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 0.3,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 6 ÷ 20."
+       ],
+       "corrige": [
+        "Volume 6 m³, débit 20 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 0,3 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 / 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 0,3 h pour un délai de 1,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Remplissage d'une cuve de 24 m³ par la pompe de transfert à 6 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 4.0,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 24 ÷ 6."
+       ],
+       "corrige": [
+        "Volume 24 m³, débit 6 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 4 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 / 6 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 4 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Remplissage d'une cuve de 12 m³ par la pompe de transfert à 6 m³/h, débit supposé constant. La cuve doit être pleine dans 2,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 2.0,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 12 ÷ 6."
+       ],
+       "corrige": [
+        "Volume 12 m³, débit 6 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 2 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 / 6 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 2 h pour un délai de 2,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Remplissage d'une cuve de 24 m³ par la pompe de transfert à 15 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 1.6,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 24 ÷ 15."
+       ],
+       "corrige": [
+        "Volume 24 m³, débit 15 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 1,6 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 / 15 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 1,6 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Remplissage d'une cuve de 12 m³ par la pompe de transfert à 15 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 0.8,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 12 ÷ 15."
+       ],
+       "corrige": [
+        "Volume 12 m³, débit 15 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 0,8 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 / 15 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 0,8 h pour un délai de 1,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Remplissage d'une cuve de 30 m³ par la pompe de transfert à 4 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 7.5,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 30 ÷ 4."
+       ],
+       "corrige": [
+        "Volume 30 m³, débit 4 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 7,5 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 / 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 7,5 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Remplissage d'une cuve de 12 m³ par la pompe de transfert à 20 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 0.6,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 12 ÷ 20."
+       ],
+       "corrige": [
+        "Volume 12 m³, débit 20 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 0,6 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 / 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 0,6 h pour un délai de 1,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Remplissage d'une cuve de 30 m³ par la pompe de transfert à 6 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 5.0,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 30 ÷ 6."
+       ],
+       "corrige": [
+        "Volume 30 m³, débit 6 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 5 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 / 6 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 5 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Remplissage d'une cuve de 18 m³ par la pompe de transfert à 8 m³/h, débit supposé constant. La cuve doit être pleine dans 2,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 2.25,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 18 ÷ 8."
+       ],
+       "corrige": [
+        "Volume 18 m³, débit 8 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 2,25 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 / 8 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 2,25 h pour un délai de 2,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Remplissage d'une cuve de 30 m³ par la pompe de transfert à 8 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 3.75,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 30 ÷ 8."
+       ],
+       "corrige": [
+        "Volume 30 m³, débit 8 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 3,75 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 / 8 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 3,75 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Remplissage d'une cuve de 18 m³ par la pompe de transfert à 15 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 1.2,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 18 ÷ 15."
+       ],
+       "corrige": [
+        "Volume 18 m³, débit 15 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 1,2 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 / 15 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 1,2 h pour un délai de 1,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Remplissage d'une cuve de 30 m³ par la pompe de transfert à 12 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 2.5,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 30 ÷ 12."
+       ],
+       "corrige": [
+        "Volume 30 m³, débit 12 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 2,5 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 / 12 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 2,5 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Remplissage d'une cuve de 18 m³ par la pompe de transfert à 20 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 0.9,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 18 ÷ 20."
+       ],
+       "corrige": [
+        "Volume 18 m³, débit 20 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 0,9 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 / 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 0,9 h pour un délai de 1,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Remplissage d'une cuve de 48 m³ par la pompe de transfert à 4 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 12.0,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 48 ÷ 4."
+       ],
+       "corrige": [
+        "Volume 48 m³, débit 4 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 12 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 / 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 12 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Remplissage d'une cuve de 24 m³ par la pompe de transfert à 15 m³/h, débit supposé constant. La cuve doit être pleine dans 2,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 1.6,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 24 ÷ 15."
+       ],
+       "corrige": [
+        "Volume 24 m³, débit 15 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 1,6 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 24 / 15 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 1,6 h pour un délai de 2,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Remplissage d'une cuve de 48 m³ par la pompe de transfert à 6 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 8.0,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 48 ÷ 6."
+       ],
+       "corrige": [
+        "Volume 48 m³, débit 6 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 8 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 / 6 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 8 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Remplissage d'une cuve de 30 m³ par la pompe de transfert à 12 m³/h, débit supposé constant. La cuve doit être pleine dans 2,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 2.5,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 30 ÷ 12."
+       ],
+       "corrige": [
+        "Volume 30 m³, débit 12 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 2,5 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 / 12 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 2,5 h pour un délai de 2,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Remplissage d'une cuve de 48 m³ par la pompe de transfert à 15 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 3.2,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 48 ÷ 15."
+       ],
+       "corrige": [
+        "Volume 48 m³, débit 15 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 3,2 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 / 15 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 3,2 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Remplissage d'une cuve de 48 m³ par la pompe de transfert à 20 m³/h, débit supposé constant. La cuve doit être pleine dans 2,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 2.4,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 48 ÷ 20."
+       ],
+       "corrige": [
+        "Volume 48 m³, débit 20 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 2,4 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 / 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 2,4 h pour un délai de 2,5 h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Remplissage d'une cuve de 48 m³ par la pompe de transfert à 20 m³/h, débit supposé constant. La cuve doit être pleine dans 1,5 h au plus tard pour le batch suivant. Formule donnée : durée = volume ÷ débit.",
+     "questions": [
+      {
+       "texte": "Durée de remplissage",
+       "unite": "h",
+       "reponse": 2.4,
+       "indices": [
+        "Divise le volume à remplir par le débit de la pompe.",
+        "Calcule : 48 ÷ 20."
+       ],
+       "corrige": [
+        "Volume 48 m³, débit 20 m³/h : la durée sort directement en heures.",
+        "Donc durée de remplissage = 2,4 h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 48 / 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "La cuve sera-t-elle pleine à temps ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la durée trouvée au délai maximal donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Durée 2,4 h pour un délai de 1,5 h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -2722,7 +3782,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -2732,7 +3792,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

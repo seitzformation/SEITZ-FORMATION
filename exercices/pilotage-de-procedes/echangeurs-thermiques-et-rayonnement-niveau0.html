@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>Échangeurs thermiques et rayonnement</h1>
-    <p class="sub">4 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">5 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -2711,6 +2713,1064 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pp-echangeur-bilan",
+   "titre": "Refroidisseur : bilan chaud / froid",
+   "notion": "Passerelle échangeurs : contrôle de cohérence en ronde",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 25 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 25.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 25 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 25000 W.",
+        "Donc puissance thermique évacuée = 25 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 25 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 25 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 10 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 10.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 10 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 10000 W.",
+        "Donc puissance thermique évacuée = 10 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 10 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 10 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 30 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 30.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 30 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 30000 W.",
+        "Donc puissance thermique évacuée = 30 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 30 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 30 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 15 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 15.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 15 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 15000 W.",
+        "Donc puissance thermique évacuée = 15 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 15 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 15 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Refroidisseur d'huile : débit massique 1 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 20 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 40.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1 × 2000 × 20 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 40000 W.",
+        "Donc puissance thermique évacuée = 40 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2000 * 20 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 40 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 20 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 20.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 20 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 20000 W.",
+        "Donc puissance thermique évacuée = 20 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 20 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 20 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Refroidisseur d'huile : débit massique 1 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 25 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 50.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1 × 2000 × 25 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 50000 W.",
+        "Donc puissance thermique évacuée = 50 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2000 * 25 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 50 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 25 °C. Le bilan du poste demande au moins 45 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 25.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 25 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 25000 W.",
+        "Donc puissance thermique évacuée = 25 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 25 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 25 kW pour 45 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Refroidisseur d'huile : débit massique 1 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 30 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 60.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1 × 2000 × 30 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 60000 W.",
+        "Donc puissance thermique évacuée = 60 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2000 * 30 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 60 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 30 °C. Le bilan du poste demande au moins 45 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 30.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 30 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 30000 W.",
+        "Donc puissance thermique évacuée = 30 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 30 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 30 kW pour 45 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Refroidisseur d'huile : débit massique 1,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 15 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 45.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1,5 × 2000 × 15 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 45000 W.",
+        "Donc puissance thermique évacuée = 45 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 * 2000 * 15 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 45 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Refroidisseur d'huile : débit massique 1 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 20 °C. Le bilan du poste demande au moins 45 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 40.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1 × 2000 × 20 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 40000 W.",
+        "Donc puissance thermique évacuée = 40 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2000 * 20 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 40 kW pour 45 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Refroidisseur d'huile : débit massique 1,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 25 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 75.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1,5 × 2000 × 25 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 75000 W.",
+        "Donc puissance thermique évacuée = 75 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 * 2000 * 25 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 75 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Refroidisseur d'huile : débit massique 1 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 25 °C. Le bilan du poste demande au moins 70 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 50.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1 × 2000 × 25 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 50000 W.",
+        "Donc puissance thermique évacuée = 50 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2000 * 25 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 50 kW pour 70 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Refroidisseur d'huile : débit massique 1,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 30 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 90.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1,5 × 2000 × 30 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 90000 W.",
+        "Donc puissance thermique évacuée = 90 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 * 2000 * 30 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 90 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Refroidisseur d'huile : débit massique 1 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 30 °C. Le bilan du poste demande au moins 70 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 60.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1 × 2000 × 30 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 60000 W.",
+        "Donc puissance thermique évacuée = 60 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2000 * 30 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 60 kW pour 70 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Refroidisseur d'huile : débit massique 2 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 20 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 80.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 2 × 2000 × 20 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 80000 W.",
+        "Donc puissance thermique évacuée = 80 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 * 2000 * 20 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 80 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Refroidisseur d'huile : débit massique 1,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 15 °C. Le bilan du poste demande au moins 70 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 45.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1,5 × 2000 × 15 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 45000 W.",
+        "Donc puissance thermique évacuée = 45 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 * 2000 * 15 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 45 kW pour 70 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Refroidisseur d'huile : débit massique 2 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 25 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 100.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 2 × 2000 × 25 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 100000 W.",
+        "Donc puissance thermique évacuée = 100 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 * 2000 * 25 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 100 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 10 °C. Le bilan du poste demande au moins 45 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 10.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 10 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 10000 W.",
+        "Donc puissance thermique évacuée = 10 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 10 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 10 kW pour 45 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Refroidisseur d'huile : débit massique 2 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 30 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 120.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 2 × 2000 × 30 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 120000 W.",
+        "Donc puissance thermique évacuée = 120 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2 * 2000 * 30 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 120 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 10 °C. Le bilan du poste demande au moins 70 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 10.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 10 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 10000 W.",
+        "Donc puissance thermique évacuée = 10 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 10 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 10 kW pour 70 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Refroidisseur d'huile : débit massique 1 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 15 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 30.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1 × 2000 × 15 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 30000 W.",
+        "Donc puissance thermique évacuée = 30 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2000 * 15 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 30 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 15 °C. Le bilan du poste demande au moins 45 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 15.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 15 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 15000 W.",
+        "Donc puissance thermique évacuée = 15 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 15 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 15 kW pour 45 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Refroidisseur d'huile : débit massique 1 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 25 °C. Le bilan du poste demande au moins 45 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 50.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1 × 2000 × 25 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 50000 W.",
+        "Donc puissance thermique évacuée = 50 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2000 * 25 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 50 kW pour 45 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 15 °C. Le bilan du poste demande au moins 70 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 15.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 15 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 15000 W.",
+        "Donc puissance thermique évacuée = 15 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 15 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 15 kW pour 70 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Refroidisseur d'huile : débit massique 1 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 30 °C. Le bilan du poste demande au moins 45 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 60.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1 × 2000 × 30 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 60000 W.",
+        "Donc puissance thermique évacuée = 60 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2000 * 30 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 60 kW pour 45 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 20 °C. Le bilan du poste demande au moins 45 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 20.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 20 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 20000 W.",
+        "Donc puissance thermique évacuée = 20 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 20 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 20 kW pour 45 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Refroidisseur d'huile : débit massique 1,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 10 °C. Le bilan du poste demande au moins 25 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 30.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 1,5 × 2000 × 10 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 30000 W.",
+        "Donc puissance thermique évacuée = 30 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1.5 * 2000 * 10 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 30 kW pour 25 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Refroidisseur d'huile : débit massique 0,5 kg/s, capacité thermique massique c = 2 000 J/(kg·K), huile refroidie de 20 °C. Le bilan du poste demande au moins 70 kW évacués. Formule donnée : Φ = qm × c × Δθ, résultat en watts à convertir en kW.",
+     "questions": [
+      {
+       "texte": "Puissance thermique évacuée",
+       "unite": "kW",
+       "reponse": 20.0,
+       "indices": [
+        "Produit débit × c × écart de température, puis division par 1 000 pour passer en kW.",
+        "Calcule : 0,5 × 2000 × 20 ÷ 1000."
+       ],
+       "corrige": [
+        "qm × c × Δθ = 20000 W.",
+        "Donc puissance thermique évacuée = 20 kW."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2000 * 20 / 1000 puis Entrée/EXE."
+      },
+      {
+       "texte": "La puissance demandée est-elle évacuée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la puissance trouvée au bilan demandé dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Puissance 20 kW pour 70 kW demandés : contrôle de cohérence des températures en ronde.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -2722,7 +3782,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -2732,7 +3792,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>Conduction, convection, résistance thermique</h1>
-    <p class="sub">4 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">5 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -2711,6 +2713,1064 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pp-paroi-calorifugee",
+   "titre": "Deux couches en série : la perte de paroi",
+   "notion": "Passerelle thermique : estimer une perte de paroi calorifugée",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,08 K/W en série, écart de température entre les faces ΔT = 40 °C. La perte admissible vaut 400 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 400.0,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 40 ÷ (0,02 + 0,08)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,08 = 0,1 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 400 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 / (0.02 + 0.08) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 400 W pour 400 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,08 K/W en série, écart de température entre les faces ΔT = 40 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 400.0,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 40 ÷ (0,02 + 0,08)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,08 = 0,1 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 400 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 / (0.02 + 0.08) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 400 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,08 K/W en série, écart de température entre les faces ΔT = 60 °C. La perte admissible vaut 700 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 600.0,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 60 ÷ (0,02 + 0,08)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,08 = 0,1 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 600 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 / (0.02 + 0.08) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 600 W pour 700 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,08 K/W en série, écart de température entre les faces ΔT = 60 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 600.0,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 60 ÷ (0,02 + 0,08)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,08 = 0,1 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 600 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 / (0.02 + 0.08) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 600 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,15 K/W en série, écart de température entre les faces ΔT = 40 °C. La perte admissible vaut 250 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 235.29,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 40 ÷ (0,02 + 0,15)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,15 = 0,17 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 235,29 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 / (0.02 + 0.15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 235,29 W pour 250 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,08 K/W en série, écart de température entre les faces ΔT = 80 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 800.0,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 80 ÷ (0,02 + 0,08)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,08 = 0,1 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 800 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 / (0.02 + 0.08) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 800 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,15 K/W en série, écart de température entre les faces ΔT = 60 °C. La perte admissible vaut 400 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 352.94,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 60 ÷ (0,02 + 0,15)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,15 = 0,17 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 352,94 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 / (0.02 + 0.15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 352,94 W pour 400 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,08 K/W en série, écart de température entre les faces ΔT = 100 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 1000.0,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 100 ÷ (0,02 + 0,08)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,08 = 0,1 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 1000 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 / (0.02 + 0.08) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 1000 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,15 K/W en série, écart de température entre les faces ΔT = 80 °C. La perte admissible vaut 700 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 470.59,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 80 ÷ (0,02 + 0,15)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,15 = 0,17 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 470,59 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 / (0.02 + 0.15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 470,59 W pour 700 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,15 K/W en série, écart de température entre les faces ΔT = 40 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 235.29,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 40 ÷ (0,02 + 0,15)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,15 = 0,17 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 235,29 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 / (0.02 + 0.15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 235,29 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,15 K/W en série, écart de température entre les faces ΔT = 100 °C. La perte admissible vaut 700 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 588.24,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 100 ÷ (0,02 + 0,15)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,15 = 0,17 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 588,24 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 / (0.02 + 0.15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 588,24 W pour 700 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,15 K/W en série, écart de température entre les faces ΔT = 60 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 352.94,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 60 ÷ (0,02 + 0,15)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,15 = 0,17 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 352,94 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 / (0.02 + 0.15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 352,94 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,3 K/W en série, écart de température entre les faces ΔT = 40 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 125.0,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 40 ÷ (0,02 + 0,3)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,3 = 0,32 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 125 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 / (0.02 + 0.3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 125 W pour 150 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,15 K/W en série, écart de température entre les faces ΔT = 80 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 470.59,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 80 ÷ (0,02 + 0,15)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,15 = 0,17 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 470,59 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 / (0.02 + 0.15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 470,59 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,3 K/W en série, écart de température entre les faces ΔT = 60 °C. La perte admissible vaut 250 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 187.5,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 60 ÷ (0,02 + 0,3)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,3 = 0,32 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 187,5 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 / (0.02 + 0.3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 187,5 W pour 250 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,15 K/W en série, écart de température entre les faces ΔT = 100 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 588.24,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 100 ÷ (0,02 + 0,15)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,15 = 0,17 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 588,24 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 / (0.02 + 0.15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 588,24 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,3 K/W en série, écart de température entre les faces ΔT = 80 °C. La perte admissible vaut 250 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 250.0,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 80 ÷ (0,02 + 0,3)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,3 = 0,32 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 250 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 / (0.02 + 0.3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 250 W pour 250 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,3 K/W en série, écart de température entre les faces ΔT = 60 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 187.5,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 60 ÷ (0,02 + 0,3)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,3 = 0,32 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 187,5 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 / (0.02 + 0.3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 187,5 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,3 K/W en série, écart de température entre les faces ΔT = 100 °C. La perte admissible vaut 400 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 312.5,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 100 ÷ (0,02 + 0,3)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,3 = 0,32 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 312,5 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 / (0.02 + 0.3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 312,5 W pour 400 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,3 K/W en série, écart de température entre les faces ΔT = 80 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 250.0,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 80 ÷ (0,02 + 0,3)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,3 = 0,32 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 250 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 / (0.02 + 0.3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 250 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,45 K/W en série, écart de température entre les faces ΔT = 40 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 85.11,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 40 ÷ (0,02 + 0,45)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,45 = 0,47 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 85,11 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 / (0.02 + 0.45) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 85,11 W pour 150 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,3 K/W en série, écart de température entre les faces ΔT = 100 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 312.5,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 100 ÷ (0,02 + 0,3)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,3 = 0,32 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 312,5 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 / (0.02 + 0.3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 312,5 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,45 K/W en série, écart de température entre les faces ΔT = 60 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 127.66,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 60 ÷ (0,02 + 0,45)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,45 = 0,47 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 127,66 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 / (0.02 + 0.45) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 127,66 W pour 150 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,45 K/W en série, écart de température entre les faces ΔT = 80 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 170.21,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 80 ÷ (0,02 + 0,45)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,45 = 0,47 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 170,21 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 / (0.02 + 0.45) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 170,21 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,45 K/W en série, écart de température entre les faces ΔT = 80 °C. La perte admissible vaut 250 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 170.21,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 80 ÷ (0,02 + 0,45)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,45 = 0,47 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 170,21 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 / (0.02 + 0.45) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 170,21 W pour 250 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,45 K/W en série, écart de température entre les faces ΔT = 100 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 212.77,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 100 ÷ (0,02 + 0,45)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,45 = 0,47 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 212,77 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 / (0.02 + 0.45) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 212,77 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,02 K/W et R₂ = 0,45 K/W en série, écart de température entre les faces ΔT = 100 °C. La perte admissible vaut 250 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 212.77,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 100 ÷ (0,02 + 0,45)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,02 + 0,45 = 0,47 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 212,77 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 / (0.02 + 0.45) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 212,77 W pour 250 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,05 K/W et R₂ = 0,08 K/W en série, écart de température entre les faces ΔT = 40 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 307.69,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 40 ÷ (0,05 + 0,08)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,05 + 0,08 = 0,13 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 307,69 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 / (0.05 + 0.08) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 307,69 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,05 K/W et R₂ = 0,08 K/W en série, écart de température entre les faces ΔT = 40 °C. La perte admissible vaut 400 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 307.69,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 40 ÷ (0,05 + 0,08)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,05 + 0,08 = 0,13 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 307,69 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 / (0.05 + 0.08) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 307,69 W pour 400 W admissibles.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Paroi de cuve calorifugée en deux couches : résistances thermiques R₁ = 0,05 K/W et R₂ = 0,08 K/W en série, écart de température entre les faces ΔT = 60 °C. La perte admissible vaut 150 W. Formule donnée : flux = ΔT ÷ (R₁ + R₂).",
+     "questions": [
+      {
+       "texte": "Flux de chaleur perdu par la paroi",
+       "unite": "W",
+       "reponse": 461.54,
+       "indices": [
+        "Résistances en série : on les additionne, puis on divise l'écart de température par le total.",
+        "Calcule : 60 ÷ (0,05 + 0,08)."
+       ],
+       "corrige": [
+        "Résistance totale : 0,05 + 0,08 = 0,13 K/W.",
+        "Donc flux de chaleur perdu par la paroi = 461,54 W."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 / (0.05 + 0.08) puis Entrée/EXE."
+      },
+      {
+       "texte": "La perte reste-t-elle sous la valeur admissible ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le flux trouvé à la perte admissible donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Perte 461,54 W pour 150 W admissibles.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -2722,7 +3782,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -2732,7 +3792,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

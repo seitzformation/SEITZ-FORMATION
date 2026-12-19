@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>Les combustions</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4729,6 +4731,1064 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pp-air-bruleur",
+   "titre": "L'air du brûleur gaz",
+   "notion": "Passerelle combustions : contrôler le réglage air/gaz",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 4 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 45.6,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 4 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 4 × 9,5 = 38 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 45,6 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 45,6 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 8 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 91.2,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 8 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 8 × 9,5 = 76 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 91,2 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 91,2 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 5 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 57.0,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 5 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 5 × 9,5 = 47,5 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 57 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 57 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 9 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 102.6,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 9 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 9 × 9,5 = 85,5 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 102,6 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 102,6 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 6 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 68.4,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 6 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 6 × 9,5 = 57 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 68,4 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 68,4 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 10 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 114.0,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 10 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 10 × 9,5 = 95 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 114 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 114 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 8 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 120 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 91.2,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 8 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 8 × 9,5 = 76 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 91,2 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 91,2 m³(n)/h pour un ventilateur de 120 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 11 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 125.4,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 11 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 11 × 9,5 = 104,5 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 125,4 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 125,4 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 9 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 120 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 102.6,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 9 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 9 × 9,5 = 85,5 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 102,6 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 102,6 m³(n)/h pour un ventilateur de 120 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 12 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 136.8,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 12 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 12 × 9,5 = 114 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 136,8 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 136,8 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 10 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 120 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 114.0,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 10 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 10 × 9,5 = 95 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 114 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 114 m³(n)/h pour un ventilateur de 120 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 14 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 159.6,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 14 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 14 × 9,5 = 133 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 159,6 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 159,6 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 11 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 180 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 125.4,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 11 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 11 × 9,5 = 104,5 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 125,4 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 125,4 m³(n)/h pour un ventilateur de 180 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 15 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 171.0,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 15 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 15 × 9,5 = 142,5 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 171 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 171 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 12 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 180 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 136.8,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 12 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 12 × 9,5 = 114 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 136,8 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 136,8 m³(n)/h pour un ventilateur de 180 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 18 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 205.2,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 18 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 18 × 9,5 = 171 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 205,2 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 205,2 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 14 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 180 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 159.6,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 14 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 14 × 9,5 = 133 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 159,6 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 159,6 m³(n)/h pour un ventilateur de 180 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 20 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 228.0,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 20 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 20 × 9,5 = 190 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 228 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 228 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 15 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 180 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 171.0,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 15 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 15 × 9,5 = 142,5 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 171 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 171 m³(n)/h pour un ventilateur de 180 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 22 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 250.8,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 22 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 22 × 9,5 = 209 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 250,8 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 22 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 250,8 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 18 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 260 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 205.2,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 18 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 18 × 9,5 = 171 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 205,2 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 18 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 205,2 m³(n)/h pour un ventilateur de 260 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 25 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 285.0,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 25 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 25 × 9,5 = 237,5 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 285 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 285 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 20 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 260 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 228.0,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 20 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 20 × 9,5 = 190 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 228 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 228 m³(n)/h pour un ventilateur de 260 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 30 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 80 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 342.0,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 30 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 30 × 9,5 = 285 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 342 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 342 m³(n)/h pour un ventilateur de 80 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 22 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 260 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 250.8,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 22 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 22 × 9,5 = 209 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 250,8 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 22 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 250,8 m³(n)/h pour un ventilateur de 260 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 11 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 120 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 125.4,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 11 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 11 × 9,5 = 104,5 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 125,4 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 125,4 m³(n)/h pour un ventilateur de 120 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 25 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 340 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 285.0,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 25 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 25 × 9,5 = 237,5 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 285 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 285 m³(n)/h pour un ventilateur de 340 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 12 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 120 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 136.8,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 12 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 12 × 9,5 = 114 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 136,8 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 136,8 m³(n)/h pour un ventilateur de 120 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 4 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 120 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 45.6,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 4 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 4 × 9,5 = 38 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 45,6 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 45,6 m³(n)/h pour un ventilateur de 120 m³(n)/h.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Brûleur gaz naturel : débit de CH₄ de 14 m³(n)/h, excès d'air réglé à 20 %. Le ventilateur d'air peut fournir 120 m³(n)/h. Données du poste : air stœchiométrique ≈ 9,5 m³(n) par m³(n) de gaz, à majorer de l'excès d'air (× 1,2).",
+     "questions": [
+      {
+       "texte": "Débit d'air réel du brûleur",
+       "unite": "m³(n)/h",
+       "reponse": 159.6,
+       "indices": [
+        "Air stœchiométrique d'abord, puis majoration de 20 % pour l'excès d'air.",
+        "Calcule : 14 × 9,5 × 1,2."
+       ],
+       "corrige": [
+        "Air stœchiométrique : 14 × 9,5 = 133 m³(n)/h.",
+        "Donc débit d'air réel du brûleur = 159,6 m³(n)/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 14 * 9.5 * 1.2 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le ventilateur peut-il fournir cet air ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit d'air trouvé à la capacité du ventilateur donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Air réel 159,6 m³(n)/h pour un ventilateur de 120 m³(n)/h.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -4740,7 +5800,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4750,7 +5810,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
