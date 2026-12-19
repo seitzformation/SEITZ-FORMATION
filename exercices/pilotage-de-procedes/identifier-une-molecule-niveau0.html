@@ -288,7 +288,7 @@
    "jeux": [
     {
      "jeu": 1,
-     "enonce": "Une molécule inconnue a pour formule brute C1H4. Masses molaires données : C = 12, H = 1, O = 16 g/mol.",
+     "enonce": "Une molécule inconnue a pour formule brute CH₄. Masses molaires données : C = 12, H = 1, O = 16 g/mol.",
      "questions": [
       {
        "texte": "Masse molaire de la molécule",
@@ -946,7 +946,7 @@
     },
     {
      "jeu": 5,
-     "enonce": "Une molécule a pour formule brute C1H4O (C = 12, H = 1, O = 16 g/mol). Sa masse molaire vaut donc M = 32 g/mol.",
+     "enonce": "Une molécule a pour formule brute CH₄O (C = 12, H = 1, O = 16 g/mol). Sa masse molaire vaut donc M = 32 g/mol.",
      "questions": [
       {
        "texte": "Pourcentage massique de carbone",
@@ -1226,7 +1226,7 @@
     },
     {
      "jeu": 19,
-     "enonce": "Une molécule a pour formule brute C1H4 (C = 12, H = 1, O = 16 g/mol). Sa masse molaire vaut donc M = 16 g/mol.",
+     "enonce": "Une molécule a pour formule brute CH₄ (C = 12, H = 1, O = 16 g/mol). Sa masse molaire vaut donc M = 16 g/mol.",
      "questions": [
       {
        "texte": "Pourcentage massique de carbone",
@@ -3390,7 +3390,7 @@
     },
     {
      "jeu": 18,
-     "enonce": "Une molécule inconnue a pour formule brute C1H4O. Son nombre d'insaturations vaut DI = C − H÷2 + 1 (les oxygènes ne changent pas le calcul, règle donnée).",
+     "enonce": "Une molécule inconnue a pour formule brute CH₄O. Son nombre d'insaturations vaut DI = C − H÷2 + 1 (les oxygènes ne changent pas le calcul, règle donnée).",
      "questions": [
       {
        "texte": "Nombre d'insaturations",
@@ -3668,27 +3668,29 @@ function render(){
   const ex=DATA.exercices[courant], jeu=ex.jeux[jeuN-1];
   btns.forEach((b,i)=>b.setAttribute('aria-pressed', i===courant?'true':'false'));
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
-  enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
+  enonce.innerHTML='<p class="chap">Identifier une molécule · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
     +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
     const div=document.createElement('div'); div.className='q';
+    const choix=q.type==='choix';
     div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
-      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +(choix?'<div class="choix"><button class="c" type="button" data-v="oui">Oui</button> <button class="c" type="button" data-v="non">Non</button></div>'
+        :'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>')
       +'<div class="msg" aria-live="polite"></div>';
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
-    function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+    function verifier(val){
+      const v=choix?val:parseFloat(input.value.replace(/\s/g,'').replace(',','.')
         .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
       const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
-        etats[qi].juste=true; input.className='rep juste';
+      if(choix?v===q.reponse:(!isNaN(v)&&Math.abs(v-q.reponse)<=tol)){
+        etats[qi].juste=true; if(input)input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
-        etats[qi].erreurs++; input.className='rep faux';
+        etats[qi].erreurs++; if(input)input.className='rep faux';
         if(etats[qi].erreurs===1)
           msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
         else
@@ -3698,8 +3700,8 @@ function render(){
       }
       majScore();
     }
-    div.querySelector('button').onclick=verifier;
-    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+    if(choix)div.querySelectorAll('button.c').forEach(b=>b.onclick=()=>verifier(b.dataset.v));
+    else{div.querySelector('button').onclick=()=>verifier();input.onkeydown=e=>{if(e.key==='Enter')verifier();};}
   });
   majScore();
 }
