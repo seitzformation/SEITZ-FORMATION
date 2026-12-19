@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>Viscosité, Reynolds et pertes de charge</h1>
-    <p class="sub">4 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -2711,6 +2713,2122 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pp-kv-vanne",
+   "titre": "Le Kv de la vanne",
+   "notion": "Passerelle hydraulique : lire une fiche technique de vanne",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 10 m³/h et perte de charge aux bornes ΔP = 6,25 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 25.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 10 × √(6,25)."
+       ],
+       "corrige": [
+        "√(6,25) = 2,5, à multiplier par Kv = 10.",
+        "Donc débit traversant la vanne = 25 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * sqrt(6.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 25 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 10 m³/h et perte de charge aux bornes ΔP = 0,25 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 5.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 10 × √(0,25)."
+       ],
+       "corrige": [
+        "√(0,25) = 0,5, à multiplier par Kv = 10.",
+        "Donc débit traversant la vanne = 5 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * sqrt(0.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 5 m³/h pour 25 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 10 m³/h et perte de charge aux bornes ΔP = 9 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 30.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 10 × √(9)."
+       ],
+       "corrige": [
+        "√(9) = 3, à multiplier par Kv = 10.",
+        "Donc débit traversant la vanne = 30 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * sqrt(9) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 30 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 10 m³/h et perte de charge aux bornes ΔP = 1 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 10.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 10 × √(1)."
+       ],
+       "corrige": [
+        "√(1) = 1, à multiplier par Kv = 10.",
+        "Donc débit traversant la vanne = 10 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * sqrt(1) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 10 m³/h pour 25 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 16 m³/h et perte de charge aux bornes ΔP = 4 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 32.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 16 × √(4)."
+       ],
+       "corrige": [
+        "√(4) = 2, à multiplier par Kv = 16.",
+        "Donc débit traversant la vanne = 32 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 * sqrt(4) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 32 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 10 m³/h et perte de charge aux bornes ΔP = 2,25 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 15.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 10 × √(2,25)."
+       ],
+       "corrige": [
+        "√(2,25) = 1,5, à multiplier par Kv = 10.",
+        "Donc débit traversant la vanne = 15 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * sqrt(2.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 15 m³/h pour 25 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 16 m³/h et perte de charge aux bornes ΔP = 6,25 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 40.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 16 × √(6,25)."
+       ],
+       "corrige": [
+        "√(6,25) = 2,5, à multiplier par Kv = 16.",
+        "Donc débit traversant la vanne = 40 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 * sqrt(6.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 40 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 10 m³/h et perte de charge aux bornes ΔP = 4 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 20.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 10 × √(4)."
+       ],
+       "corrige": [
+        "√(4) = 2, à multiplier par Kv = 10.",
+        "Donc débit traversant la vanne = 20 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * sqrt(4) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 20 m³/h pour 25 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 16 m³/h et perte de charge aux bornes ΔP = 9 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 48.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 16 × √(9)."
+       ],
+       "corrige": [
+        "√(9) = 3, à multiplier par Kv = 16.",
+        "Donc débit traversant la vanne = 48 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 * sqrt(9) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 48 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 10 m³/h et perte de charge aux bornes ΔP = 6,25 bar. Le procédé demande au moins 40 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 25.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 10 × √(6,25)."
+       ],
+       "corrige": [
+        "√(6,25) = 2,5, à multiplier par Kv = 10.",
+        "Donc débit traversant la vanne = 25 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * sqrt(6.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 25 m³/h pour 40 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 20 m³/h et perte de charge aux bornes ΔP = 6,25 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 50.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 20 × √(6,25)."
+       ],
+       "corrige": [
+        "√(6,25) = 2,5, à multiplier par Kv = 20.",
+        "Donc débit traversant la vanne = 50 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 * sqrt(6.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 50 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 10 m³/h et perte de charge aux bornes ΔP = 9 bar. Le procédé demande au moins 40 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 30.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 10 × √(9)."
+       ],
+       "corrige": [
+        "√(9) = 3, à multiplier par Kv = 10.",
+        "Donc débit traversant la vanne = 30 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * sqrt(9) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 30 m³/h pour 40 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 20 m³/h et perte de charge aux bornes ΔP = 9 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 60.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 20 × √(9)."
+       ],
+       "corrige": [
+        "√(9) = 3, à multiplier par Kv = 20.",
+        "Donc débit traversant la vanne = 60 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 * sqrt(9) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 60 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 16 m³/h et perte de charge aux bornes ΔP = 0,25 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 8.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 16 × √(0,25)."
+       ],
+       "corrige": [
+        "√(0,25) = 0,5, à multiplier par Kv = 16.",
+        "Donc débit traversant la vanne = 8 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 * sqrt(0.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 8 m³/h pour 25 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 25 m³/h et perte de charge aux bornes ΔP = 2,25 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 37.5,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 25 × √(2,25)."
+       ],
+       "corrige": [
+        "√(2,25) = 1,5, à multiplier par Kv = 25.",
+        "Donc débit traversant la vanne = 37,5 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 * sqrt(2.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 37,5 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 16 m³/h et perte de charge aux bornes ΔP = 1 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 16.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 16 × √(1)."
+       ],
+       "corrige": [
+        "√(1) = 1, à multiplier par Kv = 16.",
+        "Donc débit traversant la vanne = 16 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 * sqrt(1) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 16 m³/h pour 25 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 25 m³/h et perte de charge aux bornes ΔP = 6,25 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 62.5,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 25 × √(6,25)."
+       ],
+       "corrige": [
+        "√(6,25) = 2,5, à multiplier par Kv = 25.",
+        "Donc débit traversant la vanne = 62,5 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 * sqrt(6.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 62,5 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 16 m³/h et perte de charge aux bornes ΔP = 2,25 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 24.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 16 × √(2,25)."
+       ],
+       "corrige": [
+        "√(2,25) = 1,5, à multiplier par Kv = 16.",
+        "Donc débit traversant la vanne = 24 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 * sqrt(2.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 24 m³/h pour 25 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 25 m³/h et perte de charge aux bornes ΔP = 9 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 75.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 25 × √(9)."
+       ],
+       "corrige": [
+        "√(9) = 3, à multiplier par Kv = 25.",
+        "Donc débit traversant la vanne = 75 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 * sqrt(9) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 75 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 16 m³/h et perte de charge aux bornes ΔP = 4 bar. Le procédé demande au moins 40 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 32.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 16 × √(4)."
+       ],
+       "corrige": [
+        "√(4) = 2, à multiplier par Kv = 16.",
+        "Donc débit traversant la vanne = 32 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 * sqrt(4) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 32 m³/h pour 40 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 40 m³/h et perte de charge aux bornes ΔP = 4 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 80.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 40 × √(4)."
+       ],
+       "corrige": [
+        "√(4) = 2, à multiplier par Kv = 40.",
+        "Donc débit traversant la vanne = 80 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 * sqrt(4) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 80 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 16 m³/h et perte de charge aux bornes ΔP = 6,25 bar. Le procédé demande au moins 60 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 40.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 16 × √(6,25)."
+       ],
+       "corrige": [
+        "√(6,25) = 2,5, à multiplier par Kv = 16.",
+        "Donc débit traversant la vanne = 40 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 * sqrt(6.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 40 m³/h pour 60 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 40 m³/h et perte de charge aux bornes ΔP = 6,25 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 100.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 40 × √(6,25)."
+       ],
+       "corrige": [
+        "√(6,25) = 2,5, à multiplier par Kv = 40.",
+        "Donc débit traversant la vanne = 100 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 * sqrt(6.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 100 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 16 m³/h et perte de charge aux bornes ΔP = 9 bar. Le procédé demande au moins 60 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 48.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 16 × √(9)."
+       ],
+       "corrige": [
+        "√(9) = 3, à multiplier par Kv = 16.",
+        "Donc débit traversant la vanne = 48 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 * sqrt(9) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 48 m³/h pour 60 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 40 m³/h et perte de charge aux bornes ΔP = 9 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 120.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 40 × √(9)."
+       ],
+       "corrige": [
+        "√(9) = 3, à multiplier par Kv = 40.",
+        "Donc débit traversant la vanne = 120 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 * sqrt(9) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 120 m³/h pour 25 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 20 m³/h et perte de charge aux bornes ΔP = 6,25 bar. Le procédé demande au moins 60 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 50.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 20 × √(6,25)."
+       ],
+       "corrige": [
+        "√(6,25) = 2,5, à multiplier par Kv = 20.",
+        "Donc débit traversant la vanne = 50 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 * sqrt(6.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 50 m³/h pour 60 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 16 m³/h et perte de charge aux bornes ΔP = 6,25 bar. Le procédé demande au moins 40 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 40.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 16 × √(6,25)."
+       ],
+       "corrige": [
+        "√(6,25) = 2,5, à multiplier par Kv = 16.",
+        "Donc débit traversant la vanne = 40 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 * sqrt(6.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 40 m³/h pour 40 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 20 m³/h et perte de charge aux bornes ΔP = 9 bar. Le procédé demande au moins 90 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 60.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 20 × √(9)."
+       ],
+       "corrige": [
+        "√(9) = 3, à multiplier par Kv = 20.",
+        "Donc débit traversant la vanne = 60 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 * sqrt(9) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 60 m³/h pour 90 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 16 m³/h et perte de charge aux bornes ΔP = 9 bar. Le procédé demande au moins 40 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 48.0,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 16 × √(9)."
+       ],
+       "corrige": [
+        "√(9) = 3, à multiplier par Kv = 16.",
+        "Donc débit traversant la vanne = 48 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 16 * sqrt(9) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 48 m³/h pour 40 m³/h demandés : vanne suffisante.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Fiche technique d'une vanne de régulation eau : Kv = 25 m³/h et perte de charge aux bornes ΔP = 0,25 bar. Le procédé demande au moins 25 m³/h. Formule donnée : Q = Kv × √(ΔP), avec Q en m³/h et ΔP en bar.",
+     "questions": [
+      {
+       "texte": "Débit traversant la vanne",
+       "unite": "m³/h",
+       "reponse": 12.5,
+       "indices": [
+        "Prends la racine carrée de la perte de charge, puis multiplie par le Kv de la fiche.",
+        "Calcule : 25 × √(0,25)."
+       ],
+       "corrige": [
+        "√(0,25) = 0,5, à multiplier par Kv = 25.",
+        "Donc débit traversant la vanne = 12,5 m³/h."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 * sqrt(0.25) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le débit demandé est-il obtenu ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le débit trouvé au débit demandé donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Débit 12,5 m³/h pour 25 m³/h demandés : vanne trop petite ou ΔP insuffisant.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pass-pp-reynolds-regime",
+   "titre": "Laminaire ou turbulent ?",
+   "notion": "Passerelle hydraulique : régime d'écoulement avant les pertes de charge",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 40 mm, vitesse moyenne 0,15 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 6000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,15 × 40."
+       ],
+       "corrige": [
+        "v × d = 6 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 6000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.15 * 40 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 6000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 10 mm, vitesse moyenne 0,05 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 500.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,05 × 10."
+       ],
+       "corrige": [
+        "v × d = 0,5 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.05 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 500 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 25 mm, vitesse moyenne 0,2 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 5000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,2 × 25."
+       ],
+       "corrige": [
+        "v × d = 5 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 5000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.2 * 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 5000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 15 mm, vitesse moyenne 0,05 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 750.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,05 × 15."
+       ],
+       "corrige": [
+        "v × d = 0,75 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 750."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.05 * 15 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 750 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 40 mm, vitesse moyenne 0,2 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 8000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,2 × 40."
+       ],
+       "corrige": [
+        "v × d = 8 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 8000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.2 * 40 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 8000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 20 mm, vitesse moyenne 0,05 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 1000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,05 × 20."
+       ],
+       "corrige": [
+        "v × d = 1 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 1000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.05 * 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 1000 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 15 mm, vitesse moyenne 0,3 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 4500.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,3 × 15."
+       ],
+       "corrige": [
+        "v × d = 4,5 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 4500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.3 * 15 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 4500 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 25 mm, vitesse moyenne 0,05 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 1250.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,05 × 25."
+       ],
+       "corrige": [
+        "v × d = 1,25 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 1250."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.05 * 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 1250 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 25 mm, vitesse moyenne 0,3 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 7500.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,3 × 25."
+       ],
+       "corrige": [
+        "v × d = 7,5 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 7500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.3 * 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 7500 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 40 mm, vitesse moyenne 0,05 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 2000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,05 × 40."
+       ],
+       "corrige": [
+        "v × d = 2 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 2000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.05 * 40 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 2000 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 40 mm, vitesse moyenne 0,3 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 12000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,3 × 40."
+       ],
+       "corrige": [
+        "v × d = 12 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 12000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.3 * 40 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 12000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 15 mm, vitesse moyenne 0,1 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 1500.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,1 × 15."
+       ],
+       "corrige": [
+        "v × d = 1,5 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 1500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.1 * 15 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 1500 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 20 mm, vitesse moyenne 0,5 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 10000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,5 × 20."
+       ],
+       "corrige": [
+        "v × d = 10 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 10000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.5 * 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 10000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 25 mm, vitesse moyenne 0,1 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 2500.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,1 × 25."
+       ],
+       "corrige": [
+        "v × d = 2,5 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 2500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.1 * 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 2500 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 25 mm, vitesse moyenne 0,5 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 12500.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,5 × 25."
+       ],
+       "corrige": [
+        "v × d = 12,5 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 12500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.5 * 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 12500 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 40 mm, vitesse moyenne 0,1 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 4000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,1 × 40."
+       ],
+       "corrige": [
+        "v × d = 4 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 4000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.1 * 40 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 4000 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 40 mm, vitesse moyenne 0,5 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 20000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,5 × 40."
+       ],
+       "corrige": [
+        "v × d = 20 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 20000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.5 * 40 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 20000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 15 mm, vitesse moyenne 0,15 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 2250.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,15 × 15."
+       ],
+       "corrige": [
+        "v × d = 2,25 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 2250."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.15 * 15 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 2250 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 20 mm, vitesse moyenne 0,8 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 16000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,8 × 20."
+       ],
+       "corrige": [
+        "v × d = 16 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 16000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.8 * 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 16000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 20 mm, vitesse moyenne 0,15 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 3000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,15 × 20."
+       ],
+       "corrige": [
+        "v × d = 3 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 3000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.15 * 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 3000 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 40 mm, vitesse moyenne 0,8 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 32000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,8 × 40."
+       ],
+       "corrige": [
+        "v × d = 32 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 32000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.8 * 40 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 32000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 25 mm, vitesse moyenne 0,15 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 3750.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,15 × 25."
+       ],
+       "corrige": [
+        "v × d = 3,75 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 3750."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.15 * 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 3750 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 15 mm, vitesse moyenne 1,2 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 18000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 1,2 × 15."
+       ],
+       "corrige": [
+        "v × d = 18 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 18000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 1.2 * 15 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 18000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 10 mm, vitesse moyenne 0,1 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 1000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,1 × 10."
+       ],
+       "corrige": [
+        "v × d = 1 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 1000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.1 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 1000 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 20 mm, vitesse moyenne 1,2 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 24000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 1,2 × 20."
+       ],
+       "corrige": [
+        "v × d = 24 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 24000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 1.2 * 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 24000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 20 mm, vitesse moyenne 0,1 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 2000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,1 × 20."
+       ],
+       "corrige": [
+        "v × d = 2 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 2000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.1 * 20 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 2000 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 25 mm, vitesse moyenne 1,2 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 30000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 1,2 × 25."
+       ],
+       "corrige": [
+        "v × d = 30 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 30000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 1.2 * 25 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 30000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 10 mm, vitesse moyenne 0,15 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 1500.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,15 × 10."
+       ],
+       "corrige": [
+        "v × d = 1,5 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 1500."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.15 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 1500 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 40 mm, vitesse moyenne 1,2 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 48000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 1,2 × 40."
+       ],
+       "corrige": [
+        "v × d = 48 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 48000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 1.2 * 40 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 48000 : régime turbulent franc.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Eau dans une tuyauterie de diamètre intérieur 10 mm, vitesse moyenne 0,2 m/s. Pour l'eau à température ambiante, formule donnée : Re = 1 000 × v × d, avec v en m/s et d en mm. Au-delà de 4 000, l'écoulement est franchement turbulent.",
+     "questions": [
+      {
+       "texte": "Nombre de Reynolds",
+       "unite": "",
+       "reponse": 2000.0,
+       "indices": [
+        "Multiplie la vitesse par le diamètre en mm, puis par 1 000.",
+        "Calcule : 1000 × 0,2 × 10."
+       ],
+       "corrige": [
+        "v × d = 2 m·mm/s, fois 1 000 pour l'eau.",
+        "Donc nombre de Reynolds = 2000."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1000 * 0.2 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'écoulement est-il franchement turbulent ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le Reynolds trouvé au repère de 4 000 donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Re = 2000 : pas encore turbulent franc, pertes de charge à traiter avec prudence.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -2722,7 +4840,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -2732,7 +4850,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

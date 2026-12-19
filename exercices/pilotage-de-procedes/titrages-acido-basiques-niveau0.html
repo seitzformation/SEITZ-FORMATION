@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>Titrages acido-basiques</h1>
-    <p class="sub">4 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">5 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -2711,6 +2713,1064 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pp-tac-chaudiere",
+   "titre": "TAC de l'eau de chaudière",
+   "notion": "Passerelle titrages : contrôle d'eau au poste",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,01 mol/L, volume équivalent lu sur la courbe V_E = 5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 2.5,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 5 × 0,01 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,05 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 2,5 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 * 0.01 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 2,5 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,08 mol/L, volume équivalent lu sur la courbe V_E = 5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 20.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 5 × 0,08 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,4 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 20 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 * 0.08 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 20 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,02 mol/L, volume équivalent lu sur la courbe V_E = 5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 5.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 5 × 0,02 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,1 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 5 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 * 0.02 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 5 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,08 mol/L, volume équivalent lu sur la courbe V_E = 7,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 30.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 7,5 × 0,08 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,6 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 30 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.5 * 0.08 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 30 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,04 mol/L, volume équivalent lu sur la courbe V_E = 5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 10.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 5 × 0,04 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,2 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 10 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5 * 0.04 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 10 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,08 mol/L, volume équivalent lu sur la courbe V_E = 10 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 40.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 10 × 0,08 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,8 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 40 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * 0.08 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 40 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,01 mol/L, volume équivalent lu sur la courbe V_E = 7,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 3.75,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 7,5 × 0,01 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,075 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 3,75 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.5 * 0.01 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 3,75 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,04 mol/L, volume équivalent lu sur la courbe V_E = 12,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 25.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 12,5 × 0,04 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,5 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 25 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12.5 * 0.04 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 25 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,02 mol/L, volume équivalent lu sur la courbe V_E = 7,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 7.5,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 7,5 × 0,02 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,15 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 7,5 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.5 * 0.02 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 7,5 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,08 mol/L, volume équivalent lu sur la courbe V_E = 12,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 50.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 12,5 × 0,08 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 1 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 50 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12.5 * 0.08 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 50 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,04 mol/L, volume équivalent lu sur la courbe V_E = 7,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 15.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 7,5 × 0,04 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,3 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 15 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7.5 * 0.04 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 15 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,08 mol/L, volume équivalent lu sur la courbe V_E = 15 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 60.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 15 × 0,08 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 1,2 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 60 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 * 0.08 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 60 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,01 mol/L, volume équivalent lu sur la courbe V_E = 12,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 6.25,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 12,5 × 0,01 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,125 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 6,25 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12.5 * 0.01 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 6,25 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,02 mol/L, volume équivalent lu sur la courbe V_E = 17,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 17.5,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 17,5 × 0,02 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,35 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 17,5 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 17.5 * 0.02 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 17,5 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,02 mol/L, volume équivalent lu sur la courbe V_E = 12,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 12.5,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 12,5 × 0,02 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,25 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 12,5 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12.5 * 0.02 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 12,5 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,04 mol/L, volume équivalent lu sur la courbe V_E = 17,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 35.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 17,5 × 0,04 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,7 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 35 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 17.5 * 0.04 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 35 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,01 mol/L, volume équivalent lu sur la courbe V_E = 17,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 8.75,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 17,5 × 0,01 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,175 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 8,75 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 17.5 * 0.01 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 8,75 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,08 mol/L, volume équivalent lu sur la courbe V_E = 17,5 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 70.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 17,5 × 0,08 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 1,4 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 70 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 17.5 * 0.08 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 70 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,01 mol/L, volume équivalent lu sur la courbe V_E = 10 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 5.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 10 × 0,01 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,1 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 5 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * 0.01 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 5 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,08 mol/L, volume équivalent lu sur la courbe V_E = 20 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 80.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 20 × 0,08 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 1,6 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 80 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 * 0.08 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 80 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,02 mol/L, volume équivalent lu sur la courbe V_E = 10 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 10.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 10 × 0,02 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,2 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 10 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * 0.02 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 10 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,08 mol/L, volume équivalent lu sur la courbe V_E = 25 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 100.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 25 × 0,08 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 2 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 100 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 * 0.08 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 100 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,01 mol/L, volume équivalent lu sur la courbe V_E = 15 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 7.5,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 15 × 0,01 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,15 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 7,5 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 * 0.01 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 7,5 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,08 mol/L, volume équivalent lu sur la courbe V_E = 30 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 120.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 30 × 0,08 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 2,4 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 120 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 * 0.08 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 120 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,02 mol/L, volume équivalent lu sur la courbe V_E = 15 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 15.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 15 × 0,02 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,3 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 15 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 * 0.02 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 15 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,04 mol/L, volume équivalent lu sur la courbe V_E = 10 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 20.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 10 × 0,04 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,4 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 20 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * 0.04 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 20 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,01 mol/L, volume équivalent lu sur la courbe V_E = 20 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 10.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 20 × 0,01 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,2 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 10 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 * 0.01 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 10 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,04 mol/L, volume équivalent lu sur la courbe V_E = 15 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 30.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 15 × 0,04 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,6 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 30 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 * 0.04 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 30 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,01 mol/L, volume équivalent lu sur la courbe V_E = 25 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 12.5,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 25 × 0,01 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,25 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 12,5 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 * 0.01 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 12,5 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Contrôle TAC de l'eau de chaudière : prise d'essai 100 mL dosée par HCl à 0,02 mol/L, volume équivalent lu sur la courbe V_E = 20 mL. Consigne du poste : TAC de 15 °f au plus. Formule donnée pour ce protocole : TAC en °f = V_E × C × 50.",
+     "questions": [
+      {
+       "texte": "TAC de l'eau",
+       "unite": "°f",
+       "reponse": 20.0,
+       "indices": [
+        "Applique la formule du protocole avec le volume équivalent lu et la concentration de l'acide.",
+        "Calcule : 20 × 0,02 × 50."
+       ],
+       "corrige": [
+        "V_E × C = 0,4 mmol d'acide versé sur la prise de 100 mL.",
+        "Donc tAC de l'eau = 20 °f."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 * 0.02 * 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'eau est-elle conforme à la consigne TAC ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le TAC trouvé à la consigne donnée dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "TAC 20 °f pour une consigne de 15 °f au plus.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -2722,7 +3782,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -2732,7 +3792,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

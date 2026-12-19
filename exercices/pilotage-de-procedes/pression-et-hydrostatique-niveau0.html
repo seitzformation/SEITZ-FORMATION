@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -239,8 +241,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>Pression et hydrostatique</h1>
-    <p class="sub">4 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">5 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -3133,6 +3135,1064 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pp-niveau-deltap",
+   "titre": "Du transmetteur au niveau de cuve",
+   "notion": "Passerelle pression : contrôler un indicateur de niveau",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 15 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 1.5,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 15 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 15 kPa vaut 15000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 1,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 1,5 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 10 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 1.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 10 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 10 kPa vaut 10000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 1 m pour une alarme à 1,5 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 20 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 2.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 20 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 20 kPa vaut 20000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 2 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 2 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 15 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 2,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 1.5,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 15 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 15 kPa vaut 15000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 1,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 15 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 1,5 m pour une alarme à 2,5 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 25 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 2.5,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 25 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 25 kPa vaut 25000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 2,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 2,5 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 20 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 2,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 2.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 20 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 20 kPa vaut 20000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 2 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 20 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 2 m pour une alarme à 2,5 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 30 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 3.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 30 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 30 kPa vaut 30000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 3 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 3 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 25 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 4 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 2.5,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 25 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 25 kPa vaut 25000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 2,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 2,5 m pour une alarme à 4 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 35 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 3.5,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 35 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 35 kPa vaut 35000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 3,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 3,5 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 30 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 4 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 3.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 30 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 30 kPa vaut 30000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 3 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 3 m pour une alarme à 4 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 45 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 4.5,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 45 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 45 kPa vaut 45000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 4,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 4,5 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 35 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 4 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 3.5,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 35 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 35 kPa vaut 35000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 3,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 3,5 m pour une alarme à 4 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 50 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 5.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 50 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 50 kPa vaut 50000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 5 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 45 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 6 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 4.5,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 45 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 45 kPa vaut 45000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 4,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 4,5 m pour une alarme à 6 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 60 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 6.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 60 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 60 kPa vaut 60000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 6 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 6 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 50 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 6 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 5.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 50 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 50 kPa vaut 50000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 50 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 5 m pour une alarme à 6 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 70 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 7.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 70 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 70 kPa vaut 70000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 7 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 7 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 60 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 9 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 6.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 60 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 60 kPa vaut 60000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 6 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 60 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 6 m pour une alarme à 9 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 80 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 8.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 80 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 80 kPa vaut 80000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 8 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 8 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 70 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 9 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 7.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 70 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 70 kPa vaut 70000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 7 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 70 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 7 m pour une alarme à 9 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 90 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 9.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 90 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 90 kPa vaut 90000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 9 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 9 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 80 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 9 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 8.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 80 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 80 kPa vaut 80000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 8 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 80 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 8 m pour une alarme à 9 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 100 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 10.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 100 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 100 kPa vaut 100000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 10 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 10 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 10 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 2,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 1.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 10 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 10 kPa vaut 10000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 1 m pour une alarme à 2,5 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 110 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 11.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 110 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 110 kPa vaut 110000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 11 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 110 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 11 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 10 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 4 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 1.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 10 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 10 kPa vaut 10000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 1 m pour une alarme à 4 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 120 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 1,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 12.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 120 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 120 kPa vaut 120000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 12 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 120 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 12 m pour une alarme à 1,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 10 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 6 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 1.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 10 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 10 kPa vaut 10000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 1 m pour une alarme à 6 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 25 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 2,5 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 2.5,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 25 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 25 kPa vaut 25000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 2,5 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 2,5 m pour une alarme à 2,5 m.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Niveau d'une cuve d'eau lu par transmetteur de pression différentielle : ΔP = 10 kPa entre le bas de cuve et l'atmosphère. On prend ρ = 1 000 kg/m³ et g = 10 m/s². L'alarme niveau haut est réglée à 9 m. Formule donnée : h = ΔP ÷ (ρ × g), avec ΔP en pascals.",
+     "questions": [
+      {
+       "texte": "Hauteur de liquide dans la cuve",
+       "unite": "m",
+       "reponse": 1.0,
+       "indices": [
+        "Convertis les kPa en pascals, puis divise par ρ × g.",
+        "Calcule : 10 × 1000 ÷ (1000 × 10)."
+       ],
+       "corrige": [
+        "ΔP = 10 kPa vaut 10000 Pa ; ρ × g vaut 10 000 Pa par mètre d'eau.",
+        "Donc hauteur de liquide dans la cuve = 1 m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10 * 1000 / (1000 * 10) puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme niveau haut est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare la hauteur trouvée au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Niveau 1 m pour une alarme à 9 m.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -3144,7 +4204,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -3154,7 +4214,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
