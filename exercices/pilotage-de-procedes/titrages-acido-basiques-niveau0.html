@@ -1696,7 +1696,7 @@
        ],
        "corrige": [
         "On utilise : 0,05 × 0,025.",
-        "Donc quantité de matière titrée = 0,0013 mol."
+        "Donc quantité de matière titrée = 0,00125 mol."
        ],
        "calculatrice": "NumWorks/Casio : tape 0.05×0.025 puis EXE/Entrée."
       }
@@ -1996,7 +1996,7 @@
        ],
        "corrige": [
         "On utilise : 0,25 × 0,025.",
-        "Donc quantité de matière titrée = 0,0063 mol."
+        "Donc quantité de matière titrée = 0,00625 mol."
        ],
        "calculatrice": "NumWorks/Casio : tape 0.25×0.025 puis EXE/Entrée."
       }
@@ -2076,7 +2076,7 @@
        ],
        "corrige": [
         "On utilise : 0,25 × 0,015.",
-        "Donc quantité de matière titrée = 0,0037 mol."
+        "Donc quantité de matière titrée = 0,00375 mol."
        ],
        "calculatrice": "NumWorks/Casio : tape 0.25×0.015 puis EXE/Entrée."
       }
@@ -2743,8 +2743,10 @@ function render(){
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
     function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+        .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
+      const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
         etats[qi].juste=true; input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
