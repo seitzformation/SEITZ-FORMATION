@@ -453,13 +453,13 @@
       {
        "texte": "Pression exercée par le piston",
        "unite": "MPa",
-       "reponse": 0.38,
+       "reponse": 0.375,
        "indices": [
         "Pression = effort ÷ surface : p = F ÷ S. Avec F en N et S en mm², le résultat est en N/mm², c'est-à-dire en MPa.",
         "Remplace : p = 3000 ÷ 8000."
        ],
        "corrige": [
-        "p = 3000 ÷ 8000 = 0,38 MPa."
+        "p = 3000 ÷ 8000 = 0,375 MPa."
        ],
        "calculatrice": "NumWorks/Casio : tape 3000 ÷ 8000 puis EXE (Casio) / Entrée (NumWorks)."
       },
@@ -3981,8 +3981,10 @@ function render(){
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
     function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+        .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
+      const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
         etats[qi].juste=true; input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
