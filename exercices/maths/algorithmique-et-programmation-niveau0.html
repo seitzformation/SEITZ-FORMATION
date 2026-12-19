@@ -237,7 +237,7 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
     <p class="eyebrow">Mathématiques</p>
     <h1>Algorithmique et programmation</h1>
-    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
     <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
@@ -6087,6 +6087,1274 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-algo-liste-moyenne",
+   "titre": "Passerelle — La liste des consommations",
+   "notion": "Liste Python : sum, len, moyenne, décision",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "conso": [
+       25,
+       45,
+       30,
+       40
+      ],
+      "seuil_moyenne": 45
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [25, 45, 30, 40]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 45 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 140.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 25 + 45 + 30 + 40."
+       ],
+       "corrige": [
+        "total = 25 + 45 + 30 + 40 = 140 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([25, 45, 30, 40]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 45 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 45 kWh."
+       ],
+       "corrige": [
+        "moyenne = 140 ÷ 4 = 35 kWh, à comparer à 45 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "conso": [
+       30,
+       50,
+       35,
+       45
+      ],
+      "seuil_moyenne": 30
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [30, 50, 35, 45]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 30 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 160.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 30 + 50 + 35 + 45."
+       ],
+       "corrige": [
+        "total = 30 + 50 + 35 + 45 = 160 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([30, 50, 35, 45]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 30 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 30 kWh."
+       ],
+       "corrige": [
+        "moyenne = 160 ÷ 4 = 40 kWh, à comparer à 30 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "conso": [
+       40,
+       60,
+       45,
+       55
+      ],
+      "seuil_moyenne": 60
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [40, 60, 45, 55]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 60 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 200.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 40 + 60 + 45 + 55."
+       ],
+       "corrige": [
+        "total = 40 + 60 + 45 + 55 = 200 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([40, 60, 45, 55]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 60 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 60 kWh."
+       ],
+       "corrige": [
+        "moyenne = 200 ÷ 4 = 50 kWh, à comparer à 60 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "conso": [
+       55,
+       75,
+       60,
+       70
+      ],
+      "seuil_moyenne": 55
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [55, 75, 60, 70]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 55 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 260.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 55 + 75 + 60 + 70."
+       ],
+       "corrige": [
+        "total = 55 + 75 + 60 + 70 = 260 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([55, 75, 60, 70]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 55 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 55 kWh."
+       ],
+       "corrige": [
+        "moyenne = 260 ÷ 4 = 65 kWh, à comparer à 55 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "conso": [
+       60,
+       80,
+       65,
+       75
+      ],
+      "seuil_moyenne": 80
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [60, 80, 65, 75]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 80 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 280.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 60 + 80 + 65 + 75."
+       ],
+       "corrige": [
+        "total = 60 + 80 + 65 + 75 = 280 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([60, 80, 65, 75]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 80 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 80 kWh."
+       ],
+       "corrige": [
+        "moyenne = 280 ÷ 4 = 70 kWh, à comparer à 80 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "conso": [
+       70,
+       90,
+       75,
+       85
+      ],
+      "seuil_moyenne": 70
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [70, 90, 75, 85]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 70 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 320.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 70 + 90 + 75 + 85."
+       ],
+       "corrige": [
+        "total = 70 + 90 + 75 + 85 = 320 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([70, 90, 75, 85]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 70 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 70 kWh."
+       ],
+       "corrige": [
+        "moyenne = 320 ÷ 4 = 80 kWh, à comparer à 70 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "conso": [
+       85,
+       105,
+       90,
+       100
+      ],
+      "seuil_moyenne": 105
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [85, 105, 90, 100]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 105 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 380.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 85 + 105 + 90 + 100."
+       ],
+       "corrige": [
+        "total = 85 + 105 + 90 + 100 = 380 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([85, 105, 90, 100]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 105 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 105 kWh."
+       ],
+       "corrige": [
+        "moyenne = 380 ÷ 4 = 95 kWh, à comparer à 105 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "conso": [
+       90,
+       110,
+       95,
+       105
+      ],
+      "seuil_moyenne": 90
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [90, 110, 95, 105]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 90 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 400.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 90 + 110 + 95 + 105."
+       ],
+       "corrige": [
+        "total = 90 + 110 + 95 + 105 = 400 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([90, 110, 95, 105]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 90 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 90 kWh."
+       ],
+       "corrige": [
+        "moyenne = 400 ÷ 4 = 100 kWh, à comparer à 90 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "conso": [
+       20,
+       40,
+       25,
+       35
+      ],
+      "seuil_moyenne": 40
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [20, 40, 25, 35]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 40 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 120.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 20 + 40 + 25 + 35."
+       ],
+       "corrige": [
+        "total = 20 + 40 + 25 + 35 = 120 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([20, 40, 25, 35]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 40 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 40 kWh."
+       ],
+       "corrige": [
+        "moyenne = 120 ÷ 4 = 30 kWh, à comparer à 40 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "conso": [
+       35,
+       55,
+       40,
+       50
+      ],
+      "seuil_moyenne": 35
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [35, 55, 40, 50]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 35 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 180.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 35 + 55 + 40 + 50."
+       ],
+       "corrige": [
+        "total = 35 + 55 + 40 + 50 = 180 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([35, 55, 40, 50]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 35 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 35 kWh."
+       ],
+       "corrige": [
+        "moyenne = 180 ÷ 4 = 45 kWh, à comparer à 35 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "conso": [
+       40,
+       60,
+       45,
+       55
+      ],
+      "seuil_moyenne": 60
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [40, 60, 45, 55]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 60 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 200.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 40 + 60 + 45 + 55."
+       ],
+       "corrige": [
+        "total = 40 + 60 + 45 + 55 = 200 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([40, 60, 45, 55]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 60 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 60 kWh."
+       ],
+       "corrige": [
+        "moyenne = 200 ÷ 4 = 50 kWh, à comparer à 60 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "conso": [
+       50,
+       70,
+       55,
+       65
+      ],
+      "seuil_moyenne": 50
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [50, 70, 55, 65]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 50 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 240.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 50 + 70 + 55 + 65."
+       ],
+       "corrige": [
+        "total = 50 + 70 + 55 + 65 = 240 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([50, 70, 55, 65]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 50 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 50 kWh."
+       ],
+       "corrige": [
+        "moyenne = 240 ÷ 4 = 60 kWh, à comparer à 50 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "conso": [
+       65,
+       85,
+       70,
+       80
+      ],
+      "seuil_moyenne": 85
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [65, 85, 70, 80]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 85 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 300.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 65 + 85 + 70 + 80."
+       ],
+       "corrige": [
+        "total = 65 + 85 + 70 + 80 = 300 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([65, 85, 70, 80]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 85 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 85 kWh."
+       ],
+       "corrige": [
+        "moyenne = 300 ÷ 4 = 75 kWh, à comparer à 85 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "conso": [
+       70,
+       90,
+       75,
+       85
+      ],
+      "seuil_moyenne": 70
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [70, 90, 75, 85]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 70 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 320.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 70 + 90 + 75 + 85."
+       ],
+       "corrige": [
+        "total = 70 + 90 + 75 + 85 = 320 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([70, 90, 75, 85]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 70 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 70 kWh."
+       ],
+       "corrige": [
+        "moyenne = 320 ÷ 4 = 80 kWh, à comparer à 70 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "conso": [
+       80,
+       100,
+       85,
+       95
+      ],
+      "seuil_moyenne": 100
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [80, 100, 85, 95]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 100 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 360.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 80 + 100 + 85 + 95."
+       ],
+       "corrige": [
+        "total = 80 + 100 + 85 + 95 = 360 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([80, 100, 85, 95]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 100 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 100 kWh."
+       ],
+       "corrige": [
+        "moyenne = 360 ÷ 4 = 90 kWh, à comparer à 100 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "conso": [
+       95,
+       115,
+       100,
+       110
+      ],
+      "seuil_moyenne": 95
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [95, 115, 100, 110]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 95 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 420.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 95 + 115 + 100 + 110."
+       ],
+       "corrige": [
+        "total = 95 + 115 + 100 + 110 = 420 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([95, 115, 100, 110]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 95 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 95 kWh."
+       ],
+       "corrige": [
+        "moyenne = 420 ÷ 4 = 105 kWh, à comparer à 95 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "conso": [
+       20,
+       40,
+       25,
+       35
+      ],
+      "seuil_moyenne": 40
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [20, 40, 25, 35]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 40 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 120.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 20 + 40 + 25 + 35."
+       ],
+       "corrige": [
+        "total = 20 + 40 + 25 + 35 = 120 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([20, 40, 25, 35]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 40 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 40 kWh."
+       ],
+       "corrige": [
+        "moyenne = 120 ÷ 4 = 30 kWh, à comparer à 40 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "conso": [
+       30,
+       50,
+       35,
+       45
+      ],
+      "seuil_moyenne": 30
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [30, 50, 35, 45]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 30 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 160.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 30 + 50 + 35 + 45."
+       ],
+       "corrige": [
+        "total = 30 + 50 + 35 + 45 = 160 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([30, 50, 35, 45]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 30 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 30 kWh."
+       ],
+       "corrige": [
+        "moyenne = 160 ÷ 4 = 40 kWh, à comparer à 30 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "conso": [
+       45,
+       65,
+       50,
+       60
+      ],
+      "seuil_moyenne": 65
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [45, 65, 50, 60]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 65 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 220.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 45 + 65 + 50 + 60."
+       ],
+       "corrige": [
+        "total = 45 + 65 + 50 + 60 = 220 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([45, 65, 50, 60]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 65 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 65 kWh."
+       ],
+       "corrige": [
+        "moyenne = 220 ÷ 4 = 55 kWh, à comparer à 65 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "conso": [
+       50,
+       70,
+       55,
+       65
+      ],
+      "seuil_moyenne": 50
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [50, 70, 55, 65]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 50 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 240.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 50 + 70 + 55 + 65."
+       ],
+       "corrige": [
+        "total = 50 + 70 + 55 + 65 = 240 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([50, 70, 55, 65]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 50 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 50 kWh."
+       ],
+       "corrige": [
+        "moyenne = 240 ÷ 4 = 60 kWh, à comparer à 50 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "conso": [
+       60,
+       80,
+       65,
+       75
+      ],
+      "seuil_moyenne": 80
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [60, 80, 65, 75]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 80 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 280.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 60 + 80 + 65 + 75."
+       ],
+       "corrige": [
+        "total = 60 + 80 + 65 + 75 = 280 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([60, 80, 65, 75]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 80 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 80 kWh."
+       ],
+       "corrige": [
+        "moyenne = 280 ÷ 4 = 70 kWh, à comparer à 80 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "conso": [
+       75,
+       95,
+       80,
+       90
+      ],
+      "seuil_moyenne": 75
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [75, 95, 80, 90]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 75 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 340.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 75 + 95 + 80 + 90."
+       ],
+       "corrige": [
+        "total = 75 + 95 + 80 + 90 = 340 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([75, 95, 80, 90]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 75 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 75 kWh."
+       ],
+       "corrige": [
+        "moyenne = 340 ÷ 4 = 85 kWh, à comparer à 75 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "conso": [
+       80,
+       100,
+       85,
+       95
+      ],
+      "seuil_moyenne": 100
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [80, 100, 85, 95]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 100 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 360.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 80 + 100 + 85 + 95."
+       ],
+       "corrige": [
+        "total = 80 + 100 + 85 + 95 = 360 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([80, 100, 85, 95]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 100 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 100 kWh."
+       ],
+       "corrige": [
+        "moyenne = 360 ÷ 4 = 90 kWh, à comparer à 100 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "conso": [
+       90,
+       110,
+       95,
+       105
+      ],
+      "seuil_moyenne": 90
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [90, 110, 95, 105]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 90 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 400.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 90 + 110 + 95 + 105."
+       ],
+       "corrige": [
+        "total = 90 + 110 + 95 + 105 = 400 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([90, 110, 95, 105]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 90 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 90 kWh."
+       ],
+       "corrige": [
+        "moyenne = 400 ÷ 4 = 100 kWh, à comparer à 90 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "conso": [
+       25,
+       45,
+       30,
+       40
+      ],
+      "seuil_moyenne": 45
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [25, 45, 30, 40]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 45 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 140.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 25 + 45 + 30 + 40."
+       ],
+       "corrige": [
+        "total = 25 + 45 + 30 + 40 = 140 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([25, 45, 30, 40]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 45 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 45 kWh."
+       ],
+       "corrige": [
+        "moyenne = 140 ÷ 4 = 35 kWh, à comparer à 45 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "conso": [
+       30,
+       50,
+       35,
+       45
+      ],
+      "seuil_moyenne": 30
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [30, 50, 35, 45]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 30 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 160.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 30 + 50 + 35 + 45."
+       ],
+       "corrige": [
+        "total = 30 + 50 + 35 + 45 = 160 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([30, 50, 35, 45]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 30 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 30 kWh."
+       ],
+       "corrige": [
+        "moyenne = 160 ÷ 4 = 40 kWh, à comparer à 30 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "conso": [
+       40,
+       60,
+       45,
+       55
+      ],
+      "seuil_moyenne": 60
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [40, 60, 45, 55]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 60 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 200.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 40 + 60 + 45 + 55."
+       ],
+       "corrige": [
+        "total = 40 + 60 + 45 + 55 = 200 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([40, 60, 45, 55]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 60 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 60 kWh."
+       ],
+       "corrige": [
+        "moyenne = 200 ÷ 4 = 50 kWh, à comparer à 60 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "conso": [
+       55,
+       75,
+       60,
+       70
+      ],
+      "seuil_moyenne": 55
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [55, 75, 60, 70]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 55 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 260.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 55 + 75 + 60 + 70."
+       ],
+       "corrige": [
+        "total = 55 + 75 + 60 + 70 = 260 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([55, 75, 60, 70]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 55 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 55 kWh."
+       ],
+       "corrige": [
+        "moyenne = 260 ÷ 4 = 65 kWh, à comparer à 55 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "conso": [
+       60,
+       80,
+       65,
+       75
+      ],
+      "seuil_moyenne": 80
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [60, 80, 65, 75]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 80 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 280.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 60 + 80 + 65 + 75."
+       ],
+       "corrige": [
+        "total = 60 + 80 + 65 + 75 = 280 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([60, 80, 65, 75]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 80 kWh) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 80 kWh."
+       ],
+       "corrige": [
+        "moyenne = 280 ÷ 4 = 70 kWh, à comparer à 80 kWh : oui, la consigne est respectée."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "conso": [
+       70,
+       90,
+       75,
+       85
+      ],
+      "seuil_moyenne": 70
+     },
+     "enonce": "Un technicien relève les consommations d'une machine sur 4 jours et les range dans une liste Python : <code>conso = [70, 90, 75, 85]</code> (en kWh). Il calcule <code>total = sum(conso)</code> puis <code>moyenne = total / len(conso)</code>. La consigne est une moyenne d'au plus 70 kWh par jour.",
+     "questions": [
+      {
+       "texte": "Consommation totale sur les 4 jours",
+       "unite": "kWh",
+       "reponse": 320.0,
+       "indices": [
+        "<code>sum(conso)</code> additionne tous les éléments de la liste, dans l'ordre.",
+        "Additionne les 4 relevés : 70 + 90 + 75 + 85."
+       ],
+       "corrige": [
+        "total = 70 + 90 + 75 + 85 = 320 kWh."
+       ],
+       "calculatrice": "NumWorks (application Python) : tape sum([70, 90, 75, 85]). Casio : additionne les 4 valeurs en mode Calcul."
+      },
+      {
+       "texte": "La moyenne journalière respecte-t-elle la consigne (au plus 70 kWh) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "<code>len(conso)</code> vaut 4 : la moyenne est le total de la question 1 divisé par 4.",
+        "Compare cette moyenne au seuil de 70 kWh."
+       ],
+       "corrige": [
+        "moyenne = 320 ÷ 4 = 80 kWh, à comparer à 70 kWh : non, la moyenne dépasse la consigne."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -6098,7 +7366,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-maths';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -6108,25 +7376,27 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':ex.niveau==='Niveau 1 guidé'?'#1D4ED8':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
     const div=document.createElement('div'); div.className='q';
+    const choix=q.type==='choix';
     div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
-      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +(choix?'<div class="choix"><button class="c" type="button" data-v="oui">Oui</button> <button class="c" type="button" data-v="non">Non</button></div>'
+        :'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>')
       +'<div class="msg" aria-live="polite"></div>';
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
-    function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+    function verifier(val){
+      const v=choix?val:parseFloat(input.value.replace(/\s/g,'').replace(',','.')
         .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
       const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
-        etats[qi].juste=true; input.className='rep juste';
+      if(choix?v===q.reponse:(!isNaN(v)&&Math.abs(v-q.reponse)<=tol)){
+        etats[qi].juste=true; if(input)input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
-        etats[qi].erreurs++; input.className='rep faux';
+        etats[qi].erreurs++; if(input)input.className='rep faux';
         if(etats[qi].erreurs===1)
           msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
         else
@@ -6136,8 +7406,8 @@ function render(){
       }
       majScore();
     }
-    div.querySelector('button').onclick=verifier;
-    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+    if(choix)div.querySelectorAll('button.c').forEach(b=>b.onclick=()=>verifier(b.dataset.v));
+    else{div.querySelector('button').onclick=()=>verifier();input.onkeydown=e=>{if(e.key==='Enter')verifier();};}
   });
   majScore();
 }

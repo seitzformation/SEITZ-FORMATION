@@ -239,7 +239,7 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
     <p class="eyebrow">Mathématiques · hors du livre</p>
     <h1>Calcul et numération</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
     <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
@@ -5001,6 +5001,1244 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-calcul-adresse-binaire",
+   "titre": "Passerelle — L'adresse du variateur en binaire",
+   "notion": "Binaire 4 bits → décimal, poids 8-4-2-1",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "bits": [
+       1,
+       0,
+       1,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 0 1 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 11.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 2 + 1."
+       ],
+       "corrige": [
+        "Adresse = 8 + 2 + 1 = 11."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 11 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "bits": [
+       0,
+       1,
+       0,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 1 0 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 4 + 1."
+       ],
+       "corrige": [
+        "Adresse = 4 + 1 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 5 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "bits": [
+       1,
+       1,
+       1,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 1 1 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 14.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 4 + 2."
+       ],
+       "corrige": [
+        "Adresse = 8 + 4 + 2 = 14."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 14 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "bits": [
+       0,
+       0,
+       1,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 0 1 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 2."
+       ],
+       "corrige": [
+        "Adresse = 2 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 2 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "bits": [
+       1,
+       0,
+       0,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 0 0 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 1."
+       ],
+       "corrige": [
+        "Adresse = 8 + 1 = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 9 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "bits": [
+       0,
+       1,
+       1,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 1 1 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 6.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 4 + 2."
+       ],
+       "corrige": [
+        "Adresse = 4 + 2 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 6 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "bits": [
+       1,
+       1,
+       0,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 1 0 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 13.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 4 + 1."
+       ],
+       "corrige": [
+        "Adresse = 8 + 4 + 1 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 13 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "bits": [
+       0,
+       1,
+       0,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 1 0 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 4."
+       ],
+       "corrige": [
+        "Adresse = 4 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 4 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "bits": [
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 1 1 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 15.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 4 + 2 + 1."
+       ],
+       "corrige": [
+        "Adresse = 8 + 4 + 2 + 1 = 15."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 15 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "bits": [
+       0,
+       1,
+       1,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 1 1 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 7.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 4 + 2 + 1."
+       ],
+       "corrige": [
+        "Adresse = 4 + 2 + 1 = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 7 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "bits": [
+       1,
+       0,
+       1,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 0 1 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 2."
+       ],
+       "corrige": [
+        "Adresse = 8 + 2 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 10 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "bits": [
+       0,
+       0,
+       1,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 0 1 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 2 + 1."
+       ],
+       "corrige": [
+        "Adresse = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 3 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "bits": [
+       1,
+       1,
+       0,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 1 0 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 12.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 4."
+       ],
+       "corrige": [
+        "Adresse = 8 + 4 = 12."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 12 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "bits": [
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 0 0 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 8.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8."
+       ],
+       "corrige": [
+        "Adresse = 8 = 8."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 8 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "bits": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 0 0 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 1."
+       ],
+       "corrige": [
+        "Adresse = 1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 1 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "bits": [
+       1,
+       0,
+       1,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 0 1 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 11.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 2 + 1."
+       ],
+       "corrige": [
+        "Adresse = 8 + 2 + 1 = 11."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 11 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "bits": [
+       0,
+       1,
+       0,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 1 0 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 5.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 4 + 1."
+       ],
+       "corrige": [
+        "Adresse = 4 + 1 = 5."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 5 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "bits": [
+       1,
+       1,
+       1,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 1 1 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 14.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 4 + 2."
+       ],
+       "corrige": [
+        "Adresse = 8 + 4 + 2 = 14."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 14 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "bits": [
+       0,
+       0,
+       1,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 0 1 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 2.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 2."
+       ],
+       "corrige": [
+        "Adresse = 2 = 2."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 2 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "bits": [
+       1,
+       0,
+       0,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 0 0 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 9.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 1."
+       ],
+       "corrige": [
+        "Adresse = 8 + 1 = 9."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 9 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "bits": [
+       0,
+       1,
+       1,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 1 1 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 6.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 4 + 2."
+       ],
+       "corrige": [
+        "Adresse = 4 + 2 = 6."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 6 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "bits": [
+       1,
+       1,
+       0,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 1 0 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 13.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 4 + 1."
+       ],
+       "corrige": [
+        "Adresse = 8 + 4 + 1 = 13."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 13 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "bits": [
+       0,
+       1,
+       0,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 1 0 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 4.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 4."
+       ],
+       "corrige": [
+        "Adresse = 4 = 4."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 4 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "bits": [
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 1 1 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 15.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 4 + 2 + 1."
+       ],
+       "corrige": [
+        "Adresse = 8 + 4 + 2 + 1 = 15."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 15 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "bits": [
+       0,
+       1,
+       1,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 1 1 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 7.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 4 + 2 + 1."
+       ],
+       "corrige": [
+        "Adresse = 4 + 2 + 1 = 7."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 7 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "bits": [
+       1,
+       0,
+       1,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 0 1 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 10.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 2."
+       ],
+       "corrige": [
+        "Adresse = 8 + 2 = 10."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 10 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "bits": [
+       0,
+       0,
+       1,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 0 1 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 3.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 2 + 1."
+       ],
+       "corrige": [
+        "Adresse = 2 + 1 = 3."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 3 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "bits": [
+       1,
+       1,
+       0,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 1 0 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 12.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8 + 4."
+       ],
+       "corrige": [
+        "Adresse = 8 + 4 = 12."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 12 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "bits": [
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 1 0 0 0 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 8.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 8."
+       ],
+       "corrige": [
+        "Adresse = 8 = 8."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 8 : oui, elle est dans la moitié haute (premier interrupteur sur ON)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "bits": [
+       0,
+       0,
+       0,
+       1
+      ]
+     },
+     "enonce": "L'adresse d'un variateur sur le bus se règle avec 4 interrupteurs, lus de gauche à droite : 0 0 0 1 (1 = interrupteur sur ON). Les poids des interrupteurs, de gauche à droite, sont 8, 4, 2 et 1.",
+     "questions": [
+      {
+       "texte": "Adresse du variateur en décimal",
+       "unite": "",
+       "reponse": 1.0,
+       "indices": [
+        "Chaque interrupteur sur ON ajoute son poids ; un interrupteur sur OFF (0) n'ajoute rien.",
+        "Additionne les poids des 1 : 1."
+       ],
+       "corrige": [
+        "Adresse = 1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : additionne les poids des interrupteurs sur ON. Contrôle possible en mode base (binaire → décimal) selon le modèle."
+      },
+      {
+       "texte": "L'adresse est-elle dans la moitié haute (8 ou plus) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le premier interrupteur, celui de poids 8.",
+        "S'il est sur ON, l'adresse vaut au moins 8 ; sinon elle vaut au plus 7."
+       ],
+       "corrige": [
+        "L'adresse vaut 1 : non, elle est dans la moitié basse (premier interrupteur sur OFF)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -5012,7 +6250,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-maths';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -5022,7 +6260,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':ex.niveau==='Niveau 1 guidé'?'#1D4ED8':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

@@ -239,7 +239,7 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
     <p class="eyebrow">Mathématiques</p>
     <h1>Nombres complexes</h1>
-    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <p class="sub">8 exercices · niveau 0 guidé, passerelle et niveau 1 guidé · 30 jeux de données chacun</p>
     <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
@@ -6547,6 +6547,1334 @@
     }
    ],
    "niveau": "Passerelle"
+  },
+  {
+   "id": "n1-cplx-impedances-serie",
+   "titre": "Niveau 1 guidé — Deux impédances en série",
+   "notion": "Somme de complexes, module, signe du déphasage",
+   "niveau": "Niveau 1 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "Z1": [
+       1,
+       2
+      ],
+      "Z2": [
+       2,
+       2
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 1 + 2j Ω et Z₂ = 2 + 2j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 5.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 3 + 4j Ω ; le module est l'hypoténuse de 3 et 4."
+       ],
+       "corrige": [
+        "Z = (1 + 2) + (2 + 2)j = 3 + 4j Ω.",
+        "|Z| = √(3² + 4²) = 5 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(3^2+4^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 4 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "Z1": [
+       3,
+       -4
+      ],
+      "Z2": [
+       3,
+       -4
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 3 − 4j Ω et Z₂ = 3 − 4j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 10.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 6 − 8j Ω ; le module est l'hypoténuse de 6 et 8."
+       ],
+       "corrige": [
+        "Z = (3 + 3) − (4 + 4)j = 6 − 8j Ω.",
+        "|Z| = √(6² + 8²) = 10 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(6^2+8^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −8 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "Z1": [
+       2,
+       6
+      ],
+      "Z2": [
+       3,
+       6
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 2 + 6j Ω et Z₂ = 3 + 6j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 13.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 5 + 12j Ω ; le module est l'hypoténuse de 5 et 12."
+       ],
+       "corrige": [
+        "Z = (2 + 3) + (6 + 6)j = 5 + 12j Ω.",
+        "|Z| = √(5² + 12²) = 13 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(5^2+12^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 12 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "Z1": [
+       4,
+       -3
+      ],
+      "Z2": [
+       4,
+       -3
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 4 − 3j Ω et Z₂ = 4 − 3j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 10.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 8 − 6j Ω ; le module est l'hypoténuse de 8 et 6."
+       ],
+       "corrige": [
+        "Z = (4 + 4) − (3 + 3)j = 8 − 6j Ω.",
+        "|Z| = √(8² + 6²) = 10 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(8^2+6^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −6 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "Z1": [
+       6,
+       2
+      ],
+      "Z2": [
+       6,
+       3
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 6 + 2j Ω et Z₂ = 6 + 3j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 13.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 12 + 5j Ω ; le module est l'hypoténuse de 12 et 5."
+       ],
+       "corrige": [
+        "Z = (6 + 6) + (2 + 3)j = 12 + 5j Ω.",
+        "|Z| = √(12² + 5²) = 13 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(12^2+5^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 5 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "Z1": [
+       4,
+       -6
+      ],
+      "Z2": [
+       5,
+       -6
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 4 − 6j Ω et Z₂ = 5 − 6j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 15.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 9 − 12j Ω ; le module est l'hypoténuse de 9 et 12."
+       ],
+       "corrige": [
+        "Z = (4 + 5) − (6 + 6)j = 9 − 12j Ω.",
+        "|Z| = √(9² + 12²) = 15 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(9^2+12^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −12 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "Z1": [
+       6,
+       4
+      ],
+      "Z2": [
+       6,
+       5
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 6 + 4j Ω et Z₂ = 6 + 5j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 15.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 12 + 9j Ω ; le module est l'hypoténuse de 12 et 9."
+       ],
+       "corrige": [
+        "Z = (6 + 6) + (4 + 5)j = 12 + 9j Ω.",
+        "|Z| = √(12² + 9²) = 15 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(12^2+9^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 9 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "Z1": [
+       10,
+       -8
+      ],
+      "Z2": [
+       10,
+       -7
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 10 − 8j Ω et Z₂ = 10 − 7j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 25.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 20 − 15j Ω ; le module est l'hypoténuse de 20 et 15."
+       ],
+       "corrige": [
+        "Z = (10 + 10) − (8 + 7)j = 20 − 15j Ω.",
+        "|Z| = √(20² + 15²) = 25 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(20^2+15^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −15 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "Z1": [
+       7,
+       10
+      ],
+      "Z2": [
+       8,
+       10
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 7 + 10j Ω et Z₂ = 8 + 10j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 25.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 15 + 20j Ω ; le module est l'hypoténuse de 15 et 20."
+       ],
+       "corrige": [
+        "Z = (7 + 8) + (10 + 10)j = 15 + 20j Ω.",
+        "|Z| = √(15² + 20²) = 25 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(15^2+20^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 20 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "Z1": [
+       3,
+       -12
+      ],
+      "Z2": [
+       4,
+       -12
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 3 − 12j Ω et Z₂ = 4 − 12j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 25.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 7 − 24j Ω ; le module est l'hypoténuse de 7 et 24."
+       ],
+       "corrige": [
+        "Z = (3 + 4) − (12 + 12)j = 7 − 24j Ω.",
+        "|Z| = √(7² + 24²) = 25 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(7^2+24^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −24 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "Z1": [
+       3,
+       4
+      ],
+      "Z2": [
+       3,
+       4
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 3 + 4j Ω et Z₂ = 3 + 4j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 10.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 6 + 8j Ω ; le module est l'hypoténuse de 6 et 8."
+       ],
+       "corrige": [
+        "Z = (3 + 3) + (4 + 4)j = 6 + 8j Ω.",
+        "|Z| = √(6² + 8²) = 10 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(6^2+8^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 8 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "Z1": [
+       6,
+       -8
+      ],
+      "Z2": [
+       6,
+       -8
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 6 − 8j Ω et Z₂ = 6 − 8j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 20.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 12 − 16j Ω ; le module est l'hypoténuse de 12 et 16."
+       ],
+       "corrige": [
+        "Z = (6 + 6) − (8 + 8)j = 12 − 16j Ω.",
+        "|Z| = √(12² + 16²) = 20 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(12^2+16^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −16 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "Z1": [
+       5,
+       12
+      ],
+      "Z2": [
+       5,
+       12
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 5 + 12j Ω et Z₂ = 5 + 12j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 26.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 10 + 24j Ω ; le module est l'hypoténuse de 10 et 24."
+       ],
+       "corrige": [
+        "Z = (5 + 5) + (12 + 12)j = 10 + 24j Ω.",
+        "|Z| = √(10² + 24²) = 26 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(10^2+24^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 24 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "Z1": [
+       8,
+       -6
+      ],
+      "Z2": [
+       8,
+       -6
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 8 − 6j Ω et Z₂ = 8 − 6j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 20.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 16 − 12j Ω ; le module est l'hypoténuse de 16 et 12."
+       ],
+       "corrige": [
+        "Z = (8 + 8) − (6 + 6)j = 16 − 12j Ω.",
+        "|Z| = √(16² + 12²) = 20 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(16^2+12^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −12 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "Z1": [
+       12,
+       5
+      ],
+      "Z2": [
+       12,
+       5
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 12 + 5j Ω et Z₂ = 12 + 5j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 26.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 24 + 10j Ω ; le module est l'hypoténuse de 24 et 10."
+       ],
+       "corrige": [
+        "Z = (12 + 12) + (5 + 5)j = 24 + 10j Ω.",
+        "|Z| = √(24² + 10²) = 26 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(24^2+10^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 10 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "Z1": [
+       9,
+       -12
+      ],
+      "Z2": [
+       9,
+       -12
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 9 − 12j Ω et Z₂ = 9 − 12j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 30.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 18 − 24j Ω ; le module est l'hypoténuse de 18 et 24."
+       ],
+       "corrige": [
+        "Z = (9 + 9) − (12 + 12)j = 18 − 24j Ω.",
+        "|Z| = √(18² + 24²) = 30 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(18^2+24^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −24 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "Z1": [
+       12,
+       9
+      ],
+      "Z2": [
+       12,
+       9
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 12 + 9j Ω et Z₂ = 12 + 9j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 30.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 24 + 18j Ω ; le module est l'hypoténuse de 24 et 18."
+       ],
+       "corrige": [
+        "Z = (12 + 12) + (9 + 9)j = 24 + 18j Ω.",
+        "|Z| = √(24² + 18²) = 30 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(24^2+18^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 18 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "Z1": [
+       20,
+       -15
+      ],
+      "Z2": [
+       20,
+       -15
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 20 − 15j Ω et Z₂ = 20 − 15j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 50.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 40 − 30j Ω ; le module est l'hypoténuse de 40 et 30."
+       ],
+       "corrige": [
+        "Z = (20 + 20) − (15 + 15)j = 40 − 30j Ω.",
+        "|Z| = √(40² + 30²) = 50 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(40^2+30^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −30 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "Z1": [
+       15,
+       20
+      ],
+      "Z2": [
+       15,
+       20
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 15 + 20j Ω et Z₂ = 15 + 20j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 50.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 30 + 40j Ω ; le module est l'hypoténuse de 30 et 40."
+       ],
+       "corrige": [
+        "Z = (15 + 15) + (20 + 20)j = 30 + 40j Ω.",
+        "|Z| = √(30² + 40²) = 50 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(30^2+40^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 40 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "Z1": [
+       7,
+       -24
+      ],
+      "Z2": [
+       7,
+       -24
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 7 − 24j Ω et Z₂ = 7 − 24j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 50.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 14 − 48j Ω ; le module est l'hypoténuse de 14 et 48."
+       ],
+       "corrige": [
+        "Z = (7 + 7) − (24 + 24)j = 14 − 48j Ω.",
+        "|Z| = √(14² + 48²) = 50 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(14^2+48^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −48 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "Z1": [
+       4,
+       6
+      ],
+      "Z2": [
+       5,
+       6
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 4 + 6j Ω et Z₂ = 5 + 6j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 15.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 9 + 12j Ω ; le module est l'hypoténuse de 9 et 12."
+       ],
+       "corrige": [
+        "Z = (4 + 5) + (6 + 6)j = 9 + 12j Ω.",
+        "|Z| = √(9² + 12²) = 15 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(9^2+12^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 12 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "Z1": [
+       9,
+       -12
+      ],
+      "Z2": [
+       9,
+       -12
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 9 − 12j Ω et Z₂ = 9 − 12j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 30.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 18 − 24j Ω ; le module est l'hypoténuse de 18 et 24."
+       ],
+       "corrige": [
+        "Z = (9 + 9) − (12 + 12)j = 18 − 24j Ω.",
+        "|Z| = √(18² + 24²) = 30 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(18^2+24^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −24 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "Z1": [
+       7,
+       18
+      ],
+      "Z2": [
+       8,
+       18
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 7 + 18j Ω et Z₂ = 8 + 18j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 39.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 15 + 36j Ω ; le module est l'hypoténuse de 15 et 36."
+       ],
+       "corrige": [
+        "Z = (7 + 8) + (18 + 18)j = 15 + 36j Ω.",
+        "|Z| = √(15² + 36²) = 39 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(15^2+36^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 36 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "Z1": [
+       12,
+       -9
+      ],
+      "Z2": [
+       12,
+       -9
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 12 − 9j Ω et Z₂ = 12 − 9j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 30.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 24 − 18j Ω ; le module est l'hypoténuse de 24 et 18."
+       ],
+       "corrige": [
+        "Z = (12 + 12) − (9 + 9)j = 24 − 18j Ω.",
+        "|Z| = √(24² + 18²) = 30 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(24^2+18^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −18 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "Z1": [
+       18,
+       7
+      ],
+      "Z2": [
+       18,
+       8
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 18 + 7j Ω et Z₂ = 18 + 8j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 39.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 36 + 15j Ω ; le module est l'hypoténuse de 36 et 15."
+       ],
+       "corrige": [
+        "Z = (18 + 18) + (7 + 8)j = 36 + 15j Ω.",
+        "|Z| = √(36² + 15²) = 39 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(36^2+15^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 15 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "Z1": [
+       13,
+       -18
+      ],
+      "Z2": [
+       14,
+       -18
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 13 − 18j Ω et Z₂ = 14 − 18j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 45.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 27 − 36j Ω ; le module est l'hypoténuse de 27 et 36."
+       ],
+       "corrige": [
+        "Z = (13 + 14) − (18 + 18)j = 27 − 36j Ω.",
+        "|Z| = √(27² + 36²) = 45 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(27^2+36^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −36 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "Z1": [
+       18,
+       13
+      ],
+      "Z2": [
+       18,
+       14
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 18 + 13j Ω et Z₂ = 18 + 14j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 45.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 36 + 27j Ω ; le module est l'hypoténuse de 36 et 27."
+       ],
+       "corrige": [
+        "Z = (18 + 18) + (13 + 14)j = 36 + 27j Ω.",
+        "|Z| = √(36² + 27²) = 45 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(36^2+27^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 27 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "Z1": [
+       30,
+       -23
+      ],
+      "Z2": [
+       30,
+       -22
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 30 − 23j Ω et Z₂ = 30 − 22j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 75.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 60 − 45j Ω ; le module est l'hypoténuse de 60 et 45."
+       ],
+       "corrige": [
+        "Z = (30 + 30) − (23 + 22)j = 60 − 45j Ω.",
+        "|Z| = √(60² + 45²) = 75 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(60^2+45^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −45 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "Z1": [
+       22,
+       30
+      ],
+      "Z2": [
+       23,
+       30
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 22 + 30j Ω et Z₂ = 23 + 30j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 75.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 45 + 60j Ω ; le module est l'hypoténuse de 45 et 60."
+       ],
+       "corrige": [
+        "Z = (22 + 23) + (30 + 30)j = 45 + 60j Ω.",
+        "|Z| = √(45² + 60²) = 75 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(45^2+60^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut 60 : oui, elle est positive, le courant est en retard (bobine dominante)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "Z1": [
+       10,
+       -36
+      ],
+      "Z2": [
+       11,
+       -36
+      ]
+     },
+     "enonce": "Deux impédances en série : Z₁ = 10 − 36j Ω et Z₂ = 11 − 36j Ω (j est le i des maths, côté électricité). En série, les impédances s'ajoutent : Z = Z₁ + Z₂. Formule donnée : |Z| = √(partie réelle² + partie imaginaire²).",
+     "questions": [
+      {
+       "texte": "Module |Z| de l'impédance totale",
+       "unite": "Ω",
+       "reponse": 75.0,
+       "indices": [
+        "Additionne d'abord les parties réelles entre elles, puis les parties imaginaires entre elles.",
+        "On obtient Z = 21 − 72j Ω ; le module est l'hypoténuse de 21 et 72."
+       ],
+       "corrige": [
+        "Z = (10 + 11) − (36 + 36)j = 21 − 72j Ω.",
+        "|Z| = √(21² + 72²) = 75 Ω."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(21^2+72^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il en retard sur la tension (partie imaginaire de Z positive) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Regarde le signe de la partie imaginaire de Z, calculée à la question 1.",
+        "Positive : comportement de bobine, courant en retard. Négative : comportement de condensateur, courant en avance."
+       ],
+       "corrige": [
+        "La partie imaginaire de Z vaut −72 : non, elle est négative, le courant est en avance (condensateur dominant)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -6558,7 +7886,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-maths';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -6568,25 +7896,27 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':ex.niveau==='Niveau 1 guidé'?'#1D4ED8':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
     const div=document.createElement('div'); div.className='q';
+    const choix=q.type==='choix';
     div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
-      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +(choix?'<div class="choix"><button class="c" type="button" data-v="oui">Oui</button> <button class="c" type="button" data-v="non">Non</button></div>'
+        :'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>')
       +'<div class="msg" aria-live="polite"></div>';
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
-    function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+    function verifier(val){
+      const v=choix?val:parseFloat(input.value.replace(/\s/g,'').replace(',','.')
         .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
       const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
-        etats[qi].juste=true; input.className='rep juste';
+      if(choix?v===q.reponse:(!isNaN(v)&&Math.abs(v-q.reponse)<=tol)){
+        etats[qi].juste=true; if(input)input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
-        etats[qi].erreurs++; input.className='rep faux';
+        etats[qi].erreurs++; if(input)input.className='rep faux';
         if(etats[qi].erreurs===1)
           msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
         else
@@ -6596,8 +7926,8 @@ function render(){
       }
       majScore();
     }
-    div.querySelector('button').onclick=verifier;
-    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+    if(choix)div.querySelectorAll('button.c').forEach(b=>b.onclick=()=>verifier(b.dataset.v));
+    else{div.querySelector('button').onclick=()=>verifier();input.onkeydown=e=>{if(e.key==='Enter')verifier();};}
   });
   majScore();
 }
