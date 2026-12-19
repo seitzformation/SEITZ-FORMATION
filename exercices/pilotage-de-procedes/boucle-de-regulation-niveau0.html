@@ -239,7 +239,7 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>La boucle de régulation</h1>
-    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <p class="sub">8 exercices · niveau 0 guidé, passerelle et niveau 1 guidé · 30 jeux de données chacun</p>
     <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
@@ -5887,6 +5887,1484 @@
      ]
     }
    ]
+  },
+  {
+   "id": "n1g-pp-vanne-saturation",
+   "titre": "Écart, ouverture, saturation de la vanne",
+   "notion": "Niveau 1 guidé régulation : enchaîner écart et loi de commande",
+   "niveau": "Niveau 1 guidé",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 65 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 15,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 65 − 50."
+       ],
+       "corrige": [
+        "θ = 65 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = 15 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 65 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 90,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (15)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × 15 = 60 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 90 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 90 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 42 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -8,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 42 − 50."
+       ],
+       "corrige": [
+        "θ = 42 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −8 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 42 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 24,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 40 + 2 × (−8)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 2 × −8 = −16 points, ajoutés à l'ouverture de base 40 %.",
+        "Donc ouverture de la vanne u = 24 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (-8) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 24 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 65 °C, gain Kp = 5 %/°C, ouverture de base u₀ = 25 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 15,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 65 − 50."
+       ],
+       "corrige": [
+        "θ = 65 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = 15 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 65 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 100,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 25 + 5 × (15)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 5 × 15 = 75 points, ajoutés à l'ouverture de base 25 %.",
+        "Donc ouverture de la vanne u = 100 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 + 5 * (15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 100 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 42 °C, gain Kp = 3 %/°C, ouverture de base u₀ = 35 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -8,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 42 − 50."
+       ],
+       "corrige": [
+        "θ = 42 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −8 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 42 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 11,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 35 + 3 × (−8)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 3 × −8 = −24 points, ajoutés à l'ouverture de base 35 %.",
+        "Donc ouverture de la vanne u = 11 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 3 * (-8) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 11 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 68 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 18,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 68 − 50."
+       ],
+       "corrige": [
+        "θ = 68 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = 18 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 68 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 102,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (18)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × 18 = 72 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 102 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (18) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 102 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 42 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -8,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 42 − 50."
+       ],
+       "corrige": [
+        "θ = 42 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −8 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 42 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 33.0,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 45 + 1,5 × (−8)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 1,5 × −8 = −12 points, ajoutés à l'ouverture de base 45 %.",
+        "Donc ouverture de la vanne u = 33 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (-8) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 33 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 60 °C, mesure θ = 75 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 15,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 75 − 60."
+       ],
+       "corrige": [
+        "θ = 75 °C pour une consigne de 60 °C.",
+        "Donc écart à la consigne = 15 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 75 - 60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 90,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (15)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × 15 = 60 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 90 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 90 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 45 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -5,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 45 − 50."
+       ],
+       "corrige": [
+        "θ = 45 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −5 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 30,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 40 + 2 × (−5)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 2 × −5 = −10 points, ajoutés à l'ouverture de base 40 %.",
+        "Donc ouverture de la vanne u = 30 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 30 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 60 °C, mesure θ = 75 °C, gain Kp = 5 %/°C, ouverture de base u₀ = 25 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 15,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 75 − 60."
+       ],
+       "corrige": [
+        "θ = 75 °C pour une consigne de 60 °C.",
+        "Donc écart à la consigne = 15 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 75 - 60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 100,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 25 + 5 × (15)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 5 × 15 = 75 points, ajoutés à l'ouverture de base 25 %.",
+        "Donc ouverture de la vanne u = 100 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 + 5 * (15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 100 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 45 °C, gain Kp = 3 %/°C, ouverture de base u₀ = 35 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -5,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 45 − 50."
+       ],
+       "corrige": [
+        "θ = 45 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −5 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 20,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 35 + 3 × (−5)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 3 × −5 = −15 points, ajoutés à l'ouverture de base 35 %.",
+        "Donc ouverture de la vanne u = 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 3 * (-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 20 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 60 °C, mesure θ = 78 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 18,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 78 − 60."
+       ],
+       "corrige": [
+        "θ = 78 °C pour une consigne de 60 °C.",
+        "Donc écart à la consigne = 18 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 78 - 60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 102,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (18)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × 18 = 72 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 102 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (18) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 102 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 45 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -5,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 45 − 50."
+       ],
+       "corrige": [
+        "θ = 45 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −5 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 37.5,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 45 + 1,5 × (−5)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 1,5 × −5 = −7,5 points, ajoutés à l'ouverture de base 45 %.",
+        "Donc ouverture de la vanne u = 37,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 37,5 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 70 °C, mesure θ = 85 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 15,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 85 − 70."
+       ],
+       "corrige": [
+        "θ = 85 °C pour une consigne de 70 °C.",
+        "Donc écart à la consigne = 15 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 85 - 70 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 90,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (15)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × 15 = 60 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 90 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 90 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 45 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -5,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 45 − 50."
+       ],
+       "corrige": [
+        "θ = 45 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −5 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 10,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (−5)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × −5 = −20 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (-5) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 10 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 70 °C, mesure θ = 85 °C, gain Kp = 5 %/°C, ouverture de base u₀ = 25 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 15,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 85 − 70."
+       ],
+       "corrige": [
+        "θ = 85 °C pour une consigne de 70 °C.",
+        "Donc écart à la consigne = 15 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 85 - 70 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 100,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 25 + 5 × (15)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 5 × 15 = 75 points, ajoutés à l'ouverture de base 25 %.",
+        "Donc ouverture de la vanne u = 100 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 + 5 * (15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 100 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 47 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -3,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 47 − 50."
+       ],
+       "corrige": [
+        "θ = 47 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −3 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 34,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 40 + 2 × (−3)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 2 × −3 = −6 points, ajoutés à l'ouverture de base 40 %.",
+        "Donc ouverture de la vanne u = 34 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (-3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 34 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 70 °C, mesure θ = 88 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 18,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 88 − 70."
+       ],
+       "corrige": [
+        "θ = 88 °C pour une consigne de 70 °C.",
+        "Donc écart à la consigne = 18 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 88 - 70 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 102,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (18)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × 18 = 72 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 102 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (18) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 102 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 47 °C, gain Kp = 3 %/°C, ouverture de base u₀ = 35 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -3,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 47 − 50."
+       ],
+       "corrige": [
+        "θ = 47 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −3 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 26,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 35 + 3 × (−3)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 3 × −3 = −9 points, ajoutés à l'ouverture de base 35 %.",
+        "Donc ouverture de la vanne u = 26 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 3 * (-3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 26 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 80 °C, mesure θ = 95 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 15,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 95 − 80."
+       ],
+       "corrige": [
+        "θ = 95 °C pour une consigne de 80 °C.",
+        "Donc écart à la consigne = 15 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95 - 80 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 90,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (15)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × 15 = 60 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 90 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 90 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 47 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -3,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 47 − 50."
+       ],
+       "corrige": [
+        "θ = 47 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −3 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 40.5,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 45 + 1,5 × (−3)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 1,5 × −3 = −4,5 points, ajoutés à l'ouverture de base 45 %.",
+        "Donc ouverture de la vanne u = 40,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (-3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 40,5 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 80 °C, mesure θ = 95 °C, gain Kp = 5 %/°C, ouverture de base u₀ = 25 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 15,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 95 − 80."
+       ],
+       "corrige": [
+        "θ = 95 °C pour une consigne de 80 °C.",
+        "Donc écart à la consigne = 15 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 95 - 80 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 100,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 25 + 5 × (15)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 5 × 15 = 75 points, ajoutés à l'ouverture de base 25 %.",
+        "Donc ouverture de la vanne u = 100 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 + 5 * (15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 100 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 47 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -3,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 47 − 50."
+       ],
+       "corrige": [
+        "θ = 47 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −3 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 18,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (−3)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × −3 = −12 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 18 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (-3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 18 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 80 °C, mesure θ = 98 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 18,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 98 − 80."
+       ],
+       "corrige": [
+        "θ = 98 °C pour une consigne de 80 °C.",
+        "Donc écart à la consigne = 18 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 98 - 80 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 102,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (18)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × 18 = 72 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 102 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (18) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 102 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 47 °C, gain Kp = 5 %/°C, ouverture de base u₀ = 25 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": -3,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 47 − 50."
+       ],
+       "corrige": [
+        "θ = 47 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = −3 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 47 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 10,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 25 + 5 × (−3)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 5 × −3 = −15 points, ajoutés à l'ouverture de base 25 %.",
+        "Donc ouverture de la vanne u = 10 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 + 5 * (-3) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 10 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 90 °C, mesure θ = 105 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 15,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 105 − 90."
+       ],
+       "corrige": [
+        "θ = 105 °C pour une consigne de 90 °C.",
+        "Donc écart à la consigne = 15 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 105 - 90 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 90,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (15)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × 15 = 60 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 90 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 90 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 52 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 2,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 52 − 50."
+       ],
+       "corrige": [
+        "θ = 52 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = 2 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 52 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 44,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 40 + 2 × (2)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 2 × 2 = 4 points, ajoutés à l'ouverture de base 40 %.",
+        "Donc ouverture de la vanne u = 44 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (2) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 44 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 90 °C, mesure θ = 105 °C, gain Kp = 5 %/°C, ouverture de base u₀ = 25 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 15,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 105 − 90."
+       ],
+       "corrige": [
+        "θ = 105 °C pour une consigne de 90 °C.",
+        "Donc écart à la consigne = 15 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 105 - 90 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 100,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 25 + 5 × (15)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 5 × 15 = 75 points, ajoutés à l'ouverture de base 25 %.",
+        "Donc ouverture de la vanne u = 100 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 25 + 5 * (15) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 100 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 52 °C, gain Kp = 3 %/°C, ouverture de base u₀ = 35 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 2,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 52 − 50."
+       ],
+       "corrige": [
+        "θ = 52 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = 2 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 52 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 41,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 35 + 3 × (2)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 3 × 2 = 6 points, ajoutés à l'ouverture de base 35 %.",
+        "Donc ouverture de la vanne u = 41 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 3 * (2) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 41 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 90 °C, mesure θ = 108 °C, gain Kp = 4 %/°C, ouverture de base u₀ = 30 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 18,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 108 − 90."
+       ],
+       "corrige": [
+        "θ = 108 °C pour une consigne de 90 °C.",
+        "Donc écart à la consigne = 18 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 108 - 90 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 102,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 30 + 4 × (18)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 4 × 18 = 72 points, ajoutés à l'ouverture de base 30 %.",
+        "Donc ouverture de la vanne u = 102 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 30 + 4 * (18) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 102 % : au-delà de 90 %, la régulation n\\’a plus de marge de refroidissement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12, qui s'ouvre quand la température monte. Consigne w = 50 °C, mesure θ = 52 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Formule donnée : écart = θ − w. On considère la vanne saturée à partir de 90 % d'ouverture.",
+     "questions": [
+      {
+       "texte": "Écart à la consigne",
+       "unite": "°C",
+       "reponse": 2,
+       "indices": [
+        "Mesure moins consigne : positif si le réacteur est trop chaud.",
+        "Calcule : 52 − 50."
+       ],
+       "corrige": [
+        "θ = 52 °C pour une consigne de 50 °C.",
+        "Donc écart à la consigne = 2 °C."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 52 - 50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 48.0,
+       "indices": [
+        "Formule à retrouver : u = u₀ + Kp × écart, avec l'écart trouvé à la question 1.",
+        "Calcule : 45 + 1,5 × (2)."
+       ],
+       "corrige": [
+        "Terme proportionnel : 1,5 × 2 = 3 points, ajoutés à l'ouverture de base 45 %.",
+        "Donc ouverture de la vanne u = 48 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (2) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle saturée ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare l'ouverture trouvée au seuil de saturation de 90 %.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Ouverture 48 % : sous 90 %, il reste de la marge de refroidissement.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -5898,7 +7376,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -5908,25 +7386,27 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':ex.niveau==='Niveau 1 guidé'?'n1':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':ex.niveau==='Niveau 1 guidé'?'#1D4ED8':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
     const div=document.createElement('div'); div.className='q';
+    const choix=q.type==='choix';
     div.innerHTML='<p><span class="num">'+(qi+1)+'</span><span class="lib">'+q.texte+'</span></p>'
-      +'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>'
+      +(choix?'<div class="choix"><button class="c" type="button" data-v="oui">Oui</button> <button class="c" type="button" data-v="non">Non</button></div>'
+        :'<div class="saisie"><input class="rep" inputmode="decimal" aria-label="réponse question '+(qi+1)+'"><span class="unit">'+q.unite+'</span><button class="p" type="button">Vérifier</button></div>')
       +'<div class="msg" aria-live="polite"></div>';
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
-    function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+    function verifier(val){
+      const v=choix?val:parseFloat(input.value.replace(/\s/g,'').replace(',','.')
         .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
       const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
-        etats[qi].juste=true; input.className='rep juste';
+      if(choix?v===q.reponse:(!isNaN(v)&&Math.abs(v-q.reponse)<=tol)){
+        etats[qi].juste=true; if(input)input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
-        etats[qi].erreurs++; input.className='rep faux';
+        etats[qi].erreurs++; if(input)input.className='rep faux';
         if(etats[qi].erreurs===1)
           msg.innerHTML='<p class="etat ko">Pas encore.</p><div class="pouce"><span class="t">Coup de pouce :</span>'+q.indices[0]+'</div>';
         else
@@ -5936,8 +7416,8 @@ function render(){
       }
       majScore();
     }
-    div.querySelector('button').onclick=verifier;
-    input.onkeydown=e=>{if(e.key==='Enter')verifier();};
+    if(choix)div.querySelectorAll('button.c').forEach(b=>b.onclick=()=>verifier(b.dataset.v));
+    else{div.querySelector('button').onclick=()=>verifier();input.onkeydown=e=>{if(e.key==='Enter')verifier();};}
   });
   majScore();
 }
