@@ -1852,13 +1852,13 @@
       {
        "texte": "Allongement de la barre",
        "unite": "mm",
-       "reponse": 0.12,
+       "reponse": 0.125,
        "indices": [
         "L'allongement, c'est la déformation relative fois la longueur : ΔL = ε × L.",
         "Remplace : ΔL = 0,00025 × 500."
        ],
        "corrige": [
-        "ΔL = 0,00025 × 500 = 0,12 mm."
+        "ΔL = 0,00025 × 500 = 0,125 mm."
        ],
        "calculatrice": "NumWorks/Casio : tape 0,00025 × 500 puis EXE (Casio) / Entrée (NumWorks)."
       }
@@ -1980,13 +1980,13 @@
       {
        "texte": "Allongement de la barre",
        "unite": "mm",
-       "reponse": 1.88,
+       "reponse": 1.875,
        "indices": [
         "L'allongement, c'est la déformation relative fois la longueur : ΔL = ε × L.",
         "Remplace : ΔL = 0,00075 × 2500."
        ],
        "corrige": [
-        "ΔL = 0,00075 × 2500 = 1,88 mm."
+        "ΔL = 0,00075 × 2 500 = 1,875 mm."
        ],
        "calculatrice": "NumWorks/Casio : tape 0,00075 × 2500 puis EXE (Casio) / Entrée (NumWorks)."
       }
@@ -2300,13 +2300,13 @@
       {
        "texte": "Allongement de la barre",
        "unite": "mm",
-       "reponse": 0.38,
+       "reponse": 0.375,
        "indices": [
         "L'allongement, c'est la déformation relative fois la longueur : ΔL = ε × L.",
         "Remplace : ΔL = 0,00025 × 1500."
        ],
        "corrige": [
-        "ΔL = 0,00025 × 1500 = 0,38 mm."
+        "ΔL = 0,00025 × 1 500 = 0,375 mm."
        ],
        "calculatrice": "NumWorks/Casio : tape 0,00025 × 1500 puis EXE (Casio) / Entrée (NumWorks)."
       }
@@ -2620,13 +2620,13 @@
       {
        "texte": "Allongement de la barre",
        "unite": "mm",
-       "reponse": 0.38,
+       "reponse": 0.375,
        "indices": [
         "L'allongement, c'est la déformation relative fois la longueur : ΔL = ε × L.",
         "Remplace : ΔL = 0,00075 × 500."
        ],
        "corrige": [
-        "ΔL = 0,00075 × 500 = 0,38 mm."
+        "ΔL = 0,00075 × 500 = 0,375 mm."
        ],
        "calculatrice": "NumWorks/Casio : tape 0,00075 × 500 puis EXE (Casio) / Entrée (NumWorks)."
       }
@@ -2748,13 +2748,13 @@
       {
        "texte": "Allongement de la barre",
        "unite": "mm",
-       "reponse": 0.62,
+       "reponse": 0.625,
        "indices": [
         "L'allongement, c'est la déformation relative fois la longueur : ΔL = ε × L.",
         "Remplace : ΔL = 0,00025 × 2500."
        ],
        "corrige": [
-        "ΔL = 0,00025 × 2500 = 0,62 mm."
+        "ΔL = 0,00025 × 2 500 = 0,625 mm."
        ],
        "calculatrice": "NumWorks/Casio : tape 0,00025 × 2500 puis EXE (Casio) / Entrée (NumWorks)."
       }
@@ -4401,8 +4401,10 @@ function render(){
     questions.appendChild(div);
     const input=div.querySelector('input'), msg=div.querySelector('.msg');
     function verifier(){
-      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.'));
-      if(!isNaN(v)&&Math.abs(v-q.reponse)<=Math.max(0.01,Math.abs(q.reponse)*0.01)){
+      const v=parseFloat(input.value.replace(/\s/g,'').replace(',','.')
+        .replace('−','-').replace(/×10\^?/,'e').replace(/^10\^(-?\d+)$/,'1e$1'));
+      const tol=q.reponse===0?0.001:Math.abs(q.reponse)*0.01;
+      if(!isNaN(v)&&Math.abs(v-q.reponse)<=tol){
         etats[qi].juste=true; input.className='rep juste';
         msg.innerHTML='<p class="etat ok">Juste, bravo !</p>';
       } else {
