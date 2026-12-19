@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
     <p class="eyebrow">Mathématiques</p>
     <h1>Partie 8 · Calcul vectoriel</h1>
-    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4917,6 +4919,1244 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-vect-moment-cle",
+   "titre": "Passerelle — Le moment d'une force sur une clé",
+   "notion": "Produit vectoriel, composante Mz",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "x": 0.3,
+      "y": 0.1,
+      "Fx": 50,
+      "Fy": 200,
+      "limite": 66
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,3 ; 0,1 ; 0) m et la force vaut F = (50 ; 200 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 66 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 55.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,3 × 200 − 0,1 × 50."
+       ],
+       "corrige": [
+        "Mz = 0,3 × 200 − 0,1 × 50 = 60 − 5 = 55 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,3×200-0,1×50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 66 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 55 N·m, limite 66 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "x": 0.25,
+      "y": 0,
+      "Fx": 0,
+      "Fy": 160,
+      "limite": 32
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,25 ; 0 ; 0) m et la force vaut F = (0 ; 160 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 32 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 40.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,25 × 160 − 0 × 0."
+       ],
+       "corrige": [
+        "Mz = 0,25 × 160 − 0 × 0 = 40 − 0 = 40 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,25×160-0×0 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 32 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 40 N·m, limite 32 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "x": 0.4,
+      "y": 0.2,
+      "Fx": 30,
+      "Fy": 150,
+      "limite": 65
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,4 ; 0,2 ; 0) m et la force vaut F = (30 ; 150 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 65 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 54.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,4 × 150 − 0,2 × 30."
+       ],
+       "corrige": [
+        "Mz = 0,4 × 150 − 0,2 × 30 = 60 − 6 = 54 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,4×150-0,2×30 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 65 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 54 N·m, limite 65 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "x": 0.2,
+      "y": 0.1,
+      "Fx": 80,
+      "Fy": 300,
+      "limite": 62
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,2 ; 0,1 ; 0) m et la force vaut F = (80 ; 300 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 62 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 52.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,2 × 300 − 0,1 × 80."
+       ],
+       "corrige": [
+        "Mz = 0,2 × 300 − 0,1 × 80 = 60 − 8 = 52 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,2×300-0,1×80 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 62 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 52 N·m, limite 62 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "x": 0.35,
+      "y": 0,
+      "Fx": 20,
+      "Fy": 200,
+      "limite": 56
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,35 ; 0 ; 0) m et la force vaut F = (20 ; 200 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 56 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 70.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,35 × 200 − 0 × 20."
+       ],
+       "corrige": [
+        "Mz = 0,35 × 200 − 0 × 20 = 70 − 0 = 70 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,35×200-0×20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 56 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 70 N·m, limite 56 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "x": 0.5,
+      "y": 0.25,
+      "Fx": 40,
+      "Fy": 120,
+      "limite": 40
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,5 ; 0,25 ; 0) m et la force vaut F = (40 ; 120 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 40 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 50.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,5 × 120 − 0,25 × 40."
+       ],
+       "corrige": [
+        "Mz = 0,5 × 120 − 0,25 × 40 = 60 − 10 = 50 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5×120-0,25×40 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 40 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 50 N·m, limite 40 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "x": 0.3,
+      "y": 0.15,
+      "Fx": 60,
+      "Fy": 240,
+      "limite": 76
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,3 ; 0,15 ; 0) m et la force vaut F = (60 ; 240 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 76 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 63.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,3 × 240 − 0,15 × 60."
+       ],
+       "corrige": [
+        "Mz = 0,3 × 240 − 0,15 × 60 = 72 − 9 = 63 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,3×240-0,15×60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 76 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 63 N·m, limite 76 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "x": 0.45,
+      "y": 0.1,
+      "Fx": 50,
+      "Fy": 180,
+      "limite": 61
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,45 ; 0,1 ; 0) m et la force vaut F = (50 ; 180 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 61 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 76.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,45 × 180 − 0,1 × 50."
+       ],
+       "corrige": [
+        "Mz = 0,45 × 180 − 0,1 × 50 = 81 − 5 = 76 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,45×180-0,1×50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 61 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 76 N·m, limite 61 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "x": 0.25,
+      "y": 0.05,
+      "Fx": 100,
+      "Fy": 260,
+      "limite": 72
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,25 ; 0,05 ; 0) m et la force vaut F = (100 ; 260 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 72 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 60.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,25 × 260 − 0,05 × 100."
+       ],
+       "corrige": [
+        "Mz = 0,25 × 260 − 0,05 × 100 = 65 − 5 = 60 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,25×260-0,05×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 72 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 60 N·m, limite 72 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "x": 0.6,
+      "y": 0.3,
+      "Fx": 25,
+      "Fy": 100,
+      "limite": 42
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,6 ; 0,3 ; 0) m et la force vaut F = (25 ; 100 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 42 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 52.5,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,6 × 100 − 0,3 × 25."
+       ],
+       "corrige": [
+        "Mz = 0,6 × 100 − 0,3 × 25 = 60 − 7,5 = 52,5 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,6×100-0,3×25 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 42 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 52,5 N·m, limite 42 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "x": 0.2,
+      "y": 0,
+      "Fx": 0,
+      "Fy": 250,
+      "limite": 40
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,2 ; 0 ; 0) m et la force vaut F = (0 ; 250 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 40 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 50.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,2 × 250 − 0 × 0."
+       ],
+       "corrige": [
+        "Mz = 0,2 × 250 − 0 × 0 = 50 − 0 = 50 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,2×250-0×0 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 40 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 50 N·m, limite 40 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "x": 0.4,
+      "y": 0.1,
+      "Fx": 90,
+      "Fy": 200,
+      "limite": 85
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,4 ; 0,1 ; 0) m et la force vaut F = (90 ; 200 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 85 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 71.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,4 × 200 − 0,1 × 90."
+       ],
+       "corrige": [
+        "Mz = 0,4 × 200 − 0,1 × 90 = 80 − 9 = 71 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,4×200-0,1×90 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 85 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 71 N·m, limite 85 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "x": 0.35,
+      "y": 0.2,
+      "Fx": 70,
+      "Fy": 220,
+      "limite": 76
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,35 ; 0,2 ; 0) m et la force vaut F = (70 ; 220 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 76 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 63.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,35 × 220 − 0,2 × 70."
+       ],
+       "corrige": [
+        "Mz = 0,35 × 220 − 0,2 × 70 = 77 − 14 = 63 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,35×220-0,2×70 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 76 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 63 N·m, limite 76 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "x": 0.5,
+      "y": 0.1,
+      "Fx": 60,
+      "Fy": 160,
+      "limite": 59
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,5 ; 0,1 ; 0) m et la force vaut F = (60 ; 160 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 59 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 74.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,5 × 160 − 0,1 × 60."
+       ],
+       "corrige": [
+        "Mz = 0,5 × 160 − 0,1 × 60 = 80 − 6 = 74 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5×160-0,1×60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 59 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 74 N·m, limite 59 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "x": 0.3,
+      "y": 0.2,
+      "Fx": 40,
+      "Fy": 300,
+      "limite": 98
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,3 ; 0,2 ; 0) m et la force vaut F = (40 ; 300 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 98 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 82.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,3 × 300 − 0,2 × 40."
+       ],
+       "corrige": [
+        "Mz = 0,3 × 300 − 0,2 × 40 = 90 − 8 = 82 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,3×300-0,2×40 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 98 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 82 N·m, limite 98 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "x": 0.55,
+      "y": 0.15,
+      "Fx": 30,
+      "Fy": 140,
+      "limite": 58
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,55 ; 0,15 ; 0) m et la force vaut F = (30 ; 140 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 58 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 72.5,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,55 × 140 − 0,15 × 30."
+       ],
+       "corrige": [
+        "Mz = 0,55 × 140 − 0,15 × 30 = 77 − 4,5 = 72,5 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,55×140-0,15×30 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 58 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 72,5 N·m, limite 58 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "x": 0.25,
+      "y": 0.1,
+      "Fx": 120,
+      "Fy": 320,
+      "limite": 82
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,25 ; 0,1 ; 0) m et la force vaut F = (120 ; 320 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 82 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 68.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,25 × 320 − 0,1 × 120."
+       ],
+       "corrige": [
+        "Mz = 0,25 × 320 − 0,1 × 120 = 80 − 12 = 68 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,25×320-0,1×120 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 82 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 68 N·m, limite 82 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "x": 0.45,
+      "y": 0.25,
+      "Fx": 80,
+      "Fy": 200,
+      "limite": 56
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,45 ; 0,25 ; 0) m et la force vaut F = (80 ; 200 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 56 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 70.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,45 × 200 − 0,25 × 80."
+       ],
+       "corrige": [
+        "Mz = 0,45 × 200 − 0,25 × 80 = 90 − 20 = 70 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,45×200-0,25×80 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 56 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 70 N·m, limite 56 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "x": 0.2,
+      "y": 0.05,
+      "Fx": 60,
+      "Fy": 280,
+      "limite": 42
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,2 ; 0,05 ; 0) m et la force vaut F = (60 ; 280 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 42 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 53.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,2 × 280 − 0,05 × 60."
+       ],
+       "corrige": [
+        "Mz = 0,2 × 280 − 0,05 × 60 = 56 − 3 = 53 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,2×280-0,05×60 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 42 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 53 N·m, limite 42 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "x": 0.65,
+      "y": 0.2,
+      "Fx": 20,
+      "Fy": 120,
+      "limite": 89
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,65 ; 0,2 ; 0) m et la force vaut F = (20 ; 120 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 89 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 74.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,65 × 120 − 0,2 × 20."
+       ],
+       "corrige": [
+        "Mz = 0,65 × 120 − 0,2 × 20 = 78 − 4 = 74 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,65×120-0,2×20 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 89 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 74 N·m, limite 89 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "x": 0.3,
+      "y": 0,
+      "Fx": 10,
+      "Fy": 300,
+      "limite": 72
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,3 ; 0 ; 0) m et la force vaut F = (10 ; 300 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 72 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 90.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,3 × 300 − 0 × 10."
+       ],
+       "corrige": [
+        "Mz = 0,3 × 300 − 0 × 10 = 90 − 0 = 90 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,3×300-0×10 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 72 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 90 N·m, limite 72 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "x": 0.4,
+      "y": 0.3,
+      "Fx": 50,
+      "Fy": 250,
+      "limite": 102
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,4 ; 0,3 ; 0) m et la force vaut F = (50 ; 250 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 102 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 85.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,4 × 250 − 0,3 × 50."
+       ],
+       "corrige": [
+        "Mz = 0,4 × 250 − 0,3 × 50 = 100 − 15 = 85 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,4×250-0,3×50 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 102 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 85 N·m, limite 102 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "x": 0.35,
+      "y": 0.1,
+      "Fx": 110,
+      "Fy": 240,
+      "limite": 88
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,35 ; 0,1 ; 0) m et la force vaut F = (110 ; 240 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 88 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 73.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,35 × 240 − 0,1 × 110."
+       ],
+       "corrige": [
+        "Mz = 0,35 × 240 − 0,1 × 110 = 84 − 11 = 73 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,35×240-0,1×110 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 88 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 73 N·m, limite 88 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "x": 0.5,
+      "y": 0.2,
+      "Fx": 90,
+      "Fy": 180,
+      "limite": 58
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,5 ; 0,2 ; 0) m et la force vaut F = (90 ; 180 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 58 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 72.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,5 × 180 − 0,2 × 90."
+       ],
+       "corrige": [
+        "Mz = 0,5 × 180 − 0,2 × 90 = 90 − 18 = 72 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5×180-0,2×90 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 58 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 72 N·m, limite 58 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "x": 0.28,
+      "y": 0.12,
+      "Fx": 75,
+      "Fy": 250,
+      "limite": 49
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,28 ; 0,12 ; 0) m et la force vaut F = (75 ; 250 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 49 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 61.0,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,28 × 250 − 0,12 × 75."
+       ],
+       "corrige": [
+        "Mz = 0,28 × 250 − 0,12 × 75 = 70 − 9 = 61 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,28×250-0,12×75 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 49 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 61 N·m, limite 49 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "x": 0.42,
+      "y": 0.18,
+      "Fx": 65,
+      "Fy": 210,
+      "limite": 92
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,42 ; 0,18 ; 0) m et la force vaut F = (65 ; 210 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 92 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 76.5,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,42 × 210 − 0,18 × 65."
+       ],
+       "corrige": [
+        "Mz = 0,42 × 210 − 0,18 × 65 = 88,2 − 11,7 = 76,5 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,42×210-0,18×65 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 92 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 76,5 N·m, limite 92 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "x": 0.32,
+      "y": 0.08,
+      "Fx": 85,
+      "Fy": 275,
+      "limite": 65
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,32 ; 0,08 ; 0) m et la force vaut F = (85 ; 275 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 65 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 81.2,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,32 × 275 − 0,08 × 85."
+       ],
+       "corrige": [
+        "Mz = 0,32 × 275 − 0,08 × 85 = 88 − 6,8 = 81,2 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,32×275-0,08×85 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 65 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 81,2 N·m, limite 65 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "x": 0.48,
+      "y": 0.22,
+      "Fx": 55,
+      "Fy": 190,
+      "limite": 95
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,48 ; 0,22 ; 0) m et la force vaut F = (55 ; 190 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 95 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 79.1,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,48 × 190 − 0,22 × 55."
+       ],
+       "corrige": [
+        "Mz = 0,48 × 190 − 0,22 × 55 = 91,2 − 12,1 = 79,1 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,48×190-0,22×55 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 95 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 79,1 N·m, limite 95 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "x": 0.26,
+      "y": 0.14,
+      "Fx": 95,
+      "Fy": 290,
+      "limite": 75
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,26 ; 0,14 ; 0) m et la force vaut F = (95 ; 290 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 75 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 62.1,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,26 × 290 − 0,14 × 95."
+       ],
+       "corrige": [
+        "Mz = 0,26 × 290 − 0,14 × 95 = 75,4 − 13,3 = 62,1 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,26×290-0,14×95 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 75 N·m ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 62,1 N·m, limite 75 N·m : oui, serrage acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "x": 0.38,
+      "y": 0.16,
+      "Fx": 45,
+      "Fy": 230,
+      "limite": 64
+     },
+     "enonce": "On serre un écrou avec une clé. Le point d'application de la force est en OA = (0,38 ; 0,16 ; 0) m et la force vaut F = (45 ; 230 ; 0) N. Formule donnée : Mz = x × Fy − y × Fx (composante du moment OA ∧ F). Le couple de serrage demandé ne doit pas dépasser 64 N·m.",
+     "questions": [
+      {
+       "texte": "Moment Mz exercé sur l'écrou",
+       "unite": "N·m",
+       "reponse": 80.2,
+       "indices": [
+        "Deux produits à soustraire : x fois Fy, moins y fois Fx. Attention à l'ordre, le signe donne le sens de rotation.",
+        "Enchaîne : 0,38 × 230 − 0,16 × 45."
+       ],
+       "corrige": [
+        "Mz = 0,38 × 230 − 0,16 × 45 = 87,4 − 7,2 = 80,2 N·m.",
+        "Mz positif : rotation dans le sens antihoraire vu de dessus (desserrage pour un filetage classique)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,38×230-0,16×45 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le couple reste-t-il sous la limite de 64 N·m ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le moment trouvé à la question 1 à la limite de serrage.",
+        "Au-dessus de la limite, on risque d'endommager le filetage."
+       ],
+       "corrige": [
+        "Mz = 80,2 N·m, limite 64 N·m : non, couple trop élevé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -4928,7 +6168,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-maths';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4938,7 +6178,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

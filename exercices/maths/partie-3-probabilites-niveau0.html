@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -239,8 +241,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
     <p class="eyebrow">Mathématiques</p>
     <h1>Partie 3 · Probabilités</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4341,6 +4343,1154 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-proba-binomiale-zero",
+   "titre": "Passerelle — Les pièces non conformes d'un lot",
+   "notion": "Loi binomiale, P(X = 0) à la calculatrice",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "n": 50,
+      "p": 0.01
+     },
+     "enonce": "Sur une ligne, 1 % des pièces sont non conformes. On prélève 50 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,01)^50.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.605,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,01) à la puissance 50, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,01)^50 = 0,99^50 = 0,605.",
+        "Nombre moyen attendu dans le prélèvement : 50 × 0,01 = 0,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,01)^50 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,605 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "n": 20,
+      "p": 0.02
+     },
+     "enonce": "Sur une ligne, 2 % des pièces sont non conformes. On prélève 20 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,02)^20.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.6676,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,02) à la puissance 20, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,02)^20 = 0,98^20 = 0,6676.",
+        "Nombre moyen attendu dans le prélèvement : 20 × 0,02 = 0,4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,02)^20 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,6676 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "n": 100,
+      "p": 0.005
+     },
+     "enonce": "Sur une ligne, 0,5 % des pièces sont non conformes. On prélève 100 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,005)^100.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.6058,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,005) à la puissance 100, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,005)^100 = 0,995^100 = 0,6058.",
+        "Nombre moyen attendu dans le prélèvement : 100 × 0,005 = 0,5."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,005)^100 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,6058 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "n": 30,
+      "p": 0.01
+     },
+     "enonce": "Sur une ligne, 1 % des pièces sont non conformes. On prélève 30 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,01)^30.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.7397,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,01) à la puissance 30, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,01)^30 = 0,99^30 = 0,7397.",
+        "Nombre moyen attendu dans le prélèvement : 30 × 0,01 = 0,3."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,01)^30 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,7397 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "n": 40,
+      "p": 0.02
+     },
+     "enonce": "Sur une ligne, 2 % des pièces sont non conformes. On prélève 40 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,02)^40.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.4457,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,02) à la puissance 40, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,02)^40 = 0,98^40 = 0,4457.",
+        "Nombre moyen attendu dans le prélèvement : 40 × 0,02 = 0,8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,02)^40 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,4457 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "n": 10,
+      "p": 0.1
+     },
+     "enonce": "Sur une ligne, 10 % des pièces sont non conformes. On prélève 10 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,1)^10.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.3487,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,1) à la puissance 10, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,1)^10 = 0,9^10 = 0,3487.",
+        "Nombre moyen attendu dans le prélèvement : 10 × 0,1 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,1)^10 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,3487 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "n": 60,
+      "p": 0.01
+     },
+     "enonce": "Sur une ligne, 1 % des pièces sont non conformes. On prélève 60 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,01)^60.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.5472,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,01) à la puissance 60, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,01)^60 = 0,99^60 = 0,5472.",
+        "Nombre moyen attendu dans le prélèvement : 60 × 0,01 = 0,6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,01)^60 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,5472 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "n": 25,
+      "p": 0.04
+     },
+     "enonce": "Sur une ligne, 4 % des pièces sont non conformes. On prélève 25 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,04)^25.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.3604,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,04) à la puissance 25, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,04)^25 = 0,96^25 = 0,3604.",
+        "Nombre moyen attendu dans le prélèvement : 25 × 0,04 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,04)^25 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,3604 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "n": 80,
+      "p": 0.01
+     },
+     "enonce": "Sur une ligne, 1 % des pièces sont non conformes. On prélève 80 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,01)^80.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.4475,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,01) à la puissance 80, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,01)^80 = 0,99^80 = 0,4475.",
+        "Nombre moyen attendu dans le prélèvement : 80 × 0,01 = 0,8."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,01)^80 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,4475 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "n": 15,
+      "p": 0.03
+     },
+     "enonce": "Sur une ligne, 3 % des pièces sont non conformes. On prélève 15 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,03)^15.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.6333,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,03) à la puissance 15, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,03)^15 = 0,97^15 = 0,6333.",
+        "Nombre moyen attendu dans le prélèvement : 15 × 0,03 = 0,45."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,03)^15 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,6333 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "n": 50,
+      "p": 0.02
+     },
+     "enonce": "Sur une ligne, 2 % des pièces sont non conformes. On prélève 50 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,02)^50.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.3642,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,02) à la puissance 50, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,02)^50 = 0,98^50 = 0,3642.",
+        "Nombre moyen attendu dans le prélèvement : 50 × 0,02 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,02)^50 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,3642 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "n": 35,
+      "p": 0.01
+     },
+     "enonce": "Sur une ligne, 1 % des pièces sont non conformes. On prélève 35 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,01)^35.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.7034,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,01) à la puissance 35, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,01)^35 = 0,99^35 = 0,7034.",
+        "Nombre moyen attendu dans le prélèvement : 35 × 0,01 = 0,35."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,01)^35 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,7034 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "n": 20,
+      "p": 0.05
+     },
+     "enonce": "Sur une ligne, 5 % des pièces sont non conformes. On prélève 20 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,05)^20.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.3585,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,05) à la puissance 20, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,05)^20 = 0,95^20 = 0,3585.",
+        "Nombre moyen attendu dans le prélèvement : 20 × 0,05 = 1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,05)^20 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,3585 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "n": 90,
+      "p": 0.005
+     },
+     "enonce": "Sur une ligne, 0,5 % des pièces sont non conformes. On prélève 90 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,005)^90.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.6369,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,005) à la puissance 90, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,005)^90 = 0,995^90 = 0,6369.",
+        "Nombre moyen attendu dans le prélèvement : 90 × 0,005 = 0,45."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,005)^90 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,6369 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "n": 12,
+      "p": 0.08
+     },
+     "enonce": "Sur une ligne, 8 % des pièces sont non conformes. On prélève 12 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,08)^12.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.3677,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,08) à la puissance 12, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,08)^12 = 0,92^12 = 0,3677.",
+        "Nombre moyen attendu dans le prélèvement : 12 × 0,08 = 0,96."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,08)^12 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,3677 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "n": 45,
+      "p": 0.01
+     },
+     "enonce": "Sur une ligne, 1 % des pièces sont non conformes. On prélève 45 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,01)^45.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.6362,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,01) à la puissance 45, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,01)^45 = 0,99^45 = 0,6362.",
+        "Nombre moyen attendu dans le prélèvement : 45 × 0,01 = 0,45."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,01)^45 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,6362 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "n": 70,
+      "p": 0.02
+     },
+     "enonce": "Sur une ligne, 2 % des pièces sont non conformes. On prélève 70 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,02)^70.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.2431,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,02) à la puissance 70, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,02)^70 = 0,98^70 = 0,2431.",
+        "Nombre moyen attendu dans le prélèvement : 70 × 0,02 = 1,4."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,02)^70 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,2431 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "n": 28,
+      "p": 0.02
+     },
+     "enonce": "Sur une ligne, 2 % des pièces sont non conformes. On prélève 28 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,02)^28.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.568,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,02) à la puissance 28, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,02)^28 = 0,98^28 = 0,568.",
+        "Nombre moyen attendu dans le prélèvement : 28 × 0,02 = 0,56."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,02)^28 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,568 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "n": 55,
+      "p": 0.02
+     },
+     "enonce": "Sur une ligne, 2 % des pièces sont non conformes. On prélève 55 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,02)^55.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.3292,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,02) à la puissance 55, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,02)^55 = 0,98^55 = 0,3292.",
+        "Nombre moyen attendu dans le prélèvement : 55 × 0,02 = 1,1."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,02)^55 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,3292 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "n": 18,
+      "p": 0.02
+     },
+     "enonce": "Sur une ligne, 2 % des pièces sont non conformes. On prélève 18 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,02)^18.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.6951,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,02) à la puissance 18, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,02)^18 = 0,98^18 = 0,6951.",
+        "Nombre moyen attendu dans le prélèvement : 18 × 0,02 = 0,36."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,02)^18 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,6951 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "n": 65,
+      "p": 0.015
+     },
+     "enonce": "Sur une ligne, 1,5 % des pièces sont non conformes. On prélève 65 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,015)^65.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.3744,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,015) à la puissance 65, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,015)^65 = 0,985^65 = 0,3744.",
+        "Nombre moyen attendu dans le prélèvement : 65 × 0,015 = 0,97."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,015)^65 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,3744 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "n": 22,
+      "p": 0.01
+     },
+     "enonce": "Sur une ligne, 1 % des pièces sont non conformes. On prélève 22 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,01)^22.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.8016,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,01) à la puissance 22, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,01)^22 = 0,99^22 = 0,8016.",
+        "Nombre moyen attendu dans le prélèvement : 22 × 0,01 = 0,22."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,01)^22 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,8016 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "n": 48,
+      "p": 0.025
+     },
+     "enonce": "Sur une ligne, 2,5 % des pièces sont non conformes. On prélève 48 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,025)^48.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.2966,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,025) à la puissance 48, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,025)^48 = 0,975^48 = 0,2966.",
+        "Nombre moyen attendu dans le prélèvement : 48 × 0,025 = 1,2."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,025)^48 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,2966 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "n": 75,
+      "p": 0.008
+     },
+     "enonce": "Sur une ligne, 0,8 % des pièces sont non conformes. On prélève 75 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,008)^75.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.5475,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,008) à la puissance 75, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,008)^75 = 0,992^75 = 0,5475.",
+        "Nombre moyen attendu dans le prélèvement : 75 × 0,008 = 0,6."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,008)^75 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,5475 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "n": 16,
+      "p": 0.06
+     },
+     "enonce": "Sur une ligne, 6 % des pièces sont non conformes. On prélève 16 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,06)^16.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.3716,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,06) à la puissance 16, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,06)^16 = 0,94^16 = 0,3716.",
+        "Nombre moyen attendu dans le prélèvement : 16 × 0,06 = 0,96."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,06)^16 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,3716 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "n": 38,
+      "p": 0.01
+     },
+     "enonce": "Sur une ligne, 1 % des pièces sont non conformes. On prélève 38 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,01)^38.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.6826,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,01) à la puissance 38, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,01)^38 = 0,99^38 = 0,6826.",
+        "Nombre moyen attendu dans le prélèvement : 38 × 0,01 = 0,38."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,01)^38 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,6826 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "n": 85,
+      "p": 0.01
+     },
+     "enonce": "Sur une ligne, 1 % des pièces sont non conformes. On prélève 85 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,01)^85.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.4256,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,01) à la puissance 85, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,01)^85 = 0,99^85 = 0,4256.",
+        "Nombre moyen attendu dans le prélèvement : 85 × 0,01 = 0,85."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,01)^85 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,4256 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "n": 26,
+      "p": 0.015
+     },
+     "enonce": "Sur une ligne, 1,5 % des pièces sont non conformes. On prélève 26 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,015)^26.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.6751,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,015) à la puissance 26, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,015)^26 = 0,985^26 = 0,6751.",
+        "Nombre moyen attendu dans le prélèvement : 26 × 0,015 = 0,39."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,015)^26 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,6751 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "n": 58,
+      "p": 0.018
+     },
+     "enonce": "Sur une ligne, 1,8 % des pièces sont non conformes. On prélève 58 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,018)^58.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.3487,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,018) à la puissance 58, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,018)^58 = 0,982^58 = 0,3487.",
+        "Nombre moyen attendu dans le prélèvement : 58 × 0,018 = 1,04."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,018)^58 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,3487 : non, il y a plus de chances d'en trouver au moins une."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "n": 32,
+      "p": 0.01
+     },
+     "enonce": "Sur une ligne, 1 % des pièces sont non conformes. On prélève 32 pièces au hasard et on note X le nombre de non conformes. Formule donnée : P(X = 0) = (1 − 0,01)^32.",
+     "questions": [
+      {
+       "texte": "Probabilité de n'avoir aucune pièce non conforme, P(X = 0)",
+       "unite": "",
+       "reponse": 0.725,
+       "indices": [
+        "Aucune non conforme, c'est « conforme » répété sur chaque pièce : on élève (1 − p) à la puissance n.",
+        "Enchaîne : (1 − 0,01) à la puissance 32, sans arrondir avant la fin."
+       ],
+       "corrige": [
+        "P(X = 0) = (1 − 0,01)^32 = 0,99^32 = 0,725.",
+        "Nombre moyen attendu dans le prélèvement : 32 × 0,01 = 0,32."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1-0,01)^32 puis Entrée/EXE (touche ^ ou xʸ)."
+      },
+      {
+       "texte": "Un prélèvement sans aucune non conforme est-il plus probable que son contraire (P(X = 0) supérieur à 0,5) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la probabilité trouvée à la question 1 à 0,5, c'est-à-dire une chance sur deux.",
+        "Au-dessus de 0,5, l'événement est plus probable que son contraire."
+       ],
+       "corrige": [
+        "P(X = 0) = 0,725 : oui, plus d'une chance sur deux de n'avoir aucune non conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -4352,7 +5502,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-maths';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4362,7 +5512,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

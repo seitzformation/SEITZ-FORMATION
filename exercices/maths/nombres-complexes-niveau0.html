@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
     <p class="eyebrow">Mathématiques</p>
     <h1>Nombres complexes</h1>
-    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -5307,6 +5309,1244 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-cplx-impedance-bobine",
+   "titre": "Passerelle — L'impédance d'une bobine de contacteur",
+   "notion": "Module d'un complexe, I = U ÷ |Z|",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "R": 30,
+      "X": 40,
+      "U": 229.99999999999997,
+      "Imax": 5.52
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 30 + 40j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 230 V. Formules données : |Z| = √(30² + 40²) et I = U ÷ |Z|. Le fusible de protection est calibré à 5,52 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 4.6,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(30² + 40²). Divise ensuite 230 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(30² + 40²) = 50 Ω.",
+        "I = U ÷ |Z| = 230 ÷ 50 = 4,6 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 230/sqrt(30^2+40^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 5,52 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 4,6 A et le calibre vaut 5,52 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "R": 6,
+      "X": 8,
+      "U": 100.0,
+      "Imax": 8.0
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 6 + 8j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 100 V. Formules données : |Z| = √(6² + 8²) et I = U ÷ |Z|. Le fusible de protection est calibré à 8 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 10,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(6² + 8²). Divise ensuite 100 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(6² + 8²) = 10 Ω.",
+        "I = U ÷ |Z| = 100 ÷ 10 = 10 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100/sqrt(6^2+8^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 8 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 10 A et le calibre vaut 8 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "R": 9,
+      "X": 12,
+      "U": 90.0,
+      "Imax": 7.2
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 9 + 12j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 90 V. Formules données : |Z| = √(9² + 12²) et I = U ÷ |Z|. Le fusible de protection est calibré à 7,2 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 6,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(9² + 12²). Divise ensuite 90 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(9² + 12²) = 15 Ω.",
+        "I = U ÷ |Z| = 90 ÷ 15 = 6 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 90/sqrt(9^2+12^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 7,2 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 6 A et le calibre vaut 7,2 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "R": 12,
+      "X": 16,
+      "U": 100.0,
+      "Imax": 6.0
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 12 + 16j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 100 V. Formules données : |Z| = √(12² + 16²) et I = U ÷ |Z|. Le fusible de protection est calibré à 6 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 5,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(12² + 16²). Divise ensuite 100 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(12² + 16²) = 20 Ω.",
+        "I = U ÷ |Z| = 100 ÷ 20 = 5 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100/sqrt(12^2+16^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 6 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 5 A et le calibre vaut 6 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "R": 5,
+      "X": 12,
+      "U": 104.0,
+      "Imax": 6.4
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 5 + 12j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 104 V. Formules données : |Z| = √(5² + 12²) et I = U ÷ |Z|. Le fusible de protection est calibré à 6,4 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 8,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(5² + 12²). Divise ensuite 104 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(5² + 12²) = 13 Ω.",
+        "I = U ÷ |Z| = 104 ÷ 13 = 8 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 104/sqrt(5^2+12^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 6,4 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 8 A et le calibre vaut 6,4 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "R": 8,
+      "X": 15,
+      "U": 68.0,
+      "Imax": 3.2
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 8 + 15j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 68 V. Formules données : |Z| = √(8² + 15²) et I = U ÷ |Z|. Le fusible de protection est calibré à 3,2 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 4,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(8² + 15²). Divise ensuite 68 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(8² + 15²) = 17 Ω.",
+        "I = U ÷ |Z| = 68 ÷ 17 = 4 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 68/sqrt(8^2+15^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 3,2 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 4 A et le calibre vaut 3,2 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "R": 20,
+      "X": 21,
+      "U": 145.0,
+      "Imax": 6.0
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 20 + 21j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 145 V. Formules données : |Z| = √(20² + 21²) et I = U ÷ |Z|. Le fusible de protection est calibré à 6 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 5,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(20² + 21²). Divise ensuite 145 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(20² + 21²) = 29 Ω.",
+        "I = U ÷ |Z| = 145 ÷ 29 = 5 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 145/sqrt(20^2+21^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 6 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 5 A et le calibre vaut 6 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "R": 7,
+      "X": 24,
+      "U": 100.0,
+      "Imax": 3.2
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 7 + 24j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 100 V. Formules données : |Z| = √(7² + 24²) et I = U ÷ |Z|. Le fusible de protection est calibré à 3,2 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 4,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(7² + 24²). Divise ensuite 100 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(7² + 24²) = 25 Ω.",
+        "I = U ÷ |Z| = 100 ÷ 25 = 4 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 100/sqrt(7^2+24^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 3,2 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 4 A et le calibre vaut 3,2 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "R": 15,
+      "X": 20,
+      "U": 200.0,
+      "Imax": 9.6
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 15 + 20j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 200 V. Formules données : |Z| = √(15² + 20²) et I = U ÷ |Z|. Le fusible de protection est calibré à 9,6 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 8,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(15² + 20²). Divise ensuite 200 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(15² + 20²) = 25 Ω.",
+        "I = U ÷ |Z| = 200 ÷ 25 = 8 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200/sqrt(15^2+20^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 9,6 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 8 A et le calibre vaut 9,6 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "R": 18,
+      "X": 24,
+      "U": 165.0,
+      "Imax": 4.4
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 18 + 24j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 165 V. Formules données : |Z| = √(18² + 24²) et I = U ÷ |Z|. Le fusible de protection est calibré à 4,4 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 5.5,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(18² + 24²). Divise ensuite 165 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(18² + 24²) = 30 Ω.",
+        "I = U ÷ |Z| = 165 ÷ 30 = 5,5 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 165/sqrt(18^2+24^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 4,4 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 5,5 A et le calibre vaut 4,4 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "R": 24,
+      "X": 32,
+      "U": 180.0,
+      "Imax": 3.6
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 24 + 32j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 180 V. Formules données : |Z| = √(24² + 32²) et I = U ÷ |Z|. Le fusible de protection est calibré à 3,6 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 4.5,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(24² + 32²). Divise ensuite 180 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(24² + 32²) = 40 Ω.",
+        "I = U ÷ |Z| = 180 ÷ 40 = 4,5 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180/sqrt(24^2+32^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 3,6 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 4,5 A et le calibre vaut 3,6 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "R": 36,
+      "X": 48,
+      "U": 180.0,
+      "Imax": 3.6
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 36 + 48j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 180 V. Formules données : |Z| = √(36² + 48²) et I = U ÷ |Z|. Le fusible de protection est calibré à 3,6 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 3,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(36² + 48²). Divise ensuite 180 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(36² + 48²) = 60 Ω.",
+        "I = U ÷ |Z| = 180 ÷ 60 = 3 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180/sqrt(36^2+48^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 3,6 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 3 A et le calibre vaut 3,6 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "R": 10,
+      "X": 24,
+      "U": 130.0,
+      "Imax": 6.0
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 10 + 24j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 130 V. Formules données : |Z| = √(10² + 24²) et I = U ÷ |Z|. Le fusible de protection est calibré à 6 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 5,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(10² + 24²). Divise ensuite 130 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(10² + 24²) = 26 Ω.",
+        "I = U ÷ |Z| = 130 ÷ 26 = 5 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 130/sqrt(10^2+24^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 6 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 5 A et le calibre vaut 6 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "R": 14,
+      "X": 48,
+      "U": 200.0,
+      "Imax": 3.2
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 14 + 48j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 200 V. Formules données : |Z| = √(14² + 48²) et I = U ÷ |Z|. Le fusible de protection est calibré à 3,2 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 4,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(14² + 48²). Divise ensuite 200 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(14² + 48²) = 50 Ω.",
+        "I = U ÷ |Z| = 200 ÷ 50 = 4 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200/sqrt(14^2+48^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 3,2 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 4 A et le calibre vaut 3,2 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "R": 33,
+      "X": 44,
+      "U": 231.0,
+      "Imax": 5.04
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 33 + 44j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 231 V. Formules données : |Z| = √(33² + 44²) et I = U ÷ |Z|. Le fusible de protection est calibré à 5,04 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 4.2,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(33² + 44²). Divise ensuite 231 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(33² + 44²) = 55 Ω.",
+        "I = U ÷ |Z| = 231 ÷ 55 = 4,2 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 231/sqrt(33^2+44^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 5,04 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 4,2 A et le calibre vaut 5,04 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "R": 39,
+      "X": 52,
+      "U": 227.5,
+      "Imax": 2.8
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 39 + 52j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 227,5 V. Formules données : |Z| = √(39² + 52²) et I = U ÷ |Z|. Le fusible de protection est calibré à 2,8 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 3.5,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(39² + 52²). Divise ensuite 227,5 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(39² + 52²) = 65 Ω.",
+        "I = U ÷ |Z| = 227,5 ÷ 65 = 3,5 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 227,5/sqrt(39^2+52^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 2,8 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 3,5 A et le calibre vaut 2,8 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "R": 16,
+      "X": 30,
+      "U": 170.0,
+      "Imax": 6.0
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 16 + 30j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 170 V. Formules données : |Z| = √(16² + 30²) et I = U ÷ |Z|. Le fusible de protection est calibré à 6 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 5,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(16² + 30²). Divise ensuite 170 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(16² + 30²) = 34 Ω.",
+        "I = U ÷ |Z| = 170 ÷ 34 = 5 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 170/sqrt(16^2+30^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 6 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 5 A et le calibre vaut 6 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "R": 21,
+      "X": 28,
+      "U": 182.0,
+      "Imax": 4.16
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 21 + 28j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 182 V. Formules données : |Z| = √(21² + 28²) et I = U ÷ |Z|. Le fusible de protection est calibré à 4,16 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 5.2,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(21² + 28²). Divise ensuite 182 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(21² + 28²) = 35 Ω.",
+        "I = U ÷ |Z| = 182 ÷ 35 = 5,2 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 182/sqrt(21^2+28^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 4,16 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 5,2 A et le calibre vaut 4,16 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "R": 27,
+      "X": 36,
+      "U": 180.0,
+      "Imax": 3.2
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 27 + 36j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 180 V. Formules données : |Z| = √(27² + 36²) et I = U ÷ |Z|. Le fusible de protection est calibré à 3,2 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 4,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(27² + 36²). Divise ensuite 180 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(27² + 36²) = 45 Ω.",
+        "I = U ÷ |Z| = 180 ÷ 45 = 4 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 180/sqrt(27^2+36^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 3,2 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 4 A et le calibre vaut 3,2 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "R": 40,
+      "X": 42,
+      "U": 185.60000000000002,
+      "Imax": 3.84
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 40 + 42j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 185,6 V. Formules données : |Z| = √(40² + 42²) et I = U ÷ |Z|. Le fusible de protection est calibré à 3,84 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 3.2,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(40² + 42²). Divise ensuite 185,6 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(40² + 42²) = 58 Ω.",
+        "I = U ÷ |Z| = 185,6 ÷ 58 = 3,2 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 185,6/sqrt(40^2+42^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 3,84 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 3,2 A et le calibre vaut 3,84 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "R": 48,
+      "X": 64,
+      "U": 200.0,
+      "Imax": 2.0
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 48 + 64j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 200 V. Formules données : |Z| = √(48² + 64²) et I = U ÷ |Z|. Le fusible de protection est calibré à 2 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 2.5,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(48² + 64²). Divise ensuite 200 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(48² + 64²) = 80 Ω.",
+        "I = U ÷ |Z| = 200 ÷ 80 = 2,5 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200/sqrt(48^2+64^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 2 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 2,5 A et le calibre vaut 2 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "R": 60,
+      "X": 80,
+      "U": 200.0,
+      "Imax": 2.5
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 60 + 80j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 200 V. Formules données : |Z| = √(60² + 80²) et I = U ÷ |Z|. Le fusible de protection est calibré à 2,5 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 2,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(60² + 80²). Divise ensuite 200 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(60² + 80²) = 100 Ω.",
+        "I = U ÷ |Z| = 200 ÷ 100 = 2 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 200/sqrt(60^2+80^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 2,5 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 2 A et le calibre vaut 2,5 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "R": 11,
+      "X": 60,
+      "U": 305.0,
+      "Imax": 6.0
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 11 + 60j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 305 V. Formules données : |Z| = √(11² + 60²) et I = U ÷ |Z|. Le fusible de protection est calibré à 6 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 5,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(11² + 60²). Divise ensuite 305 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(11² + 60²) = 61 Ω.",
+        "I = U ÷ |Z| = 305 ÷ 61 = 5 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 305/sqrt(11^2+60^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 6 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 5 A et le calibre vaut 6 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "R": 13,
+      "X": 84,
+      "U": 187.00000000000003,
+      "Imax": 1.7
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 13 + 84j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 187 V. Formules données : |Z| = √(13² + 84²) et I = U ÷ |Z|. Le fusible de protection est calibré à 1,7 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 2.2,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(13² + 84²). Divise ensuite 187 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(13² + 84²) = 85 Ω.",
+        "I = U ÷ |Z| = 187 ÷ 85 = 2,2 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 187/sqrt(13^2+84^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 1,7 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 2,2 A et le calibre vaut 1,7 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "R": 20,
+      "X": 48,
+      "U": 260.0,
+      "Imax": 4.0
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 20 + 48j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 260 V. Formules données : |Z| = √(20² + 48²) et I = U ÷ |Z|. Le fusible de protection est calibré à 4 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 5,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(20² + 48²). Divise ensuite 260 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(20² + 48²) = 52 Ω.",
+        "I = U ÷ |Z| = 260 ÷ 52 = 5 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 260/sqrt(20^2+48^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 4 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 5 A et le calibre vaut 4 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "R": 28,
+      "X": 45,
+      "U": 233.20000000000002,
+      "Imax": 5.28
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 28 + 45j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 233,2 V. Formules données : |Z| = √(28² + 45²) et I = U ÷ |Z|. Le fusible de protection est calibré à 5,28 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 4.4,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(28² + 45²). Divise ensuite 233,2 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(28² + 45²) = 53 Ω.",
+        "I = U ÷ |Z| = 233,2 ÷ 53 = 4,4 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 233,2/sqrt(28^2+45^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 5,28 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 4,4 A et le calibre vaut 5,28 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "R": 36,
+      "X": 77,
+      "U": 204.0,
+      "Imax": 1.9
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 36 + 77j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 204 V. Formules données : |Z| = √(36² + 77²) et I = U ÷ |Z|. Le fusible de protection est calibré à 1,9 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 2.4,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(36² + 77²). Divise ensuite 204 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(36² + 77²) = 85 Ω.",
+        "I = U ÷ |Z| = 204 ÷ 85 = 2,4 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 204/sqrt(36^2+77^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 1,9 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 2,4 A et le calibre vaut 1,9 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "R": 48,
+      "X": 55,
+      "U": 292.0,
+      "Imax": 4.8
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 48 + 55j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 292 V. Formules données : |Z| = √(48² + 55²) et I = U ÷ |Z|. Le fusible de protection est calibré à 4,8 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 4,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(48² + 55²). Divise ensuite 292 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(48² + 55²) = 73 Ω.",
+        "I = U ÷ |Z| = 292 ÷ 73 = 4 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 292/sqrt(48^2+55^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 4,8 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 4 A et le calibre vaut 4,8 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "R": 65,
+      "X": 72,
+      "U": 252.20000000000002,
+      "Imax": 3.12
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 65 + 72j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 252,2 V. Formules données : |Z| = √(65² + 72²) et I = U ÷ |Z|. Le fusible de protection est calibré à 3,12 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 2.6,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(65² + 72²). Divise ensuite 252,2 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(65² + 72²) = 97 Ω.",
+        "I = U ÷ |Z| = 252,2 ÷ 97 = 2,6 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 252,2/sqrt(65^2+72^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 3,12 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 2,6 A et le calibre vaut 3,12 A : oui, le fusible tient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "R": 9,
+      "X": 40,
+      "U": 205.0,
+      "Imax": 4.0
+     },
+     "enonce": "Une bobine de contacteur a une impédance Z = 9 + 40j (en ohms ; j est le i des maths, côté électricité). Elle est alimentée sous U = 205 V. Formules données : |Z| = √(9² + 40²) et I = U ÷ |Z|. Le fusible de protection est calibré à 4 A.",
+     "questions": [
+      {
+       "texte": "Intensité I dans la bobine",
+       "unite": "A",
+       "reponse": 5,
+       "indices": [
+        "Commence par le module |Z| : racine carrée de la somme des carrés, comme une hypoténuse.",
+        "Le module vaut √(9² + 40²). Divise ensuite 205 par ce module, sans arrondir entre les deux."
+       ],
+       "corrige": [
+        "|Z| = √(9² + 40²) = 41 Ω.",
+        "I = U ÷ |Z| = 205 ÷ 41 = 5 A.",
+        "Le courant est en retard sur la tension : la partie imaginaire de Z est positive (bobine)."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 205/sqrt(9^2+40^2) puis Entrée/EXE."
+      },
+      {
+       "texte": "Le fusible de 4 A tient-il (I inférieur ou égal au calibre) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'intensité trouvée à la question 1 au calibre du fusible.",
+        "Si I dépasse le calibre, le fusible fond : la réponse est non."
+       ],
+       "corrige": [
+        "I = 5 A et le calibre vaut 4 A : non, le fusible fond, il faut un calibre supérieur (ou une autre bobine)."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -5318,7 +6558,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-maths';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -5328,7 +6568,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

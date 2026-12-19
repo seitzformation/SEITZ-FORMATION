@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
     <p class="eyebrow">Mathématiques</p>
     <h1>Séries de Fourier</h1>
-    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -3747,6 +3749,1184 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-fourier-thd",
+   "titre": "Passerelle — Le courant est-il propre ?",
+   "notion": "Efficace des harmoniques et THD",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "I1": 10,
+      "I3": 3,
+      "I5": 4
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 10 A, harmonique 3 : 3 A, harmonique 5 : 4 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 10 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(3² + 4²) = 5 A.",
+        "THD = 5 ÷ 10 × 100 = 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(3^2+4^2)/10×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 50 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "I1": 150,
+      "I3": 6,
+      "I5": 8
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 150 A, harmonique 3 : 6 A, harmonique 5 : 8 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 6.67,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 150 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(6² + 8²) = 10 A.",
+        "THD = 10 ÷ 150 × 100 = 6,67 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(6^2+8^2)/150×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 6,67 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "I1": 52,
+      "I3": 5,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 52 A, harmonique 3 : 5 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 52 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(5² + 12²) = 13 A.",
+        "THD = 13 ÷ 52 × 100 = 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(5^2+12^2)/52×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 25 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "I1": 180,
+      "I3": 9,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 180 A, harmonique 3 : 9 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 8.33,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 180 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(9² + 12²) = 15 A.",
+        "THD = 15 ÷ 180 × 100 = 8,33 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(9^2+12^2)/180×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 8,33 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "I1": 34,
+      "I3": 8,
+      "I5": 15
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 34 A, harmonique 3 : 8 A, harmonique 5 : 15 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 34 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(8² + 15²) = 17 A.",
+        "THD = 17 ÷ 34 × 100 = 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(8^2+15^2)/34×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 50 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "I1": 75,
+      "I3": 3,
+      "I5": 4
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 75 A, harmonique 3 : 3 A, harmonique 5 : 4 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 6.67,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 75 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(3² + 4²) = 5 A.",
+        "THD = 5 ÷ 75 × 100 = 6,67 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(3^2+4^2)/75×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 6,67 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "I1": 40,
+      "I3": 6,
+      "I5": 8
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 40 A, harmonique 3 : 6 A, harmonique 5 : 8 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 40 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(6² + 8²) = 10 A.",
+        "THD = 10 ÷ 40 × 100 = 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(6^2+8^2)/40×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 25 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "I1": 195,
+      "I3": 5,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 195 A, harmonique 3 : 5 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 6.67,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 195 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(5² + 12²) = 13 A.",
+        "THD = 13 ÷ 195 × 100 = 6,67 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(5^2+12^2)/195×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 6,67 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "I1": 60,
+      "I3": 9,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 60 A, harmonique 3 : 9 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 60 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(9² + 12²) = 15 A.",
+        "THD = 15 ÷ 60 × 100 = 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(9^2+12^2)/60×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 25 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "I1": 255,
+      "I3": 8,
+      "I5": 15
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 255 A, harmonique 3 : 8 A, harmonique 5 : 15 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 6.67,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 255 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(8² + 15²) = 17 A.",
+        "THD = 17 ÷ 255 × 100 = 6,67 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(8^2+15^2)/255×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 6,67 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "I1": 20,
+      "I3": 3,
+      "I5": 4
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 20 A, harmonique 3 : 3 A, harmonique 5 : 4 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 20 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(3² + 4²) = 5 A.",
+        "THD = 5 ÷ 20 × 100 = 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(3^2+4^2)/20×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 25 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "I1": 120,
+      "I3": 6,
+      "I5": 8
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 120 A, harmonique 3 : 6 A, harmonique 5 : 8 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 8.33,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 120 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(6² + 8²) = 10 A.",
+        "THD = 10 ÷ 120 × 100 = 8,33 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(6^2+8^2)/120×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 8,33 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "I1": 26,
+      "I3": 5,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 26 A, harmonique 3 : 5 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 26 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(5² + 12²) = 13 A.",
+        "THD = 13 ÷ 26 × 100 = 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(5^2+12^2)/26×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 50 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "I1": 225,
+      "I3": 9,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 225 A, harmonique 3 : 9 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 6.67,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 225 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(9² + 12²) = 15 A.",
+        "THD = 15 ÷ 225 × 100 = 6,67 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(9^2+12^2)/225×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 6,67 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "I1": 68,
+      "I3": 8,
+      "I5": 15
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 68 A, harmonique 3 : 8 A, harmonique 5 : 15 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 68 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(8² + 15²) = 17 A.",
+        "THD = 17 ÷ 68 × 100 = 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(8^2+15^2)/68×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 25 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "I1": 55,
+      "I3": 3,
+      "I5": 4
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 55 A, harmonique 3 : 3 A, harmonique 5 : 4 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 9.09,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 55 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(3² + 4²) = 5 A.",
+        "THD = 5 ÷ 55 × 100 = 9,09 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(3^2+4^2)/55×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 9,09 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "I1": 30,
+      "I3": 6,
+      "I5": 8
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 30 A, harmonique 3 : 6 A, harmonique 5 : 8 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 33.33,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 30 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(6² + 8²) = 10 A.",
+        "THD = 10 ÷ 30 × 100 = 33,33 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(6^2+8^2)/30×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 33,33 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "I1": 140,
+      "I3": 5,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 140 A, harmonique 3 : 5 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 9.29,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 140 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(5² + 12²) = 13 A.",
+        "THD = 13 ÷ 140 × 100 = 9,29 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(5^2+12^2)/140×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 9,29 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "I1": 45,
+      "I3": 9,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 45 A, harmonique 3 : 9 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 33.33,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 45 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(9² + 12²) = 15 A.",
+        "THD = 15 ÷ 45 × 100 = 33,33 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(9^2+12^2)/45×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 33,33 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "I1": 190,
+      "I3": 8,
+      "I5": 15
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 190 A, harmonique 3 : 8 A, harmonique 5 : 15 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 8.95,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 190 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(8² + 15²) = 17 A.",
+        "THD = 17 ÷ 190 × 100 = 8,95 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(8^2+15^2)/190×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 8,95 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "I1": 15,
+      "I3": 3,
+      "I5": 4
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 15 A, harmonique 3 : 3 A, harmonique 5 : 4 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 33.33,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 15 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(3² + 4²) = 5 A.",
+        "THD = 5 ÷ 15 × 100 = 33,33 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(3^2+4^2)/15×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 33,33 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "I1": 90,
+      "I3": 6,
+      "I5": 8
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 90 A, harmonique 3 : 6 A, harmonique 5 : 8 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 11.11,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 90 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(6² + 8²) = 10 A.",
+        "THD = 10 ÷ 90 × 100 = 11,11 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(6^2+8^2)/90×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 11,11 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "I1": 65,
+      "I3": 5,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 65 A, harmonique 3 : 5 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 65 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(5² + 12²) = 13 A.",
+        "THD = 13 ÷ 65 × 100 = 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(5^2+12^2)/65×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 20 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "I1": 160,
+      "I3": 9,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 160 A, harmonique 3 : 9 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 9.38,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 160 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(9² + 12²) = 15 A.",
+        "THD = 15 ÷ 160 × 100 = 9,38 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(9^2+12^2)/160×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 9,38 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "I1": 85,
+      "I3": 8,
+      "I5": 15
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 85 A, harmonique 3 : 8 A, harmonique 5 : 15 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 85 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(8² + 15²) = 17 A.",
+        "THD = 17 ÷ 85 × 100 = 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(8^2+15^2)/85×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 20 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "I1": 35,
+      "I3": 3,
+      "I5": 4
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 35 A, harmonique 3 : 3 A, harmonique 5 : 4 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 14.29,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 35 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(3² + 4²) = 5 A.",
+        "THD = 5 ÷ 35 × 100 = 14,29 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(3^2+4^2)/35×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 14,29 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "I1": 110,
+      "I3": 6,
+      "I5": 8
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 110 A, harmonique 3 : 6 A, harmonique 5 : 8 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 9.09,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 110 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(6² + 8²) = 10 A.",
+        "THD = 10 ÷ 110 × 100 = 9,09 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(6^2+8^2)/110×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 9,09 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "I1": 39,
+      "I3": 5,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 39 A, harmonique 3 : 5 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 33.33,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 39 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(5² + 12²) = 13 A.",
+        "THD = 13 ÷ 39 × 100 = 33,33 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(5^2+12^2)/39×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 33,33 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "I1": 75,
+      "I3": 9,
+      "I5": 12
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 75 A, harmonique 3 : 9 A, harmonique 5 : 12 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 75 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(9² + 12²) = 15 A.",
+        "THD = 15 ÷ 75 × 100 = 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(9^2+12^2)/75×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 20 % : oui, courant très déformé."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "I1": 210,
+      "I3": 8,
+      "I5": 15
+     },
+     "enonce": "Un analyseur de réseau donne, en valeurs efficaces : fondamental I₁ = 210 A, harmonique 3 : 8 A, harmonique 5 : 15 A. Formule donnée : THD = √(I₃² + I₅²) ÷ I₁ × 100. Au-delà de 10 %, le courant est considéré comme très déformé.",
+     "questions": [
+      {
+       "texte": "Taux de distorsion harmonique THD",
+       "unite": "%",
+       "reponse": 8.1,
+       "indices": [
+        "Commence par l'efficace des harmoniques : racine de la somme des carrés, comme une hypoténuse.",
+        "Divise ensuite par le fondamental 210 A et multiplie par 100 pour avoir un pourcentage."
+       ],
+       "corrige": [
+        "Efficace des harmoniques : √(8² + 15²) = 17 A.",
+        "THD = 17 ÷ 210 × 100 = 8,1 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape sqrt(8^2+15^2)/210×100 puis Entrée/EXE."
+      },
+      {
+       "texte": "Le courant est-il très déformé (THD supérieur à 10 %) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le THD trouvé à la question 1 au seuil de 10 %.",
+        "Au-dessus de 10 %, on cherche la source de pollution harmonique."
+       ],
+       "corrige": [
+        "THD = 8,1 % : non, déformation acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -3758,7 +4938,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-maths';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -3768,7 +4948,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

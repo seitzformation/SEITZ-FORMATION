@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
     <p class="eyebrow">Mathématiques</p>
     <h1>Partie 2 · Calcul intégral</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -3649,6 +3651,1214 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-integ-volume-rincage",
+   "titre": "Passerelle — Le volume d'eau d'un rinçage",
+   "notion": "Intégrale d'un débit = volume, primitive donnée",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "a": 4,
+      "b": 4,
+      "T": 5,
+      "capacite": 80
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 4t + 4 (en L/min), de t = 0 à t = 5 min. Une primitive de q est donnée : Q(t) = 2t² + 4t. Le volume écoulé est Q(5) − Q(0). La cuve de récupération contient 80 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 70.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 5 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(5) = 2 × 5² + 4 × 5 = 70.",
+        "Volume = Q(5) − Q(0) = 70 − 0 = 70 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×5^2+4×5 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 80 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 70 L, capacité 80 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "a": 2,
+      "b": 6,
+      "T": 4,
+      "capacite": 34
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 2t + 6 (en L/min), de t = 0 à t = 4 min. Une primitive de q est donnée : Q(t) = 1t² + 6t. Le volume écoulé est Q(4) − Q(0). La cuve de récupération contient 34 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 40.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 4 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(4) = 1 × 4² + 6 × 4 = 40.",
+        "Volume = Q(4) − Q(0) = 40 − 0 = 40 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×4^2+6×4 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 34 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 40 L, capacité 34 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "a": 6,
+      "b": 2,
+      "T": 3,
+      "capacite": 38
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 6t + 2 (en L/min), de t = 0 à t = 3 min. Une primitive de q est donnée : Q(t) = 3t² + 2t. Le volume écoulé est Q(3) − Q(0). La cuve de récupération contient 38 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 33.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 3 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(3) = 3 × 3² + 2 × 3 = 33.",
+        "Volume = Q(3) − Q(0) = 33 − 0 = 33 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×3^2+2×3 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 38 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 33 L, capacité 38 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "a": 2,
+      "b": 10,
+      "T": 3,
+      "capacite": 45
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 2t + 10 (en L/min), de t = 0 à t = 3 min. Une primitive de q est donnée : Q(t) = 1t² + 10t. Le volume écoulé est Q(3) − Q(0). La cuve de récupération contient 45 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 39.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 3 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(3) = 1 × 3² + 10 × 3 = 39.",
+        "Volume = Q(3) − Q(0) = 39 − 0 = 39 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×3^2+10×3 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 45 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 39 L, capacité 45 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "a": 8,
+      "b": 0,
+      "T": 4,
+      "capacite": 54
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 8t + 0 (en L/min), de t = 0 à t = 4 min. Une primitive de q est donnée : Q(t) = 4t² + 0t. Le volume écoulé est Q(4) − Q(0). La cuve de récupération contient 54 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 64.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 4 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(4) = 4 × 4² + 0 × 4 = 64.",
+        "Volume = Q(4) − Q(0) = 64 − 0 = 64 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×4^2+0×4 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 54 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 64 L, capacité 54 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "a": 4,
+      "b": 8,
+      "T": 5,
+      "capacite": 76
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 4t + 8 (en L/min), de t = 0 à t = 5 min. Une primitive de q est donnée : Q(t) = 2t² + 8t. Le volume écoulé est Q(5) − Q(0). La cuve de récupération contient 76 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 90.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 5 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(5) = 2 × 5² + 8 × 5 = 90.",
+        "Volume = Q(5) − Q(0) = 90 − 0 = 90 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×5^2+8×5 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 76 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 90 L, capacité 76 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "a": 10,
+      "b": 5,
+      "T": 2,
+      "capacite": 35
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 10t + 5 (en L/min), de t = 0 à t = 2 min. Une primitive de q est donnée : Q(t) = 5t² + 5t. Le volume écoulé est Q(2) − Q(0). La cuve de récupération contient 35 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 30.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 2 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(2) = 5 × 2² + 5 × 2 = 30.",
+        "Volume = Q(2) − Q(0) = 30 − 0 = 30 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×2^2+5×2 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 35 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 30 L, capacité 35 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "a": 2,
+      "b": 4,
+      "T": 6,
+      "capacite": 51
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 2t + 4 (en L/min), de t = 0 à t = 6 min. Une primitive de q est donnée : Q(t) = 1t² + 4t. Le volume écoulé est Q(6) − Q(0). La cuve de récupération contient 51 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 60.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 6 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(6) = 1 × 6² + 4 × 6 = 60.",
+        "Volume = Q(6) − Q(0) = 60 − 0 = 60 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×6^2+4×6 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 51 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 60 L, capacité 51 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "a": 6,
+      "b": 10,
+      "T": 4,
+      "capacite": 101
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 6t + 10 (en L/min), de t = 0 à t = 4 min. Une primitive de q est donnée : Q(t) = 3t² + 10t. Le volume écoulé est Q(4) − Q(0). La cuve de récupération contient 101 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 88.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 4 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(4) = 3 × 4² + 10 × 4 = 88.",
+        "Volume = Q(4) − Q(0) = 88 − 0 = 88 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×4^2+10×4 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 101 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 88 L, capacité 101 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "a": 12,
+      "b": 0,
+      "T": 3,
+      "capacite": 46
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 12t + 0 (en L/min), de t = 0 à t = 3 min. Une primitive de q est donnée : Q(t) = 6t² + 0t. Le volume écoulé est Q(3) − Q(0). La cuve de récupération contient 46 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 54.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 3 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(3) = 6 × 3² + 0 × 3 = 54.",
+        "Volume = Q(3) − Q(0) = 54 − 0 = 54 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×3^2+0×3 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 46 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 54 L, capacité 46 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "a": 4,
+      "b": 0,
+      "T": 7,
+      "capacite": 83
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 4t + 0 (en L/min), de t = 0 à t = 7 min. Une primitive de q est donnée : Q(t) = 2t² + 0t. Le volume écoulé est Q(7) − Q(0). La cuve de récupération contient 83 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 98.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 7 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(7) = 2 × 7² + 0 × 7 = 98.",
+        "Volume = Q(7) − Q(0) = 98 − 0 = 98 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×7^2+0×7 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 83 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 98 L, capacité 83 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "a": 2,
+      "b": 14,
+      "T": 4,
+      "capacite": 83
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 2t + 14 (en L/min), de t = 0 à t = 4 min. Une primitive de q est donnée : Q(t) = 1t² + 14t. Le volume écoulé est Q(4) − Q(0). La cuve de récupération contient 83 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 72.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 4 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(4) = 1 × 4² + 14 × 4 = 72.",
+        "Volume = Q(4) − Q(0) = 72 − 0 = 72 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×4^2+14×4 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 83 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 72 L, capacité 83 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "a": 8,
+      "b": 6,
+      "T": 3,
+      "capacite": 62
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 8t + 6 (en L/min), de t = 0 à t = 3 min. Une primitive de q est donnée : Q(t) = 4t² + 6t. Le volume écoulé est Q(3) − Q(0). La cuve de récupération contient 62 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 54.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 3 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(3) = 4 × 3² + 6 × 3 = 54.",
+        "Volume = Q(3) − Q(0) = 54 − 0 = 54 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×3^2+6×3 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 62 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 54 L, capacité 62 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "a": 6,
+      "b": 4,
+      "T": 5,
+      "capacite": 81
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 6t + 4 (en L/min), de t = 0 à t = 5 min. Une primitive de q est donnée : Q(t) = 3t² + 4t. Le volume écoulé est Q(5) − Q(0). La cuve de récupération contient 81 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 95.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 5 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(5) = 3 × 5² + 4 × 5 = 95.",
+        "Volume = Q(5) − Q(0) = 95 − 0 = 95 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×5^2+4×5 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 81 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 95 L, capacité 81 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "a": 10,
+      "b": 10,
+      "T": 3,
+      "capacite": 86
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 10t + 10 (en L/min), de t = 0 à t = 3 min. Une primitive de q est donnée : Q(t) = 5t² + 10t. Le volume écoulé est Q(3) − Q(0). La cuve de récupération contient 86 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 75.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 3 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(3) = 5 × 3² + 10 × 3 = 75.",
+        "Volume = Q(3) − Q(0) = 75 − 0 = 75 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×3^2+10×3 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 86 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 75 L, capacité 86 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "a": 4,
+      "b": 12,
+      "T": 4,
+      "capacite": 68
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 4t + 12 (en L/min), de t = 0 à t = 4 min. Une primitive de q est donnée : Q(t) = 2t² + 12t. Le volume écoulé est Q(4) − Q(0). La cuve de récupération contient 68 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 80.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 4 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(4) = 2 × 4² + 12 × 4 = 80.",
+        "Volume = Q(4) − Q(0) = 80 − 0 = 80 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×4^2+12×4 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 68 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 80 L, capacité 68 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "a": 14,
+      "b": 2,
+      "T": 2,
+      "capacite": 37
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 14t + 2 (en L/min), de t = 0 à t = 2 min. Une primitive de q est donnée : Q(t) = 7t² + 2t. Le volume écoulé est Q(2) − Q(0). La cuve de récupération contient 37 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 32.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 2 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(2) = 7 × 2² + 2 × 2 = 32.",
+        "Volume = Q(2) − Q(0) = 32 − 0 = 32 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7×2^2+2×2 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 37 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 32 L, capacité 37 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "a": 2,
+      "b": 8,
+      "T": 8,
+      "capacite": 109
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 2t + 8 (en L/min), de t = 0 à t = 8 min. Une primitive de q est donnée : Q(t) = 1t² + 8t. Le volume écoulé est Q(8) − Q(0). La cuve de récupération contient 109 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 128.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 8 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(8) = 1 × 8² + 8 × 8 = 128.",
+        "Volume = Q(8) − Q(0) = 128 − 0 = 128 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×8^2+8×8 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 109 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 128 L, capacité 109 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "a": 6,
+      "b": 0,
+      "T": 6,
+      "capacite": 92
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 6t + 0 (en L/min), de t = 0 à t = 6 min. Une primitive de q est donnée : Q(t) = 3t² + 0t. Le volume écoulé est Q(6) − Q(0). La cuve de récupération contient 92 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 108.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 6 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(6) = 3 × 6² + 0 × 6 = 108.",
+        "Volume = Q(6) − Q(0) = 108 − 0 = 108 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×6^2+0×6 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 92 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 108 L, capacité 92 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "a": 8,
+      "b": 12,
+      "T": 4,
+      "capacite": 129
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 8t + 12 (en L/min), de t = 0 à t = 4 min. Une primitive de q est donnée : Q(t) = 4t² + 12t. Le volume écoulé est Q(4) − Q(0). La cuve de récupération contient 129 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 112.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 4 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(4) = 4 × 4² + 12 × 4 = 112.",
+        "Volume = Q(4) − Q(0) = 112 − 0 = 112 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×4^2+12×4 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 129 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 112 L, capacité 129 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "a": 4,
+      "b": 6,
+      "T": 6,
+      "capacite": 92
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 4t + 6 (en L/min), de t = 0 à t = 6 min. Une primitive de q est donnée : Q(t) = 2t² + 6t. Le volume écoulé est Q(6) − Q(0). La cuve de récupération contient 92 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 108.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 6 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(6) = 2 × 6² + 6 × 6 = 108.",
+        "Volume = Q(6) − Q(0) = 108 − 0 = 108 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×6^2+6×6 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 92 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 108 L, capacité 92 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "a": 12,
+      "b": 6,
+      "T": 3,
+      "capacite": 83
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 12t + 6 (en L/min), de t = 0 à t = 3 min. Une primitive de q est donnée : Q(t) = 6t² + 6t. Le volume écoulé est Q(3) − Q(0). La cuve de récupération contient 83 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 72.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 3 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(3) = 6 × 3² + 6 × 3 = 72.",
+        "Volume = Q(3) − Q(0) = 72 − 0 = 72 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×3^2+6×3 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 83 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 72 L, capacité 83 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "a": 2,
+      "b": 20,
+      "T": 3,
+      "capacite": 79
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 2t + 20 (en L/min), de t = 0 à t = 3 min. Une primitive de q est donnée : Q(t) = 1t² + 20t. Le volume écoulé est Q(3) − Q(0). La cuve de récupération contient 79 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 69.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 3 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(3) = 1 × 3² + 20 × 3 = 69.",
+        "Volume = Q(3) − Q(0) = 69 − 0 = 69 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×3^2+20×3 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 79 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 69 L, capacité 79 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "a": 10,
+      "b": 0,
+      "T": 4,
+      "capacite": 68
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 10t + 0 (en L/min), de t = 0 à t = 4 min. Une primitive de q est donnée : Q(t) = 5t² + 0t. Le volume écoulé est Q(4) − Q(0). La cuve de récupération contient 68 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 80.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 4 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(4) = 5 × 4² + 0 × 4 = 80.",
+        "Volume = Q(4) − Q(0) = 80 − 0 = 80 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×4^2+0×4 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 68 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 80 L, capacité 68 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "a": 6,
+      "b": 14,
+      "T": 3,
+      "capacite": 59
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 6t + 14 (en L/min), de t = 0 à t = 3 min. Une primitive de q est donnée : Q(t) = 3t² + 14t. Le volume écoulé est Q(3) − Q(0). La cuve de récupération contient 59 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 69.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 3 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(3) = 3 × 3² + 14 × 3 = 69.",
+        "Volume = Q(3) − Q(0) = 69 − 0 = 69 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×3^2+14×3 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 59 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 69 L, capacité 59 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "a": 8,
+      "b": 4,
+      "T": 5,
+      "capacite": 138
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 8t + 4 (en L/min), de t = 0 à t = 5 min. Une primitive de q est donnée : Q(t) = 4t² + 4t. Le volume écoulé est Q(5) − Q(0). La cuve de récupération contient 138 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 120.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 5 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(5) = 4 × 5² + 4 × 5 = 120.",
+        "Volume = Q(5) − Q(0) = 120 − 0 = 120 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×5^2+4×5 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 138 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 120 L, capacité 138 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "a": 4,
+      "b": 16,
+      "T": 4,
+      "capacite": 82
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 4t + 16 (en L/min), de t = 0 à t = 4 min. Une primitive de q est donnée : Q(t) = 2t² + 16t. Le volume écoulé est Q(4) − Q(0). La cuve de récupération contient 82 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 96.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 4 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(4) = 2 × 4² + 16 × 4 = 96.",
+        "Volume = Q(4) − Q(0) = 96 − 0 = 96 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×4^2+16×4 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 82 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 96 L, capacité 82 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "a": 16,
+      "b": 4,
+      "T": 2,
+      "capacite": 46
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 16t + 4 (en L/min), de t = 0 à t = 2 min. Une primitive de q est donnée : Q(t) = 8t² + 4t. Le volume écoulé est Q(2) − Q(0). La cuve de récupération contient 46 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 40.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 2 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(2) = 8 × 2² + 4 × 2 = 40.",
+        "Volume = Q(2) − Q(0) = 40 − 0 = 40 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8×2^2+4×2 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 46 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 40 L, capacité 46 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "a": 2,
+      "b": 6,
+      "T": 9,
+      "capacite": 155
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 2t + 6 (en L/min), de t = 0 à t = 9 min. Une primitive de q est donnée : Q(t) = 1t² + 6t. Le volume écoulé est Q(9) − Q(0). La cuve de récupération contient 155 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 135.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 9 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(9) = 1 × 9² + 6 × 9 = 135.",
+        "Volume = Q(9) − Q(0) = 135 − 0 = 135 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×9^2+6×9 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 155 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 135 L, capacité 155 L : oui, la cuve suffit."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "a": 6,
+      "b": 8,
+      "T": 4,
+      "capacite": 68
+     },
+     "enonce": "Un rinçage est alimenté par un débit q(t) = 6t + 8 (en L/min), de t = 0 à t = 4 min. Une primitive de q est donnée : Q(t) = 3t² + 8t. Le volume écoulé est Q(4) − Q(0). La cuve de récupération contient 68 L.",
+     "questions": [
+      {
+       "texte": "Volume d'eau écoulé pendant le rinçage",
+       "unite": "L",
+       "reponse": 80.0,
+       "indices": [
+        "Le volume, c'est l'aire sous la courbe du débit : on évalue la primitive aux deux bornes et on soustrait.",
+        "Remplace t par 4 dans Q(t), puis retranche Q(0) qui vaut 0 ici."
+       ],
+       "corrige": [
+        "Q(4) = 3 × 4² + 8 × 4 = 80.",
+        "Volume = Q(4) − Q(0) = 80 − 0 = 80 L."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×4^2+8×4 puis Entrée/EXE. La touche ∫ donne le même résultat."
+      },
+      {
+       "texte": "La cuve de 68 L suffit-elle pour tout le rinçage ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le volume trouvé à la question 1 à la capacité de la cuve.",
+        "Si le volume dépasse la capacité, la cuve déborde : la réponse est non."
+       ],
+       "corrige": [
+        "Volume écoulé 80 L, capacité 68 L : non, la cuve déborde avant la fin du rinçage."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -3660,7 +4870,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-maths';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -3670,7 +4880,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

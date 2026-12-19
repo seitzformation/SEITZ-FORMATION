@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#mecanique">Mécanique appliquée</a></p>
     <p class="eyebrow">Mécanique appliquée</p>
     <h1>Appareils à pression</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -3949,6 +3951,1274 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-meca-pression-tole",
+   "titre": "Passerelle — De l'épaisseur de calcul à la tôle commandée",
+   "notion": "e = p × D ÷ (2 × σadm), surépaisseurs, choix de tôle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "D": 1000,
+      "p": 1,
+      "sigma_adm": 100,
+      "c": 2,
+      "c1": 0.5,
+      "stock": 6
+     },
+     "enonce": "Une virole de diamètre D = 1000 mm travaille sous p = 1 MPa, avec une contrainte admissible de 100 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 6 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 7.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1 × 1000 ÷ (2 × 100) = 5 mm.",
+        "Épaisseur minimale à commander = 5 + 2 + 0,5 = 7,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×1000/(2×100)+2+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 6 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 7,5 mm, stock 6 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "D": 800,
+      "p": 1.6,
+      "sigma_adm": 128,
+      "c": 1.5,
+      "c1": 0.5,
+      "stock": 8
+     },
+     "enonce": "Une virole de diamètre D = 800 mm travaille sous p = 1,6 MPa, avec une contrainte admissible de 128 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1,5 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 8 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 7.0,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,6 × 800 ÷ (2 × 128) = 5 mm.",
+        "Épaisseur minimale à commander = 5 + 1,5 + 0,5 = 7 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,6×800/(2×128)+1,5+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 8 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 7 mm, stock 8 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "D": 1200,
+      "p": 0.8,
+      "sigma_adm": 96,
+      "c": 2,
+      "c1": 1,
+      "stock": 6
+     },
+     "enonce": "Une virole de diamètre D = 1200 mm travaille sous p = 0,8 MPa, avec une contrainte admissible de 96 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 1 mm. En stock, on a une tôle de 6 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 8.0,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 0,8 × 1200 ÷ (2 × 96) = 5 mm.",
+        "Épaisseur minimale à commander = 5 + 2 + 1 = 8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,8×1200/(2×96)+2+1 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 6 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 8 mm, stock 6 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "D": 600,
+      "p": 2,
+      "sigma_adm": 100,
+      "c": 1,
+      "c1": 0.5,
+      "stock": 8
+     },
+     "enonce": "Une virole de diamètre D = 600 mm travaille sous p = 2 MPa, avec une contrainte admissible de 100 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 8 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 7.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 2 × 600 ÷ (2 × 100) = 6 mm.",
+        "Épaisseur minimale à commander = 6 + 1 + 0,5 = 7,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×600/(2×100)+1+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 8 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 7,5 mm, stock 8 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "D": 1500,
+      "p": 1,
+      "sigma_adm": 150,
+      "c": 3,
+      "c1": 0.5,
+      "stock": 10
+     },
+     "enonce": "Une virole de diamètre D = 1500 mm travaille sous p = 1 MPa, avec une contrainte admissible de 150 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 3 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 10 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 8.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1 × 1500 ÷ (2 × 150) = 5 mm.",
+        "Épaisseur minimale à commander = 5 + 3 + 0,5 = 8,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×1500/(2×150)+3+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 10 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 8,5 mm, stock 10 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "D": 500,
+      "p": 3,
+      "sigma_adm": 125,
+      "c": 1,
+      "c1": 0.5,
+      "stock": 5
+     },
+     "enonce": "Une virole de diamètre D = 500 mm travaille sous p = 3 MPa, avec une contrainte admissible de 125 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 5 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 7.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 3 × 500 ÷ (2 × 125) = 6 mm.",
+        "Épaisseur minimale à commander = 6 + 1 + 0,5 = 7,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×500/(2×125)+1+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 5 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 7,5 mm, stock 5 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "D": 2000,
+      "p": 0.6,
+      "sigma_adm": 100,
+      "c": 2.5,
+      "c1": 1,
+      "stock": 10
+     },
+     "enonce": "Une virole de diamètre D = 2000 mm travaille sous p = 0,6 MPa, avec une contrainte admissible de 100 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2,5 mm et la tolérance de laminage c1 = 1 mm. En stock, on a une tôle de 10 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 9.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 0,6 × 2000 ÷ (2 × 100) = 6 mm.",
+        "Épaisseur minimale à commander = 6 + 2,5 + 1 = 9,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,6×2000/(2×100)+2,5+1 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 10 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 9,5 mm, stock 10 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "D": 900,
+      "p": 1.2,
+      "sigma_adm": 108,
+      "c": 2,
+      "c1": 0.5,
+      "stock": 8
+     },
+     "enonce": "Une virole de diamètre D = 900 mm travaille sous p = 1,2 MPa, avec une contrainte admissible de 108 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 8 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 7.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,2 × 900 ÷ (2 × 108) = 5 mm.",
+        "Épaisseur minimale à commander = 5 + 2 + 0,5 = 7,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,2×900/(2×108)+2+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 8 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 7,5 mm, stock 8 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "D": 1100,
+      "p": 1.1,
+      "sigma_adm": 110,
+      "c": 1.5,
+      "c1": 0.5,
+      "stock": 6
+     },
+     "enonce": "Une virole de diamètre D = 1100 mm travaille sous p = 1,1 MPa, avec une contrainte admissible de 110 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1,5 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 6 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 7.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,1 × 1100 ÷ (2 × 110) = 5,5 mm.",
+        "Épaisseur minimale à commander = 5,5 + 1,5 + 0,5 = 7,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,1×1100/(2×110)+1,5+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 6 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 7,5 mm, stock 6 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "D": 700,
+      "p": 1.4,
+      "sigma_adm": 98,
+      "c": 2,
+      "c1": 1,
+      "stock": 8
+     },
+     "enonce": "Une virole de diamètre D = 700 mm travaille sous p = 1,4 MPa, avec une contrainte admissible de 98 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 1 mm. En stock, on a une tôle de 8 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 8.0,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,4 × 700 ÷ (2 × 98) = 5 mm.",
+        "Épaisseur minimale à commander = 5 + 2 + 1 = 8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,4×700/(2×98)+2+1 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 8 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 8 mm, stock 8 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "D": 1300,
+      "p": 0.9,
+      "sigma_adm": 117,
+      "c": 2,
+      "c1": 0.5,
+      "stock": 6
+     },
+     "enonce": "Une virole de diamètre D = 1300 mm travaille sous p = 0,9 MPa, avec une contrainte admissible de 117 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 6 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 7.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 0,9 × 1300 ÷ (2 × 117) = 5 mm.",
+        "Épaisseur minimale à commander = 5 + 2 + 0,5 = 7,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,9×1300/(2×117)+2+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 6 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 7,5 mm, stock 6 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "D": 1000,
+      "p": 2,
+      "sigma_adm": 160,
+      "c": 2,
+      "c1": 1,
+      "stock": 10
+     },
+     "enonce": "Une virole de diamètre D = 1000 mm travaille sous p = 2 MPa, avec une contrainte admissible de 160 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 1 mm. En stock, on a une tôle de 10 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 9.25,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 2 × 1000 ÷ (2 × 160) = 6,25 mm.",
+        "Épaisseur minimale à commander = 6,25 + 2 + 1 = 9,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×1000/(2×160)+2+1 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 10 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 9,25 mm, stock 10 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "D": 850,
+      "p": 1.7,
+      "sigma_adm": 85,
+      "c": 1,
+      "c1": 0.5,
+      "stock": 12
+     },
+     "enonce": "Une virole de diamètre D = 850 mm travaille sous p = 1,7 MPa, avec une contrainte admissible de 85 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 12 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 10.0,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,7 × 850 ÷ (2 × 85) = 8,5 mm.",
+        "Épaisseur minimale à commander = 8,5 + 1 + 0,5 = 10 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,7×850/(2×85)+1+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 12 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 10 mm, stock 12 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "D": 1600,
+      "p": 0.75,
+      "sigma_adm": 100,
+      "c": 3,
+      "c1": 1,
+      "stock": 8
+     },
+     "enonce": "Une virole de diamètre D = 1600 mm travaille sous p = 0,75 MPa, avec une contrainte admissible de 100 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 3 mm et la tolérance de laminage c1 = 1 mm. En stock, on a une tôle de 8 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 10.0,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 0,75 × 1600 ÷ (2 × 100) = 6 mm.",
+        "Épaisseur minimale à commander = 6 + 3 + 1 = 10 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,75×1600/(2×100)+3+1 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 8 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 10 mm, stock 8 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "D": 550,
+      "p": 2.2,
+      "sigma_adm": 110,
+      "c": 1.5,
+      "c1": 0.5,
+      "stock": 5
+     },
+     "enonce": "Une virole de diamètre D = 550 mm travaille sous p = 2,2 MPa, avec une contrainte admissible de 110 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1,5 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 5 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 7.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 2,2 × 550 ÷ (2 × 110) = 5,5 mm.",
+        "Épaisseur minimale à commander = 5,5 + 1,5 + 0,5 = 7,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,2×550/(2×110)+1,5+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 5 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 7,5 mm, stock 5 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "D": 1400,
+      "p": 1,
+      "sigma_adm": 140,
+      "c": 2,
+      "c1": 0.5,
+      "stock": 8
+     },
+     "enonce": "Une virole de diamètre D = 1400 mm travaille sous p = 1 MPa, avec une contrainte admissible de 140 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 8 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 7.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1 × 1400 ÷ (2 × 140) = 5 mm.",
+        "Épaisseur minimale à commander = 5 + 2 + 0,5 = 7,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×1400/(2×140)+2+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 8 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 7,5 mm, stock 8 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "D": 950,
+      "p": 1.9,
+      "sigma_adm": 95,
+      "c": 2,
+      "c1": 1,
+      "stock": 10
+     },
+     "enonce": "Une virole de diamètre D = 950 mm travaille sous p = 1,9 MPa, avec une contrainte admissible de 95 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 1 mm. En stock, on a une tôle de 10 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 12.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,9 × 950 ÷ (2 × 95) = 9,5 mm.",
+        "Épaisseur minimale à commander = 9,5 + 2 + 1 = 12,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,9×950/(2×95)+2+1 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 10 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 12,5 mm, stock 10 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "D": 750,
+      "p": 1.5,
+      "sigma_adm": 125,
+      "c": 1,
+      "c1": 0.5,
+      "stock": 6
+     },
+     "enonce": "Une virole de diamètre D = 750 mm travaille sous p = 1,5 MPa, avec une contrainte admissible de 125 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 6 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 6.0,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,5 × 750 ÷ (2 × 125) = 4,5 mm.",
+        "Épaisseur minimale à commander = 4,5 + 1 + 0,5 = 6 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,5×750/(2×125)+1+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 6 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 6 mm, stock 6 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "D": 1800,
+      "p": 0.5,
+      "sigma_adm": 90,
+      "c": 2.5,
+      "c1": 0.5,
+      "stock": 8
+     },
+     "enonce": "Une virole de diamètre D = 1800 mm travaille sous p = 0,5 MPa, avec une contrainte admissible de 90 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2,5 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 8 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 8.0,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 0,5 × 1800 ÷ (2 × 90) = 5 mm.",
+        "Épaisseur minimale à commander = 5 + 2,5 + 0,5 = 8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,5×1800/(2×90)+2,5+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 8 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 8 mm, stock 8 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "D": 650,
+      "p": 2.6,
+      "sigma_adm": 130,
+      "c": 1,
+      "c1": 1,
+      "stock": 6
+     },
+     "enonce": "Une virole de diamètre D = 650 mm travaille sous p = 2,6 MPa, avec une contrainte admissible de 130 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1 mm et la tolérance de laminage c1 = 1 mm. En stock, on a une tôle de 6 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 8.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 2,6 × 650 ÷ (2 × 130) = 6,5 mm.",
+        "Épaisseur minimale à commander = 6,5 + 1 + 1 = 8,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,6×650/(2×130)+1+1 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 6 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 8,5 mm, stock 6 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "D": 1050,
+      "p": 1.05,
+      "sigma_adm": 105,
+      "c": 2,
+      "c1": 0.5,
+      "stock": 8
+     },
+     "enonce": "Une virole de diamètre D = 1050 mm travaille sous p = 1,05 MPa, avec une contrainte admissible de 105 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 8 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 7.75,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,05 × 1050 ÷ (2 × 105) = 5,25 mm.",
+        "Épaisseur minimale à commander = 5,25 + 2 + 0,5 = 7,75 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,05×1050/(2×105)+2+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 8 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 7,75 mm, stock 8 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "D": 1250,
+      "p": 1.25,
+      "sigma_adm": 125,
+      "c": 1.5,
+      "c1": 1,
+      "stock": 6
+     },
+     "enonce": "Une virole de diamètre D = 1250 mm travaille sous p = 1,25 MPa, avec une contrainte admissible de 125 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1,5 mm et la tolérance de laminage c1 = 1 mm. En stock, on a une tôle de 6 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 8.75,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,25 × 1250 ÷ (2 × 125) = 6,25 mm.",
+        "Épaisseur minimale à commander = 6,25 + 1,5 + 1 = 8,75 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,25×1250/(2×125)+1,5+1 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 6 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 8,75 mm, stock 6 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "D": 880,
+      "p": 1.1,
+      "sigma_adm": 88,
+      "c": 2,
+      "c1": 0.5,
+      "stock": 8
+     },
+     "enonce": "Une virole de diamètre D = 880 mm travaille sous p = 1,1 MPa, avec une contrainte admissible de 88 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 8 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 8.0,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,1 × 880 ÷ (2 × 88) = 5,5 mm.",
+        "Épaisseur minimale à commander = 5,5 + 2 + 0,5 = 8 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,1×880/(2×88)+2+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 8 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 8 mm, stock 8 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "D": 1700,
+      "p": 0.85,
+      "sigma_adm": 85,
+      "c": 3,
+      "c1": 1,
+      "stock": 12
+     },
+     "enonce": "Une virole de diamètre D = 1700 mm travaille sous p = 0,85 MPa, avec une contrainte admissible de 85 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 3 mm et la tolérance de laminage c1 = 1 mm. En stock, on a une tôle de 12 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 12.5,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 0,85 × 1700 ÷ (2 × 85) = 8,5 mm.",
+        "Épaisseur minimale à commander = 8,5 + 3 + 1 = 12,5 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,85×1700/(2×85)+3+1 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 12 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 12,5 mm, stock 12 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "D": 520,
+      "p": 2.08,
+      "sigma_adm": 104,
+      "c": 1,
+      "c1": 0.5,
+      "stock": 5
+     },
+     "enonce": "Une virole de diamètre D = 520 mm travaille sous p = 2,08 MPa, avec une contrainte admissible de 104 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 5 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 6.7,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 2,08 × 520 ÷ (2 × 104) = 5,2 mm.",
+        "Épaisseur minimale à commander = 5,2 + 1 + 0,5 = 6,7 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,08×520/(2×104)+1+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 5 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 6,7 mm, stock 5 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "D": 1150,
+      "p": 1.15,
+      "sigma_adm": 115,
+      "c": 2,
+      "c1": 1,
+      "stock": 10
+     },
+     "enonce": "Une virole de diamètre D = 1150 mm travaille sous p = 1,15 MPa, avec une contrainte admissible de 115 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 1 mm. En stock, on a une tôle de 10 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 8.75,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,15 × 1150 ÷ (2 × 115) = 5,75 mm.",
+        "Épaisseur minimale à commander = 5,75 + 2 + 1 = 8,75 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,15×1150/(2×115)+2+1 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 10 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 8,75 mm, stock 10 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "D": 980,
+      "p": 0.98,
+      "sigma_adm": 98,
+      "c": 1.5,
+      "c1": 0.5,
+      "stock": 6
+     },
+     "enonce": "Une virole de diamètre D = 980 mm travaille sous p = 0,98 MPa, avec une contrainte admissible de 98 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1,5 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 6 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 6.9,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 0,98 × 980 ÷ (2 × 98) = 4,9 mm.",
+        "Épaisseur minimale à commander = 4,9 + 1,5 + 0,5 = 6,9 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,98×980/(2×98)+1,5+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 6 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 6,9 mm, stock 6 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "D": 1350,
+      "p": 1.35,
+      "sigma_adm": 135,
+      "c": 2,
+      "c1": 0.5,
+      "stock": 8
+     },
+     "enonce": "Une virole de diamètre D = 1350 mm travaille sous p = 1,35 MPa, avec une contrainte admissible de 135 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 8 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 9.25,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,35 × 1350 ÷ (2 × 135) = 6,75 mm.",
+        "Épaisseur minimale à commander = 6,75 + 2 + 0,5 = 9,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,35×1350/(2×135)+2+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 8 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 9,25 mm, stock 8 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "D": 820,
+      "p": 1.64,
+      "sigma_adm": 82,
+      "c": 1,
+      "c1": 1,
+      "stock": 10
+     },
+     "enonce": "Une virole de diamètre D = 820 mm travaille sous p = 1,64 MPa, avec une contrainte admissible de 82 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 1 mm et la tolérance de laminage c1 = 1 mm. En stock, on a une tôle de 10 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 10.2,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 1,64 × 820 ÷ (2 × 82) = 8,2 mm.",
+        "Épaisseur minimale à commander = 8,2 + 1 + 1 = 10,2 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,64×820/(2×82)+1+1 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 10 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 10,2 mm, stock 10 mm : non, il faut commander une tôle plus épaisse."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "D": 1450,
+      "p": 0.725,
+      "sigma_adm": 72.5,
+      "c": 2.5,
+      "c1": 0.5,
+      "stock": 12
+     },
+     "enonce": "Une virole de diamètre D = 1450 mm travaille sous p = 0,725 MPa, avec une contrainte admissible de 72,5 MPa. Formule donnée (simplifiée) : e = p × D ÷ (2 × σadm). Il faut ajouter la surépaisseur de corrosion c = 2,5 mm et la tolérance de laminage c1 = 0,5 mm. En stock, on a une tôle de 12 mm.",
+     "questions": [
+      {
+       "texte": "Épaisseur minimale à commander (e + c + c1)",
+       "unite": "mm",
+       "reponse": 10.25,
+       "indices": [
+        "Commence par l'épaisseur de calcul e, puis ajoute les deux surépaisseurs : la tôle commandée doit couvrir les trois.",
+        "Ne confonds pas e (le calcul de résistance) avec l'épaisseur à commander."
+       ],
+       "corrige": [
+        "e = 0,725 × 1450 ÷ (2 × 72,5) = 7,25 mm.",
+        "Épaisseur minimale à commander = 7,25 + 2,5 + 0,5 = 10,25 mm."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0,725×1450/(2×72,5)+2,5+0,5 puis Entrée/EXE."
+      },
+      {
+       "texte": "La tôle de 12 mm en stock convient-elle ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare l'épaisseur minimale à commander, question 1, à l'épaisseur de la tôle en stock.",
+        "Une tôle plus mince que le minimum ne convient pas, même si elle couvre e seul."
+       ],
+       "corrige": [
+        "Minimum 10,25 mm, stock 12 mm : oui, la tôle en stock convient."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -3960,7 +5230,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-meca';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -3970,7 +5240,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

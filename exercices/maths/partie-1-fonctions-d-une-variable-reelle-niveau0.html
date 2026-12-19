@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -239,8 +241,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#maths">Mathématiques</a></p>
     <p class="eyebrow">Mathématiques</p>
     <h1>Partie 1 · Fonctions d'une variable réelle</h1>
-    <p class="sub">5 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">6 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -3621,6 +3623,1274 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-fonct-refroidissement-exp",
+   "titre": "Passerelle — Combien de temps pour refroidir ?",
+   "notion": "Modèle en exp(−k × t), seuil de décision",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "amb": 20,
+      "A": 80,
+      "k": 0.1,
+      "t": 10,
+      "seuil": 55.4
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 80 × exp(−0,1t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 55,4 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(10) de la pièce",
+       "unite": "°C",
+       "reponse": 49.43,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 80 × exp(−1)."
+       ],
+       "corrige": [
+        "exp(−0,1 × 10) = exp(−1) ≈ 0,3679.",
+        "θ(10) = 20 + 80 × 0,3679 = 49,43 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+80*exp(-0,1*10) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 10 min (θ inférieur ou égal à 55,4 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(10) = 49,43 °C, seuil 55,4 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "amb": 25,
+      "A": 75,
+      "k": 0.05,
+      "t": 20,
+      "seuil": 46.3
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 25 + 75 × exp(−0,05t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 46,3 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(20) de la pièce",
+       "unite": "°C",
+       "reponse": 52.59,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 25 + 75 × exp(−1)."
+       ],
+       "corrige": [
+        "exp(−0,05 × 20) = exp(−1) ≈ 0,3679.",
+        "θ(20) = 25 + 75 × 0,3679 = 52,59 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 25 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 25+75*exp(-0,05*20) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 20 min (θ inférieur ou égal à 46,3 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(20) = 52,59 °C, seuil 46,3 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "amb": 20,
+      "A": 100,
+      "k": 0.2,
+      "t": 5,
+      "seuil": 63.6
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 100 × exp(−0,2t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 63,6 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(5) de la pièce",
+       "unite": "°C",
+       "reponse": 56.79,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 100 × exp(−1)."
+       ],
+       "corrige": [
+        "exp(−0,2 × 5) = exp(−1) ≈ 0,3679.",
+        "θ(5) = 20 + 100 × 0,3679 = 56,79 °C.",
+        "Contrôle : la pièce part de 120 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+100*exp(-0,2*5) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 5 min (θ inférieur ou égal à 63,6 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(5) = 56,79 °C, seuil 63,6 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "amb": 15,
+      "A": 85,
+      "k": 0.1,
+      "t": 15,
+      "seuil": 38.0
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 15 + 85 × exp(−0,1t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 38 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(15) de la pièce",
+       "unite": "°C",
+       "reponse": 33.97,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 15 + 85 × exp(−1,5)."
+       ],
+       "corrige": [
+        "exp(−0,1 × 15) = exp(−1,5) ≈ 0,2231.",
+        "θ(15) = 15 + 85 × 0,2231 = 33,97 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 15 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 15+85*exp(-0,1*15) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 15 min (θ inférieur ou égal à 38 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(15) = 33,97 °C, seuil 38 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "amb": 30,
+      "A": 70,
+      "k": 0.25,
+      "t": 4,
+      "seuil": 49.1
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 30 + 70 × exp(−0,25t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 49,1 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(4) de la pièce",
+       "unite": "°C",
+       "reponse": 55.75,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 30 + 70 × exp(−1)."
+       ],
+       "corrige": [
+        "exp(−0,25 × 4) = exp(−1) ≈ 0,3679.",
+        "θ(4) = 30 + 70 × 0,3679 = 55,75 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 30 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 30+70*exp(-0,25*4) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 4 min (θ inférieur ou égal à 49,1 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(4) = 55,75 °C, seuil 49,1 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "amb": 20,
+      "A": 60,
+      "k": 0.08,
+      "t": 10,
+      "seuil": 41.3
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 60 × exp(−0,08t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 41,3 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(10) de la pièce",
+       "unite": "°C",
+       "reponse": 46.96,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 60 × exp(−0,8)."
+       ],
+       "corrige": [
+        "exp(−0,08 × 10) = exp(−0,8) ≈ 0,4493.",
+        "θ(10) = 20 + 60 × 0,4493 = 46,96 °C.",
+        "Contrôle : la pièce part de 80 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+60*exp(-0,08*10) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 10 min (θ inférieur ou égal à 41,3 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(10) = 46,96 °C, seuil 41,3 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "amb": 22,
+      "A": 98,
+      "k": 0.15,
+      "t": 10,
+      "seuil": 49.1
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 22 + 98 × exp(−0,15t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 49,1 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(10) de la pièce",
+       "unite": "°C",
+       "reponse": 43.87,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 22 + 98 × exp(−1,5)."
+       ],
+       "corrige": [
+        "exp(−0,15 × 10) = exp(−1,5) ≈ 0,2231.",
+        "θ(10) = 22 + 98 × 0,2231 = 43,87 °C.",
+        "Contrôle : la pièce part de 120 °C et tend vers 22 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 22+98*exp(-0,15*10) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 10 min (θ inférieur ou égal à 49,1 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(10) = 43,87 °C, seuil 49,1 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "amb": 18,
+      "A": 72,
+      "k": 0.3,
+      "t": 5,
+      "seuil": 30.0
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 18 + 72 × exp(−0,3t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 30 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(5) de la pièce",
+       "unite": "°C",
+       "reponse": 34.07,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 18 + 72 × exp(−1,5)."
+       ],
+       "corrige": [
+        "exp(−0,3 × 5) = exp(−1,5) ≈ 0,2231.",
+        "θ(5) = 18 + 72 × 0,2231 = 34,07 °C.",
+        "Contrôle : la pièce part de 90 °C et tend vers 18 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 18+72*exp(-0,3*5) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 5 min (θ inférieur ou égal à 30 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(5) = 34,07 °C, seuil 30 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "amb": 20,
+      "A": 90,
+      "k": 0.06,
+      "t": 20,
+      "seuil": 52.8
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 90 × exp(−0,06t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 52,8 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(20) de la pièce",
+       "unite": "°C",
+       "reponse": 47.11,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 90 × exp(−1,2)."
+       ],
+       "corrige": [
+        "exp(−0,06 × 20) = exp(−1,2) ≈ 0,3012.",
+        "θ(20) = 20 + 90 × 0,3012 = 47,11 °C.",
+        "Contrôle : la pièce part de 110 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+90*exp(-0,06*20) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 20 min (θ inférieur ou égal à 52,8 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(20) = 47,11 °C, seuil 52,8 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "amb": 25,
+      "A": 55,
+      "k": 0.12,
+      "t": 10,
+      "seuil": 36.6
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 25 + 55 × exp(−0,12t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 36,6 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(10) de la pièce",
+       "unite": "°C",
+       "reponse": 41.57,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 25 + 55 × exp(−1,2)."
+       ],
+       "corrige": [
+        "exp(−0,12 × 10) = exp(−1,2) ≈ 0,3012.",
+        "θ(10) = 25 + 55 × 0,3012 = 41,57 °C.",
+        "Contrôle : la pièce part de 80 °C et tend vers 25 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 25+55*exp(-0,12*10) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 10 min (θ inférieur ou égal à 36,6 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(10) = 41,57 °C, seuil 36,6 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "amb": 20,
+      "A": 80,
+      "k": 0.5,
+      "t": 2,
+      "seuil": 43.5
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 80 × exp(−0,5t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 43,5 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(2) de la pièce",
+       "unite": "°C",
+       "reponse": 49.43,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 80 × exp(−1)."
+       ],
+       "corrige": [
+        "exp(−0,5 × 2) = exp(−1) ≈ 0,3679.",
+        "θ(2) = 20 + 80 × 0,3679 = 49,43 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+80*exp(-0,5*2) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 2 min (θ inférieur ou égal à 43,5 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(2) = 49,43 °C, seuil 43,5 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "amb": 15,
+      "A": 105,
+      "k": 0.04,
+      "t": 25,
+      "seuil": 60.1
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 15 + 105 × exp(−0,04t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 60,1 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(25) de la pièce",
+       "unite": "°C",
+       "reponse": 53.63,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 15 + 105 × exp(−1)."
+       ],
+       "corrige": [
+        "exp(−0,04 × 25) = exp(−1) ≈ 0,3679.",
+        "θ(25) = 15 + 105 × 0,3679 = 53,63 °C.",
+        "Contrôle : la pièce part de 120 °C et tend vers 15 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 15+105*exp(-0,04*25) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 25 min (θ inférieur ou égal à 60,1 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(25) = 53,63 °C, seuil 60,1 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "amb": 28,
+      "A": 72,
+      "k": 0.18,
+      "t": 5,
+      "seuil": 64.1
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 28 + 72 × exp(−0,18t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 64,1 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(5) de la pièce",
+       "unite": "°C",
+       "reponse": 57.27,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 28 + 72 × exp(−0,9)."
+       ],
+       "corrige": [
+        "exp(−0,18 × 5) = exp(−0,9) ≈ 0,4066.",
+        "θ(5) = 28 + 72 × 0,4066 = 57,27 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 28 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 28+72*exp(-0,18*5) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 5 min (θ inférieur ou égal à 64,1 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(5) = 57,27 °C, seuil 64,1 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "amb": 20,
+      "A": 70,
+      "k": 0.09,
+      "t": 10,
+      "seuil": 42.6
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 70 × exp(−0,09t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 42,6 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(10) de la pièce",
+       "unite": "°C",
+       "reponse": 48.46,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 70 × exp(−0,9)."
+       ],
+       "corrige": [
+        "exp(−0,09 × 10) = exp(−0,9) ≈ 0,4066.",
+        "θ(10) = 20 + 70 × 0,4066 = 48,46 °C.",
+        "Contrôle : la pièce part de 90 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+70*exp(-0,09*10) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 10 min (θ inférieur ou égal à 42,6 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(10) = 48,46 °C, seuil 42,6 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "amb": 24,
+      "A": 76,
+      "k": 0.22,
+      "t": 5,
+      "seuil": 55.2
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 24 + 76 × exp(−0,22t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 55,2 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(5) de la pièce",
+       "unite": "°C",
+       "reponse": 49.3,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 24 + 76 × exp(−1,1)."
+       ],
+       "corrige": [
+        "exp(−0,22 × 5) = exp(−1,1) ≈ 0,3329.",
+        "θ(5) = 24 + 76 × 0,3329 = 49,3 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 24 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 24+76*exp(-0,22*5) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 5 min (θ inférieur ou égal à 55,2 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(5) = 49,3 °C, seuil 55,2 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "amb": 20,
+      "A": 110,
+      "k": 0.07,
+      "t": 10,
+      "seuil": 65.7
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 110 × exp(−0,07t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 65,7 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(10) de la pièce",
+       "unite": "°C",
+       "reponse": 74.62,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 110 × exp(−0,7)."
+       ],
+       "corrige": [
+        "exp(−0,07 × 10) = exp(−0,7) ≈ 0,4966.",
+        "θ(10) = 20 + 110 × 0,4966 = 74,62 °C.",
+        "Contrôle : la pièce part de 130 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+110*exp(-0,07*10) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 10 min (θ inférieur ou égal à 65,7 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(10) = 74,62 °C, seuil 65,7 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "amb": 16,
+      "A": 84,
+      "k": 0.14,
+      "t": 10,
+      "seuil": 41.1
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 16 + 84 × exp(−0,14t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 41,1 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(10) de la pièce",
+       "unite": "°C",
+       "reponse": 36.71,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 16 + 84 × exp(−1,4)."
+       ],
+       "corrige": [
+        "exp(−0,14 × 10) = exp(−1,4) ≈ 0,2466.",
+        "θ(10) = 16 + 84 × 0,2466 = 36,71 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 16 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 16+84*exp(-0,14*10) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 10 min (θ inférieur ou égal à 41,1 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(10) = 36,71 °C, seuil 41,1 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "amb": 26,
+      "A": 64,
+      "k": 0.35,
+      "t": 2,
+      "seuil": 50.8
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 26 + 64 × exp(−0,35t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 50,8 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(2) de la pièce",
+       "unite": "°C",
+       "reponse": 57.78,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 26 + 64 × exp(−0,7)."
+       ],
+       "corrige": [
+        "exp(−0,35 × 2) = exp(−0,7) ≈ 0,4966.",
+        "θ(2) = 26 + 64 × 0,4966 = 57,78 °C.",
+        "Contrôle : la pièce part de 90 °C et tend vers 26 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 26+64*exp(-0,35*2) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 2 min (θ inférieur ou égal à 50,8 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(2) = 57,78 °C, seuil 50,8 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "amb": 20,
+      "A": 95,
+      "k": 0.11,
+      "t": 10,
+      "seuil": 45.4
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 95 × exp(−0,11t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 45,4 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(10) de la pièce",
+       "unite": "°C",
+       "reponse": 51.62,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 95 × exp(−1,1)."
+       ],
+       "corrige": [
+        "exp(−0,11 × 10) = exp(−1,1) ≈ 0,3329.",
+        "θ(10) = 20 + 95 × 0,3329 = 51,62 °C.",
+        "Contrôle : la pièce part de 115 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+95*exp(-0,11*10) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 10 min (θ inférieur ou égal à 45,4 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(10) = 51,62 °C, seuil 45,4 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "amb": 21,
+      "A": 79,
+      "k": 0.16,
+      "t": 5,
+      "seuil": 63.3
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 21 + 79 × exp(−0,16t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 63,3 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(5) de la pièce",
+       "unite": "°C",
+       "reponse": 56.5,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 21 + 79 × exp(−0,8)."
+       ],
+       "corrige": [
+        "exp(−0,16 × 5) = exp(−0,8) ≈ 0,4493.",
+        "θ(5) = 21 + 79 × 0,4493 = 56,5 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 21 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 21+79*exp(-0,16*5) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 5 min (θ inférieur ou égal à 63,3 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(5) = 56,5 °C, seuil 63,3 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "amb": 23,
+      "A": 87,
+      "k": 0.05,
+      "t": 30,
+      "seuil": 37.3
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 23 + 87 × exp(−0,05t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 37,3 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(30) de la pièce",
+       "unite": "°C",
+       "reponse": 42.41,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 23 + 87 × exp(−1,5)."
+       ],
+       "corrige": [
+        "exp(−0,05 × 30) = exp(−1,5) ≈ 0,2231.",
+        "θ(30) = 23 + 87 × 0,2231 = 42,41 °C.",
+        "Contrôle : la pièce part de 110 °C et tend vers 23 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 23+87*exp(-0,05*30) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 30 min (θ inférieur ou égal à 37,3 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(30) = 42,41 °C, seuil 37,3 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "amb": 19,
+      "A": 81,
+      "k": 0.28,
+      "t": 5,
+      "seuil": 43.7
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 19 + 81 × exp(−0,28t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 43,7 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(5) de la pièce",
+       "unite": "°C",
+       "reponse": 38.97,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 19 + 81 × exp(−1,4)."
+       ],
+       "corrige": [
+        "exp(−0,28 × 5) = exp(−1,4) ≈ 0,2466.",
+        "θ(5) = 19 + 81 × 0,2466 = 38,97 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 19 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 19+81*exp(-0,28*5) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 5 min (θ inférieur ou égal à 43,7 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(5) = 38,97 °C, seuil 43,7 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "amb": 20,
+      "A": 65,
+      "k": 0.13,
+      "t": 10,
+      "seuil": 42.2
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 65 × exp(−0,13t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 42,2 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(10) de la pièce",
+       "unite": "°C",
+       "reponse": 37.71,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 65 × exp(−1,3)."
+       ],
+       "corrige": [
+        "exp(−0,13 × 10) = exp(−1,3) ≈ 0,2725.",
+        "θ(10) = 20 + 65 × 0,2725 = 37,71 °C.",
+        "Contrôle : la pièce part de 85 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+65*exp(-0,13*10) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 10 min (θ inférieur ou égal à 42,2 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(10) = 37,71 °C, seuil 42,2 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "amb": 27,
+      "A": 73,
+      "k": 0.09,
+      "t": 20,
+      "seuil": 34.4
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 27 + 73 × exp(−0,09t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 34,4 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(20) de la pièce",
+       "unite": "°C",
+       "reponse": 39.07,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 27 + 73 × exp(−1,8)."
+       ],
+       "corrige": [
+        "exp(−0,09 × 20) = exp(−1,8) ≈ 0,1653.",
+        "θ(20) = 27 + 73 × 0,1653 = 39,07 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 27 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 27+73*exp(-0,09*20) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 20 min (θ inférieur ou égal à 34,4 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(20) = 39,07 °C, seuil 34,4 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "amb": 20,
+      "A": 100,
+      "k": 0.17,
+      "t": 5,
+      "seuil": 55.2
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 100 × exp(−0,17t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 55,2 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(5) de la pièce",
+       "unite": "°C",
+       "reponse": 62.74,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 100 × exp(−0,85)."
+       ],
+       "corrige": [
+        "exp(−0,17 × 5) = exp(−0,85) ≈ 0,4274.",
+        "θ(5) = 20 + 100 × 0,4274 = 62,74 °C.",
+        "Contrôle : la pièce part de 120 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+100*exp(-0,17*5) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 5 min (θ inférieur ou égal à 55,2 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(5) = 62,74 °C, seuil 55,2 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "amb": 15,
+      "A": 75,
+      "k": 0.21,
+      "t": 5,
+      "seuil": 46.2
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 15 + 75 × exp(−0,21t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 46,2 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(5) de la pièce",
+       "unite": "°C",
+       "reponse": 41.25,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 15 + 75 × exp(−1,05)."
+       ],
+       "corrige": [
+        "exp(−0,21 × 5) = exp(−1,05) ≈ 0,3499.",
+        "θ(5) = 15 + 75 × 0,3499 = 41,25 °C.",
+        "Contrôle : la pièce part de 90 °C et tend vers 15 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 15+75*exp(-0,21*5) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 5 min (θ inférieur ou égal à 46,2 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(5) = 41,25 °C, seuil 46,2 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "amb": 25,
+      "A": 85,
+      "k": 0.03,
+      "t": 40,
+      "seuil": 44.5
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 25 + 85 × exp(−0,03t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 44,5 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(40) de la pièce",
+       "unite": "°C",
+       "reponse": 50.6,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 25 + 85 × exp(−1,2)."
+       ],
+       "corrige": [
+        "exp(−0,03 × 40) = exp(−1,2) ≈ 0,3012.",
+        "θ(40) = 25 + 85 × 0,3012 = 50,6 °C.",
+        "Contrôle : la pièce part de 110 °C et tend vers 25 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 25+85*exp(-0,03*40) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 40 min (θ inférieur ou égal à 44,5 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(40) = 50,6 °C, seuil 44,5 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "amb": 20,
+      "A": 90,
+      "k": 0.24,
+      "t": 5,
+      "seuil": 52.8
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 90 × exp(−0,24t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 52,8 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(5) de la pièce",
+       "unite": "°C",
+       "reponse": 47.11,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 90 × exp(−1,2)."
+       ],
+       "corrige": [
+        "exp(−0,24 × 5) = exp(−1,2) ≈ 0,3012.",
+        "θ(5) = 20 + 90 × 0,3012 = 47,11 °C.",
+        "Contrôle : la pièce part de 110 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+90*exp(-0,24*5) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 5 min (θ inférieur ou égal à 52,8 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(5) = 47,11 °C, seuil 52,8 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "amb": 22,
+      "A": 68,
+      "k": 0.19,
+      "t": 5,
+      "seuil": 54.1
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 22 + 68 × exp(−0,19t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 54,1 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(5) de la pièce",
+       "unite": "°C",
+       "reponse": 48.3,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 22 + 68 × exp(−0,95)."
+       ],
+       "corrige": [
+        "exp(−0,19 × 5) = exp(−0,95) ≈ 0,3867.",
+        "θ(5) = 22 + 68 × 0,3867 = 48,3 °C.",
+        "Contrôle : la pièce part de 90 °C et tend vers 22 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 22+68*exp(-0,19*5) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 5 min (θ inférieur ou égal à 54,1 °C) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(5) = 48,3 °C, seuil 54,1 °C : oui, on peut manipuler."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "amb": 20,
+      "A": 80,
+      "k": 0.45,
+      "t": 2,
+      "seuil": 46.2
+     },
+     "enonce": "Une pièce refroidit selon θ(t) = 20 + 80 × exp(−0,45t), t en minutes et θ en °C. On peut la manipuler sans gants thermiques dès que θ descend à 46,2 °C ou en dessous.",
+     "questions": [
+      {
+       "texte": "Température θ(2) de la pièce",
+       "unite": "°C",
+       "reponse": 52.53,
+       "indices": [
+        "Commence par l'exposant : −k × t. L'exponentielle d'un nombre négatif donne un facteur entre 0 et 1.",
+        "Enchaîne sans arrondir : 20 + 80 × exp(−0,9)."
+       ],
+       "corrige": [
+        "exp(−0,45 × 2) = exp(−0,9) ≈ 0,4066.",
+        "θ(2) = 20 + 80 × 0,4066 = 52,53 °C.",
+        "Contrôle : la pièce part de 100 °C et tend vers 20 °C, le résultat est entre les deux."
+       ],
+       "calculatrice": "NumWorks : tape 20+80*exp(-0,45*2) puis Entrée. Casio : touche eˣ pour l'exponentielle."
+      },
+      {
+       "texte": "Peut-on manipuler la pièce sans gants thermiques à t = 2 min (θ inférieur ou égal à 46,2 °C) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la température trouvée à la question 1 au seuil de manipulation.",
+        "Au-dessus du seuil, on attend encore : la réponse est non."
+       ],
+       "corrige": [
+        "θ(2) = 52,53 °C, seuil 46,2 °C : non, la pièce est encore trop chaude."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -3632,7 +4902,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-maths';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -3642,7 +4912,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
