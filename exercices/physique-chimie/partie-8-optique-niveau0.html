@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
     <p class="eyebrow">Physique-chimie</p>
     <h1>Partie 8 · Optique</h1>
-    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4227,6 +4229,1244 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pc-optique-fibre-db",
+   "titre": "Passerelle — Une fibre qui perd des décibels",
+   "notion": "Atténuation en dB, touche log, α = A ÷ L",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.1,
+      "L": 50,
+      "alpha_max": 0.25
+     },
+     "enonce": "Une fibre optique de longueur L = 50 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,1 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,25 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.2,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,1 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 50 = 0,2 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,1)/50 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,25 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,2 dB/m, maximum annoncé 0,25 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.01,
+      "L": 100,
+      "alpha_max": 0.15
+     },
+     "enonce": "Une fibre optique de longueur L = 100 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,01 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,15 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.2,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,01 = 100.",
+        "A = 10 × log(100) = 20 dB.",
+        "α = A ÷ L = 20 ÷ 100 = 0,2 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,01)/100 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,15 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,2 dB/m, maximum annoncé 0,15 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "Pe": 2,
+      "Ps": 0.2,
+      "L": 40,
+      "alpha_max": 0.312
+     },
+     "enonce": "Une fibre optique de longueur L = 40 m relie un capteur à un automate. On mesure Pe = 2 mW à l'entrée et Ps = 0,2 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,312 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.25,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 2 ÷ 0,2 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 40 = 0,25 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(2/0,2)/40 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,312 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,25 dB/m, maximum annoncé 0,312 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.5,
+      "L": 10,
+      "alpha_max": 0.376
+     },
+     "enonce": "Une fibre optique de longueur L = 10 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,5 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,376 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.301,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,5 = 2.",
+        "A = 10 × log(2) = 3,01 dB.",
+        "α = A ÷ L = 3,01 ÷ 10 = 0,301 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,5)/10 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,376 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,301 dB/m, maximum annoncé 0,376 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.25,
+      "L": 20,
+      "alpha_max": 0.226
+     },
+     "enonce": "Une fibre optique de longueur L = 20 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,25 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,226 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.301,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,25 = 4.",
+        "A = 10 × log(4) = 6,02 dB.",
+        "α = A ÷ L = 6,02 ÷ 20 = 0,301 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,25)/20 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,226 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,301 dB/m, maximum annoncé 0,226 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "Pe": 5,
+      "Ps": 0.5,
+      "L": 50,
+      "alpha_max": 0.15
+     },
+     "enonce": "Une fibre optique de longueur L = 50 m relie un capteur à un automate. On mesure Pe = 5 mW à l'entrée et Ps = 0,5 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,15 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.2,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 5 ÷ 0,5 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 50 = 0,2 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(5/0,5)/50 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,15 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,2 dB/m, maximum annoncé 0,15 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.2,
+      "L": 25,
+      "alpha_max": 0.349
+     },
+     "enonce": "Une fibre optique de longueur L = 25 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,2 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,349 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.2796,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,2 = 5.",
+        "A = 10 × log(5) = 6,99 dB.",
+        "α = A ÷ L = 6,99 ÷ 25 = 0,2796 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,2)/25 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,349 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,2796 dB/m, maximum annoncé 0,349 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "Pe": 2,
+      "Ps": 0.02,
+      "L": 80,
+      "alpha_max": 0.188
+     },
+     "enonce": "Une fibre optique de longueur L = 80 m relie un capteur à un automate. On mesure Pe = 2 mW à l'entrée et Ps = 0,02 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,188 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.25,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 2 ÷ 0,02 = 100.",
+        "A = 10 × log(100) = 20 dB.",
+        "α = A ÷ L = 20 ÷ 80 = 0,25 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(2/0,02)/80 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,188 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,25 dB/m, maximum annoncé 0,188 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.05,
+      "L": 60,
+      "alpha_max": 0.271
+     },
+     "enonce": "Une fibre optique de longueur L = 60 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,05 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,271 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.2168,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,05 = 20.",
+        "A = 10 × log(20) = 13,01 dB.",
+        "α = A ÷ L = 13,01 ÷ 60 = 0,2168 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,05)/60 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,271 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,2168 dB/m, maximum annoncé 0,271 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "Pe": 10,
+      "Ps": 1,
+      "L": 30,
+      "alpha_max": 0.25
+     },
+     "enonce": "Une fibre optique de longueur L = 30 m relie un capteur à un automate. On mesure Pe = 10 mW à l'entrée et Ps = 1 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,25 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.3333,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 10 ÷ 1 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 30 = 0,3333 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(10/1)/30 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,25 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,3333 dB/m, maximum annoncé 0,25 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.1,
+      "L": 20,
+      "alpha_max": 0.375
+     },
+     "enonce": "Une fibre optique de longueur L = 20 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,1 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,375 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.5,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,1 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 20 = 0,5 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,1)/20 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,375 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,5 dB/m, maximum annoncé 0,375 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "Pe": 4,
+      "Ps": 0.4,
+      "L": 25,
+      "alpha_max": 0.5
+     },
+     "enonce": "Une fibre optique de longueur L = 25 m relie un capteur à un automate. On mesure Pe = 4 mW à l'entrée et Ps = 0,4 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,5 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.4,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 4 ÷ 0,4 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 25 = 0,4 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(4/0,4)/25 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,5 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,4 dB/m, maximum annoncé 0,5 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.01,
+      "L": 50,
+      "alpha_max": 0.5
+     },
+     "enonce": "Une fibre optique de longueur L = 50 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,01 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,5 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.4,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,01 = 100.",
+        "A = 10 × log(100) = 20 dB.",
+        "α = A ÷ L = 20 ÷ 50 = 0,4 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,01)/50 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,5 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,4 dB/m, maximum annoncé 0,5 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "Pe": 2,
+      "Ps": 1,
+      "L": 15,
+      "alpha_max": 0.151
+     },
+     "enonce": "Une fibre optique de longueur L = 15 m relie un capteur à un automate. On mesure Pe = 2 mW à l'entrée et Ps = 1 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,151 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.2007,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 2 ÷ 1 = 2.",
+        "A = 10 × log(2) = 3,01 dB.",
+        "α = A ÷ L = 3,01 ÷ 15 = 0,2007 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(2/1)/15 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,151 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,2007 dB/m, maximum annoncé 0,151 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.5,
+      "L": 30,
+      "alpha_max": 0.13
+     },
+     "enonce": "Une fibre optique de longueur L = 30 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,5 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,13 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.1003,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,5 = 2.",
+        "A = 10 × log(2) = 3,01 dB.",
+        "α = A ÷ L = 3,01 ÷ 30 = 0,1003 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,5)/30 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,13 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,1003 dB/m, maximum annoncé 0,13 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "Pe": 5,
+      "Ps": 0.05,
+      "L": 100,
+      "alpha_max": 0.15
+     },
+     "enonce": "Une fibre optique de longueur L = 100 m relie un capteur à un automate. On mesure Pe = 5 mW à l'entrée et Ps = 0,05 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,15 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.2,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 5 ÷ 0,05 = 100.",
+        "A = 10 × log(100) = 20 dB.",
+        "α = A ÷ L = 20 ÷ 100 = 0,2 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(5/0,05)/100 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,15 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,2 dB/m, maximum annoncé 0,15 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.25,
+      "L": 40,
+      "alpha_max": 0.188
+     },
+     "enonce": "Une fibre optique de longueur L = 40 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,25 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,188 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.1505,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,25 = 4.",
+        "A = 10 × log(4) = 6,02 dB.",
+        "α = A ÷ L = 6,02 ÷ 40 = 0,1505 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,25)/40 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,188 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,1505 dB/m, maximum annoncé 0,188 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "Pe": 10,
+      "Ps": 0.1,
+      "L": 90,
+      "alpha_max": 0.167
+     },
+     "enonce": "Une fibre optique de longueur L = 90 m relie un capteur à un automate. On mesure Pe = 10 mW à l'entrée et Ps = 0,1 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,167 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.2222,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 10 ÷ 0,1 = 100.",
+        "A = 10 × log(100) = 20 dB.",
+        "α = A ÷ L = 20 ÷ 90 = 0,2222 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(10/0,1)/90 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,167 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,2222 dB/m, maximum annoncé 0,167 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "Pe": 2,
+      "Ps": 0.2,
+      "L": 10,
+      "alpha_max": 0.75
+     },
+     "enonce": "Une fibre optique de longueur L = 10 m relie un capteur à un automate. On mesure Pe = 2 mW à l'entrée et Ps = 0,2 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,75 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 1.0,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 2 ÷ 0,2 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 10 = 1 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(2/0,2)/10 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,75 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 1 dB/m, maximum annoncé 0,75 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.2,
+      "L": 50,
+      "alpha_max": 0.175
+     },
+     "enonce": "Une fibre optique de longueur L = 50 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,2 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,175 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.1398,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,2 = 5.",
+        "A = 10 × log(5) = 6,99 dB.",
+        "α = A ÷ L = 6,99 ÷ 50 = 0,1398 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,2)/50 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,175 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,1398 dB/m, maximum annoncé 0,175 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "Pe": 3,
+      "Ps": 0.3,
+      "L": 20,
+      "alpha_max": 0.375
+     },
+     "enonce": "Une fibre optique de longueur L = 20 m relie un capteur à un automate. On mesure Pe = 3 mW à l'entrée et Ps = 0,3 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,375 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.5,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 3 ÷ 0,3 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 20 = 0,5 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(3/0,3)/20 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,375 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,5 dB/m, maximum annoncé 0,375 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.05,
+      "L": 30,
+      "alpha_max": 0.542
+     },
+     "enonce": "Une fibre optique de longueur L = 30 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,05 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,542 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.4337,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,05 = 20.",
+        "A = 10 × log(20) = 13,01 dB.",
+        "α = A ÷ L = 13,01 ÷ 30 = 0,4337 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,05)/30 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,542 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,4337 dB/m, maximum annoncé 0,542 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "Pe": 6,
+      "Ps": 0.6,
+      "L": 40,
+      "alpha_max": 0.312
+     },
+     "enonce": "Une fibre optique de longueur L = 40 m relie un capteur à un automate. On mesure Pe = 6 mW à l'entrée et Ps = 0,6 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,312 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.25,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 6 ÷ 0,6 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 40 = 0,25 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(6/0,6)/40 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,312 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,25 dB/m, maximum annoncé 0,312 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.1,
+      "L": 80,
+      "alpha_max": 0.094
+     },
+     "enonce": "Une fibre optique de longueur L = 80 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,1 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,094 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.125,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,1 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 80 = 0,125 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,1)/80 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,094 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,125 dB/m, maximum annoncé 0,094 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "Pe": 8,
+      "Ps": 0.8,
+      "L": 35,
+      "alpha_max": 0.214
+     },
+     "enonce": "Une fibre optique de longueur L = 35 m relie un capteur à un automate. On mesure Pe = 8 mW à l'entrée et Ps = 0,8 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,214 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.2857,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 8 ÷ 0,8 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 35 = 0,2857 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(8/0,8)/35 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,214 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,2857 dB/m, maximum annoncé 0,214 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.01,
+      "L": 80,
+      "alpha_max": 0.312
+     },
+     "enonce": "Une fibre optique de longueur L = 80 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,01 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,312 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.25,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,01 = 100.",
+        "A = 10 × log(100) = 20 dB.",
+        "α = A ÷ L = 20 ÷ 80 = 0,25 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,01)/80 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,312 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,25 dB/m, maximum annoncé 0,312 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "Pe": 2,
+      "Ps": 0.5,
+      "L": 12,
+      "alpha_max": 0.376
+     },
+     "enonce": "Une fibre optique de longueur L = 12 m relie un capteur à un automate. On mesure Pe = 2 mW à l'entrée et Ps = 0,5 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,376 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.5017,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 2 ÷ 0,5 = 4.",
+        "A = 10 × log(4) = 6,02 dB.",
+        "α = A ÷ L = 6,02 ÷ 12 = 0,5017 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(2/0,5)/12 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,376 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,5017 dB/m, maximum annoncé 0,376 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.25,
+      "L": 60,
+      "alpha_max": 0.13
+     },
+     "enonce": "Une fibre optique de longueur L = 60 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,25 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,13 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.1003,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,25 = 4.",
+        "A = 10 × log(4) = 6,02 dB.",
+        "α = A ÷ L = 6,02 ÷ 60 = 0,1003 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,25)/60 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,13 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,1003 dB/m, maximum annoncé 0,13 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "Pe": 5,
+      "Ps": 0.5,
+      "L": 20,
+      "alpha_max": 0.625
+     },
+     "enonce": "Une fibre optique de longueur L = 20 m relie un capteur à un automate. On mesure Pe = 5 mW à l'entrée et Ps = 0,5 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,625 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.5,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 5 ÷ 0,5 = 10.",
+        "A = 10 × log(10) = 10 dB.",
+        "α = A ÷ L = 10 ÷ 20 = 0,5 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(5/0,5)/20 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,625 dB/m) ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,5 dB/m, maximum annoncé 0,625 dB/m : oui, fibre conforme."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "Pe": 1,
+      "Ps": 0.2,
+      "L": 35,
+      "alpha_max": 0.15
+     },
+     "enonce": "Une fibre optique de longueur L = 35 m relie un capteur à un automate. On mesure Pe = 1 mW à l'entrée et Ps = 0,2 mW à la sortie. Formules données : A = 10 × log(Pe ÷ Ps) en dB, puis α = A ÷ L. Le fabricant annonce au plus 0,15 dB/m. Attention : log, pas ln.",
+     "questions": [
+      {
+       "texte": "Coefficient d'atténuation α de la fibre",
+       "unite": "dB/m",
+       "reponse": 0.1997,
+       "indices": [
+        "Commence par le rapport Pe ÷ Ps, puis 10 fois son logarithme décimal : c'est l'atténuation totale en dB.",
+        "Divise ensuite cette atténuation par la longueur pour obtenir des dB par mètre. Repère : diviser la puissance par 10, c'est 10 dB ; par 100, c'est 20 dB."
+       ],
+       "corrige": [
+        "Pe ÷ Ps = 1 ÷ 0,2 = 5.",
+        "A = 10 × log(5) = 6,99 dB.",
+        "α = A ÷ L = 6,99 ÷ 35 = 0,1997 dB/m."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10*log(1/0,2)/35 puis Entrée/EXE (touche log)."
+      },
+      {
+       "texte": "La fibre est-elle conforme à l'annonce du fabricant (α inférieur ou égal à 0,15 dB/m) ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare le coefficient α trouvé à la question 1 à la valeur maximale annoncée.",
+        "Au-dessus, la fibre perd trop de lumière : la réponse est non."
+       ],
+       "corrige": [
+        "α = 0,1997 dB/m, maximum annoncé 0,15 dB/m : non, atténuation trop forte."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -4238,7 +5478,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4248,7 +5488,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Partie 8 · Optique · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

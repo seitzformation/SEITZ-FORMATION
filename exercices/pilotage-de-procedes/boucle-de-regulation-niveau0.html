@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#pilotage-de-procedes">Physique-chimie · BTS Pilotage de procédés</a></p>
     <p class="eyebrow">Physique-chimie · BTS Pilotage de procédés</p>
     <h1>La boucle de régulation</h1>
-    <p class="sub">4 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -2711,6 +2713,3180 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pp-sens-action-vanne",
+   "titre": "Sens d'action de la vanne de refroidissement",
+   "notion": "Passerelle régulation : vérifier le sens d'action avant de passer en auto",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 64 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 51.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (64 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 64 − 60 = 4 °C, terme proportionnel Kp × écart = 6 points.",
+        "Donc ouverture de la vanne u = 51 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (64 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 51 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 54 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 28,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 40 + 2 × (54 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 54 − 60 = −6 °C, terme proportionnel Kp × écart = −12 points.",
+        "Donc ouverture de la vanne u = 28 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (54 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 28 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 66 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 52,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 40 + 2 × (66 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 66 − 60 = 6 °C, terme proportionnel Kp × écart = 12 points.",
+        "Donc ouverture de la vanne u = 52 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (66 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 52 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 54 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 36.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (54 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 54 − 60 = −6 °C, terme proportionnel Kp × écart = −9 points.",
+        "Donc ouverture de la vanne u = 36 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (54 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 36 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 66 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 54.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (66 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 66 − 60 = 6 °C, terme proportionnel Kp × écart = 9 points.",
+        "Donc ouverture de la vanne u = 54 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (66 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 54 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 54 °C, gain Kp = 2,5 %/°C, ouverture de base u₀ = 35 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 20.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 35 + 2,5 × (54 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 54 − 60 = −6 °C, terme proportionnel Kp × écart = −15 points.",
+        "Donc ouverture de la vanne u = 20 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 2.5 * (54 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 20 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 67 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 55.5,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (67 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 67 − 60 = 7 °C, terme proportionnel Kp × écart = 10,5 points.",
+        "Donc ouverture de la vanne u = 55,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (67 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 55,5 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 57 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 34,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 40 + 2 × (57 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 57 − 60 = −3 °C, terme proportionnel Kp × écart = −6 points.",
+        "Donc ouverture de la vanne u = 34 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (57 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 34 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 67 °C, gain Kp = 2,5 %/°C, ouverture de base u₀ = 35 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 52.5,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 35 + 2,5 × (67 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 67 − 60 = 7 °C, terme proportionnel Kp × écart = 17,5 points.",
+        "Donc ouverture de la vanne u = 52,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 2.5 * (67 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 52,5 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 57 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 40.5,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (57 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 57 − 60 = −3 °C, terme proportionnel Kp × écart = −4,5 points.",
+        "Donc ouverture de la vanne u = 40,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (57 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 40,5 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 68 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 56,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 40 + 2 × (68 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 68 − 60 = 8 °C, terme proportionnel Kp × écart = 16 points.",
+        "Donc ouverture de la vanne u = 56 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (68 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 56 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 57 °C, gain Kp = 2,5 %/°C, ouverture de base u₀ = 35 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 27.5,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 35 + 2,5 × (57 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 57 − 60 = −3 °C, terme proportionnel Kp × écart = −7,5 points.",
+        "Donc ouverture de la vanne u = 27,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 2.5 * (57 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 27,5 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 68 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 57.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (68 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 68 − 60 = 8 °C, terme proportionnel Kp × écart = 12 points.",
+        "Donc ouverture de la vanne u = 57 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (68 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 57 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 58 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 42.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (58 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 58 − 60 = −2 °C, terme proportionnel Kp × écart = −3 points.",
+        "Donc ouverture de la vanne u = 42 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (58 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 42 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 68 °C, gain Kp = 2,5 %/°C, ouverture de base u₀ = 35 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 55.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 35 + 2,5 × (68 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 68 − 60 = 8 °C, terme proportionnel Kp × écart = 20 points.",
+        "Donc ouverture de la vanne u = 55 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 2.5 * (68 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 55 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 58 °C, gain Kp = 2,5 %/°C, ouverture de base u₀ = 35 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 30.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 35 + 2,5 × (58 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 58 − 60 = −2 °C, terme proportionnel Kp × écart = −5 points.",
+        "Donc ouverture de la vanne u = 30 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 2.5 * (58 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 30 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 67 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 54,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 40 + 2 × (67 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 67 − 60 = 7 °C, terme proportionnel Kp × écart = 14 points.",
+        "Donc ouverture de la vanne u = 54 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (67 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 54 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 62 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 44,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 40 + 2 × (62 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 62 − 60 = 2 °C, terme proportionnel Kp × écart = 4 points.",
+        "Donc ouverture de la vanne u = 44 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (62 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 44 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 70 °C, mesure θ = 74 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 51.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (74 − 70)."
+       ],
+       "corrige": [
+        "Écart θ − w = 74 − 70 = 4 °C, terme proportionnel Kp × écart = 6 points.",
+        "Donc ouverture de la vanne u = 51 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (74 - 70) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 51 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 62 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 48.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (62 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 62 − 60 = 2 °C, terme proportionnel Kp × écart = 3 points.",
+        "Donc ouverture de la vanne u = 48 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (62 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 48 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 70 °C, mesure θ = 76 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 52,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 40 + 2 × (76 − 70)."
+       ],
+       "corrige": [
+        "Écart θ − w = 76 − 70 = 6 °C, terme proportionnel Kp × écart = 12 points.",
+        "Donc ouverture de la vanne u = 52 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (76 - 70) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 52 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 62 °C, gain Kp = 2,5 %/°C, ouverture de base u₀ = 35 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 40.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 35 + 2,5 × (62 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 62 − 60 = 2 °C, terme proportionnel Kp × écart = 5 points.",
+        "Donc ouverture de la vanne u = 40 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 2.5 * (62 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 40 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 70 °C, mesure θ = 76 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 54.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (76 − 70)."
+       ],
+       "corrige": [
+        "Écart θ − w = 76 − 70 = 6 °C, terme proportionnel Kp × écart = 9 points.",
+        "Donc ouverture de la vanne u = 54 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (76 - 70) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 54 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 63 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 46,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 40 + 2 × (63 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 63 − 60 = 3 °C, terme proportionnel Kp × écart = 6 points.",
+        "Donc ouverture de la vanne u = 46 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (63 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 46 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 70 °C, mesure θ = 77 °C, gain Kp = 2 %/°C, ouverture de base u₀ = 40 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 54,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 40 + 2 × (77 − 70)."
+       ],
+       "corrige": [
+        "Écart θ − w = 77 − 70 = 7 °C, terme proportionnel Kp × écart = 14 points.",
+        "Donc ouverture de la vanne u = 54 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 40 + 2 * (77 - 70) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 54 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 63 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 49.5,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (63 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 63 − 60 = 3 °C, terme proportionnel Kp × écart = 4,5 points.",
+        "Donc ouverture de la vanne u = 49,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (63 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 49,5 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 70 °C, mesure θ = 77 °C, gain Kp = 1,5 %/°C, ouverture de base u₀ = 45 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 55.5,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 45 + 1,5 × (77 − 70)."
+       ],
+       "corrige": [
+        "Écart θ − w = 77 − 70 = 7 °C, terme proportionnel Kp × écart = 10,5 points.",
+        "Donc ouverture de la vanne u = 55,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 45 + 1.5 * (77 - 70) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 55,5 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 63 °C, gain Kp = 2,5 %/°C, ouverture de base u₀ = 35 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 42.5,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 35 + 2,5 × (63 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 63 − 60 = 3 °C, terme proportionnel Kp × écart = 7,5 points.",
+        "Donc ouverture de la vanne u = 42,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 2.5 * (63 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 42,5 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 70 °C, mesure θ = 77 °C, gain Kp = 2,5 %/°C, ouverture de base u₀ = 35 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 52.5,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 35 + 2,5 × (77 − 70)."
+       ],
+       "corrige": [
+        "Écart θ − w = 77 − 70 = 7 °C, terme proportionnel Kp × écart = 17,5 points.",
+        "Donc ouverture de la vanne u = 52,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 2.5 * (77 - 70) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 52,5 %, au-dessus du repère de moitié.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Réacteur exothermique : le TIC 12 commande la vanne d'eau de refroidissement TV 12. Consigne w = 60 °C, mesure θ = 64 °C, gain Kp = 2,5 %/°C, ouverture de base u₀ = 35 %. Loi donnée : u = u₀ + Kp × (θ − w) ; la vanne s'ouvre quand θ monte (sens inverse côté régulateur, repli ouverte par manque d'air).",
+     "questions": [
+      {
+       "texte": "Ouverture de la vanne u",
+       "unite": "%",
+       "reponse": 45.0,
+       "indices": [
+        "Pars de l'ouverture de base et ajoute le terme Kp × (θ − w) : si θ dépasse la consigne, on refroidit plus.",
+        "Calcule : 35 + 2,5 × (64 − 60)."
+       ],
+       "corrige": [
+        "Écart θ − w = 64 − 60 = 4 °C, terme proportionnel Kp × écart = 10 points.",
+        "Donc ouverture de la vanne u = 45 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 35 + 2.5 * (64 - 60) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vanne est-elle ouverte à plus de la moitié ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "La moitié vaut 50 % d'ouverture : situe le résultat de la question 1 par rapport à ce repère.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ouverture trouvée vaut 45 %, au-dessous ou au niveau du repère de moitié.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pass-pp-action-integrale",
+   "titre": "Le FIC 12 en PI : l'action intégrale accumule",
+   "notion": "Passerelle régulation : action I, accumulation dans le temps",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,5 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 10.0,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,5 × 2 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 1 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 10 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 10 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,25 point/(min·%). On regarde la sortie après t = 2 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 1.0,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,25 × 2 × 2."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 0,5 point ; sur 2 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 1 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 * 2 * 2 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 1 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 20,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 2 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 2 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 20 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 20 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,25 point/(min·%). On regarde la sortie après t = 4 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 2.0,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,25 × 2 × 4."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 0,5 point ; sur 4 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 2 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 * 2 * 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 2 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 3 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,5 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 15.0,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,5 × 3 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 1,5 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 15 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 3 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 15 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,25 point/(min·%). On regarde la sortie après t = 5 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 2.5,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,25 × 2 × 5."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 0,5 point ; sur 5 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 2,5 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 * 2 * 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 2,5 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 3 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 4 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 12,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 3 × 4."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 3 point ; sur 4 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 12 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 3 * 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 12 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,25 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 5.0,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,25 × 2 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 0,5 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 5 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 * 2 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 5 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 3 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 30,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 3 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 3 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 30 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 3 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 30 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,5 point/(min·%). On regarde la sortie après t = 4 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 4.0,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,5 × 2 × 4."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 1 point ; sur 4 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 4 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2 * 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 4 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 4 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 4 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 16,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 4 × 4."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 4 point ; sur 4 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 16 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 4 * 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 16 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 4 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 8,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 2 × 4."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 2 point ; sur 4 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 8 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2 * 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 8 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 4 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 40,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 4 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 4 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 40 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 4 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 40 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 3 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,25 point/(min·%). On regarde la sortie après t = 2 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 1.5,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,25 × 3 × 2."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 0,75 point ; sur 2 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 1,5 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 * 3 * 2 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 1,5 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 5 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,25 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 12.5,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,25 × 5 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 1,25 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 12,5 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 * 5 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 12,5 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 3 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,25 point/(min·%). On regarde la sortie après t = 4 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 3.0,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,25 × 3 × 4."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 0,75 point ; sur 4 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 3 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 * 3 * 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 3 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 5 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,5 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 25.0,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,5 × 5 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 2,5 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 25 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 5 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 25 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 3 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,25 point/(min·%). On regarde la sortie après t = 5 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 3.75,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,25 × 3 × 5."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 0,75 point ; sur 5 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 3,75 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 * 3 * 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 3,75 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 5 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 50,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 5 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 5 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 50 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 5 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 50 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 3 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,25 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 7.5,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,25 × 3 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 0,75 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 7,5 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 * 3 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 7,5 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 6 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 4 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 24,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 6 × 4."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 6 point ; sur 4 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 24 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 6 * 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 24 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 3 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,5 point/(min·%). On regarde la sortie après t = 4 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 6.0,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,5 × 3 × 4."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 1,5 point ; sur 4 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 6 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 3 * 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 6 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 6 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 60,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 6 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 6 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 60 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 6 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 60 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 5 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,25 point/(min·%). On regarde la sortie après t = 5 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 6.25,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,25 × 5 × 5."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 1,25 point ; sur 5 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 6,25 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.25 * 5 * 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 6,25 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 8 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 4 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 32,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 8 × 4."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 8 point ; sur 4 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 32 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 8 * 4 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 32 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,5 point/(min·%). On regarde la sortie après t = 2 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 2.0,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,5 × 2 × 2."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 1 point ; sur 2 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 2 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2 * 2 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 2 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 8 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 10 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 80,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 8 × 10."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 8 point ; sur 10 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 80 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 8 * 10 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 80 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 0,5 point/(min·%). On regarde la sortie après t = 5 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 5.0,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 0,5 × 2 × 5."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 1 point ; sur 5 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 5 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 0.5 * 2 * 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 5 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 5 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 10,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 2 × 5."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 2 point ; sur 5 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 10 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2 * 5 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 10 points, au moins le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Boucle de débit FIC 12 en PI : l'erreur reste constante à e = 2 % d'étendue. L'action intégrale ajoute Ki × e points de sortie par minute, avec Ki = 1 point/(min·%). On regarde la sortie après t = 2 min sans que l'erreur bouge.",
+     "questions": [
+      {
+       "texte": "Ajout de l'action intégrale après t minutes",
+       "unite": "points",
+       "reponse": 4,
+       "indices": [
+        "L'intégrale accumule : ajout par minute multiplié par le nombre de minutes.",
+        "Calcule : 1 × 2 × 2."
+       ],
+       "corrige": [
+        "Par minute, l'ajout vaut Ki × e = 2 point ; sur 2 min, on accumule.",
+        "Donc ajout de l'action intégrale après t minutes = 4 points."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1 * 2 * 2 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'ajout atteint-il au moins 10 points de sortie ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Situe l'ajout trouvé par rapport au repère donné dans la question.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "L'ajout trouvé vaut 4 points, moins que le repère de 10 points : c'est l'intégrale qui élimine l'erreur statique, mais elle peut saturer la vanne.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pass-pp-capteur-alarme",
+   "titre": "Du 4-20 mA au seuil d'alarme",
+   "notion": "Passerelle régulation : échelle capteur et alarme haute",
+   "niveau": "Passerelle",
+   "jeux": [
+    {
+     "jeu": 1,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 12 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (12 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 8 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (12 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 50 % d'étendue, seuil d'alarme à 50 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 6 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 12.5,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (6 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 2 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 12,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (6 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 12,5 % d'étendue, seuil d'alarme à 50 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 13,6 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 60.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (13,6 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 9,6 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 60 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (13.6 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 60 % d'étendue, seuil d'alarme à 50 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 8 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (8 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 4 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (8 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 25 % d'étendue, seuil d'alarme à 50 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 14 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 62.5,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (14 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 10 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 62,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (14 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 62,5 % d'étendue, seuil d'alarme à 50 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 9,6 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 35.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (9,6 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 5,6 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 35 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (9.6 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 35 % d'étendue, seuil d'alarme à 50 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 16 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (16 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 12 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 75 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 75 % d'étendue, seuil d'alarme à 50 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 10 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 37.5,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (10 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 6 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 37,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (10 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 37,5 % d'étendue, seuil d'alarme à 50 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 16,8 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (16,8 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 12,8 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16.8 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 80 % d'étendue, seuil d'alarme à 50 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 12 mA. L'alarme haute LSH 52 est réglée à 60 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 50.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (12 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 8 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 50 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (12 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 50 % d'étendue, seuil d'alarme à 60 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 17,6 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 85.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (17,6 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 13,6 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 85 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (17.6 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 85 % d'étendue, seuil d'alarme à 50 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 13,6 mA. L'alarme haute LSH 52 est réglée à 70 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 60.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (13,6 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 9,6 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 60 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (13.6 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 60 % d'étendue, seuil d'alarme à 70 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 18 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 87.5,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (18 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 14 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 87,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (18 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 87,5 % d'étendue, seuil d'alarme à 50 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 14 mA. L'alarme haute LSH 52 est réglée à 70 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 62.5,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (14 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 10 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 62,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (14 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 62,5 % d'étendue, seuil d'alarme à 70 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 19,2 mA. L'alarme haute LSH 52 est réglée à 50 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 95.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (19,2 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 15,2 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 95 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (19.2 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 95 % d'étendue, seuil d'alarme à 50 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 16 mA. L'alarme haute LSH 52 est réglée à 80 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (16 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 12 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 75 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 75 % d'étendue, seuil d'alarme à 80 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 13,6 mA. L'alarme haute LSH 52 est réglée à 60 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 60.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (13,6 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 9,6 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 60 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (13.6 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 60 % d'étendue, seuil d'alarme à 60 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 6 mA. L'alarme haute LSH 52 est réglée à 60 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 12.5,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (6 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 2 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 12,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (6 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 12,5 % d'étendue, seuil d'alarme à 60 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 14 mA. L'alarme haute LSH 52 est réglée à 60 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 62.5,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (14 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 10 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 62,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (14 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 62,5 % d'étendue, seuil d'alarme à 60 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 6 mA. L'alarme haute LSH 52 est réglée à 70 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 12.5,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (6 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 2 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 12,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (6 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 12,5 % d'étendue, seuil d'alarme à 70 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 16 mA. L'alarme haute LSH 52 est réglée à 60 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (16 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 12 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 75 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 75 % d'étendue, seuil d'alarme à 60 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 6 mA. L'alarme haute LSH 52 est réglée à 80 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 12.5,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (6 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 2 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 12,5 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (6 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 12,5 % d'étendue, seuil d'alarme à 80 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 16 mA. L'alarme haute LSH 52 est réglée à 70 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 75.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (16 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 12 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 75 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 75 % d'étendue, seuil d'alarme à 70 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 8 mA. L'alarme haute LSH 52 est réglée à 60 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (8 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 4 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (8 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 25 % d'étendue, seuil d'alarme à 60 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 16,8 mA. L'alarme haute LSH 52 est réglée à 60 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (16,8 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 12,8 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16.8 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 80 % d'étendue, seuil d'alarme à 60 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 8 mA. L'alarme haute LSH 52 est réglée à 70 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (8 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 4 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (8 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 25 % d'étendue, seuil d'alarme à 70 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 16,8 mA. L'alarme haute LSH 52 est réglée à 70 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (16,8 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 12,8 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16.8 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 80 % d'étendue, seuil d'alarme à 70 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 8 mA. L'alarme haute LSH 52 est réglée à 80 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 25.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (8 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 4 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 25 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (8 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 25 % d'étendue, seuil d'alarme à 80 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 16,8 mA. L'alarme haute LSH 52 est réglée à 80 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 80.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (16,8 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 12,8 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 80 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (16.8 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "oui",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 80 % d'étendue, seuil d'alarme à 80 % : alarme atteinte, on agit avant le débordement.",
+        "Donc réponse : oui."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "enonce": "Transmetteur de niveau LT 52 en 4-20 mA : le courant lu vaut 9,6 mA. L'alarme haute LSH 52 est réglée à 60 % d'étendue. Formule donnée : % d'étendue = (I − 4) ÷ 16 × 100.",
+     "questions": [
+      {
+       "texte": "Niveau en % d'étendue",
+       "unite": "%",
+       "reponse": 35.0,
+       "indices": [
+        "4 mA vaut 0 % et 20 mA vaut 100 % : on retire 4, on divise par l'étendue de 16 mA, puis on passe en pour cent.",
+        "Calcule : (9,6 − 4) ÷ 16 × 100."
+       ],
+       "corrige": [
+        "I − 4 = 5,6 mA sur une étendue de 16 mA.",
+        "Donc niveau en % d'étendue = 35 %."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (9.6 - 4) / 16 * 100 puis Entrée/EXE."
+      },
+      {
+       "texte": "L'alarme haute LSH 52 est-elle atteinte ?",
+       "unite": "",
+       "reponse": "non",
+       "type": "choix",
+       "indices": [
+        "Compare le % d'étendue trouvé au seuil d'alarme donné dans l'énoncé.",
+        "Compare le résultat de la question précédente au seuil donné dans l'énoncé, sans refaire le calcul."
+       ],
+       "corrige": [
+        "Le niveau vaut 35 % d'étendue, seuil d'alarme à 60 % : alarme non atteinte.",
+        "Donc réponse : non."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat trouvé au seuil de la consigne."
+      }
+     ]
+    }
+   ]
   }
  ]
 };
@@ -2722,7 +5898,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -2732,7 +5908,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

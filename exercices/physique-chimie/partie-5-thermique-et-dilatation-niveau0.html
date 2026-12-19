@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
     <p class="eyebrow">Physique-chimie</p>
     <h1>Partie 5 · Thermique et dilatation</h1>
-    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4137,6 +4139,1244 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pc-thermique-temps-chauffe",
+   "titre": "Passerelle — Combien de temps pour chauffer ?",
+   "notion": "Q = m × c × ΔT puis Δt = Q ÷ P",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "m": 2,
+      "c": 500,
+      "dT": 120,
+      "P": 1000,
+      "delai": 2.5
+     },
+     "enonce": "Une pièce de masse m = 2 kg est chauffée de ΔT = 120 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 1000 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 2,5 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.0,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 2 × 500 × 120 = 120000 J.",
+        "Δt = Q ÷ P = 120000 ÷ 1000 = 120 s = 2 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×500×120/1000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 2,5 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2 min, gamme 2,5 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "m": 5,
+      "c": 500,
+      "dT": 80,
+      "P": 2000,
+      "delai": 1.2
+     },
+     "enonce": "Une pièce de masse m = 5 kg est chauffée de ΔT = 80 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 2000 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,2 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 1.67,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 5 × 500 × 80 = 200000 J.",
+        "Δt = Q ÷ P = 200000 ÷ 2000 = 100 s = 1,67 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×500×80/2000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,2 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 1,67 min, gamme 1,2 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "m": 1,
+      "c": 900,
+      "dT": 100,
+      "P": 1500,
+      "delai": 1.5
+     },
+     "enonce": "Une pièce de masse m = 1 kg est chauffée de ΔT = 100 °C. On donne c = 900 J/(kg·°C), valeur arrondie. La résistance fournit P = 1500 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,5 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 1.0,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 1 × 900 × 100 = 90000 J.",
+        "Δt = Q ÷ P = 90000 ÷ 1500 = 60 s = 1 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×900×100/1500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,5 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 1 min, gamme 1,5 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "m": 10,
+      "c": 500,
+      "dT": 60,
+      "P": 3000,
+      "delai": 2.2
+     },
+     "enonce": "Une pièce de masse m = 10 kg est chauffée de ΔT = 60 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 3000 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 2,2 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 1.67,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 10 × 500 × 60 = 300000 J.",
+        "Δt = Q ÷ P = 300000 ÷ 3000 = 100 s = 1,67 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10×500×60/3000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 2,2 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 1,67 min, gamme 2,2 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "m": 3,
+      "c": 400,
+      "dT": 150,
+      "P": 1200,
+      "delai": 1.9
+     },
+     "enonce": "Une pièce de masse m = 3 kg est chauffée de ΔT = 150 °C. On donne c = 400 J/(kg·°C), valeur arrondie. La résistance fournit P = 1200 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,9 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.5,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 3 × 400 × 150 = 180000 J.",
+        "Δt = Q ÷ P = 180000 ÷ 1200 = 150 s = 2,5 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×400×150/1200/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,9 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,5 min, gamme 1,9 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "m": 4,
+      "c": 500,
+      "dT": 100,
+      "P": 1000,
+      "delai": 2.5
+     },
+     "enonce": "Une pièce de masse m = 4 kg est chauffée de ΔT = 100 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 1000 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 2,5 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 3.33,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 4 × 500 × 100 = 200000 J.",
+        "Δt = Q ÷ P = 200000 ÷ 1000 = 200 s = 3,33 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×500×100/1000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 2,5 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 3,33 min, gamme 2,5 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "m": 2,
+      "c": 900,
+      "dT": 80,
+      "P": 800,
+      "delai": 3.8
+     },
+     "enonce": "Une pièce de masse m = 2 kg est chauffée de ΔT = 80 °C. On donne c = 900 J/(kg·°C), valeur arrondie. La résistance fournit P = 800 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 3,8 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 3.0,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 2 × 900 × 80 = 144000 J.",
+        "Δt = Q ÷ P = 144000 ÷ 800 = 180 s = 3 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×900×80/800/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 3,8 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 3 min, gamme 3,8 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "m": 6,
+      "c": 500,
+      "dT": 90,
+      "P": 2500,
+      "delai": 1.3
+     },
+     "enonce": "Une pièce de masse m = 6 kg est chauffée de ΔT = 90 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 2500 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,3 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 1.8,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 6 × 500 × 90 = 270000 J.",
+        "Δt = Q ÷ P = 270000 ÷ 2500 = 108 s = 1,8 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×500×90/2500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,3 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 1,8 min, gamme 1,3 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "m": 1.5,
+      "c": 500,
+      "dT": 200,
+      "P": 2000,
+      "delai": 1.8
+     },
+     "enonce": "Une pièce de masse m = 1,5 kg est chauffée de ΔT = 200 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 2000 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,8 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 1.25,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 1,5 × 500 × 200 = 150000 J.",
+        "Δt = Q ÷ P = 150000 ÷ 2000 = 75 s = 1,25 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,5×500×200/2000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,8 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 1,25 min, gamme 1,8 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "m": 8,
+      "c": 400,
+      "dT": 75,
+      "P": 2000,
+      "delai": 1.5
+     },
+     "enonce": "Une pièce de masse m = 8 kg est chauffée de ΔT = 75 °C. On donne c = 400 J/(kg·°C), valeur arrondie. La résistance fournit P = 2000 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,5 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.0,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 8 × 400 × 75 = 240000 J.",
+        "Δt = Q ÷ P = 240000 ÷ 2000 = 120 s = 2 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8×400×75/2000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,5 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2 min, gamme 1,5 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "m": 5,
+      "c": 900,
+      "dT": 60,
+      "P": 1500,
+      "delai": 2.2
+     },
+     "enonce": "Une pièce de masse m = 5 kg est chauffée de ΔT = 60 °C. On donne c = 900 J/(kg·°C), valeur arrondie. La résistance fournit P = 1500 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 2,2 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 3.0,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 5 × 900 × 60 = 270000 J.",
+        "Δt = Q ÷ P = 270000 ÷ 1500 = 180 s = 3 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×900×60/1500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 2,2 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 3 min, gamme 2,2 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "m": 3,
+      "c": 500,
+      "dT": 180,
+      "P": 1800,
+      "delai": 3.1
+     },
+     "enonce": "Une pièce de masse m = 3 kg est chauffée de ΔT = 180 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 1800 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 3,1 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.5,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 3 × 500 × 180 = 270000 J.",
+        "Δt = Q ÷ P = 270000 ÷ 1800 = 150 s = 2,5 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×500×180/1800/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 3,1 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,5 min, gamme 3,1 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "m": 12,
+      "c": 500,
+      "dT": 50,
+      "P": 4000,
+      "delai": 1.8
+     },
+     "enonce": "Une pièce de masse m = 12 kg est chauffée de ΔT = 50 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 4000 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,8 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 1.25,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 12 × 500 × 50 = 300000 J.",
+        "Δt = Q ÷ P = 300000 ÷ 4000 = 75 s = 1,25 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 12×500×50/4000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,8 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 1,25 min, gamme 1,8 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "m": 2.5,
+      "c": 400,
+      "dT": 160,
+      "P": 1000,
+      "delai": 2.0
+     },
+     "enonce": "Une pièce de masse m = 2,5 kg est chauffée de ΔT = 160 °C. On donne c = 400 J/(kg·°C), valeur arrondie. La résistance fournit P = 1000 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 2 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.67,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 2,5 × 400 × 160 = 160000 J.",
+        "Δt = Q ÷ P = 160000 ÷ 1000 = 160 s = 2,67 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2,5×400×160/1000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 2 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,67 min, gamme 2 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "m": 4,
+      "c": 900,
+      "dT": 70,
+      "P": 1400,
+      "delai": 3.8
+     },
+     "enonce": "Une pièce de masse m = 4 kg est chauffée de ΔT = 70 °C. On donne c = 900 J/(kg·°C), valeur arrondie. La résistance fournit P = 1400 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 3,8 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 3.0,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 4 × 900 × 70 = 252000 J.",
+        "Δt = Q ÷ P = 252000 ÷ 1400 = 180 s = 3 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4×900×70/1400/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 3,8 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 3 min, gamme 3,8 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "m": 7,
+      "c": 500,
+      "dT": 110,
+      "P": 3500,
+      "delai": 1.3
+     },
+     "enonce": "Une pièce de masse m = 7 kg est chauffée de ΔT = 110 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 3500 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,3 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 1.83,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 7 × 500 × 110 = 385000 J.",
+        "Δt = Q ÷ P = 385000 ÷ 3500 = 110 s = 1,83 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 7×500×110/3500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,3 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 1,83 min, gamme 1,3 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "m": 1,
+      "c": 500,
+      "dT": 250,
+      "P": 1000,
+      "delai": 2.6
+     },
+     "enonce": "Une pièce de masse m = 1 kg est chauffée de ΔT = 250 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 1000 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 2,6 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.08,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 1 × 500 × 250 = 125000 J.",
+        "Δt = Q ÷ P = 125000 ÷ 1000 = 125 s = 2,08 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1×500×250/1000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 2,6 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,08 min, gamme 2,6 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "m": 9,
+      "c": 500,
+      "dT": 40,
+      "P": 1500,
+      "delai": 1.5
+     },
+     "enonce": "Une pièce de masse m = 9 kg est chauffée de ΔT = 40 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 1500 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,5 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.0,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 9 × 500 × 40 = 180000 J.",
+        "Δt = Q ÷ P = 180000 ÷ 1500 = 120 s = 2 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 9×500×40/1500/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,5 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2 min, gamme 1,5 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "m": 3.5,
+      "c": 900,
+      "dT": 90,
+      "P": 2100,
+      "delai": 1.7
+     },
+     "enonce": "Une pièce de masse m = 3,5 kg est chauffée de ΔT = 90 °C. On donne c = 900 J/(kg·°C), valeur arrondie. La résistance fournit P = 2100 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,7 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.25,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 3,5 × 900 × 90 = 283500 J.",
+        "Δt = Q ÷ P = 283500 ÷ 2100 = 135 s = 2,25 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3,5×900×90/2100/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,7 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,25 min, gamme 1,7 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "m": 6,
+      "c": 400,
+      "dT": 125,
+      "P": 2000,
+      "delai": 3.1
+     },
+     "enonce": "Une pièce de masse m = 6 kg est chauffée de ΔT = 125 °C. On donne c = 400 J/(kg·°C), valeur arrondie. La résistance fournit P = 2000 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 3,1 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.5,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 6 × 400 × 125 = 300000 J.",
+        "Δt = Q ÷ P = 300000 ÷ 2000 = 150 s = 2,5 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6×400×125/2000/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 3,1 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,5 min, gamme 3,1 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "m": 2,
+      "c": 500,
+      "dT": 90,
+      "P": 600,
+      "delai": 1.9
+     },
+     "enonce": "Une pièce de masse m = 2 kg est chauffée de ΔT = 90 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 600 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,9 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.5,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 2 × 500 × 90 = 90000 J.",
+        "Δt = Q ÷ P = 90000 ÷ 600 = 150 s = 2,5 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×500×90/600/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,9 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,5 min, gamme 1,9 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "m": 11,
+      "c": 500,
+      "dT": 70,
+      "P": 3850,
+      "delai": 2.2
+     },
+     "enonce": "Une pièce de masse m = 11 kg est chauffée de ΔT = 70 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 3850 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 2,2 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 1.67,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 11 × 500 × 70 = 385000 J.",
+        "Δt = Q ÷ P = 385000 ÷ 3850 = 100 s = 1,67 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 11×500×70/3850/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 2,2 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 1,67 min, gamme 2,2 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "m": 4.5,
+      "c": 500,
+      "dT": 120,
+      "P": 2250,
+      "delai": 2.5
+     },
+     "enonce": "Une pièce de masse m = 4,5 kg est chauffée de ΔT = 120 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 2250 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 2,5 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.0,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 4,5 × 500 × 120 = 270000 J.",
+        "Δt = Q ÷ P = 270000 ÷ 2250 = 120 s = 2 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 4,5×500×120/2250/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 2,5 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2 min, gamme 2,5 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "m": 5,
+      "c": 400,
+      "dT": 140,
+      "P": 1750,
+      "delai": 2.0
+     },
+     "enonce": "Une pièce de masse m = 5 kg est chauffée de ΔT = 140 °C. On donne c = 400 J/(kg·°C), valeur arrondie. La résistance fournit P = 1750 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 2 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.67,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 5 × 400 × 140 = 280000 J.",
+        "Δt = Q ÷ P = 280000 ÷ 1750 = 160 s = 2,67 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 5×400×140/1750/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 2 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,67 min, gamme 2 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "m": 2,
+      "c": 900,
+      "dT": 150,
+      "P": 1800,
+      "delai": 1.9
+     },
+     "enonce": "Une pièce de masse m = 2 kg est chauffée de ΔT = 150 °C. On donne c = 900 J/(kg·°C), valeur arrondie. La résistance fournit P = 1800 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,9 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.5,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 2 × 900 × 150 = 270000 J.",
+        "Δt = Q ÷ P = 270000 ÷ 1800 = 150 s = 2,5 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 2×900×150/1800/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,9 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,5 min, gamme 1,9 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "m": 8,
+      "c": 500,
+      "dT": 85,
+      "P": 3400,
+      "delai": 2.2
+     },
+     "enonce": "Une pièce de masse m = 8 kg est chauffée de ΔT = 85 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 3400 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 2,2 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 1.67,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 8 × 500 × 85 = 340000 J.",
+        "Δt = Q ÷ P = 340000 ÷ 3400 = 100 s = 1,67 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 8×500×85/3400/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 2,2 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 1,67 min, gamme 2,2 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "m": 3,
+      "c": 400,
+      "dT": 200,
+      "P": 1600,
+      "delai": 1.9
+     },
+     "enonce": "Une pièce de masse m = 3 kg est chauffée de ΔT = 200 °C. On donne c = 400 J/(kg·°C), valeur arrondie. La résistance fournit P = 1600 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,9 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.5,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 3 × 400 × 200 = 240000 J.",
+        "Δt = Q ÷ P = 240000 ÷ 1600 = 150 s = 2,5 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 3×400×200/1600/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,9 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,5 min, gamme 1,9 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "m": 10,
+      "c": 900,
+      "dT": 30,
+      "P": 2700,
+      "delai": 2.2
+     },
+     "enonce": "Une pièce de masse m = 10 kg est chauffée de ΔT = 30 °C. On donne c = 900 J/(kg·°C), valeur arrondie. La résistance fournit P = 2700 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 2,2 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 1.67,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 10 × 900 × 30 = 270000 J.",
+        "Δt = Q ÷ P = 270000 ÷ 2700 = 100 s = 1,67 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 10×900×30/2700/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 2,2 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 1,67 min, gamme 2,2 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "m": 1.2,
+      "c": 500,
+      "dT": 300,
+      "P": 1200,
+      "delai": 3.1
+     },
+     "enonce": "Une pièce de masse m = 1,2 kg est chauffée de ΔT = 300 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 1200 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 3,1 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.5,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 1,2 × 500 × 300 = 180000 J.",
+        "Δt = Q ÷ P = 180000 ÷ 1200 = 150 s = 2,5 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 1,2×500×300/1200/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 3,1 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,5 min, gamme 3,1 min : oui, la chauffe tient dans le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "m": 6.5,
+      "c": 500,
+      "dT": 100,
+      "P": 2600,
+      "delai": 1.6
+     },
+     "enonce": "Une pièce de masse m = 6,5 kg est chauffée de ΔT = 100 °C. On donne c = 500 J/(kg·°C), valeur arrondie. La résistance fournit P = 2600 W, sans pertes. Formules données : Q = m × c × ΔT et Δt = Q ÷ P. La gamme prévoit 1,6 min de chauffe.",
+     "questions": [
+      {
+       "texte": "Durée de chauffe Δt",
+       "unite": "min",
+       "reponse": 2.08,
+       "indices": [
+        "Commence par la chaleur Q = m × c × ΔT, en joules. Un watt, c'est un joule par seconde.",
+        "Divise Q par P pour avoir des secondes, puis par 60 pour passer en minutes."
+       ],
+       "corrige": [
+        "Q = 6,5 × 500 × 100 = 325000 J.",
+        "Δt = Q ÷ P = 325000 ÷ 2600 = 125 s = 2,08 min."
+       ],
+       "calculatrice": "NumWorks/Casio : tape 6,5×500×100/2600/60 puis Entrée/EXE."
+      },
+      {
+       "texte": "La chauffe tient-elle dans les 1,6 min prévues par la gamme ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la durée trouvée à la question 1 au temps prévu par la gamme.",
+        "Si la chauffe dure plus longtemps, la gamme est à revoir (ou la puissance à augmenter)."
+       ],
+       "corrige": [
+        "Δt = 2,08 min, gamme 1,6 min : non, la chauffe dépasse le temps prévu."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -4148,7 +5388,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4158,7 +5398,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{

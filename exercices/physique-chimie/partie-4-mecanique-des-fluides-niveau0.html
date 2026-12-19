@@ -213,6 +213,8 @@
 
   /* Niveau 0 guidé : même badge .niv, teinte plus claire que le Niveau 1 */
   .niv.n0{color:#bfe3c0}
+  .niv.pass{color:#f2b705}
+  .exos button[aria-pressed="true"] .niv.pass{color:#3a2f12}
   .exos button[aria-pressed="true"] .niv.n0{color:#3a2f12}
   .calc{margin-top:6px; font-size:14px; color:var(--gris)}
 </style>
@@ -237,8 +239,8 @@
     <p class="fil"><a href="https://seitzformation.fr/exercices.html#tous">Exercices</a> › <a href="https://seitzformation.fr/exercices.html#physique-chimie">Physique-chimie</a></p>
     <p class="eyebrow">Physique-chimie</p>
     <h1>Partie 4 · Mécanique des fluides</h1>
-    <p class="sub">6 exercices niveau 0 guidé · 30 jeux de données chacun</p>
-    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
+    <p class="sub">7 exercices · niveau 0 guidé et passerelle · 30 jeux de données chacun</p>
+    <div class="legende"><span><span class="niv n0">Niveau 0 guidé</span> une notion à la fois</span><span><span class="niv pass">Passerelle</span> contexte + décision</span><span><span class="niv n1">Niveau 1</span> application directe</span><span><span class="niv n2">Niveau 2</span> plusieurs étapes</span><span><span class="niv n3">Pour aller plus loin</span> long ou enchaîné</span></div>
   </section>
 
   <section class="bloc" id="essai" aria-label="Exercices">
@@ -4947,6 +4949,1184 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pass-pc-fluides-vitesse",
+   "titre": "Passerelle — Du diamètre à la section, puis à la vitesse",
+   "notion": "S = π × D² ÷ 4 puis v = Q ÷ S",
+   "jeux": [
+    {
+     "jeu": 1,
+     "donnees": {
+      "D_mm": 100,
+      "Q_L_s": 22.78
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 100 mm. L'eau y circule avec un débit Q = 22,78 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 2.9,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 100 mm = 0,1 m et Q = 22,78 L/s = 0,02278 m³/s.",
+        "S = π × 0,1² ÷ 4 = 0,00785 m².",
+        "v = Q ÷ S = 0,02278 ÷ 0,00785 = 2,9 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (22,78/1000)/(π×0,1^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 2,9 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 2,
+     "donnees": {
+      "D_mm": 50,
+      "Q_L_s": 3.93
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 50 mm. L'eau y circule avec un débit Q = 3,93 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 2.0,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 50 mm = 0,05 m et Q = 3,93 L/s = 0,00393 m³/s.",
+        "S = π × 0,05² ÷ 4 = 0,00196 m².",
+        "v = Q ÷ S = 0,00393 ÷ 0,00196 = 2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (3,93/1000)/(π×0,05^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 2 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 3,
+     "donnees": {
+      "D_mm": 200,
+      "Q_L_s": 84.82
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 200 mm. L'eau y circule avec un débit Q = 84,82 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 2.7,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 200 mm = 0,2 m et Q = 84,82 L/s = 0,08482 m³/s.",
+        "S = π × 0,2² ÷ 4 = 0,03142 m².",
+        "v = Q ÷ S = 0,08482 ÷ 0,03142 = 2,7 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (84,82/1000)/(π×0,2^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 2,7 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 4,
+     "donnees": {
+      "D_mm": 80,
+      "Q_L_s": 13.07
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 80 mm. L'eau y circule avec un débit Q = 13,07 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 2.6,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 80 mm = 0,08 m et Q = 13,07 L/s = 0,01307 m³/s.",
+        "S = π × 0,08² ÷ 4 = 0,00503 m².",
+        "v = Q ÷ S = 0,01307 ÷ 0,00503 = 2,6 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (13,07/1000)/(π×0,08^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 2,6 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 5,
+     "donnees": {
+      "D_mm": 125,
+      "Q_L_s": 36.82
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 125 mm. L'eau y circule avec un débit Q = 36,82 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 3.0,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 125 mm = 0,125 m et Q = 36,82 L/s = 0,03682 m³/s.",
+        "S = π × 0,125² ÷ 4 = 0,01227 m².",
+        "v = Q ÷ S = 0,03682 ÷ 0,01227 = 3 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (36,82/1000)/(π×0,125^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 3 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 6,
+     "donnees": {
+      "D_mm": 63,
+      "Q_L_s": 9.98
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 63 mm. L'eau y circule avec un débit Q = 9,98 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 3.2,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 63 mm = 0,063 m et Q = 9,98 L/s = 0,00998 m³/s.",
+        "S = π × 0,063² ÷ 4 = 0,00312 m².",
+        "v = Q ÷ S = 0,00998 ÷ 0,00312 = 3,2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (9,98/1000)/(π×0,063^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 3,2 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 7,
+     "donnees": {
+      "D_mm": 160,
+      "Q_L_s": 30.16
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 160 mm. L'eau y circule avec un débit Q = 30,16 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 1.5,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 160 mm = 0,16 m et Q = 30,16 L/s = 0,03016 m³/s.",
+        "S = π × 0,16² ÷ 4 = 0,02011 m².",
+        "v = Q ÷ S = 0,03016 ÷ 0,02011 = 1,5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (30,16/1000)/(π×0,16^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 1,5 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 8,
+     "donnees": {
+      "D_mm": 100,
+      "Q_L_s": 21.99
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 100 mm. L'eau y circule avec un débit Q = 21,99 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 2.8,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 100 mm = 0,1 m et Q = 21,99 L/s = 0,02199 m³/s.",
+        "S = π × 0,1² ÷ 4 = 0,00785 m².",
+        "v = Q ÷ S = 0,02199 ÷ 0,00785 = 2,8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (21,99/1000)/(π×0,1^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 2,8 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 9,
+     "donnees": {
+      "D_mm": 50,
+      "Q_L_s": 1.77
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 50 mm. L'eau y circule avec un débit Q = 1,77 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 0.9,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 50 mm = 0,05 m et Q = 1,77 L/s = 0,00177 m³/s.",
+        "S = π × 0,05² ÷ 4 = 0,00196 m².",
+        "v = Q ÷ S = 0,00177 ÷ 0,00196 = 0,9 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (1,77/1000)/(π×0,05^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 0,9 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 10,
+     "donnees": {
+      "D_mm": 200,
+      "Q_L_s": 69.12
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 200 mm. L'eau y circule avec un débit Q = 69,12 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 2.2,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 200 mm = 0,2 m et Q = 69,12 L/s = 0,06912 m³/s.",
+        "S = π × 0,2² ÷ 4 = 0,03142 m².",
+        "v = Q ÷ S = 0,06912 ÷ 0,03142 = 2,2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (69,12/1000)/(π×0,2^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 2,2 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 11,
+     "donnees": {
+      "D_mm": 80,
+      "Q_L_s": 6.03
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 80 mm. L'eau y circule avec un débit Q = 6,03 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 1.2,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 80 mm = 0,08 m et Q = 6,03 L/s = 0,00603 m³/s.",
+        "S = π × 0,08² ÷ 4 = 0,00503 m².",
+        "v = Q ÷ S = 0,00603 ÷ 0,00503 = 1,2 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (6,03/1000)/(π×0,08^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 1,2 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 12,
+     "donnees": {
+      "D_mm": 125,
+      "Q_L_s": 36.82
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 125 mm. L'eau y circule avec un débit Q = 36,82 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 3.0,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 125 mm = 0,125 m et Q = 36,82 L/s = 0,03682 m³/s.",
+        "S = π × 0,125² ÷ 4 = 0,01227 m².",
+        "v = Q ÷ S = 0,03682 ÷ 0,01227 = 3 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (36,82/1000)/(π×0,125^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 3 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 13,
+     "donnees": {
+      "D_mm": 63,
+      "Q_L_s": 4.99
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 63 mm. L'eau y circule avec un débit Q = 4,99 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 1.6,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 63 mm = 0,063 m et Q = 4,99 L/s = 0,00499 m³/s.",
+        "S = π × 0,063² ÷ 4 = 0,00312 m².",
+        "v = Q ÷ S = 0,00499 ÷ 0,00312 = 1,6 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (4,99/1000)/(π×0,063^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 1,6 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 14,
+     "donnees": {
+      "D_mm": 160,
+      "Q_L_s": 14.07
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 160 mm. L'eau y circule avec un débit Q = 14,07 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 0.7,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 160 mm = 0,16 m et Q = 14,07 L/s = 0,01407 m³/s.",
+        "S = π × 0,16² ÷ 4 = 0,02011 m².",
+        "v = Q ÷ S = 0,01407 ÷ 0,02011 = 0,7 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (14,07/1000)/(π×0,16^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 0,7 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 15,
+     "donnees": {
+      "D_mm": 100,
+      "Q_L_s": 14.92
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 100 mm. L'eau y circule avec un débit Q = 14,92 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 1.9,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 100 mm = 0,1 m et Q = 14,92 L/s = 0,01492 m³/s.",
+        "S = π × 0,1² ÷ 4 = 0,00785 m².",
+        "v = Q ÷ S = 0,01492 ÷ 0,00785 = 1,9 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (14,92/1000)/(π×0,1^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 1,9 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 16,
+     "donnees": {
+      "D_mm": 50,
+      "Q_L_s": 6.87
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 50 mm. L'eau y circule avec un débit Q = 6,87 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 3.5,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 50 mm = 0,05 m et Q = 6,87 L/s = 0,00687 m³/s.",
+        "S = π × 0,05² ÷ 4 = 0,00196 m².",
+        "v = Q ÷ S = 0,00687 ÷ 0,00196 = 3,5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (6,87/1000)/(π×0,05^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 3,5 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 17,
+     "donnees": {
+      "D_mm": 200,
+      "Q_L_s": 34.56
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 200 mm. L'eau y circule avec un débit Q = 34,56 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 1.1,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 200 mm = 0,2 m et Q = 34,56 L/s = 0,03456 m³/s.",
+        "S = π × 0,2² ÷ 4 = 0,03142 m².",
+        "v = Q ÷ S = 0,03456 ÷ 0,03142 = 1,1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (34,56/1000)/(π×0,2^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 1,1 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 18,
+     "donnees": {
+      "D_mm": 80,
+      "Q_L_s": 17.09
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 80 mm. L'eau y circule avec un débit Q = 17,09 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 3.4,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 80 mm = 0,08 m et Q = 17,09 L/s = 0,01709 m³/s.",
+        "S = π × 0,08² ÷ 4 = 0,00503 m².",
+        "v = Q ÷ S = 0,01709 ÷ 0,00503 = 3,4 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (17,09/1000)/(π×0,08^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 3,4 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 19,
+     "donnees": {
+      "D_mm": 125,
+      "Q_L_s": 7.36
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 125 mm. L'eau y circule avec un débit Q = 7,36 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 0.6,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 125 mm = 0,125 m et Q = 7,36 L/s = 0,00736 m³/s.",
+        "S = π × 0,125² ÷ 4 = 0,01227 m².",
+        "v = Q ÷ S = 0,00736 ÷ 0,01227 = 0,6 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (7,36/1000)/(π×0,125^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 0,6 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 20,
+     "donnees": {
+      "D_mm": 63,
+      "Q_L_s": 7.48
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 63 mm. L'eau y circule avec un débit Q = 7,48 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 2.4,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 63 mm = 0,063 m et Q = 7,48 L/s = 0,00748 m³/s.",
+        "S = π × 0,063² ÷ 4 = 0,00312 m².",
+        "v = Q ÷ S = 0,00748 ÷ 0,00312 = 2,4 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (7,48/1000)/(π×0,063^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 2,4 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 21,
+     "donnees": {
+      "D_mm": 160,
+      "Q_L_s": 58.31
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 160 mm. L'eau y circule avec un débit Q = 58,31 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 2.9,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 160 mm = 0,16 m et Q = 58,31 L/s = 0,05831 m³/s.",
+        "S = π × 0,16² ÷ 4 = 0,02011 m².",
+        "v = Q ÷ S = 0,05831 ÷ 0,02011 = 2,9 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (58,31/1000)/(π×0,16^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 2,9 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 22,
+     "donnees": {
+      "D_mm": 100,
+      "Q_L_s": 3.93
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 100 mm. L'eau y circule avec un débit Q = 3,93 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 0.5,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 100 mm = 0,1 m et Q = 3,93 L/s = 0,00393 m³/s.",
+        "S = π × 0,1² ÷ 4 = 0,00785 m².",
+        "v = Q ÷ S = 0,00393 ÷ 0,00785 = 0,5 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (3,93/1000)/(π×0,1^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 0,5 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 23,
+     "donnees": {
+      "D_mm": 50,
+      "Q_L_s": 2.75
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 50 mm. L'eau y circule avec un débit Q = 2,75 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 1.4,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 50 mm = 0,05 m et Q = 2,75 L/s = 0,00275 m³/s.",
+        "S = π × 0,05² ÷ 4 = 0,00196 m².",
+        "v = Q ÷ S = 0,00275 ÷ 0,00196 = 1,4 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2,75/1000)/(π×0,05^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 1,4 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 24,
+     "donnees": {
+      "D_mm": 200,
+      "Q_L_s": 97.39
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 200 mm. L'eau y circule avec un débit Q = 97,39 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 3.1,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 200 mm = 0,2 m et Q = 97,39 L/s = 0,09739 m³/s.",
+        "S = π × 0,2² ÷ 4 = 0,03142 m².",
+        "v = Q ÷ S = 0,09739 ÷ 0,03142 = 3,1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (97,39/1000)/(π×0,2^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 3,1 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 25,
+     "donnees": {
+      "D_mm": 80,
+      "Q_L_s": 4.52
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 80 mm. L'eau y circule avec un débit Q = 4,52 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 0.9,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 80 mm = 0,08 m et Q = 4,52 L/s = 0,00452 m³/s.",
+        "S = π × 0,08² ÷ 4 = 0,00503 m².",
+        "v = Q ÷ S = 0,00452 ÷ 0,00503 = 0,9 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (4,52/1000)/(π×0,08^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 0,9 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 26,
+     "donnees": {
+      "D_mm": 125,
+      "Q_L_s": 25.77
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 125 mm. L'eau y circule avec un débit Q = 25,77 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 2.1,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 125 mm = 0,125 m et Q = 25,77 L/s = 0,02577 m³/s.",
+        "S = π × 0,125² ÷ 4 = 0,01227 m².",
+        "v = Q ÷ S = 0,02577 ÷ 0,01227 = 2,1 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (25,77/1000)/(π×0,125^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 2,1 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 27,
+     "donnees": {
+      "D_mm": 63,
+      "Q_L_s": 2.49
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 63 mm. L'eau y circule avec un débit Q = 2,49 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 0.8,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 63 mm = 0,063 m et Q = 2,49 L/s = 0,00249 m³/s.",
+        "S = π × 0,063² ÷ 4 = 0,00312 m².",
+        "v = Q ÷ S = 0,00249 ÷ 0,00312 = 0,8 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (2,49/1000)/(π×0,063^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 0,8 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 28,
+     "donnees": {
+      "D_mm": 160,
+      "Q_L_s": 72.38
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 160 mm. L'eau y circule avec un débit Q = 72,38 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 3.6,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 160 mm = 0,16 m et Q = 72,38 L/s = 0,07238 m³/s.",
+        "S = π × 0,16² ÷ 4 = 0,02011 m².",
+        "v = Q ÷ S = 0,07238 ÷ 0,02011 = 3,6 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (72,38/1000)/(π×0,16^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 3,6 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 29,
+     "donnees": {
+      "D_mm": 100,
+      "Q_L_s": 18.85
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 100 mm. L'eau y circule avec un débit Q = 18,85 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 2.4,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 100 mm = 0,1 m et Q = 18,85 L/s = 0,01885 m³/s.",
+        "S = π × 0,1² ÷ 4 = 0,00785 m².",
+        "v = Q ÷ S = 0,01885 ÷ 0,00785 = 2,4 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (18,85/1000)/(π×0,1^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "oui",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 2,4 m/s : oui, vitesse acceptable."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    },
+    {
+     "jeu": 30,
+     "donnees": {
+      "D_mm": 50,
+      "Q_L_s": 5.3
+     },
+     "enonce": "Une conduite a un diamètre intérieur D = 50 mm. L'eau y circule avec un débit Q = 5,3 L/s. Formules données : S = π × D² ÷ 4 (D en mètres) et v = Q ÷ S (Q en m³/s). On vise une vitesse d'au plus 2,5 m/s pour limiter les pertes de charge et le bruit.",
+     "questions": [
+      {
+       "texte": "Vitesse moyenne v de l'eau dans la conduite",
+       "unite": "m/s",
+       "reponse": 2.7,
+       "indices": [
+        "Deux conversions d'abord : D en mètres (÷ 1000) et Q en m³/s (÷ 1000). Puis la section, puis v = Q ÷ S.",
+        "Garde la section en mémoire (Ans) plutôt que de la retaper arrondie."
+       ],
+       "corrige": [
+        "D = 50 mm = 0,05 m et Q = 5,3 L/s = 0,0053 m³/s.",
+        "S = π × 0,05² ÷ 4 = 0,00196 m².",
+        "v = Q ÷ S = 0,0053 ÷ 0,00196 = 2,7 m/s."
+       ],
+       "calculatrice": "NumWorks/Casio : tape (5,3/1000)/(π×0,05^2/4) puis Entrée/EXE."
+      },
+      {
+       "texte": "La vitesse respecte-t-elle la limite de 2,5 m/s ?",
+       "unite": "",
+       "reponse": "non",
+       "indices": [
+        "Compare la vitesse trouvée à la question 1 à la limite de 2,5 m/s.",
+        "Au-dessus, il faudrait un diamètre plus grand."
+       ],
+       "corrige": [
+        "v = 2,7 m/s : non, vitesse trop élevée pour cette conduite."
+       ],
+       "calculatrice": "Pas de calculatrice pour décider : on compare le résultat de la question 1 au seuil donné.",
+       "type": "choix"
+      }
+     ]
+    }
+   ],
+   "niveau": "Passerelle"
   }
  ]
 };
@@ -4958,7 +6138,7 @@ const btns=[];
 DATA.exercices.forEach((ex,i)=>{
   const b=document.createElement('button'); b.type='button'; b.className='m-pc';
   b.setAttribute('aria-pressed', i===0?'true':'false');
-  b.innerHTML=ex.titre+'<small><span class="niv n0">Niveau 0 guidé</span><span>'+ex.notion+'</span></small>';
+  b.innerHTML=ex.titre+'<small><span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span><span>'+ex.notion+'</span></small>';
   b.onclick=()=>{courant=i; jeuN=1; render();};
   app.querySelector('.exos').appendChild(b); btns.push(b);
 });
@@ -4968,7 +6148,7 @@ function render(){
   etats=jeu.questions.map(()=>({erreurs:0, juste:false}));
   enonce.innerHTML='<p class="chap">Calcul et numération · Niveau 0 guidé</p><h2>'+ex.titre+'</h2><p>'+jeu.enonce+'</p>'
     +'<div class="jeu"><label>Jeu n° <select id="jeu">'+ex.jeux.map(j=>'<option'+(j.jeu===jeuN?' selected':'')+'>'+j.jeu+'</option>').join('')+'</select></label>'
-    +'<span class="niv n0" style="color:#2E7D5B">Niveau 0 guidé</span></div>';
+    +'<span class="niv '+(ex.niveau==='Passerelle'?'pass':'n0')+'" style="color:'+(ex.niveau==='Passerelle'?'#B45309':'#2E7D5B')+'">'+(ex.niveau||'Niveau 0 guidé')+'</span></div>';
   enonce.querySelector('#jeu').onchange=e=>{jeuN=+e.target.value; render();};
   questions.innerHTML='<h3>Questions</h3>';
   jeu.questions.forEach((q,qi)=>{
