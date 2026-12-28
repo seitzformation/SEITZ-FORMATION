@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Boutique Seitz Formation</title>
-<meta name="description" content="Physique-chimie pour les BTS industriels, de Thomas Seitz : 446 pages, cours et exercices corrigés. PDF à 29,90 € (téléchargement immédiat) ou livre broché sur Amazon.">
+<title>Livres de maths, physique-chimie et mécanique, BTS et bac pro | Seitz Formation</title>
+<meta name="description" content="21 livres en PDF pour les BTS industriels et le bac pro : cours complets, préparation à l’examen, livres de révision. Exercices corrigés, extrait gratuit de chaque livre.">
 <link rel="canonical" href="https://seitzformation.fr/boutique">
 <meta name="theme-color" content="#0b1f33">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="SEITZ FORMATION">
-<meta property="og:title" content="Boutique : le livre de physique-chimie pour les BTS industriels | SEITZ FORMATION">
-<meta property="og:description" content="Physique-chimie pour les BTS industriels, de Thomas Seitz : 446 pages, cours et exercices corrigés. PDF à 29,90 € (téléchargement immédiat) ou livre broché sur Amazon.">
+<meta property="og:title" content="Les livres de maths, physique-chimie et mécanique, BTS et bac pro | SEITZ FORMATION">
+<meta property="og:description" content="21 livres en PDF pour les BTS industriels et le bac pro : cours complets, préparation à l’examen, livres de révision. Exercices corrigés, extrait gratuit de chaque livre.">
 <meta property="og:url" content="https://seitzformation.fr/boutique">
 <meta property="og:image" content="https://seitzformation.fr/og-image.png">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -406,6 +406,36 @@
   .social-cards small{display:block;margin-top:6px;color:var(--chalk-dim);line-height:1.45;font-size:.85rem}
   @media(max-width:720px){.social-bar{margin-bottom:22px}.social-links{margin-left:0}.social-links a{padding:8px 10px}.social-bloc{padding:18px 16px}}
 </style>
+<style id="vitrine-livres">
+  .lv-groupe{margin-top:44px}
+  .lv-groupe h3{font-family:'Space Grotesk',sans-serif; font-size:1.25rem; font-weight:600; margin:0}
+  .lv-groupe h3+p{color:var(--chalk-dim); font-size:.9rem; margin-top:4px}
+  .lv-grille{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:26px 18px; margin-top:18px; align-items:start}
+  .lv-grille.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .shop a.lv,a.lv{display:flex; flex-direction:column; color:var(--chalk); text-decoration:none}
+  .lv img{width:100%; height:auto; display:block; border:1px solid var(--navy-line); box-shadow:0 8px 22px rgba(0,0,0,.35); transition:transform .15s}
+  .lv:hover img{transform:translateY(-4px)}
+  .lv-genre{font-family:'IBM Plex Mono',monospace; font-size:.8125rem; color:var(--amber); margin-top:12px; line-height:1.35}
+  .lv-nom{font-weight:600; font-size:.95rem; line-height:1.35; margin-top:3px}
+  .lv-prix{font-size:.95rem; margin-top:5px}
+  .lv-prix small{color:var(--chalk-dim); font-size:.8125rem; white-space:nowrap}
+  .lv:hover .lv-nom{color:var(--amber)}
+  .lv-pages{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:18px}
+  .lv-pages figure{margin:0}
+  .lv-pages img{width:100%; height:auto; display:block; background:#fff}
+  .lv-pages figcaption{font-size:.92rem; color:#c9d5df; margin-top:10px; line-height:1.45}
+  .lv-pages figcaption b{color:var(--chalk)}
+  .lv-choix{margin:18px 0 0; padding:0 !important; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 28px}
+  .lv-choix li{font-size:.96rem; color:#dbe4ec}
+  .lv-choix b{color:var(--amber)}
+  @media (max-width:720px){
+    .lv-grille,.lv-grille.six{grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 16px}
+    .lv-choix{grid-template-columns:1fr}
+    .lv-pages{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:14px; padding-bottom:8px}
+    .lv-pages figure{flex:0 0 82%; scroll-snap-align:start}
+  }
+  @media (prefers-reduced-motion:reduce){.lv img{transition:none}}
+</style>
 </head>
 <body>
 <div class="grid-overlay" aria-hidden="true"></div>
@@ -433,10 +463,79 @@
     <h2 style="margin-top:28px">Tous les livres en PDF, par diplôme</h2>
     <p class="lead-p" style="margin-top:0">Maths, physique-chimie et mécanique, pour les BTS industriels et le bac pro : cours complets, préparation à l’examen, livres de révision. En livre entier ou au chapitre, avec un extrait gratuit de chaque livre. Paiement par carte bancaire, téléchargement tout de suite.</p>
     <p style="margin-top:16px"><a class="cta" href="https://cours.seitzformation.fr/livres" style="color:#1a1305;text-decoration:none">Voir tous les livres <span class="arrow">→</span></a></p>
+    <!-- VITRINE : début (couvertures.py) -->
+    <h2 style="margin-top:48px">Quel livre pour quel besoin ?</h2>
+    <ul class="lv-choix">
+      <li><b>Livre complet</b> : tout le cours expliqué, avec les exercices corrigés.</li>
+      <li><b>Préparation à l’examen</b> : le cours pas à pas, puis des exercices comme à l’épreuve.</li>
+      <li><b>L’essentiel</b> : une notion, un exemple, un exercice à faire.</li>
+      <li><b>Le mémento</b> : les formules et les méthodes, en petit format.</li>
+    </ul>
+    <p class="note" style="margin-top:12px">En physique-chimie, L’essentiel et le mémento servent à réviser : ils ne remplacent pas le cours.</p>
+    <div class="lv-groupe">
+      <h3>Physique-chimie · BTS industriels</h3><p>CRCI, CPRP, CICN, CPI, CPDE, Forge, Fonderie</p>
+      <div class="lv-grille">
+        <a class="lv" href="https://cours.seitzformation.fr/livres#livre_pc"><img src="livres/livre_pc.webp" width="360" height="466" alt="Couverture : Physique-chimie pour les BTS industriels" loading="lazy" decoding="async"><span class="lv-genre">Livre complet</span><span class="lv-nom">Physique-chimie</span><span class="lv-prix">29,90 € <small>446 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#examen_indus"><img src="livres/examen_indus.webp" width="360" height="466" alt="Couverture : Physique-chimie, préparation à l’examen, BTS industriels" loading="lazy" decoding="async"><span class="lv-genre">Préparation à l’examen</span><span class="lv-nom">Physique-chimie</span><span class="lv-prix">24,90 € <small>429 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#sciences"><img src="livres/sciences.webp" width="360" height="466" alt="Couverture : L’essentiel de physique-chimie, BTS industriels, 1re et 2e année" loading="lazy" decoding="async"><span class="lv-genre">L’essentiel</span><span class="lv-nom">Physique-chimie</span><span class="lv-prix">14,90 € <small>130 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#memento_sciences"><img src="livres/memento_sciences.webp" width="360" height="540" alt="Couverture : Le mémento de physique-chimie, BTS industriels, 1re et 2e année" loading="lazy" decoding="async"><span class="lv-genre">Le mémento</span><span class="lv-nom">Physique-chimie</span><span class="lv-prix">6,90 € <small>114 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#livre_tp"><img src="livres/livre_tp.webp" width="360" height="517" alt="Couverture : Physique-chimie en travaux pratiques pour les BTS industriels" loading="lazy" decoding="async"><span class="lv-genre">Travaux pratiques</span><span class="lv-nom">30 TP de physique-chimie</span><span class="lv-prix">24,90 € <small>274 pages</small></span></a>
+      </div>
+    </div>
+    <div class="lv-groupe">
+      <h3>Maths · BTS industriels</h3>
+      <div class="lv-grille">
+        <a class="lv" href="https://cours.seitzformation.fr/livres#livre_maths"><img src="livres/livre_maths.webp" width="360" height="466" alt="Couverture : Mathématiques pour les BTS industriels" loading="lazy" decoding="async"><span class="lv-genre">Livre complet</span><span class="lv-nom">Mathématiques</span><span class="lv-prix">29,90 € <small>544 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#maths"><img src="livres/maths.webp" width="360" height="466" alt="Couverture : L’essentiel de maths, BTS industriels, 1re et 2e année" loading="lazy" decoding="async"><span class="lv-genre">L’essentiel</span><span class="lv-nom">Maths, 1re et 2e année</span><span class="lv-prix">19,90 € <small>145 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#memento_maths"><img src="livres/memento_maths.webp" width="360" height="540" alt="Couverture : Le mémento de maths, BTS industriels, 1re et 2e année" loading="lazy" decoding="async"><span class="lv-genre">Le mémento</span><span class="lv-nom">Maths</span><span class="lv-prix">6,90 € <small>110 pages</small></span></a>
+      </div>
+    </div>
+    <div class="lv-groupe">
+      <h3>Mécanique appliquée</h3><p>BTS industriels, et chaudronnerie en BTS CRCI</p>
+      <div class="lv-grille">
+        <a class="lv" href="https://cours.seitzformation.fr/livres#tome1"><img src="livres/tome1.webp" width="360" height="466" alt="Couverture : Mécanique appliquée BTS industriels, tome 1" loading="lazy" decoding="async"><span class="lv-genre">Livre complet</span><span class="lv-nom">Tome 1, statique et RDM</span><span class="lv-prix">29,90 € <small>564 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#tome2"><img src="livres/tome2.webp" width="360" height="466" alt="Couverture : Mécanique appliquée BTS CRCI, tome 2" loading="lazy" decoding="async"><span class="lv-genre">Livre complet</span><span class="lv-nom">Tome 2, BTS CRCI</span><span class="lv-prix">29,90 € <small>456 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#meca1"><img src="livres/meca1.webp" width="360" height="466" alt="Couverture : L’essentiel de mécanique appliquée, livre 1, BTS industriels" loading="lazy" decoding="async"><span class="lv-genre">L’essentiel</span><span class="lv-nom">Livre 1, BTS industriels</span><span class="lv-prix">14,90 € <small>177 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#meca2"><img src="livres/meca2.webp" width="360" height="466" alt="Couverture : L’essentiel de mécanique appliquée, livre 2, BTS CRCI, Chaudronnerie" loading="lazy" decoding="async"><span class="lv-genre">L’essentiel</span><span class="lv-nom">Livre 2, BTS CRCI</span><span class="lv-prix">14,90 € <small>140 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#memento_meca"><img src="livres/memento_meca.webp" width="360" height="540" alt="Couverture : Le mémento de mécanique appliquée, BTS CRCI, 1re et 2e année" loading="lazy" decoding="async"><span class="lv-genre">Le mémento</span><span class="lv-nom">Mécanique, BTS CRCI</span><span class="lv-prix">6,90 € <small>126 pages</small></span></a>
+      </div>
+    </div>
+    <div class="lv-groupe">
+      <h3>Physique-chimie · BTS Pilotage de procédés</h3>
+      <div class="lv-grille">
+        <a class="lv" href="https://cours.seitzformation.fr/livres#livre_pp"><img src="livres/livre_pp.webp" width="360" height="466" alt="Couverture : Physique-chimie pour le BTS Pilotage de procédés" loading="lazy" decoding="async"><span class="lv-genre">Livre complet</span><span class="lv-nom">Physique-chimie, BTS PP</span><span class="lv-prix">29,90 € <small>597 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#examen_pp"><img src="livres/examen_pp.webp" width="360" height="466" alt="Couverture : Physique-chimie, préparation à l’examen, BTS PP" loading="lazy" decoding="async"><span class="lv-genre">Préparation à l’examen</span><span class="lv-nom">Physique-chimie, BTS PP</span><span class="lv-prix">24,90 € <small>490 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#pp"><img src="livres/pp.webp" width="360" height="466" alt="Couverture : L’essentiel de physique-chimie, BTS Pilotage de procédés, 1re et 2e année" loading="lazy" decoding="async"><span class="lv-genre">L’essentiel</span><span class="lv-nom">Physique-chimie, BTS PP</span><span class="lv-prix">14,90 € <small>195 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#memento_pp"><img src="livres/memento_pp.webp" width="360" height="540" alt="Couverture : Le mémento de physique-chimie, BTS Pilotage de procédés, 1re et 2e année" loading="lazy" decoding="async"><span class="lv-genre">Le mémento</span><span class="lv-nom">Physique-chimie, BTS PP</span><span class="lv-prix">6,90 € <small>148 pages</small></span></a>
+      </div>
+    </div>
+    <div class="lv-groupe">
+      <h3>BTS MS et BTS ATI</h3><p>Maintenance des systèmes, Assistance technique d’ingénieur</p>
+      <div class="lv-grille">
+        <a class="lv" href="https://cours.seitzformation.fr/livres#examen_ms"><img src="livres/examen_ms.webp" width="360" height="466" alt="Couverture : Physique-chimie, préparation à l’examen, BTS MS" loading="lazy" decoding="async"><span class="lv-genre">Préparation à l’examen</span><span class="lv-nom">Physique-chimie, BTS MS</span><span class="lv-prix">24,90 € <small>569 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#examen_ati"><img src="livres/examen_ati.webp" width="360" height="466" alt="Couverture : Sciences physiques, préparation à l’examen, BTS ATI" loading="lazy" decoding="async"><span class="lv-genre">Préparation à l’examen</span><span class="lv-nom">Sciences physiques, BTS ATI</span><span class="lv-prix">24,90 € <small>443 pages</small></span></a>
+      </div>
+    </div>
+    <div class="lv-groupe">
+      <h3>Bac pro industriels</h3>
+      <div class="lv-grille">
+        <a class="lv" href="https://cours.seitzformation.fr/livres#examen_bacmaths"><img src="livres/examen_bacmaths.webp" width="360" height="466" alt="Couverture : Maths, préparation à l’examen, bacs pro industriels" loading="lazy" decoding="async"><span class="lv-genre">Préparation à l’examen</span><span class="lv-nom">Maths, bac pro</span><span class="lv-prix">19,90 € <small>315 pages</small></span></a>
+        <a class="lv" href="https://cours.seitzformation.fr/livres#examen_bacpc"><img src="livres/examen_bacpc.webp" width="360" height="466" alt="Couverture : Physique-chimie, préparation à l’examen, bacs pro industriels" loading="lazy" decoding="async"><span class="lv-genre">Préparation à l’examen</span><span class="lv-nom">Physique-chimie, bac pro</span><span class="lv-prix">19,90 € <small>673 pages</small></span></a>
+      </div>
+    </div>
+    <h2 style="margin-top:56px">À quoi ressemble un chapitre</h2>
+    <p>Trois pages de la préparation à l’examen de physique-chimie, BTS industriels. Touchez une page pour l’agrandir.</p>
+    <div class="lv-pages">
+      <figure><a href="livres/page-1.webp"><img src="livres/page-1.webp" width="900" height="1165" alt="Le cours : page du chapitre Vibrations et résonance" loading="lazy" decoding="async"></a><figcaption><b>Le cours</b> : une notion par page, avec son schéma, un exemple et le piège à éviter.</figcaption></figure>
+      <figure><a href="livres/page-2.webp"><img src="livres/page-2.webp" width="900" height="1165" alt="Les exercices : page du chapitre Vibrations et résonance" loading="lazy" decoding="async"></a><figcaption><b>Les exercices</b> : comme à l’examen, avec le barème.</figcaption></figure>
+      <figure><a href="livres/page-3.webp"><img src="livres/page-3.webp" width="900" height="1165" alt="Les corrigés : page du chapitre Vibrations et résonance" loading="lazy" decoding="async"></a><figcaption><b>Les corrigés</b> : formule, application, résultat, conclusion.</figcaption></figure>
+    </div>
+    <p style="margin-top:24px"><a class="cta" href="https://cours.seitzformation.fr/livres" style="color:#1a1305;text-decoration:none">Lire les extraits gratuits <span class="arrow">→</span></a></p>
+    <!-- VITRINE : fin -->
     <!-- ACCÈS EN LIGNE : à retirer s'il n'ouvre pas en même temps que les PDF -->
     <p style="margin-top:16px"><a href="https://cours.seitzformation.fr/acheter">Accès en ligne aux cours, à la révision et aux TP de votre BTS →</a></p>
     <p style="margin-top:8px">Vous avez déjà un code ? <a href="https://cours.seitzformation.fr/">Ouvrir mes cours et TP →</a></p>
-    <h2 style="margin-top:56px">Le livre de physique-chimie, en PDF ou broché</h2>
+    <h2 id="livre-pc" style="margin-top:56px;scroll-margin-top:110px">Le livre de physique-chimie, en PDF ou broché</h2>
     <!-- NOTRE BOUTIQUE : fin -->
 <section aria-label="Extrait gratuit" style="border:2px solid #f2b705;padding:20px;margin:24px 0">
 <h2>Lire avant d'acheter</h2>
