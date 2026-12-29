@@ -105,6 +105,14 @@ button.btn{cursor:pointer;font-family:var(--texte)}
   body #sf-chat-btn{right:12px;bottom:12px;padding:10px 14px;font-size:14px}
 }
 
+/* Le menu reste visible en haut quand on descend, sur toutes les pages (choix de Thomas, 29/12 : ux-2912-01, version A).
+   Les ancres (#cours, #contact…) s'arrêtent sous le menu. Téléphone couché ou impression : le menu reprend sa place. */
+.entete{position:sticky;top:0;z-index:40;box-shadow:0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(11,31,51,.18)}
+html{scroll-padding-top:92px}
+@media (max-width:720px){html{scroll-padding-top:116px}}
+@media (max-height:480px){.entete{position:static;box-shadow:none}html{scroll-padding-top:24px}}
+@media print{.entete{position:static;box-shadow:none}}
+
 /* ===== Habillage clair des pages fabriquées par les générateurs =====
    (liste des exercices, pages d'exercices, page des vidéos)
    Chargée APRÈS le style de la page : elle en remplace les couleurs sans toucher
