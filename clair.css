@@ -1,0 +1,326 @@
+/* SEITZ FORMATION : polices et couleurs du site (pages des générateurs : exercices, vidéos).
+   Mêmes couleurs et mêmes polices que cours.seitzformation.fr (cours à code et boutique).
+   Polices hébergées sur le site, aucun appel à des serveurs tiers. Licence SIL OFL 1.1. */
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+
+:root{
+  /* Idée de page : un bandeau marine quadrillé comme une feuille d'atelier en tête,
+     puis le contenu sur blanc, dans un cadre de 1120 px. L'ambre sert aux actions, jamais au décor. */
+  color-scheme:light;
+  --nuit:#0b1f33;      /* bandeaux, pied de page */
+  --panneau:#122c47;   /* cartes sur fond marine */
+  --craie:#f4f2e9;     /* texte sur marine */
+  --craie2:#b9c9d7;    /* texte secondaire sur marine */
+  --ambre:#f2b705;     /* actions */
+  --encre:#1c2230;     /* texte courant */
+  --marine:#1B3353;    /* titres sur blanc */
+  --or:#8a6412;        /* petites étiquettes sur blanc */
+  --gris:#566070;      /* texte secondaire sur blanc */
+  --trait:#d5dae1;     /* filets */
+  --ciel:#eef3fb;      /* bande claire */
+  --creme:#fbf6e8;     /* encadré « à savoir » */
+  --c-maths:#6a4bc0; --c-pc:#a85f14; --c-pp:#0f7681; --c-meca:#2a5cab; /* une couleur par matière */
+  --titre:"Space Grotesk","Segoe UI",sans-serif;
+  --texte:"IBM Plex Sans","Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+
+/* ===== Commun à toutes les pages : cadre, boutons, en-tête, pied de page =====
+   Tout est rattaché à une classe : ces règles tiennent seules, y compris à côté
+   de l'ancien CSS des pages d'exercices fabriquées par les générateurs. */
+.cadre{box-sizing:border-box;width:100%;max-width:1168px;margin-inline:auto;padding-inline:24px}
+.entete,.entete *,.pied,.pied *,.btn{box-sizing:border-box}
+.surtitre{font:500 13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:0}
+.sombre .surtitre{color:var(--ambre)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:6px;border:1px solid transparent;font:600 16px/1.2 var(--texte);letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn-plein{background:var(--ambre);color:var(--nuit)}
+.btn-plein:hover{background:#ffc928;color:var(--nuit)}
+.btn-trait{border-color:var(--marine);color:var(--marine);background:#fff}
+.btn-trait:hover{background:var(--ciel)}
+.sombre .btn-trait{border-color:rgba(244,242,233,.45);color:var(--craie);background:transparent}
+.sombre .btn-trait:hover{border-color:var(--craie);background:rgba(244,242,233,.06)}
+button.btn{cursor:pointer;font-family:var(--texte)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.lien{color:var(--marine);font-weight:600;text-decoration:underline;text-decoration-color:var(--ambre);text-decoration-thickness:2px;text-underline-offset:4px}
+.lien:hover{text-decoration-color:var(--marine)}
+.sombre .lien{color:var(--craie)}
+.sombre .lien:hover{text-decoration-color:var(--craie)}
+.entete :focus-visible,.pied :focus-visible,.btn:focus-visible{outline:3px solid #2f7be0;outline-offset:2px;border-radius:3px}
+
+/* En-tête : la marque, quatre rubriques, et l'entrée des cours à code */
+.entete{background:var(--nuit);color:var(--craie);font:400 16px/1.6 var(--texte);letter-spacing:0;text-transform:none}
+.entete-in{display:flex;align-items:center;gap:8px 28px;padding-block:14px;flex-wrap:wrap}
+.entete .marque,.pied .marque{font:700 19px/1 var(--titre);color:var(--ambre);text-decoration:none;letter-spacing:.01em;border:0}
+.entete .marque{margin-right:auto;padding-block:8px}
+.menu{display:flex;gap:4px 26px;flex-wrap:wrap}
+.menu a{color:var(--craie2);text-decoration:none;font-weight:600;font-size:16px;padding-block:10px;border-bottom:2px solid transparent}
+.menu a:hover{color:var(--craie)}
+.menu a[aria-current="page"]{color:var(--craie);border-bottom-color:var(--ambre)}
+.entete .btn-code{min-height:42px;padding:8px 16px;font-size:15px}
+
+/* Pied de page */
+.pied{display:block;background:#081726;color:var(--craie2);padding:52px 0 34px;font:400 15.5px/1.6 var(--texte);letter-spacing:0;text-transform:none}
+.pied p{margin:0}
+.pied ul{margin:0;padding:0;list-style:none}
+.pied a{border:0}
+.pied-cols{display:grid;grid-template-columns:1.3fr repeat(5,minmax(0,1fr));gap:30px 26px}
+.pied .marque{display:inline-block;margin:0 0 10px}
+.pied h2{font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--craie);margin:0 0 8px}
+.pied li a{display:inline-block;padding-block:6px;color:var(--craie2);text-decoration:none}
+.pied li a:hover{color:var(--craie);text-decoration:underline}
+.pied-legal{margin-top:34px;padding-top:20px;border-top:1px solid rgba(226,232,240,.14);font-size:14px;line-height:1.6}
+.pied-legal p+p{margin-top:6px}
+.pied-legal a{color:var(--craie);text-decoration:underline;text-underline-offset:3px}
+.pied-legal a:hover{color:#fff}
+.pied details{margin-top:14px}
+.pied summary{cursor:pointer;color:var(--craie);font-weight:600;padding-block:8px;width:fit-content}
+.pied details h3{font:600 15px/1.4 var(--texte);color:var(--craie);margin:14px 0 0}
+.pied details p{max-width:70em}
+
+@media (max-width:1020px){
+  .menu{gap:4px 20px}
+  .pied-cols{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .pied-cols>div:first-child{grid-column:1/-1}
+}
+@media (max-width:900px){
+  .menu .ordi{display:none}
+}
+@media (max-width:720px){
+  .cadre{padding-inline:18px}
+  .entete-in{padding-block:10px 4px;gap:2px 12px}
+  .entete .marque{font-size:17px}
+  .entete .btn-code{min-height:40px;padding:6px 14px}
+  .menu{order:3;width:100%;justify-content:space-between;gap:0 10px;flex-wrap:nowrap}
+  .menu a{font-size:15px;padding-block:11px}
+  .menu a span{display:none}
+  .pied-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+  .pied li a{padding-block:10px}
+  body #sf-chat-btn{right:12px;bottom:12px;padding:10px 14px;font-size:14px}
+}
+
+/* ===== Habillage clair des pages fabriquées par les générateurs =====
+   (liste des exercices, pages d'exercices, page des vidéos)
+   Chargée APRÈS le style de la page : elle en remplace les couleurs sans toucher
+   au contenu ni aux encadrés blancs des exercices. Le bandeau de titre reste marine. */
+:root{
+  color-scheme:light;
+  --navy-deep:#f4f7fc; --navy-panel:#ffffff; --navy-line:#d5dae1;
+  --chalk:#1c2230; --chalk-dim:#566070; --amber:#8a6412; --amber-dim:#8a6412;
+  --c-maths:#6a4bc0; --c-si:#a85f14; --c-pc:#0f7681; --c-meca:#2a5cab;
+}
+/* Le quadrillage du bandeau dépasse du cadre : html et body le coupent au bord de l'écran, sans barre de défilement. */
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{background:#f4f7fc;color:var(--encre);overflow-x:clip}
+body::before{background:var(--nuit)}
+body[data-mat=maths]{--c:#6a4bc0} body[data-mat=si]{--c:#a85f14} body[data-mat=pc]{--c:#0f7681} body[data-mat=meca]{--c:#2a5cab}
+.cadre{max-width:920px;padding-inline:max(28px, env(safe-area-inset-left, 0px))}
+.pied{margin:0;border:0}
+section,section.bloc{border-bottom:0}
+.wrap a:focus-visible,.wrap button:focus-visible,.wrap select:focus-visible,.wrap summary:focus-visible{outline:3px solid #2f7be0;outline-offset:2px}
+
+/* Bandeau de titre : marine, sur toute la largeur de l'écran.
+   La couleur déborde du cadre de la page par une ombre portée (box-shadow), coupée en haut et en bas
+   par clip-path : rien ne dépasse de l'écran, même avec une barre de défilement. */
+.hero{
+  --navy-deep:#0b1f33; --navy-panel:#122c47; --navy-line:rgba(226,232,240,.14);
+  --chalk:#f4f2e9; --chalk-dim:#b9c9d7; --amber:#f2b705; --amber-dim:#c99a1f;
+  --bas:46px;color:var(--craie);isolation:isolate;padding:40px 0 var(--bas)!important;
+  background:var(--nuit);box-shadow:0 0 0 100vmax var(--nuit);clip-path:inset(0 -100vmax)}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0 -100vmax;pointer-events:none;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(226,232,240,.07) 0 1px,transparent 1px 48px),
+    repeating-linear-gradient(90deg,rgba(226,232,240,.07) 0 1px,transparent 1px 48px)}
+/* Navigateurs anciens, sans overflow:clip : le quadrillage reste dans le cadre. */
+@supports not (overflow:clip){.hero::before{inset:0}}
+.hero h1{font-size:clamp(31px,4.6vw,50px)!important;line-height:1.08}
+.hero.p h1{font-size:clamp(28px,4vw,42px)!important}
+.hero p.lead{font-size:17px;line-height:1.6;color:var(--craie2);max-width:44em;margin-top:18px}
+.hero .sub{font-size:15px;margin-top:12px}
+.eyebrow{font:500 13px/1.3 var(--mono);letter-spacing:.08em;margin-bottom:14px}
+.eyebrow::before{display:none}
+.fil{font-size:13px;margin-bottom:16px}
+.hero .niv.n1{color:#8fd3a8} .hero .niv.n2{color:#f2c14e} .hero .niv.n3{color:#f4a07f}
+
+/* Dans la liste des exercices et dans les vidéos, le bandeau contient aussi la suite de la page :
+   à partir de la liste (.mats) ou des quatre matières (.mats-nav), le fond redevient clair.
+   La structure de la page n'est pas modifiée, ses scripts s'appuient dessus.
+   Chaque bloc porte son fond clair, étendu à toute la largeur de la même façon que le bandeau ;
+   clip-path le laisse couvrir l'espace au-dessus de lui, et le dernier descend jusqu'au bas du bandeau. */
+.hero .mats,.hero .mats-nav,.hero .hero-actions,.hero .book,.hero .note-yt{
+  --navy-deep:#f4f7fc; --navy-panel:#ffffff; --navy-line:#d5dae1;
+  --chalk:#1c2230; --chalk-dim:#566070; --amber:#8a6412; --amber-dim:#8a6412;
+  color:var(--encre);box-shadow:0 0 0 100vmax #f4f7fc}
+.hero .mats,.hero .mats-nav,.hero .hero-actions,.hero .note-yt{background:#f4f7fc}
+.hero .mats{margin-top:42px;padding-top:34px;clip-path:inset(1px -100vmax calc(-1*var(--bas)))}
+.hero .mats-nav{margin-top:40px;padding-top:32px;clip-path:inset(1px -100vmax 0)}
+.hero .hero-actions,.hero .book{clip-path:inset(-27px -100vmax 0)}
+.hero .note-yt{max-width:none;clip-path:inset(-19px -100vmax calc(-1*var(--bas)))}
+.hero .mats .niv.n1{color:#1f7a48} .hero .mats .niv.n2{color:#8a6412} .hero .mats .niv.n3{color:#b0481f}
+
+/* Boutons des anciennes pages, au même dessin que le reste du site */
+.cta{min-height:48px;padding:10px 22px;border-radius:6px;background:var(--ambre);border-color:var(--ambre);color:var(--nuit);font:600 16px/1.2 var(--texte);letter-spacing:0;text-transform:none}
+.cta:hover{background:#ffc928;border-color:#ffc928;color:var(--nuit)}
+.cta.secondary{background:#fff;border-color:var(--marine);color:var(--marine)}
+.cta.secondary:hover{background:var(--ciel);border-color:var(--marine);color:var(--marine)}
+.cta.small{min-height:42px;padding:8px 16px;font-size:15px}
+.cta:focus-visible,a:focus-visible{outline-color:#2f7be0}
+
+/* Niveaux, sur fond clair */
+.niv.n1{color:#1f7a48} .niv.n2{color:#8a6412} .niv.n3{color:#b0481f}
+.niv{font-size:12px;border-radius:3px;padding:0 6px}
+
+/* ----- Pages d'exercices ----- */
+section.bloc{padding:38px 0 30px}
+.lead-p,.spec-row .v{color:var(--gris)}
+.note{font-size:15px}
+.ch h3{color:var(--marine);font-size:18px}
+.ch h3 .cnum{font-size:13px}
+.exos button,nav.exos button{border-radius:6px;border-color:var(--trait);border-left-width:6px;box-shadow:0 1px 2px rgba(11,31,51,.06);font-size:16px}
+.exos button{border-left-color:var(--c)}
+.exos button small,nav.exos button small{font-size:12px}
+.exos button:hover{border-color:var(--c)}
+.exos button[aria-pressed="true"]{color:#fff}
+.exos button[aria-pressed="true"] small,.exos button[aria-pressed="true"] .niv{color:#fff}
+nav.exos button.m-maths{border-left-color:#6a4bc0} nav.exos button.m-si{border-left-color:#a85f14} nav.exos button.m-pc{border-left-color:#0f7681} nav.exos button.m-meca{border-left-color:#2a5cab}
+nav.exos button.m-maths[aria-pressed="true"]{background:#6a4bc0;border-color:#6a4bc0;color:#fff}
+nav.exos button.m-si[aria-pressed="true"]{background:#a85f14;border-color:#a85f14;color:#fff}
+nav.exos button.m-pc[aria-pressed="true"]{background:#0f7681;border-color:#0f7681;color:#fff}
+nav.exos button.m-meca[aria-pressed="true"]{background:#2a5cab;border-color:#2a5cab;color:#fff}
+nav.exos button[aria-pressed="true"] small{color:#fff}
+.carte{border-radius:8px;border-color:var(--trait);box-shadow:0 1px 3px rgba(11,31,51,.07)}
+.suite-nav a{border-radius:8px;font-weight:600;color:var(--marine)}
+.suite-nav a:hover{border-color:var(--marine)}
+.suite-nav small{font-size:12px;font-weight:400}
+.filtre{font-size:14px}
+.filtre select{font-size:15px;border-radius:6px;padding:8px 10px}
+.legende{font-size:14px}
+
+/* ----- Liste de tous les exercices ----- */
+details.mat{border:1px solid var(--trait);border-left:6px solid var(--c);border-radius:8px;box-shadow:0 1px 3px rgba(11,31,51,.07)}
+.mat h2.nom{color:var(--marine)}
+.mat .pour,.mat .nb,.mat .plus{font-size:13px}
+.mat h3{font-size:13px}
+.mnote{font-size:15px}
+ol.parties li,ul.pchs a{background:#fff;border-color:var(--trait);border-radius:6px}
+ol.parties li:hover,ul.pchs a:hover{border-color:var(--marine)}
+.pt b{color:var(--marine)}
+.pt:hover b{color:#000}
+.n{font-size:14px}
+.chs{font-size:14.5px}
+.chs a{border-bottom-color:#b7c2d1}
+.chs a:hover{color:var(--marine);border-color:var(--marine)}
+.hero .note{font-size:15px;color:var(--craie2)}
+#nbts{color:var(--craie2)}
+
+/* ----- Page des vidéos ----- */
+main.wrap>section{padding:34px 0 30px}
+.stats{font-size:15px;margin-top:20px}
+.mats-nav a{border-radius:8px;border-left-width:6px;box-shadow:0 1px 3px rgba(11,31,51,.07)}
+.mats-nav a:hover{border-color:var(--marine)}
+.mats-nav b{color:var(--marine)}
+.mats-nav small{font-size:12px}
+.mats-nav .n{font-size:13.5px}
+.mats-nav a[href="#maths"],#maths.mat-sec{--c:#6a4bc0!important}
+.mats-nav a[href="#pc"],#pc.mat-sec{--c:#a85f14!important}
+.mats-nav a[href="#pp"],#pp.mat-sec{--c:#0f7681!important}
+.mats-nav a[href="#meca"],#meca.mat-sec{--c:#2a5cab!important}
+.hero-actions{margin-top:26px}
+.book{border-color:var(--trait);border-left:4px solid var(--ambre);border-radius:0 6px 6px 0;background:var(--creme);margin-top:26px}
+.book .tag{font-size:12.5px}
+.book p{color:var(--encre)}
+.note-yt{font-size:14.5px}
+.mat-sec h2{color:var(--marine);margin-bottom:12px}
+.mat-sec h2 small{font-size:14px}
+.mat-sec .eyebrow{color:var(--c)}
+.mat-note{color:var(--gris)}
+.mat-note a,.chap h3 a.exo{border-bottom-color:#b7c2d1}
+.parts{border-radius:0 8px 8px 0;overflow:hidden}
+.part{background:#fff}
+.pnum{font-size:12.5px}
+.ptitle{color:var(--marine)}
+.pmeta{font-size:13px}
+summary.part-head:hover .ptitle{color:#000}
+.chap h3{color:var(--marine)}
+.clab,.chap h3 a.exo{font-size:12.5px}
+.chap h3 a.exo:hover{color:var(--marine)}
+.vids a:hover{background:var(--ciel);color:var(--marine)}
+.vn,.vd{font-size:13px}
+.vt{font-size:16px}
+
+@media (max-width:720px){
+  .hero{--bas:34px;padding:28px 0 var(--bas)!important}
+  section.bloc{padding:28px 0 22px}
+}
+@media (max-width:520px){
+  .cadre{padding-inline:max(16px, env(safe-area-inset-left, 0px))}
+}
+@media (max-width:400px){
+  .cadre{padding-inline:max(10px, env(safe-area-inset-left, 0px))}
+}
+@media (max-width:520px){
+  main.wrap{padding:0 16px}
+}
+
+/* Liste des exercices et vidéos : même largeur que l'accueil */
+body.large .wrap,body.large .cadre{max-width:1168px}
+@media (min-width:900px){
+  body.large .vids{columns:2;column-gap:40px;border-top:0}
+  body.large .vids li{break-inside:avoid;border-bottom:0;border-top:1px solid var(--navy-line)}
+  body.large .part-body{padding-left:24px}
+  body.large ol.parties{grid-template-columns:1fr 1fr}
+}
+
+/* Liste des exercices sur petit téléphone : rien ne dépasse de l'écran (défaut de l'ancienne page à 360 px) */
+.mats{grid-template-columns:minmax(0,1fr)}
+details.mat>summary{grid-template-columns:minmax(0,1fr) auto}
+ol.parties li,.chs{min-width:0}
+.pt b,.chs a{overflow-wrap:anywhere}
+
+/* Bas des pages d'exercices : le livre et le cours en ligne de la matière */
+.aller-loin{background:var(--creme);border-top:1px solid #eadfbd;margin-top:56px}
+.aller-loin .cadre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 36px;padding-block:28px}
+.aller-loin p{margin:0;max-width:36em;font:400 16.5px/1.5 var(--texte);color:var(--encre)}
+.aller-loin strong{display:block;font:700 20px/1.3 var(--titre);color:var(--marine);margin-bottom:4px}
+.aller-loin .actions{margin:0}
+.aller-loin+.pied{margin-top:0}
+@media (max-width:720px){
+  .aller-loin{margin-top:40px}
+  .aller-loin .cadre{padding-block:22px}
+  .aller-loin .actions,.aller-loin .actions .btn{width:100%}
+}
+
+/* Barre des pages gratuites, sous l'en-tête : exercices, vidéos, et le livre de la matière */
+.sous-menu{background:var(--panneau);border-top:1px solid rgba(226,232,240,.1);font:400 15px/1.4 var(--texte);letter-spacing:0;text-transform:none}
+.sous-menu,.sous-menu *{box-sizing:border-box}
+.sous-menu .cadre{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;min-height:46px}
+.sous-menu .quoi{font:500 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ambre)}
+.sous-menu a{color:var(--craie2);font-weight:600;text-decoration:none;padding-block:11px 9px;border:0;border-bottom:2px solid transparent}
+.sous-menu a:hover{color:var(--craie)}
+.sous-menu a[aria-current="page"]{color:var(--craie);border-bottom-color:var(--ambre)}
+.sous-menu .vers{margin-left:auto;color:var(--ambre)}
+.sous-menu .vers::after{content:"→";margin-left:8px}
+.sous-menu .vers:hover{color:#ffd24d}
+@media (max-width:720px){
+  .sous-menu .quoi{display:none}
+  .sous-menu .cadre{gap:0 18px}
+}
+
+/* Texte de présentation de 15 pages « niveau 0 » (il était sous le pied de page, sans style) */
+.seo-statique{box-sizing:border-box;max-width:920px;margin:48px auto 0;padding:22px 28px 0;border-top:1px solid var(--trait);color:var(--gris);font:400 15px/1.6 var(--texte)}
+.seo-statique h2{font:600 17px/1.35 var(--titre);color:var(--marine);margin:0 0 8px;letter-spacing:0;text-transform:none}
+.seo-statique p{margin:0 0 8px;max-width:46em}
+.seo-statique a{color:var(--marine);font-weight:600}
+.seo-statique+.aller-loin{margin-top:36px}
+@media (max-width:720px){.seo-statique{margin-top:36px;padding:18px 10px 0}}
+/* Pages étroites (exercices) : le nom du site sur sa ligne, puis les cinq colonnes */
+@media (min-width:721px){
+  body:not(.large) .pied-cols{grid-template-columns:repeat(5,minmax(0,1fr))}
+  body:not(.large) .pied-cols>div:first-child{grid-column:1/-1}
+}
