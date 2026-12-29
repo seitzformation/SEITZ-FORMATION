@@ -340,7 +340,7 @@
         <h2>Gratuit</h2>
         <ul>
           <li><a href="../../gratuit">Pour essayer</a></li>
-          <li><a href="../../exercices.html">Tous les exercices</a></li>
+          <li><a href="../../exercices.html">Les exercices</a></li>
           <li><a href="../../videos">Vidéos</a></li>
         </ul>
       </div>
@@ -4343,5 +4343,11 @@ document.getElementById('nouv2').onclick=()=>{jeuN=jeuN%30+1; render();};
 render();
 </script>
 
+<script class="cible">
+// Lien direct vers un exercice de la page (…#identifiant), depuis la liste ou le tirage au hasard
+(function(){function aller(){var i=DATA.exercices.findIndex(function(e){return '#'+e.id===location.hash;});
+if(i>=0){btns[i].click();enonce.scrollIntoView({block:'start'});}}
+window.addEventListener('hashchange',aller);aller();window.addEventListener('load',aller);})();
+</script>
 </body>
 </html>
