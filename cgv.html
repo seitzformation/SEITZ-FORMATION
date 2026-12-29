@@ -17,389 +17,41 @@
 <meta property="og:description" content="Conditions générales de vente des cours en PDF de SEITZ FORMATION : prix, téléchargement, droit de rétractation, licence d'utilisation.">
 <meta property="og:url" content="https://seitzformation.fr/cgv.html">
 <meta property="og:image" content="https://seitzformation.fr/og-image.png">
-
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  /* Polices hébergées sur le site (aucun appel à des serveurs tiers) — licence SIL OFL 1.1 */
-  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:600; font-display:swap; src:url(fonts/space-grotesk-latin-600-normal.woff2) format('woff2');}
-  @font-face{font-family:'Space Grotesk'; font-style:normal; font-weight:700; font-display:swap; src:url(fonts/space-grotesk-latin-700-normal.woff2) format('woff2');}
-  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:400; font-display:swap; src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');}
-  @font-face{font-family:'IBM Plex Sans'; font-style:normal; font-weight:600; font-display:swap; src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');}
-  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap; src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');}
-  @font-face{font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap; src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');}
-  :root{
-    --navy-deep:#0b1f33;
-    --navy-panel:#122c47;
-    --navy-line: rgba(226,232,240,0.09);
-    --chalk:#f4f2e9;
-    --chalk-dim:#a9bccd;
-    --amber:#f2b705;
-    --amber-dim:#c99a1f;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--navy-deep);
-    color:var(--chalk);
-    font-family:'IBM Plex Sans', sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit; text-decoration:none;}
-  
-  .grid-overlay{
-    position:fixed; inset:0; pointer-events:none; z-index:0;
-    background-image:
-      repeating-linear-gradient(0deg, var(--navy-line) 0 1px, transparent 1px 48px),
-      repeating-linear-gradient(90deg, var(--navy-line) 0 1px, transparent 1px 48px);
-    opacity:0.7;
-  }
-  .wrap{max-width:920px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
-
-  /* TOP NAV */
-  .topnav{
-    display:flex; justify-content:space-between; align-items:center;
-    position:sticky; top:0; z-index:5;
-    background:rgba(11,31,51,0.97); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-    padding:20px 0; border-bottom:1px solid var(--navy-line);
-    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em;
-  }
-  .topnav .brand{color:var(--amber); font-weight:600;}
-  .topnav-links{display:flex; gap:18px; flex-wrap:wrap;}
-  .topnav-links a{color:var(--chalk-dim); transition:color .15s;}
-  .topnav-links a:hover{color:var(--amber);}
-
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.72rem;
-    letter-spacing:0.16em;
-    text-transform:uppercase;
-    color:var(--amber);
-    display:flex; align-items:center; gap:10px;
-    margin-bottom:22px;
-  }
-  .eyebrow::before{
-    content:"";
-    width:22px; height:1px; background:var(--amber);
-    display:inline-block;
-  }
-
-  section{
-    position:relative;
-    scroll-margin-top:64px;
-    padding:88px 0 64px;
-    border-bottom:1px solid var(--navy-line);
-  }
-  section:last-of-type{border-bottom:none;}
-
-  /* HERO */
-  .hero{padding-top:70px;}
-  .hero h1{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700;
-    font-size:clamp(2.6rem, 7vw, 4.6rem);
-    letter-spacing:-0.01em;
-    line-height:0.98;
-  }
-  .hero .sub{
-    font-family:'IBM Plex Mono', monospace;
-    color:var(--chalk-dim);
-    font-size:clamp(0.95rem, 2vw, 1.15rem);
-    margin-top:18px;
-    letter-spacing:0.02em;
-  }
-  .hero p.lead{
-    max-width:52ch;
-    margin-top:26px;
-    font-size:1.08rem;
-    color:#dbe4ec;
-  }
-  .hero-actions{
-    display:flex;
-    gap:14px;
-    flex-wrap:wrap;
-    align-items:center;
-    margin-top:38px;
-  }
-  .cta{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    padding:14px 22px;
-    background:var(--amber);
-    color:#1a1305;
-    font-family:'IBM Plex Mono', monospace;
-    font-weight:500;
-    font-size:0.92rem;
-    border:1px solid var(--amber);
-    cursor:pointer;
-    transition:background .15s ease, color .15s ease;
-  }
-  .cta:hover{background:transparent; color:var(--amber);}
-  .cta.secondary{
-    background:var(--navy-panel);
-    color:var(--chalk);
-    border:1px solid rgba(242, 183, 5, 0.3);
-  }
-  .cta.secondary:hover{
-    border-color:var(--amber);
-    color:var(--amber);
-    background:rgba(242, 183, 5, 0.08);
-  }
-  .cta:focus-visible, a:focus-visible, button:focus-visible{
-    outline:2px solid var(--amber);
-    outline-offset:3px;
-  }
-  .cta .arrow{transition:transform .15s ease;}
-  .cta:hover .arrow{transform:translateX(3px);}
-
-  /* SPEC SHEET */
-  h2{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:600;
-    font-size:clamp(1.6rem, 3.4vw, 2.2rem);
-    margin-bottom:20px;
-  }
-  .specs{margin-top:34px; border-top:1px solid var(--navy-line);}
-  .spec-row{
-    display:grid;
-    grid-template-columns:220px 1fr;
-    gap:24px;
-    padding:18px 0;
-    border-bottom:1px solid var(--navy-line);
-  }
-  .spec-row .k{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.72rem;
-    letter-spacing:0.1em;
-    color:var(--amber);
-    text-transform:uppercase;
-    padding-top:2px;
-  }
-  .spec-row .v{font-size:1rem; color:#e7edf2;}
-  .lead-p{max-width:62ch; color:#c9d5df; margin-top:28px;}
-  .who{display:flex; align-items:center; gap:22px; margin-bottom:6px;}
-  .who img{width:96px; height:auto; flex:none;}
-  .who h2{margin-bottom:0;}
-  .text-link{display:inline-block; margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color:var(--amber); border-bottom:1px solid rgba(242,183,5,.4);}
-  .text-link:hover{border-color:var(--amber);}
-  .contact-alt{display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; margin-top:26px; font-family:'IBM Plex Mono', monospace; font-size:0.9rem; color:var(--chalk-dim);}
-  .contact-alt a{color:var(--chalk); border-bottom:1px solid rgba(242,183,5,.4);}
-  .contact-alt a:hover{color:var(--amber);}
-  .copy-btn{font:inherit; font-size:0.8rem; color:var(--chalk); background:var(--navy-panel); border:1px solid rgba(242,183,5,.3); padding:7px 12px; cursor:pointer;}
-  .copy-btn:hover{border-color:var(--amber); color:var(--amber);}
-
-
-  /* RESSOURCES (cours en PDF) */
-  .product{margin-top:36px; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:32px; align-items:center; border:1px solid var(--navy-line); background:var(--navy-panel); padding:26px;}
-  .product img{width:100%; height:auto; display:block; border:1px solid var(--navy-line);}
-  .product .tag{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--amber); letter-spacing:0.1em; text-transform:uppercase;}
-  .product h3{font-family:'Space Grotesk', sans-serif; font-size:1.35rem; font-weight:600; margin:8px 0 10px;}
-  .product p{color:#c9d5df; font-size:0.96rem;}
-  .product ul{list-style:none; margin:14px 0 0;}
-  .product li{font-size:0.92rem; color:#dbe4ec; padding:4px 0;}
-  .product li::before{content:"→ "; color:var(--amber);}
-  .product .price{font-family:'Space Grotesk', sans-serif; font-size:1.6rem; font-weight:700; margin-top:18px;}
-  .product .price small{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--chalk-dim); font-weight:400; margin-left:8px;}
-  .product .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;}
-  @media (max-width:720px){.product{grid-template-columns:1fr;}}
-
-  /* OFFRES / PROGRAMME / FAQ */
-  .offer-grid{
-    margin-top:36px;
-    display:grid;
-    grid-template-columns:1fr;
-    gap:1px;
-    background:var(--navy-line);
-    border:1px solid var(--navy-line);
-  }
-  .offer-item{
-    background:var(--navy-deep);
-    padding:26px 28px;
-    display:grid;
-    grid-template-columns:120px 1fr;
-    gap:20px;
-    align-items:start;
-  }
-  .offer-item .tag{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.72rem;
-    color:var(--chalk-dim);
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    padding-top:3px;
-  }
-  .offer-item h3{
-    font-family:'Space Grotesk', sans-serif;
-    font-size:1.15rem;
-    font-weight:600;
-    margin-bottom:8px;
-  }
-  .offer-item p{color:#c9d5df; font-size:0.96rem; max-width:52ch;}
-
-  /* FAQ */
-  .faq-item{
-    background:var(--navy-deep);
-    padding:26px 28px;
-  }
-  .faq-item h3{
-    font-family:'Space Grotesk', sans-serif;
-    font-size:1.1rem;
-    color:var(--chalk);
-    margin-bottom:8px;
-  }
-  .faq-item p{color:#c9d5df; font-size:0.95rem; max-width:56ch;}
-
-  /* ZONE D'INTERVENTION */
-  .zone-layout{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:40px;
-    align-items:center;
-    margin-top:30px;
-  }
-  .zone-text p{color:#c9d5df; max-width:44ch;}
-  .zone-text ul{margin-top:18px; list-style:none;}
-  .zone-text li{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.85rem;
-    color:var(--chalk-dim);
-    padding:7px 0;
-    border-top:1px solid var(--navy-line);
-  }
-  .zone-text li:last-child{border-bottom:1px solid var(--navy-line);}
-  .zone-text li span{color:var(--amber); margin-right:10px;}
-  .compass-wrap{display:flex; justify-content:center;}
-  .compass-wrap svg{width:100%; max-width:340px; height:auto;}
-  .arc{
-    stroke-dasharray:1000;
-    stroke-dashoffset:1000;
-    animation:draw 1.8s ease forwards;
-  }
-  .arc.a2{animation-delay:.25s;}
-  .arc.a3{animation-delay:.5s;}
-  .pin{
-    opacity:0;
-    animation:fadein .6s ease forwards;
-    animation-delay:1.4s;
-  }
-  @keyframes draw{to{stroke-dashoffset:0;}}
-  @keyframes fadein{to{opacity:1;}}
-  @media (prefers-reduced-motion: reduce){
-    .arc{animation:none; stroke-dashoffset:0;}
-    .pin{animation:none; opacity:1;}
-  }
-
-  /* CONTACT BLOCK */
-  .contact-block{
-    margin-top:34px;
-    border:1px solid var(--navy-line);
-    padding:44px 36px;
-  }
-  .contact-email{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:600;
-    font-size:clamp(1.3rem, 3.6vw, 1.9rem);
-    display:inline-block;
-    margin-top:12px;
-    border-bottom:2px solid var(--amber);
-    padding-bottom:2px;
-  }
-
-  /* FOOTER */
-  footer{
-    padding:40px 0 60px;
-    border-top:1px solid var(--navy-line);
-    margin-top:40px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.72rem;
-    color:var(--chalk-dim);
-    letter-spacing:0.04em;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-  }
-  .footer-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:15px;
-  }
-  .footer-nda{color:var(--chalk); opacity:.85; line-height:1.6;}
-  .legal{border-top:1px solid var(--navy-line); padding-top:12px;}
-  .legal summary{cursor:pointer; color:var(--chalk); width:max-content; list-style:none;}
-  .legal summary::-webkit-details-marker{display:none;}
-  .legal summary::before{content:"+"; color:var(--amber); display:inline-block; width:1.2em;}
-  .legal[open] summary::before{content:"−";}
-  .legal summary:hover{color:var(--amber);}
-  .legal dl{display:grid; grid-template-columns:200px 1fr; gap:10px 24px; margin-top:16px; line-height:1.6;}
-  .legal dt{color:var(--amber); text-transform:uppercase; letter-spacing:0.1em;}
-  .legal dd{color:#c9d5df; font-family:'IBM Plex Sans', sans-serif; font-size:0.82rem; letter-spacing:0;}
-  .legal a{border-bottom:1px solid rgba(242,183,5,.4);}
-  .legal a:hover{color:var(--amber);}
-
-  @media (max-width:720px){
-    .topnav{flex-direction:column; align-items:flex-start; gap:10px; padding:14px 0 12px;}
-    .topnav-links{flex-wrap:nowrap; overflow-x:auto; gap:16px; width:100%; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
-    .topnav-links::-webkit-scrollbar{display:none;}
-    .topnav-links a{white-space:nowrap; padding:4px 0;}
-    section{scroll-margin-top:96px;}
-    .who img{width:76px;}
-    .spec-row{grid-template-columns:1fr; gap:6px;}
-    .offer-item{grid-template-columns:1fr; gap:8px;}
-    .zone-layout{grid-template-columns:1fr; gap:20px;}
-    .compass-wrap{order:-1;}
-    .legal dl{grid-template-columns:1fr; gap:4px;}
-    .legal dd{margin-bottom:10px;}
-  }
-</style>
-<style>
-.doc{max-width:860px}
-.doc h2{margin-top:2.2rem}
-.doc h3{margin:1.6rem 0 .4rem}
-.doc p,.doc li{line-height:1.6}
-.doc ul{padding-left:1.2rem}
-.doc .note{font-size:.9rem;opacity:.8}
-.toc{columns:2;gap:2rem}
-@media(max-width:700px){.toc{columns:1}}
-.back{display:inline-block;margin:1rem 0 0}
-</style>
-<style id="menu-commun">
-  /* menu identique sur toutes les pages (25/11/2026) */
-  .topnav .brand{color:var(--chalk); font-weight:600; text-decoration:none;}
-  .topnav-links{align-items:center;}
-  .topnav-links a[aria-current="page"]{color:var(--amber);}
-  .topnav-links a.nav-cta{color:#1a1305; background:var(--amber); padding:6px 12px;}
-  .topnav-links a.nav-cta:hover{color:#1a1305; filter:brightness(1.08);}
-  @media (max-width:720px){
-    .topnav-links{flex-wrap:wrap; overflow:visible; gap:8px 16px;}
-    section{scroll-margin-top:128px;}
-  }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="grid-overlay" aria-hidden="true"></div>
-<main class="wrap">
-  <header class="topnav">
-    <a class="brand" href="/">SEITZ FORMATION</a>
-    <nav class="topnav-links" aria-label="Menu principal">
-      <a href="/#offre">Formations</a>
-      <a href="/exercices.html">Exercices</a>
-      <a href="/videos">Vidéos</a>
-      <a href="/boutique">Boutique</a>
-      <a href="https://cours.seitzformation.fr/">J’ai un code</a>
-      <a class="nav-cta" href="/#contact">Contact</a>
-    </nav>
-  </header>
 
-  <section class="doc">
-    <p class="eyebrow">Vente en ligne</p>
-    <h1 style="font-size:clamp(2rem,5vw,3rem)">Conditions générales de vente</h1>
-    <p class="note">Version du 28 décembre 2026, complétée pour la boutique SEITZ FORMATION.</p>
-    <p style="margin-top:1.2rem">Les conditions dépendent de l’endroit où vous achetez :</p>
-    <ul style="margin-top:.6rem">
+<header class="entete">
+  <div class="cadre entete-in">
+    <a class="marque" href="./">SEITZ FORMATION</a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="https://cours.seitzformation.fr/livres">Livres</a>
+      <a href="./#cours">Cours<span> en ligne</span></a>
+      <a href="formations">Formations</a>
+      <a href="gratuit">Gratuit</a>
+      <a class="ordi" href="./#contact">Contact</a>
+    </nav>
+    <a class="btn btn-plein btn-code" href="https://cours.seitzformation.fr/">J’ai un code</a>
+  </div>
+</header>
+
+<main>
+
+<section class="bandeau sombre bandeau-court">
+  <div class="cadre">
+    <p class="surtitre">Vente en ligne</p>
+    <h1>Conditions générales de vente</h1>
+    <p class="chapo">Version du 28 décembre 2026, complétée pour la boutique SEITZ FORMATION.</p>
+  </div>
+</section>
+
+<section class="bloc">
+  <div class="cadre">
+    <div class="prose">
+    <p>Les conditions dépendent de l’endroit où vous achetez :</p>
+    <ul>
       <li><strong>Livres, chapitres et packs en PDF, sur notre boutique</strong> (cours.seitzformation.fr/livres) : <a href="https://cours.seitzformation.fr/conditions-pdf">conditions de vente des PDF</a>, résumées à l’article 13.</li>
       <li><strong>Accès en ligne aux cours, à la révision et aux TP</strong> (cours.seitzformation.fr/acheter) : <a href="https://cours.seitzformation.fr/conditions">conditions de vente de l’accès en ligne</a>, résumées à l’article 14.</li>
       <li><strong>PDF achetés sur Payhip</strong> : les articles 1 à 12 ci-dessous.</li>
@@ -432,22 +84,22 @@
 
     <h2>9. Garantie légale de conformité</h2>
     <p>Le client bénéficie de la garantie légale de conformité des contenus numériques (articles L224-25-12 et suivants du Code de la consommation). Si un fichier est défectueux, illisible ou ne correspond pas à sa description, SEITZ FORMATION le remplace ou, à défaut, le rembourse, sur simple demande à <a href="mailto:contact@seitzformation.fr">contact@seitzformation.fr</a>, dans un délai maximal de 30 jours à compter de la demande. Le client bénéficie également de la garantie légale des vices cachés (articles 1641 et suivants du Code civil). Les fichiers sont au format PDF et se lisent avec tout lecteur PDF courant.</p>
-    <div style="border:1px solid currentColor; padding:1rem 1.2rem; margin:1rem 0">
+    <div class="encadre">
       <p>Le consommateur dispose d’un délai de deux ans à compter de la fourniture du contenu numérique ou du service numérique pour obtenir la mise en œuvre de la garantie légale de conformité en cas d’apparition d’un défaut de conformité. Durant un délai d’un an à compter de la date de fourniture, le consommateur n’est tenu d’établir que l’existence du défaut de conformité et non la date d’apparition de celui-ci.</p>
-      <p style="margin-top:.7rem">La garantie légale de conformité emporte obligation de fournir toutes les mises à jour nécessaires au maintien de la conformité du contenu numérique ou du service numérique.</p>
-      <p style="margin-top:.7rem">La garantie légale de conformité donne au consommateur droit à la mise en conformité du contenu numérique ou du service numérique sans retard injustifié suivant sa demande, sans frais et sans inconvénient majeur pour lui.</p>
-      <p style="margin-top:.7rem">Le consommateur peut obtenir une réduction du prix en conservant le contenu numérique ou le service numérique ou il peut mettre fin au contrat en se faisant rembourser intégralement contre renoncement au contenu numérique ou au service numérique, si :</p>
-      <p style="margin-top:.7rem">1° Le professionnel refuse de mettre le contenu numérique ou le service numérique en conformité ;</p>
-      <p style="margin-top:.7rem">2° La mise en conformité du contenu numérique ou du service numérique est retardée de manière injustifiée ;</p>
-      <p style="margin-top:.7rem">3° La mise en conformité du contenu numérique ou du service numérique ne peut intervenir sans frais imposés au consommateur ;</p>
-      <p style="margin-top:.7rem">4° La mise en conformité du contenu numérique ou du service numérique occasionne un inconvénient majeur pour le consommateur ;</p>
-      <p style="margin-top:.7rem">5° La non-conformité du contenu numérique ou du service numérique persiste en dépit de la tentative de mise en conformité du professionnel restée infructueuse.</p>
-      <p style="margin-top:.7rem">Le consommateur a également droit à une réduction du prix ou à la résolution du contrat lorsque le défaut de conformité est si grave qu’il justifie que la réduction du prix ou la résolution du contrat soit immédiate. Le consommateur n’est alors pas tenu de demander la mise en conformité du contenu numérique ou du service numérique au préalable.</p>
-      <p style="margin-top:.7rem">Dans les cas où le défaut de conformité est mineur, le consommateur n’a droit à l’annulation du contrat que si le contrat ne prévoit pas le paiement d’un prix.</p>
-      <p style="margin-top:.7rem">Toute période d’indisponibilité du contenu numérique ou du service numérique en vue de sa remise en conformité suspend la garantie qui restait à courir jusqu’à la fourniture du contenu numérique ou du service numérique de nouveau conforme.</p>
-      <p style="margin-top:.7rem">Les droits mentionnés ci-dessus résultent de l’application des articles L. 224-25-1 à L. 224-25-31 du code de la consommation.</p>
-      <p style="margin-top:.7rem">Le professionnel qui fait obstacle de mauvaise foi à la mise en œuvre de la garantie légale de conformité encourt une amende civile d’un montant maximal de 300 000 euros, qui peut être porté jusqu’à 10 % du chiffre d’affaires moyen annuel (article L. 242-18-1 du code de la consommation).</p>
-      <p style="margin-top:.7rem">Le consommateur bénéficie, en outre, de la garantie légale des vices cachés en application des articles 1641 à 1649 du code civil, pendant une durée de deux ans à compter de la découverte du défaut. Cette garantie donne droit à une réduction de prix si le contenu numérique ou le service numérique est conservé ou à un remboursement intégral contre renonciation au contenu numérique ou au service numérique.</p>
+      <p>La garantie légale de conformité emporte obligation de fournir toutes les mises à jour nécessaires au maintien de la conformité du contenu numérique ou du service numérique.</p>
+      <p>La garantie légale de conformité donne au consommateur droit à la mise en conformité du contenu numérique ou du service numérique sans retard injustifié suivant sa demande, sans frais et sans inconvénient majeur pour lui.</p>
+      <p>Le consommateur peut obtenir une réduction du prix en conservant le contenu numérique ou le service numérique ou il peut mettre fin au contrat en se faisant rembourser intégralement contre renoncement au contenu numérique ou au service numérique, si :</p>
+      <p>1° Le professionnel refuse de mettre le contenu numérique ou le service numérique en conformité ;</p>
+      <p>2° La mise en conformité du contenu numérique ou du service numérique est retardée de manière injustifiée ;</p>
+      <p>3° La mise en conformité du contenu numérique ou du service numérique ne peut intervenir sans frais imposés au consommateur ;</p>
+      <p>4° La mise en conformité du contenu numérique ou du service numérique occasionne un inconvénient majeur pour le consommateur ;</p>
+      <p>5° La non-conformité du contenu numérique ou du service numérique persiste en dépit de la tentative de mise en conformité du professionnel restée infructueuse.</p>
+      <p>Le consommateur a également droit à une réduction du prix ou à la résolution du contrat lorsque le défaut de conformité est si grave qu’il justifie que la réduction du prix ou la résolution du contrat soit immédiate. Le consommateur n’est alors pas tenu de demander la mise en conformité du contenu numérique ou du service numérique au préalable.</p>
+      <p>Dans les cas où le défaut de conformité est mineur, le consommateur n’a droit à l’annulation du contrat que si le contrat ne prévoit pas le paiement d’un prix.</p>
+      <p>Toute période d’indisponibilité du contenu numérique ou du service numérique en vue de sa remise en conformité suspend la garantie qui restait à courir jusqu’à la fourniture du contenu numérique ou du service numérique de nouveau conforme.</p>
+      <p>Les droits mentionnés ci-dessus résultent de l’application des articles L. 224-25-1 à L. 224-25-31 du code de la consommation.</p>
+      <p>Le professionnel qui fait obstacle de mauvaise foi à la mise en œuvre de la garantie légale de conformité encourt une amende civile d’un montant maximal de 300 000 euros, qui peut être porté jusqu’à 10 % du chiffre d’affaires moyen annuel (article L. 242-18-1 du code de la consommation).</p>
+      <p>Le consommateur bénéficie, en outre, de la garantie légale des vices cachés en application des articles 1641 à 1649 du code civil, pendant une durée de deux ans à compter de la découverte du défaut. Cette garantie donne droit à une réduction de prix si le contenu numérique ou le service numérique est conservé ou à un remboursement intégral contre renonciation au contenu numérique ou au service numérique.</p>
     </div>
 
     <h2>10. Données personnelles</h2>
@@ -462,7 +114,7 @@
 
     <h2>13. PDF achetés sur notre boutique</h2>
     <p>Pour un PDF acheté sur <a href="https://cours.seitzformation.fr/livres">cours.seitzformation.fr/livres</a>, le contrat est formé par les <a href="https://cours.seitzformation.fr/conditions-pdf">conditions de vente des PDF</a>, acceptées à la commande et remises avec la confirmation. En résumé :</p>
-    <ul style="margin-top:.6rem">
+    <ul>
       <li><strong>Vendeur :</strong> SEITZ FORMATION (coordonnées à l’article 1). TVA non applicable, art. 293 B du CGI.</li>
       <li><strong>Paiement :</strong> par carte bancaire chez Stripe, en une fois. SEITZ FORMATION ne reçoit pas le numéro de carte.</li>
       <li><strong>Livraison :</strong> téléchargement dès le paiement confirmé, 10 fois par fichier pendant 12 mois. L’adresse e-mail de l’acheteur, une référence et la date de la commande sont écrites en bas de chaque page.</li>
@@ -473,56 +125,76 @@
 
     <h2>14. Accès en ligne acheté sur notre boutique</h2>
     <p>Pour un accès acheté sur <a href="https://cours.seitzformation.fr/acheter">cours.seitzformation.fr/acheter</a>, le contrat est formé par les <a href="https://cours.seitzformation.fr/conditions">conditions de vente de l’accès en ligne</a>, acceptées à la commande et remises avec la confirmation. En résumé :</p>
-    <ul style="margin-top:.6rem">
+    <ul>
       <li><strong>Vendeur et paiement :</strong> comme à l’article 13. Le prix est payé une seule fois, sans renouvellement automatique.</li>
       <li><strong>Accès :</strong> un code personnel, pour la durée choisie à la commande, sur 3 appareils au total.</li>
       <li><strong>Rétractation :</strong> 14 jours, tant que vous n’avez ouvert aucune page du lot. Avec votre accord donné à la commande, ce droit prend fin, lot par lot, à la première page ouverte. Pour renoncer : <a href="https://cours.seitzformation.fr/retractation">« Renoncer au contrat ici »</a>.</li>
       <li><strong>Garantie légale et médiateur :</strong> l’encadré de l’article 9 et les coordonnées de CM2C à l’article 11 s’appliquent aussi.</li>
     </ul>
-    <p><a class="back" href="/">← Retour au site</a></p>
-  </section>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <div class="footer-row">
-      <span>SEITZ FORMATION — EURL au capital de 500 €</span>
-      <span>SIREN 108 720 871</span>
-    </div>
-    <p class="footer-nda">Organisme de formation enregistré sous le numéro 28140495014 auprès du préfet de région Normandie. Cet enregistrement ne vaut pas agrément de l'État.</p>
-    <div class="footer-row" style="color: var(--chalk-dim); opacity: 0.8;">
-      <span>Formateur indépendant · Mathématiques &amp; Sciences Physiques · Tourville-sur-Odon (14210)</span>
-      <span><a href="cgv.html" style="color:inherit">CGV</a> · © 2026 Seitz Formation</span>
-    </div>
-    <details class="legal" id="mentions-legales">
-      <summary>Mentions légales</summary>
-      <dl>
-        <dt>Éditeur</dt>
-        <dd>SEITZ FORMATION, EURL au capital de 500 €<br>Siège social : 3 allée du Pressoir, 14210 Tourville-sur-Odon<br>SIREN 108 720 871 — RCS Caen<br>Tél. 06 30 14 30 83 — <a href="mailto:contact@seitzformation.fr">contact@seitzformation.fr</a></dd>
-        <dt>Directeur de la publication</dt>
-        <dd>Thomas Seitz, gérant</dd>
-        <dt>Déclaration d'activité</dt>
-        <dd>Organisme de formation enregistré sous le numéro 28140495014 auprès du préfet de région Normandie. Cet enregistrement ne vaut pas agrément de l'État.</dd>
-        <dt>Hébergement</dt>
-        <dd>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis — +1 415 857 5430<br>Boutique et cours en ligne (cours.seitzformation.fr) : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis — +1 888 993 5273</dd>
-        <dt>Données personnelles</dt>
-        <dd>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. La plateforme Payhip peut déposer ses propres cookies lors d’une commande passée chez elle, selon sa politique de confidentialité. Pour un achat sur notre boutique, les données utilisées sont décrites dans ses conditions de vente. Les informations que vous envoyez par e-mail servent uniquement à répondre à votre demande et ne sont jamais transmises à des tiers. L'assistant en ligne transmet les messages que vous y saisissez à Claude, service d'Anthropic établi aux États-Unis (transfert de données hors de l'Union européenne), uniquement pour générer une réponse ; aucune donnée n'est transmise tant que vous n'envoyez pas de message, ce site ne conserve pas ces échanges et n'utilise ni cookie ni stockage dans votre navigateur pour cela. Ne saisissez pas de données personnelles dans l'assistant. Vous pouvez demander à les consulter, les rectifier ou les supprimer en écrivant à <a href="mailto:contact@seitzformation.fr">contact@seitzformation.fr</a>, et introduire une réclamation auprès de la CNIL.</dd>
-        <dt>Vente en ligne</dt>
-        <dd>Les livres en PDF et l’accès aux cours en ligne sont vendus sur la boutique SEITZ FORMATION, <a href="https://cours.seitzformation.fr/livres">cours.seitzformation.fr</a> (paiement par Stripe, hébergement par Cloudflare). Le livre de physique-chimie est aussi vendu sur la plateforme Payhip. Les conditions de chaque vente sont sur la page <a href="cgv.html">conditions générales de vente</a>.</dd>
-        <dt>Propriété intellectuelle</dt>
-        <dd>Les textes et documents de ce site, dont la plaquette, appartiennent à SEITZ FORMATION. Toute reproduction nécessite son accord préalable.</dd>
-      </dl>
-    </details>
-  </footer>
 </main>
-<script>
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var t = b.getAttribute('data-copy'), label = b.textContent;
-      var done = function () { b.textContent = 'Adresse copiée ✓'; setTimeout(function () { b.textContent = label; }, 1800); };
-      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { window.prompt('Adresse e-mail :', t); });
-      else window.prompt('Adresse e-mail :', t);
-    });
-  });
-</script>
+
+<footer class="pied">
+  <div class="cadre">
+    <div class="pied-cols">
+      <div>
+        <a class="marque" href="./">SEITZ FORMATION</a>
+        <p>Formateur indépendant en mathématiques et sciences physiques. Normandie, près de Caen.</p>
+      </div>
+      <div>
+        <h2>Livres</h2>
+        <ul>
+          <li><a href="https://cours.seitzformation.fr/livres">La boutique</a></li>
+          <li><a href="boutique">Choisir un livre</a></li>
+          <li><a href="livre-pc">Compléments du livre</a></li>
+          <li><a href="cgv.html">Conditions de vente</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Cours en ligne</h2>
+        <ul>
+          <li><a href="https://cours.seitzformation.fr/acheter">Accès personnel</a></li>
+          <li><a href="https://cours.seitzformation.fr/">J’ai un code</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Formations</h2>
+        <ul>
+          <li><a href="formations">Les formations</a></li>
+          <li><a href="plaquette-2026-2027.pdf">Plaquette (PDF)</a></li>
+          <li><a href="./#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Gratuit</h2>
+        <ul>
+          <li><a href="gratuit">Pour essayer</a></li>
+          <li><a href="exercices.html">Tous les exercices</a></li>
+          <li><a href="videos">Vidéos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Suivre</h2>
+        <ul>
+          <li><a href="https://www.youtube.com/@SEITZFORMATION" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.tiktok.com/@seitz.formation" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.instagram.com/seitz.formation" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/seitz.formation" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.linkedin.com/in/thomas-seitz-formation" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-legal">
+      <p>SEITZ FORMATION, EURL au capital de 500 € · SIREN 108 720 871 · © 2026 Thomas Seitz – SEITZ FORMATION</p>
+      <p>Organisme de formation enregistré sous le numéro 28140495014 auprès du préfet de région Normandie. Cet enregistrement ne vaut pas agrément de l’État.</p>
+      <p><a href="./#mentions-legales">Mentions légales</a> · <a href="cgv.html">Conditions générales de vente</a></p>
+    </div>
+  </div>
+</footer>
+
 <script src="chat.js" defer></script>
 </body>
 </html>
