@@ -732,9 +732,6 @@ details.an>summary small{color:var(--gris);font-size:15px}
 .fixe{position:sticky;top:0;z-index:5;display:flex;align-items:stretch;background:var(--panneau)}
 .fixe .etapes{position:static;flex:1;min-width:0;padding-inline-end:16px;scrollbar-width:none}.fixe .etapes::-webkit-scrollbar{display:none}
 .fixe p{flex:1;min-width:0;margin:0;padding-block:13px;padding-inline-end:12px;color:var(--craie2);font-weight:600;font-size:15px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fixe .menu{flex:none;display:flex;align-items:center;gap:9px;min-height:48px;border:0;border-radius:0;background:var(--ambre);color:var(--nuit);font-weight:700;font-size:16px;padding:0 max(16px,env(safe-area-inset-right)) 0 14px}
-.fixe .menu:focus-visible{outline:3px solid #fff;outline-offset:-5px}
-.fixe .menu i{width:18px;height:12px;border:solid currentColor;border-width:2px 0;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
 .en-serie .rv{min-height:calc(100dvh - 208px)}
 /* Matières d'un code : cases à toucher (formateur), boutons de matière (apprenti) */
 fieldset.mats:not(.bord){border:0;margin:0;padding:0;min-width:0}
@@ -779,7 +776,7 @@ dialog.qr .montrer{position:static;margin:4px 0}
 .retirer{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.retirer input{width:22px;height:22px}
 /* Après l'avis du 24/12 : barre sans texte coupé, tableaux en blocs, un seul départ, saisie du code plus visible */
 @media(max-width:560px){
-.fixe .menu span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.fixe .menu{width:54px;justify-content:center;padding:0}
+
 .fixe .etapes{flex-wrap:wrap;padding-inline:6px}.fixe .etapes a,.fixe .etapes a:first-child{margin:0;padding:12px 9px;font-size:15px}
 .pile,.pile table,.pile tbody,.pile tr,.pile td,.pile tr:nth-child(n)>th{display:block;width:auto;min-width:0;white-space:normal}
 .defile.pile{overflow:visible;background:none}.pile table{border:0;background:none}
@@ -848,7 +845,7 @@ dialog.qr .montrer{position:static;margin:4px 0}
 #loupe nav{position:sticky;top:0;z-index:2;display:flex;gap:8px;justify-content:flex-end;padding:10px;background:#fff}#loupe nav button{position:static}#loupe #figure{padding-top:0;max-height:calc(92dvh - 100px)}#loupe .glisse{margin:0;padding-inline:16px}#loupe .glisse::after{content:" ↔"}#loupe.entier svg{width:100%}
 .ailleurs{margin-top:34px;border-top:3px solid var(--ambre)}.ailleurs>h2{font-size:23px;color:var(--marine);padding-block:16px 4px}.ailleurs>h2 small{font:400 15px "IBM Plex Sans",sans-serif;color:var(--gris);margin-inline-start:12px}.ailleurs .theme{font-size:20px;padding-top:20px;border-bottom-width:1px}
 .deja{padding-block:22px 26px}.deja [data-code] span{font-size:15px}
-@media(max-width:400px){.fixe .etapes a,.fixe .etapes a:first-child{padding:12px 6px;font-size:14px;letter-spacing:-.01em}.fixe .etapes{flex-wrap:nowrap;padding-inline:4px}.fixe .menu{width:46px}}
+@media(max-width:400px){.fixe .etapes a,.fixe .etapes a:first-child{padding:12px 6px;font-size:14px;letter-spacing:-.01em}.fixe .etapes{flex-wrap:nowrap;padding-inline:4px}}
 @media(max-width:560px){.seg:has(label:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}.seg:has(label:nth-child(4)) span{height:100%;border:0;border-top:1px solid #c8cfd8}.seg:has(label:nth-child(4)) label:nth-child(even) span{border-inline-start:1px solid #c8cfd8}.seg:has(label:nth-child(4)) label:nth-child(-n+2) span{border-top:0}.seg label:nth-child(odd):last-child:nth-child(n+4){grid-column:1/-1}}
 @media(max-height:520px) and (orientation:landscape){.en-serie .rv{min-height:0;max-width:760px}.en-serie .barre{display:none}.en-serie .fixe{position:static}.rv-carte{min-height:150px;padding:12px 18px}.rv-bas{padding:8px 0}.rv-bas button{min-height:46px;font-size:16px}.rv-haut{margin-bottom:4px}}
 
@@ -894,7 +891,21 @@ body:has(.lance) .pied{display:none}
 .chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.chiffres li{background:var(--ciel);border-radius:10px;padding:12px 10px;font-size:14px;line-height:1.3;color:var(--gris)}.chiffres b{display:block;font:700 26px/1.2 var(--titre);color:var(--marine)}.chiffres b small{font:400 14px "IBM Plex Sans",sans-serif;color:var(--gris)}
 .chaps{margin-top:8px!important}.chaps a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;padding:12px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--trait)}.chaps b{color:var(--marine);font-weight:600;line-height:1.3}.chaps span{color:var(--gris);font-size:15px;white-space:nowrap}.chaps .avance{grid-column:1/-1}
 .avance{display:block;height:6px;border-radius:3px;background:#e1e6ed;overflow:hidden}.avance i{display:block;height:100%;border-radius:3px;background:var(--vert)}
-.volet>summary .avance{flex:0 0 100%;margin:4px 0 0 22px;max-width:calc(100% - 22px)}
+/* l'accueil de l'apprenti : une tuile par chapitre ; dépliée, elle prend toute la largeur */
+.tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:12px;padding:12px max(5vw,16px,env(safe-area-inset-left)) 20px max(5vw,16px,env(safe-area-inset-right))}
+.tuiles>.volet{border:1px solid #d5dae1;border-radius:10px;background:#fff;overflow:hidden;min-width:0}
+.tuiles>.volet>summary{height:100%;min-height:128px;padding:12px;display:flex;flex-flow:column;align-items:stretch;justify-content:flex-start;gap:6px;background:none}
+.tuiles>.volet>summary>span{padding:0;font:700 16.5px/1.24 var(--titre);overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:15 6 5;-webkit-hyphenate-limit-before:6}.tuiles>.volet>summary>span::before{display:none}
+.tuiles .rep{display:block;hyphens:none;padding:0!important;margin-bottom:3px;font:700 13px/1.3 "IBM Plex Sans",sans-serif!important;color:var(--or)!important}
+.tuiles>.volet>summary>small{padding:0;margin-top:auto;font-size:14px}.tuiles .go{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;border-radius:6px;background:var(--ambre);color:var(--nuit);font:700 16px "IBM Plex Sans",sans-serif;text-decoration:none}
+.tuiles>.ici{border:2px solid var(--ambre)}.tuiles>.ici>summary{background:var(--creme)}.tuiles>.ici>summary>small{color:var(--or);font-weight:700}
+.tuiles>.volet[open]{grid-column:1/-1;border-color:var(--marine)}.tuiles>.volet[open]>summary{height:auto;min-height:0;background:var(--ciel);position:relative;padding-inline-end:44px}.tuiles>.volet[open]>summary::after{content:"";position:absolute;right:18px;top:22px;width:10px;height:10px;border:solid var(--or);border-width:3px 0 0 3px;transform:rotate(45deg)}
+.tuiles>.volet[open]>summary>small{margin-top:2px}.tuiles>.volet[open]>summary>.go{align-self:flex-start;padding-inline:24px}.tuiles>.volet .bord{padding-inline:14px}
+@media(hover:hover){.tuiles>.volet:not([open])>summary:hover{background:var(--ciel)}}
+@media(min-width:700px){.tuiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1000px){.tuiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* le retour à la liste */
+.fil{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-14px 0 2px -5px;color:var(--craie2);font-weight:600;font-size:15.5px;text-decoration:none}.fil svg{width:18px;height:18px}.fil:hover{color:var(--craie);text-decoration:underline;text-underline-offset:4px}
+.tete.mince{padding-block:4px}.tete.mince .fil{margin-block:0}#tous{display:none!important}
 .mescodes li button{width:100%;text-align:start;margin-bottom:8px}.mescodes b,.mescodes span{display:block}.mescodes span{font-weight:400;color:var(--gris)}
 .liste li.fait .num::after{content:"✓";display:block;width:22px;height:22px;margin-top:6px;border-radius:50%;background:var(--vert);color:#fff;font:700 14px/22px "IBM Plex Sans",sans-serif;text-align:center}
 .finch{margin:30px 0 0;padding:18px;border-radius:10px;background:var(--menthe);max-width:720px}.tp .finch h2{font-size:21px;color:var(--vert);margin:0 0 12px;border:0;padding:0}.finch p{margin:10px 0 0}.finch a{display:inline-flex;align-items:center;min-height:44px;color:var(--vert);font-weight:600;text-underline-offset:4px}.finch .avance{background:#cde5d9}
@@ -920,6 +931,7 @@ body.charge::before{content:"";position:fixed;inset:0 auto auto 0;height:3px;wid
 /* tablette : les trois pages sont en haut ; en bas, seulement précédent et suivant dans un cours */
 @media(min-width:761px) and (pointer:coarse){.app:not(:has(#barre.lecture)){padding-bottom:0}.app #barre.onglets{display:none!important}.app #barre.lecture{grid-template-columns:72px auto minmax(0,440px)!important;justify-content:space-between}#barre.lecture [data-b=sommaire]{border:0!important;min-width:200px}}
 @media(max-width:760px){
+.lit #logo,.fil,.tete.mince{display:none!important}.lit #tous{display:inline-flex!important;gap:6px;margin-inline-start:-5px;color:var(--craie);font:600 17px "IBM Plex Sans",sans-serif}
 .app main:has(.rd)~.pied{display:none}
 .app .pied{margin-top:20px}
 .app .tete:not(:has(.conseil,+.appli,+.mats)){padding-block:14px 16px}.app .tete:not(:has(.conseil)) h1{font-size:26px;line-height:1.18}.app .tete:not(:has(.conseil)) p{font-size:15px;margin-top:6px}
@@ -936,8 +948,52 @@ body.charge::before{animation:ap-c 2.4s ease-out both}@keyframes ap-c{from{trans
 @media(max-width:760px){dialog.som[open]{animation:ap-s .24s cubic-bezier(.2,.8,.3,1)}dialog.som[open]::backdrop{animation:ap-o .2s}@keyframes ap-s{from{transform:translateY(100%)}}}
 }
 @media print{#barre,.liens,.finch,.coupe{display:none!important}.app{padding:0}}
+
+/* Espace formateur : une tuile par classe, puis une tuile par matière */
+.hors{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#classes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:12px}#classes>p{grid-column:1/-1}
+.classe{position:relative;margin:0;padding:12px;min-width:0;background:#fff}
+.classe .tetec{display:flex;flex-flow:column;align-items:stretch;gap:3px;height:100%}
+.tetec .porte{margin:0;font-size:13.5px;line-height:1.3}.classe h2{margin:0;font-size:20px;line-height:1.2}
+.classe h2 button{all:unset;cursor:pointer;display:block;overflow-wrap:anywhere;color:var(--marine)}.classe h2 button::after{content:"";position:absolute;inset:0;border-radius:10px}
+.classe h2 button:focus-visible::after{outline:3px solid #2f7be0;outline-offset:2px}
+.matc{margin:0;color:var(--gris);font-size:14px;line-height:1.4}.ns{white-space:nowrap}.ouverte .matc{margin-inline-end:-76px}.signes{margin:0;padding-top:5px;display:flex;flex-wrap:wrap;gap:6px}
+.signe{border-radius:99px;padding:2px 9px;font-size:13px;line-height:1.4;font-weight:600;background:#e9ecf0;color:#3d4653}.signe.lie{background:#edf1f9;color:var(--marine)}.signe.or{background:var(--creme);color:var(--or)}.signe.rouge{background:#fdeee9;color:var(--rouge)}
+.classe.close:not(.ouverte),.classe.expiree:not(.ouverte){background:#f4f5f7}
+.classe.ouverte{grid-column:1/-1;border:2px solid var(--marine);background:#f8f9fc;padding:14px}
+.ouverte .tetec{position:relative;height:auto;padding-inline-end:76px}.ouverte h2{font-size:24px}.ouverte h2 button::before{content:"Fermer";position:absolute;right:0;top:0;font:600 15px/1.4 "IBM Plex Sans",sans-serif;text-decoration:underline;text-underline-offset:4px}
+.ouverte .resume{margin:8px 0 12px;font-size:14.5px}
+.quatre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quatre button{display:flex;align-items:center;gap:9px;min-height:58px;padding:9px 10px;border-radius:8px;text-align:start;font-weight:600;font-size:15px;line-height:1.25}
+.quatre svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.classe .quatre .voit::after{display:none}.classe .quatre .voit[aria-expanded=true]{box-shadow:inset 0 -4px 0 var(--ambre)}
+.petits{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:6px}.petits .lecode{font-size:26px;margin:0}
+.classe .petits button{display:flex;align-items:center;width:auto;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--marine);font-weight:600;font-size:15.5px;text-decoration:underline;text-underline-offset:4px}.petits .reglages[aria-expanded=true]{color:var(--or)}
+.regles{margin-top:4px;padding-top:4px;border-top:1px solid var(--trait)}
+.titremat{margin:18px 0 8px;color:var(--or);font:700 14px/1.3 "IBM Plex Sans",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.tuilesm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row dense;gap:10px}
+.tuilem{display:flex;flex-flow:column;min-width:0;border:1px solid #d5dae1;border-radius:10px;background:#fff;overflow:hidden}
+.tuilem>.deroule.mat{flex:1 0 auto;display:flex;flex-flow:column;gap:3px;min-height:104px;margin:0;padding:11px 12px;border-radius:0;background:none}.tuilem>.deroule.mat::after{display:none}
+.tuilem>.deroule b{font-size:17px;line-height:1.2;overflow-wrap:break-word}.tuilem>.deroule small{font-size:14px;font-weight:400}
+.tuilem i{display:block;height:5px;margin-top:auto;border-radius:3px;background:#e3e8ef;overflow:hidden}.tuilem u{display:block;height:100%;border-radius:3px;background:#1f6f3d}.tuilem.partie u{background:var(--ambre)}
+.tuilem.fermee{background:#f4f5f7}.tuilem.fermee b{color:var(--gris)}
+.tuilem>.chap{margin:0;padding:0 12px;border-top:1px solid var(--trait)}.tuilem>.chap .ligne{border:0;padding:0}.tuilem:not(.depliee)>.chap small{display:none}
+.tuilem.depliee{grid-column:1/-1;border-color:var(--marine)}.tuilem.depliee>.deroule.mat{min-height:0;background:var(--ciel);padding-inline-end:44px}.tuilem.depliee>.deroule.mat::after{display:block;top:22px;transform:rotate(225deg)}.tuilem.depliee i{margin-top:6px}
+.classe .tuilem>fieldset.serie{margin:12px 0 0;padding:0 12px 14px}
+@media(max-width:380px){.quatre button{gap:7px;padding-inline:8px;font-size:14px}}
+@media(hover:hover){.classe:not(.ouverte):hover,.tuilem:not(.depliee)>.deroule:hover{background:var(--ciel)}}
+@media(min-width:700px){#classes{grid-template-columns:repeat(3,minmax(0,1fr))}.quatre{grid-template-columns:repeat(4,minmax(0,1fr))}.tuilesm{grid-template-columns:repeat(3,minmax(0,1fr))}.classe.ouverte{padding:18px 20px}}
+@media(min-width:1000px){#classes{grid-template-columns:repeat(5,minmax(0,1fr))}.tuilesm{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Le menu principal */
+#logo{display:inline-flex;align-items:center;gap:8px}#logo svg{flex:none}
+.versmenu{display:flex;align-items:center;gap:6px;min-height:44px;background:var(--nuit);color:var(--craie);font-weight:600;text-decoration:none}.versmenu svg{margin-inline-start:-5px}
+.menup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:18px 28px}
+.menup .tuilep{display:flex;flex-flow:column;align-items:flex-start;gap:4px;min-height:132px;padding:14px;border:1px solid #d5dae1;border-radius:10px;background:#fff;color:var(--marine);text-align:start;text-decoration:none;font-weight:400}
+.tuilep svg{width:30px;height:30px;flex:none;margin-bottom:auto;fill:none;stroke:var(--or);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.tuilep b{margin-top:8px;font:700 18px/1.2 var(--titre)}.tuilep span{color:var(--gris);font-size:14px;line-height:1.35}
+.menup .or{border:2px solid var(--ambre);background:var(--creme)}
+@media(hover:hover){.menup .tuilep:hover{background:var(--ciel)}}
+@media(min-width:700px){.menup{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1000px){.menup{grid-template-columns:repeat(5,minmax(0,1fr))}}
 /* Propre à la démo */
-#bascule,.mescodes,#poste,#appel,#coupe,.avis,.finavis,.signaler,#fincours,#fincours+.note,[data-signaler]{display:none!important}
+#bascule,.mescodes,#poste,#appel,#coupe,.avis,.finavis,.signaler,#fincours,#fincours+.note,.menup+.note,[data-signaler]{display:none!important}
 .demo-tete{background:#f2b705;color:#0b1f33;font:600 15px/1.35 "IBM Plex Sans","Segoe UI",sans-serif}
 .demo-tete>div{display:flex;align-items:center;gap:6px 18px;padding-block:6px}
 .demo-tete span{flex:1}
@@ -953,7 +1009,7 @@ body.charge::before{animation:ap-c 2.4s ease-out both}@keyframes ap-c{from{trans
 :focus-visible{outline-offset:2px}
 </style></head><body>
 <div class="demo-tete"><div class="bord"><span>Démo gratuite : une notion, un exercice, quatre cartes.</span><a href="./">Quitter</a></div></div>
-<header class="haut bord"><b><a id="logo" href="#">SEITZ FORMATION</a></b><span id="qui"></span><nav class="liens" id="liens" aria-label="Vos pages"></nav><button id="bascule">Espace formateur</button></header>
+<header class="haut bord"><b><a id="logo" href="#menu" aria-label="SEITZ FORMATION, menu principal"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>SEITZ FORMATION</a><a id="tous" href="#" hidden></a></b><span id="qui"></span><nav class="liens" id="liens" aria-label="Vos pages"></nav><button id="bascule">Espace formateur</button></header>
 <div class="poste bord" id="poste" hidden><span id="postedit"></span><button id="sortie">Quitter</button></div>
 <div class="poste appel bord" id="appel" hidden><span>Votre formateur pose des questions en direct.</span><button id="participer">Participer</button></div>
 <div class="alerte bord" id="alerte" role="status" hidden></div>
@@ -1762,7 +1818,7 @@ const oeil=id=>`<button type="button" class="oeil" data-oeil="${id}" aria-presse
 const cacher=()=>vue.querySelectorAll('[data-oeil][aria-pressed=true]').forEach(b=>b.click());
 vue.addEventListener('click',e=>{const b=e.target.closest?.('[data-oeil]');if(!b)return;const i=$(b.dataset.oeil),v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Cacher':'Afficher';b.setAttribute('aria-pressed',v)});
 function multimetre(o){
-  vue.innerHTML=`${o.avant||''}<section class="entree bord"><div><h1>${o.titre}</h1><p>${o.texte}</p></div>
+  vue.innerHTML=`${VERSMENU}${o.avant||''}<section class="entree bord"><div><h1>${o.titre}</h1><p>${o.texte}</p></div>
   <form class="appareil" id="entree"><div class="face"><div class="lcd${o.secret?' cache':''}"><label for="code">${o.label}</label><input id="code" ${o.secret?'type="password" autocomplete="current-password"':'autocomplete="off" autocapitalize="characters"'} spellcheck="false" maxlength="${o.max}" placeholder="${o.ex}">${o.secret?oeil('code'):''}<output id="mot">${o.aide}</output></div>
   <svg class="molette" viewBox="0 0 200 150" aria-hidden="true"><circle cx="100" cy="80" r="66" fill="#15191e"/><g fill="#f4f2e9" font-family="IBM Plex Sans,sans-serif" font-size="15" text-anchor="middle"><text x="22" y="68">OFF</text><text x="60" y="14">V</text><text x="142" y="14">A</text><text x="181" y="68">Ω</text></g><g class="aiguille" id="aiguille"><circle cx="100" cy="80" r="50" fill="#3a414b"/><rect x="88" y="28" width="24" height="104" rx="12" fill="#59616c"/><rect x="97" y="32" width="6" height="26" rx="3" fill="#f2b705"/></g></svg>
   <label class="partage"><input type="checkbox" id="partage"${partage()||poste()?' checked':''}><span>Ordinateur partagé<small>${o.secret?'À cocher hors de chez vous : la connexion s’arrête quand vous quittez.':'À cocher en salle info : votre code et vos réponses s’effacent quand vous quittez.'}</small></span></label><button class="ambre" id="valider">${o.bouton}</button><div class="bornes" aria-hidden="true"><i></i><i></i><i></i></div></div></form></section>${o.apres||''}`;
@@ -1799,6 +1855,7 @@ const estCartes=t=>t.numero==='Cartes';
 const famille=t=>estCartes(t)?'cartes':/^(M[ée]mento|À retenir)/.test(t.numero)?'memo':/^(Validation|Examen)/.test(t.numero)?'valid':t.corrige&&/^(Entraînement|Exercice|Ex\.|Complément|Échauffement|Gamme|Sujet|Synthèse|Bilan)/.test(t.numero)?'exo':'cours';
 const aff=n=>n.replace(/^M[ée]mento(?!\S)/,'Fiche résumé'), dire1=f=>f==='memo'?'Fiche résumé':'Me tester'; // les mots de l'apprenti ; les contenus gardent les leurs
 const FAMILLES={cours:'Le cours',cartes:'Les cartes',exo:'Les exercices',valid:'La validation',memo:'La fiche résumé'};
+const FLECHE='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', tousLes=t=>t==='tp'?'Tous les TP':'Tous les chapitres';
 const atoi=t=>famille(t)==='cours'&&t.corrige&&/^(\d+|Cours \d+|Ch\. [\d.]+|\+)$/.test(t.numero); // cette notion a son « À toi »
 /* Raccourcis d'un chapitre dans la liste : seulement vers ce qui est ouvert. */
 function raccourcis(L,g){
@@ -1824,24 +1881,28 @@ const faites=(t,f)=>new Set(Object.keys(f).filter(x=>f[x].trim()&&(/^[vc]\|/.tes
 const auRayon=(L,t)=>t.matiere===matiere&&(!!L.acces||desBts(t).includes(bts));
 function lignes(){
   const L=lecteur(), mot=simple(cherche.trim()), trouve=t=>simple([t.numero,t.titre,t.objet,t.groupe].join(' ')).includes(mot), l=L.liste.filter(t=>t.type===rayon&&auRayon(L,t)&&trouve(t));
-  const gs=groupes(l); let replie=l.length>60&&gs.length>1; // longue liste : un volet par chapitre, le choix est gardé pendant la visite
+  const gs=groupes(l); let replie=l.length>60&&gs.length>1||!!L.acces&&!cherche&&gs.length>2&&l.length>12; // longue liste : un volet par chapitre, le choix est gardé pendant la visite
   const suit=L.acces&&APPLI.actif, jauge=g=>{const a=APPLI.avance(g);return a.n?APPLI.jauge(a):''}, combien=g=>{const a=suit&&APPLI.avance(g),n=suit?a.sur||g.length:enListe(g).length;return a&&a.n?a.n>=a.sur?'Terminé':`${a.n} sur ${a.sur} finis`.replace(/^(1 .*)s$/,'$1'):`${n} titre${n>1?'s':''}`};
-  const chapitres=(gs,nom=g=>g)=>gs.map(g=>(replie?`<details class="volet" data-g="${esc(g[0].groupe)}"${cherche||ouverts.has(g[0].groupe)?' open':''}><summary class="theme bord"><span>${esc(nom(g[0].groupe))}</span><small>${combien(g)}</small>${suit?jauge(g):''}</summary>`:`<h2 class="theme bord">${esc(nom(g[0].groupe))}</h2>`)+raccourcis(L,g)+`<ul class="liste bord">`+enListe(g).map(t=>{
+  const an=anneesDe(L.liste.filter(t=>t.type===rayon&&auRayon(L,t))), moi=an?monAnnee(an)||(L.acces?'':an[0]):'', vus=!an?gs:moi?gs.filter(g=>annee(g[0])===moi):[];
+  /* Chez l'apprenti, un chapitre est une tuile. Celle où il en était ressort et mène d'un appui là où il s'est arrêté ; à la première visite, c'est la première de la liste. */
+  const la0=L.acces&&mem.get('ici:'+actif), der=la0&&L.liste.find(t=>t.id===la0.id), ici1=replie&&L.acces&&!cherche&&(der?vus.find(g=>g.includes(der)):vus[0]), but=ici1&&(der||ici1.find(t=>!estCartes(t)));
+  const tuile=(g,n)=>{const j=n.indexOf(' · '),c=g===ici1&&but;return`<span>${j>0?`<small class="rep">${esc(n.slice(0,j))}</small>`:''}${esc(j>0?n.slice(j+3):n)}</span><small>${c&&der&&combien(g)!=='Terminé'?`En cours${APPLI.avance(g).n?`, ${combien(g).replace(/ finis?$/,'')}`:''}`:combien(g)}</small>${suit?APPLI.jauge(APPLI.avance(g)):''}${c?`<a class="go" ${der?`id="reprise" data-i="${+la0.i||0}"`:'id="depart"'} href="#${esc([but.id,der&&la0.cle].filter(Boolean).join('/'))}" aria-label="${der?'Continuer':'Commencer'} : ${esc(but.titre)}">${der?'Continuer':'Commencer'}</a>`:''}`};
+  const chapitres=(gs,nom=g=>g)=>(replie&&L.acces?h=>`<div class="tuiles">${h}</div>`:h=>h)(gs.map(g=>(replie?`<details class="volet${g===ici1&&but?' ici':''}" data-g="${esc(g[0].groupe)}"${cherche||ouverts.has(g[0].groupe)?' open':''}><summary class="theme bord">${L.acces?tuile(g,nom(g[0].groupe)):`<span>${esc(nom(g[0].groupe))}</span><small>${combien(g)}</small>`}</summary>`:`<h2 class="theme bord">${esc(nom(g[0].groupe))}</h2>`)+raccourcis(L,g)+`<ul class="liste bord">`+enListe(g).map(t=>{
     const k=faites(t,rep(t.id)),ac=L.acces?.[t.id]||0,n=court(t);
     const num=chiffre(t)?`<div class="num${n.length>2?' long':''}"><small>${genre(t)}</small>${esc(n)}</div>`:`<div class="num"><svg viewBox="0 0 40 40" width="40" aria-hidden="true"><path d="M7 5h20l6 6v24H7z" fill="#f2b705"/><path d="M13 16h14M13 22h14M13 28h9" stroke="#0b1f33" stroke-width="2.4"/></svg></div>`;
     const kc=estCartes(t)?Object.values(mem.get('k:'+t.id)||{}).filter(x=>x===1).length:0, lu=L.acces&&!t.questions&&!estCartes(t)&&(mem.get('lus')||{})[t.id];
     const info=estCartes(t)?(kc?`${kc} carte${kc>1?'s':''} sue${kc>1?'s':''} sur ${t.nb}`:`${t.nb} cartes`):[!chiffre(t)&&t.type==='cours'&&!t.titre.startsWith(t.numero)&&esc(aff(t.numero)),t.temps,t.questions&&(k&&k>=t.questions?'terminé':k?`${k} réponse${k>1?'s':''} sur ${t.questions}`:`${t.questions} question${t.questions>1?'s':''}`),lu&&'déjà lu'].filter(Boolean).join(', ').replace(/^./,x=>x.toUpperCase());
-    return`<li${suit&&APPLI.fait(t)?' class="fait"':''}><a href="#${vers(L,t.id)}">${num}<div><h3>${esc(t.titre)}</h3><p>${esc(t.objet)}</p>${info?`<p class="petit">${info}.</p>`:''}</div>${!L.acces||!t.corrige&&!t.parq?'<div></div>':`<div class="etat ${ac>1?'oui':'non'}">${ac>2?'Correction ouverte':ac>1?'Réponses question par question':'Correction pas encore ouverte'}</div>`}</a></li>`}).join('')+'</ul>'+droitAToi(L,g)+(replie?'</details>':'')).join('');
-  const an=anneesDe(L.liste.filter(t=>t.type===rayon&&auRayon(L,t))), moi=an?monAnnee(an)||(L.acces?'':an[0]):'';
+    return`<li${suit&&APPLI.fait(t)?' class="fait"':''}><a href="#${vers(L,t.id)}">${num}<div><h3>${esc(t.titre)}</h3><p>${esc(t.objet)}</p>${info?`<p class="petit">${info}.</p>`:''}</div>${!L.acces||!t.corrige&&!t.parq?'<div></div>':`<div class="etat ${ac>1?'oui':'non'}">${ac>2?'Correction ouverte':ac>1?'Réponses question par question':'Correction pas encore ouverte'}</div>`}</a></li>`}).join('')+'</ul>'+droitAToi(L,g)+(replie?'</details>':'')).join(''));
   /* La recherche regarde aussi les autres matières et les autres rayons que ce code ouvre. Ils viennent à la suite, chacun sous son nom. */
   const loin=new Map(); if(mot.length>1)for(const t of L.liste)if((t.matiere!==matiere||t.type!==rayon)&&(L.acces||desBts(t).includes(bts))&&trouve(t)){const k=t.matiere+' : '+NOMS[t.type].liste.toLowerCase();loin.has(k)?loin.get(k).push(t):loin.set(k,[t])}
   $('annee').innerHTML=an?`<fieldset class="choixan bord"><legend>${L.acces?(moi?'Votre année':`Vous êtes en ${an[0].toLowerCase().replace(' année','')} ou en ${an[1].toLowerCase()} ?`):'Année à afficher'}</legend><div>${an.slice(0,2).map(a=>`<button data-an="${a}" aria-pressed="${a===moi}">${a}</button>`).join('')}</div></fieldset>`:'';
-  depart(!an?gs:moi?gs.filter(g=>annee(g[0])===moi):[]);
+  if($('debut')&&!cherche){$('debut').innerHTML=but?'':reprise();if(!but)depart(vus)}
   /* L'année se choisit en haut, à un seul endroit : la liste montre celle-là, puis ce qui sert aux deux. La recherche regarde partout. */
   const bloc=a=>{const k=gs.filter(g=>annee(g[0])===a);return!k.length?'':a===moi&&!cherche?`<div class="an" data-an="${a}">${chapitres(k,sansAnnee)}</div>`:`<details class="an" data-an="${a}"${cherche||anneeOuverte[a]?' open':''}><summary class="bord"><span>${a}</span><small>${k.length} chapitre${k.length>1?'s':''}</small></summary>${chapitres(k,sansAnnee)}</details>`};
   const la=an?(cherche?[...(moi?[moi]:[]),...an.filter(a=>a!==moi)]:[...(moi?[moi]:[]),...an.slice(2)]).map(bloc).join(''):chapitres(gs);
   const rien=la||cherche&&loin.size?(cherche&&!l.length?`<p class="bord" style="padding-top:20px">Rien dans ${A_PART[rayon]?`« ${A_PART[rayon]} »`:NOMS[rayon].liste.toLowerCase()} ${de(matiere)}. Trouvé ailleurs :</p>`:''):`<p class="bord" style="padding-top:20px">${cherche?'Rien ne correspond à cette recherche.':an&&!moi?'Choisissez votre année pour voir les chapitres.':'Rien d’ouvert pour le moment.'}</p>`;
   $('lignes').innerHTML=la+rien+[...loin].map(([k,t])=>{const g=groupes(t);replie=t.length>12&&g.length>1;return`<section class="ailleurs"><h2 class="bord">${esc(k)}<small>${t.length} titre${t.length>1?'s':''}</small></h2>${chapitres(g)}</section>`}).join('');
+  if($('reprise'))$('reprise').onclick=()=>{retour=+$('reprise').dataset.i};
 }
 function accueil(){
   const L=lecteur(), choix=(v,l)=>l.includes(v)?v:l[0]||'', uns=(l,f)=>[...new Set(l.flatMap(f))].sort(); let l=L.liste, lb=[], lm=[];
@@ -1851,13 +1912,16 @@ function accueil(){
   const sel=(id,nom,v,l)=>l.length>1?`<select id="${id}" aria-label="${nom}">${l.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`:'';
   document.body.classList.toggle('perso',!!eleve?.perso);
   const titre=()=>!L.acces?'Lire et projeter':rayon==='prepa'?'Votre préparation à l’examen':A_PART[rayon]?`${A_PART[rayon]} ${de(matiere)}`:`Vos ${rayon==='tp'?'TP':'cours'} ${de(matiere,rayon)}`; // le titre dit ce que montre la liste
-  vue.innerHTML=`<div class="tete bord"><h1>${titre()}</h1><p>${L.acces?'<span class="conseil">Cherchez d’abord, corrigez ensuite.'+(partage()?'':' Vos réponses restent sur cet appareil.')+'</span>'+((f,g)=>f?` Code valable jusqu’au ${enLettres(f)}.`:g?` ${rayon==='tp'?'TP valables':'Cours valable'} jusqu’au ${enLettres(g)}.`:'')(eleve.fin,eleve.fins?.[matiere]?.[rayon]):'Tout est ouvert pour vous, avec les corrections et la fiche du formateur. Les apprentis ne voient ni cette fiche ni les diapos.'}</p></div>`+(L.acces&&lm.length>1?`<fieldset class="choixan mats bord"><legend>Votre matière</legend><div>${lm.map(m=>`<button data-m="${esc(m)}" aria-pressed="${m===matiere}">${esc(m)}</button>`).join('')}</div></fieldset>`:'')+(L.acces?`<div id="icone"></div><div class="bord" id="debut">${reprise()}</div>`:'')
+  vue.innerHTML=`<div class="tete bord"><h1>${titre()}</h1><p>${L.acces?'<span class="conseil">Cherchez d’abord, corrigez ensuite.'+(partage()?'':' Vos réponses restent sur cet appareil.')+'</span>'+((f,g)=>f?` Code valable jusqu’au ${enLettres(f)}.`:g?` ${rayon==='tp'?'TP valables':'Cours valable'} jusqu’au ${enLettres(g)}.`:'')(eleve.fin,eleve.fins?.[matiere]?.[rayon]):'Tout est ouvert pour vous, avec les corrections et la fiche du formateur. Les apprentis ne voient ni cette fiche ni les diapos.'}</p></div>`+(L.acces&&lm.length>1?`<fieldset class="choixan mats bord"><legend>Votre matière</legend><div>${lm.map(m=>`<button data-m="${esc(m)}" aria-pressed="${m===matiere}">${esc(m)}</button>`).join('')}</div></fieldset>`:'')+(L.acces?`<div class="bord" id="debut">${reprise()}</div>`:'')
   +(types.length>1||l.length>8||lb.length>1?`<div class="outils bord">${sel('bts','Formation',bts,lb)}${L.acces?'':sel('matiere','Matière',matiere,lm)}${types.length>1?`<div class="seg">${types.map(t=>`<label><input type="radio" name="rayon" value="${t}"${t===rayon?' checked':''}><span>${NOMS[t].liste}</span></label>`).join('')}</div>`:''}<input id="cherche" type="search" aria-label="Chercher un titre ou un mot" placeholder="Chercher un titre ou un mot" value="${esc(cherche)}"></div>`:'')
-  +'<div id="annee"></div><div id="lignes"></div>'+(L.acces&&L.liste.length<eleve.total?`<p class="note bord" style="padding-block:20px 30px">${eleve.prochain?`Prochaine ouverture le ${enLettres(eleve.prochain.jour)} : ${esc(eleve.prochain.quoi.join(' ; '))}.`:'Votre formateur ouvrira la suite au fil des séances.'}</p>`:'')+(L.acces&&!eleve.perso?`<div class="bord" id="fincours"></div><p class="note bord" style="padding-block:12px 24px">${partage()?'':'Vos réponses restent sur cet appareil. '}Votre formateur voit seulement les questions les plus ratées de la classe et les avis, sans aucun nom.</p>`:'');
+  +'<div id="annee"></div><div id="lignes"></div>'+(L.acces?'<div id="icone"></div>':'')+(L.acces&&L.liste.length<eleve.total?`<p class="note bord" style="padding-block:20px 30px">${eleve.prochain?`Prochaine ouverture le ${enLettres(eleve.prochain.jour)} : ${esc(eleve.prochain.quoi.join(' ; '))}.`:'Votre formateur ouvrira la suite au fil des séances.'}</p>`:'')+(L.acces&&!eleve.perso?`<div class="bord" id="fincours"></div><p class="note bord" style="padding-block:12px 24px">${partage()?'':'Vos réponses restent sur cet appareil. '}Votre formateur voit seulement les questions les plus ratées de la classe et les avis, sans aucun nom.</p>`:'');
   bilanCours(); INSTALLER.placer();
-  if($('reprise'))$('reprise').onclick=()=>{retour=+$('reprise').dataset.i};
   lignes();
   $('annee').onclick=e=>{const a=e.target.dataset.an;if(!a)return;mem.set(cleAnnee([PAIRES[1].includes(a)?'1re année':'']),a);anneeOuverte={};lignes();$('annee').querySelector(`[data-an="${a}"]`).focus()};
+  /* Une seule tuile dépliée à la fois, et celle qu'on touche reste sous le doigt. */
+  $('lignes').addEventListener('click',e=>{const s=e.target.closest('.tuiles>.volet>summary');if(!s||cherche||e.target.closest('a'))return;const v=s.parentNode,y=s.getBoundingClientRect().top;e.preventDefault();
+    if(!v.open)for(const x of $('lignes').querySelectorAll('.tuiles>.volet[open]')){x.open=false;ouverts.delete(x.dataset.g)}
+    v.open=!v.open;scrollBy(0,s.getBoundingClientRect().top-y)});
   $('lignes').addEventListener('toggle',e=>{const {g,an}=e.target.dataset;if(an&&!cherche)anneeOuverte[an]=e.target.open;if(g&&!cherche)e.target.open?ouverts.add(g):ouverts.delete(g)},true);
   if($('cherche'))$('cherche').oninput=e=>{cherche=e.target.value;lignes()};
   if($('bts'))$('bts').onchange=e=>{bts=e.target.value;mem.set('bts',bts);accueil()};
@@ -2071,7 +2135,7 @@ addEventListener('scroll',()=>{if(suivi&&!minute)minute=setTimeout(()=>{minute=0
 function reprise(){
   const o=mem.get('ici:'+actif), t=o&&eleve.liste.find(t=>t.id===o.id); if(!t)return'';
   const k=faites(t,rep(t.id)), ou=[o.q&&`question ${o.q}`,t.questions&&k&&`${k} réponse${k>1?'s':''} sur ${t.questions}`].filter(Boolean).join(', ');
-  return`<a class="reprise" id="reprise" data-i="${o.i}" href="#${[t.id,o.cle].filter(Boolean).join('/')}"><small>Reprendre où vous en étiez</small><b>${esc(t.titre)}</b><span>${t.matiere!==matiere?esc(t.matiere)+'. ':''}${esc(t.groupe)}${ou?`. ${ou[0].toUpperCase()+ou.slice(1)}`:''}.</span><i class="go">Continuer</i></a>`}
+  return`<a class="reprise" id="reprise" data-i="${+o.i||0}" href="#${esc([t.id,o.cle].filter(Boolean).join('/'))}"><small>Reprendre où vous en étiez</small><b>${esc(t.titre)}</b><span>${t.matiere!==matiere?esc(t.matiere)+'. ':''}${esc(t.groupe)}${ou?`. ${ou[0].toUpperCase()+ou.slice(1)}`:''}.</span><i class="go">Continuer</i></a>`}
 /* Première visite : un seul endroit où aller, le premier titre ouvert de la liste affichée. */
 function depart(gs){
   const z=$('debut'); if(!z||$('reprise'))return; const t=!cherche&&gs[0]?.find(t=>!estCartes(t));
@@ -2183,11 +2247,12 @@ async function contenu(id,cle,zone){
   }
   let k=zone?t.etapes.findIndex(e=>e.html?.includes(`id="${zone}"`)):-1; if(k<0)k=t.etapes.findIndex(e=>e.cle===cle); if(k<0&&cle==='exercices')k=t.etapes.findIndex(e=>/^(a-toi|verifier)$/.test(e.cle)); // « exercices » : là où l'on cherche, quel que soit le nom de l'étape
   const i=Math.max(0,k), e=t.etapes[i], s=t.etapes[i+1], lien=x=>vers(L,id,x.cle);
-  /* La barre reste en haut quand on descend : les étapes, ou le nom du chapitre, et toujours le bouton qui ramène à la liste. */
+  /* La barre reste en haut quand on descend : les étapes, ou le nom du chapitre. Le retour à la liste est en haut à gauche : dans l'en-tête sur téléphone, au-dessus du titre ailleurs. */
   const questions=m.type==='tp'&&/<p class="q"[^>]* id="([^"]+)"/.exec(t.etapes[0].html||'')?.[1]; // en TP, les questions viennent après les documents
-  const nav='<div class="fixe">'+(t.etapes.length<2?`<p class="bord">${esc(sansAnnee(m.groupe))}</p>`:`<nav class="etapes bord" aria-label="Étapes">`+t.etapes.map((x,j)=>`<a href="#${lien(x)}"${j===i?' aria-current="step"':''}>${esc(etape(x.titre))}</a>`+(!j&&questions?`<a href="#${vers(L,id)}//${questions}" id="vq">Questions</a>`:'')).join('')+'</nav>')+`<button class="menu" data-va="${L.base}" aria-label="Menu : revenir à la liste des chapitres"><i aria-hidden="true"></i><span>Menu</span></button></div>`;
-  let h='';
-  if(i===0)h=`<div class="tete bord"><h1>${esc(m.titre)}</h1><p>${/^\d/.test(m.numero)?m.type==='cours'?'Notion ':m.type==='prepa'?'Chapitre ':'':''}${esc(aff(m.numero))}, ${esc(m.type==='tp'?m.groupe.toLowerCase():m.type==='prepa'?m.groupe[0].toLowerCase()+m.groupe.slice(1):m.groupe)}${m.temps?`, ${m.temps}`:''}. ${m.revoir?esc(m.revoir)+'.':''}</p></div>`;
+  const nav='<div class="fixe">'+(t.etapes.length<2?`<p class="bord">${esc(sansAnnee(m.groupe))}</p>`:`<nav class="etapes bord" aria-label="Étapes">`+t.etapes.map((x,j)=>`<a href="#${lien(x)}"${j===i?' aria-current="step"':''}>${esc(etape(x.titre))}</a>`+(!j&&questions?`<a href="#${vers(L,id)}//${questions}" id="vq">Questions</a>`:'')).join('')+'</nav>')+'</div>';
+  const fil=`<a class="fil" href="#${L.base}">${FLECHE}${tousLes(m.type)} ${de(m.matiere,m.type)}</a>`;
+  let h=i?`<div class="tete mince bord">${fil}</div>`:'';
+  if(i===0)h=`<div class="tete bord">${fil}<h1>${esc(m.titre)}</h1><p>${/^\d/.test(m.numero)?m.type==='cours'?'Notion ':m.type==='prepa'?'Chapitre ':'':''}${esc(aff(m.numero))}, ${esc(m.type==='tp'?m.groupe.toLowerCase():m.type==='prepa'?m.groupe[0].toLowerCase()+m.groupe.slice(1):m.groupe)}${m.temps?`, ${m.temps}`:''}. ${m.revoir?esc(m.revoir)+'.':''}</p></div>`;
   rayon=voulu=m.type; matiere=m.matiere; if(L.acces)mem.set('matiere:'+actif,matiere);else if(!desBts(m).includes(bts))bts=desBts(m)[0]; // au retour, la liste est celle de ce titre
   const freres=['cours','revision','plus'].includes(m.type)?tri(L.liste.filter(x=>x.type===m.type&&x.groupe===m.groupe&&x.matiere===m.matiere&&desBts(x).some(b=>desBts(m).includes(b)))):[], apres=freres[freres.findIndex(x=>x.id===id)+1], memo=freres.find(x=>/^M[ée]mento/i.test(x.numero));
   const suivantCh=L.acces&&APPLI.actif&&!s&&(!apres||apres===memo||m===memo)?APPLI.apres(m):null;
@@ -2276,11 +2341,17 @@ function acces(c,i){
   if(!S.size)return['Aucun contenu en place pour ce code.',''];
   const compte=([k,gs])=>{const l=gs.flat();if(k.startsWith('rdm7~')){const n=ouvertsDe(c,l).length;return n?n===l.length?'RDM7 ouvert en entier':`RDM7 ${n} titre${n>1?'s':''} sur ${l.length}`:'RDM7 fermé'}if(k.startsWith('tp~'))return`${ouvertsDe(c,l).length} TP sur ${l.length}`;if(k.startsWith('prepa~')){const n=ouvertsDe(c,l).length;return`${n} chapitre${n>1?'s':''} sur ${l.length}`}const n=gs.filter(g=>ouvertsDe(c,g).length).length;return k.startsWith('propre~')?`compléments ${sigle(c)} ${n} sur ${gs.length}`:`${n} chapitre${n>1?'s':''} sur ${gs.length}`}, resume=l=>l.map(compte).join(', '), ouv=listeOuverte(c);
   const lien=amie&&ouv?`<p class="note liee">Liée à ${esc(amie.nom)} : une coche ouvre le chapitre dans les deux classes. ${(l=>[l.some(t=>!propre(c,t))?`Un chapitre qui n’existe qu’ici porte «\u00a0${sigle(c)} seulement\u00a0».`:'',l.some(t=>propre(c,t))?`Les compléments ${sigle(c)} s’ouvrent seulement ici.`:''].join(' '))(prof.liste.filter(t=>couvre(c,t)&&!couvre(amie,t)))}</p>`:'';
-  return[`${plusieurs?lp.map(p=>{const pre=!!A_PART[p.portee];return`${pre?`${A_PART[p.portee]} ${de(p.matiere)}`:p.matiere} : ${resume([...S].filter(([k])=>pre?k===p.portee+'~'+p.matiere:!A_PART[k.split('~')[0]]&&k.endsWith('~'+p.matiere)))||'rien en place'}`}).join(' · '):`Ouvert : ${resume([...S])}`}`,lien+(ouv?[...S].map(([k,gs],a)=>{
+  /* Plusieurs matières ou rayons : une tuile chacun, rangée sous sa matière, RDM7 avec la mécanique. Une seule est dépliée à la fois. */
+  const ORDRE=['cours','propre','rdm7','revision','tp','prepa'], rang=k=>(ORDRE.indexOf(k.split('~')[0])+1)||9, matK=k=>k.slice(k.indexOf('~')+1), lesMats=[...new Set([...S.keys()].map(matK))];
+  const nomTuile=(sorte,mat)=>{if(sorte==='rdm7')return RDM;if(sorte==='propre')return`Compléments ${sigle(c)}<span class="hors">, ${mat.toLowerCase()}</span>`;const n=objet({matiere:mat,portee:sorte}).replace(/^Accès r/,'R'),d=' '+de(mat,sorte);return n.endsWith(d)?`${n.slice(0,-d.length)}<span class="hors">${d}</span>`:n};
+  const parMatiere=f=>!plusieurs?[...S].map(f).join(''):lesMats.map(m=>`<h3 class="titremat">${esc(m)}</h3><div class="tuilesm">${[...S].map((x,a)=>[x,a]).filter(([[k]])=>matK(k)===m).sort(([x],[y])=>rang(x[0])-rang(y[0])).map(([x,a])=>f(x,a)).join('')}</div>`).join('');
+  /* Plusieurs matières : le détail se lit sur les tuiles ; liste repliée, une ligne dit ce qui est ouvert. */
+  const ouverte=[...S].some(([,gs])=>ouvertsDe(c,gs.flat()).length), fermee=[...S].some(([,gs])=>!ouvertsDe(c,gs.flat()).length), leResume=l=>resume(l.filter(([,gs])=>ouvertsDe(c,gs.flat()).length));
+  return[plusieurs&&ouv?'':plusieurs&&!ouverte?'Rien d’ouvert':`${plusieurs?lp.map(p=>{const pre=!!A_PART[p.portee];const x=leResume([...S].filter(([k])=>pre?k===p.portee+'~'+p.matiere:!A_PART[k.split('~')[0]]&&k.endsWith('~'+p.matiere)));return x&&`${pre?`${A_PART[p.portee]} ${de(p.matiere)}`:p.matiere} : ${x}`}).filter(Boolean).join(' · ')+(fermee?' · Le reste est fermé':''):`Ouvert : ${resume([...S])}`}`,lien+(ouv?parMatiere(([k,gs],a)=>{
     const tous=gs.flat(), mat=k.split('~')[1], sorte=k.split('~')[0], tp=sorte==='tp'||sorte==='prepa', pre=!!A_PART[sorte], cle=`${c.id}|${k}`, an=tp||sorte==='propre'||sorte==='rdm7'?null:anneesDe(tous), tr=reponses(c,`r${i}-${a}`,tous,'Réponses pour tout ce qui est coché');
     const tout=(l,cle,x)=>{const n=ouvertsDe(c,l).length,y=cle.split('|')[2],quoi=!y?'':y===COMMUN?' dans cette partie':' en '+y.toLowerCase();return`<div class="actes">${n<l.length?`<button data-tout="ouvre" data-cle="${cle}" id="v${x}"${c.ouvert?'':' disabled'}>${aConfirmer==='ouvre|'+cle?`Confirmer : ouvrir les ${l.length} titres`:'Tout cocher'+quoi}</button>`:''}${n?`<button data-tout="ferme" data-cle="${cle}" id="w${x}"${c.ouvert?'':' disabled'}>${aConfirmer==='ferme|'+cle?'Confirmer : tout fermer':'Tout décocher'+quoi}</button>`:''}</div>`};
-    const km=`m|${c.id}|${k}`, om=!plusieurs||deplie.has(km); // plusieurs matières : un volet par cours et par lot de TP
-    const haut=plusieurs?`<button class="deroule mat" data-plie="${km}" id="l${i}-${a}" aria-expanded="${om}"><b>${sorte==='rdm7'?RDM:sorte==='propre'?`Compléments ${sigle(c)}, ${mat.toLowerCase()}`:objet({matiere:mat,portee:sorte})}</b><small>${compte([k,gs]).replace(/^RDM7 (.)/,(_,x)=>x.toUpperCase()).replace(/^(\d)/,'Ouvert : $1').replace(/^compléments \S+/,'Ouvert :').replace(/^(?!Ouvert|Fermé)/,'Ouvert : ')}</small></button>`+(sorte==='rdm7'?`<div class="chap${ouvertsDe(c,tous).length?' oui':''}"><div class="ligne">${coche(c,`k${i}-${a}`,tous,'Tout RDM7',futurs(c,tous).length?etatDe(c,tous):'Leçons, cartes et entraînement, d’un seul geste').replace('<input ','<input data-ouvre="2" ')}</div></div>`:''):''; if(!om)return haut;
+    const nt=ouvertsDe(c,tous).length, km=`m|${c.id}|${k}`, om=!plusieurs||deplie.has(km); // plusieurs matières : un volet par cours et par lot de TP
+    const haut=plusieurs?`<div class="tuilem${om?' depliee':nt?'':' fermee'}${nt&&nt<tous.length?' partie':''}"><button class="deroule mat" data-plie="${km}" id="l${i}-${a}" aria-expanded="${om}"><b>${nomTuile(sorte,mat)}</b><small>${compte([k,gs]).replace(/^RDM7 (.)/,(_,x)=>x.toUpperCase()).replace(/^compléments .*? (?=\d+ sur)/,'')}</small><i><u style="width:${nt?Math.max(4,Math.round(100*nt/tous.length)):0}%"></u></i></button>`+(sorte==='rdm7'?`<div class="chap${ouvertsDe(c,tous).length?' oui':''}"><div class="ligne">${coche(c,`k${i}-${a}`,tous,'Tout RDM7',futurs(c,tous).length?etatDe(c,tous):'Leçons, cartes et entraînement, d’un seul geste').replace('<input ','<input data-ouvre="2" ')}</div></div>`:''):''; if(!om)return haut+'</div>';
     return haut+`<fieldset class="serie"><legend>${tp&&!pre?'Les TP':'Les chapitres'}</legend>`
     +(tous.length>12?`<div class="reglage"><label for="f${i}-${a}">Chercher un chapitre ou un mot</label><input type="search" id="f${i}-${a}" data-filtre="${cle}" value="${esc(filtres[cle]||'')}"></div>`:'')
     +(tr&&!filtres[cle]?`<div class="reglage"><label for="r${i}-${a}">Réponses, pour tout ce qui est coché</label>${tr}</div>`:'')
@@ -2292,7 +2363,7 @@ function acces(c,i){
       if(!y)return html();
       const l=les.flatMap(([g])=>g),ky=`an|${cle}|${y}`,o=deplie.has(ky)||!!filtres[cle],nb=les.filter(([g])=>ouvertsDe(c,g).length).length;
       return`<button class="deroule an" data-plie="${ky}" id="n${i}-${a}-${an.indexOf(y)}" aria-expanded="${o}"><b>${y}</b><small>${nb?`${nb} chapitre${nb>1?'s':''} sur ${les.length} ouvert${nb>1?'s':''}`:`${les.length} chapitres, rien d’ouvert`}</small></button>${o?`<div class="cetan">${html()}${filtres[cle]?'':tout(l,cle+'|'+y,`${i}-${a}-${an.indexOf(y)}`)}</div>`:''}`}).join('')
-    +(filtres[cle]&&!tous.some(t=>garde(cle,t.groupe,t.numero,t.titre))?'<p>Rien ne correspond à cette recherche.</p>':'')+(an||filtres[cle]||sorte==='rdm7'?'':tout(tous,cle,`${i}-${a}`))+`</fieldset>`}).join(''):'')];
+    +(filtres[cle]&&!tous.some(t=>garde(cle,t.groupe,t.numero,t.titre))?'<p>Rien ne correspond à cette recherche.</p>':'')+(an||filtres[cle]||sorte==='rdm7'?'':tout(tous,cle,`${i}-${a}`))+`</fieldset>`+(plusieurs?'</div>':'')}):'')];
 }
 /* Plusieurs cases cochées à la suite : tant qu'un réglage n'est pas enregistré, une liste relue ne l'efface pas de l'écran. */
 const enCours=new Set();
@@ -2329,8 +2400,8 @@ function rayonsAPart(c,i){
     return`<button class="deroule mat" data-plie="${k}" id="${court}${i}" aria-expanded="${o}"><b>${A_PART[portee]}</b><small>${dit}</small></button>`+(o?mats.map((m,a)=>{const q=qui(m), liste=Array.isArray(q), z=`${i}-${a}`;
       return`<fieldset class="mats" data-prepa="${portee}~${m}"><legend>${x?`${m}, l’ouvrir à`:'L’ouvrir à'}</legend><div class="pastilles">${[['','Personne'],['tous','Toute la classe'],...(n||liste?[['liste','Certains apprentis']]:[])].map(([v,t],j)=>`<label><input type="radio" name="${court}q${z}" id="${court}q${z}-${j}" data-pq="${v}"${(!q?'':liste?'liste':'tous')===v?' checked':''}${off}><span>${t}</span></label>`).join('')}</div>
     ${liste?`<div class="pastilles nums" role="group" aria-label="Numéros des apprentis">${c.eleves.map(e=>`<label><input type="checkbox" id="${court}n${z}-${e.numero}" data-pn="${e.numero}"${q.includes(e.numero)?' checked':''}${off}><span>N° ${e.numero}</span></label>`).join('')}</div>`:''}
-    <p class="note">${q?'Cochez ensuite les chapitres, dans « Choisir ce que la classe voit ». Les réponses se règlent comme pour les cours.':'Un rayon à part, qui n’est jamais compris dans les cours.'}${liste?' Avec le code de la classe, il reste fermé.':n?'':' Pour l’ouvrir à un seul apprenti, donnez d’abord un code à chacun.'}</p></fieldset>`}).join(''):'')}).join('')}
-const MOTIFS={appareil:'Un appareil a ouvert beaucoup de titres en peu de temps, il a été freiné.',classe:'Presque tout le contenu a été demandé en peu de temps avec ce code, le site a freiné.',nombre:'Ce code a été entré sur plus de 80 appareils en une journée.',sien:'Ce code a été entré sur plus de 4 appareils en un mois : il circule peut-être.'};
+    <p class="note">${q?'Cochez ensuite les chapitres, dans « Ce que la classe voit ». Les réponses se règlent comme pour les cours.':'Un rayon à part, qui n’est jamais compris dans les cours.'}${liste?' Avec le code de la classe, il reste fermé.':n?'':' Pour l’ouvrir à un seul apprenti, donnez d’abord un code à chacun.'}</p></fieldset>`}).join(''):'')}).join('')}
+const MOTIFS={appareil:'Un appareil a ouvert beaucoup de titres en peu de temps, il a été freiné.',classe:'Presque tout le contenu a été demandé en peu de temps avec ce code, le site a freiné.',nombre:'Ce code a été entré sur plus de 150 appareils en une journée.',sien:'Ce code a été entré sur plus de 4 appareils en un mois : il circule peut-être.'};
 /* Ajouter ou retirer une matière sur une classe : le code ne change pas, les coches d'une matière retirée sont gardées. */
 function matieresDe(c,i){
   const l=offre(c.filiere), k='x|'+c.id, o=deplie.has(k); if(l.length<2)return'';
@@ -2353,19 +2424,30 @@ function codesDe(c,i){
     <ul class="codes">${l.map(e=>{const r=`eleve|${c.id}|${e.numero}`;return`<li${e.ouvert?'':' class="coupe"'}><span>N° ${e.numero}</span><b>${codeVu(c,e.code)}</b><div><button data-a="couper" data-n="${e.numero}" id="eu${i}-${e.numero}" aria-label="${e.ouvert?'Couper':'Rétablir'} le code n° ${e.numero}">${e.ouvert?'Couper':'Rétablir'}</button><button data-a="remplacer" data-n="${e.numero}" id="er${i}-${e.numero}" aria-label="${aConfirmer===r?'Confirmer le remplacement du':'Remplacer le'} code n° ${e.numero}">${aConfirmer===r?'Confirmer':'Remplacer'}</button></div></li>`}).join('')}</ul>
     <p class="note">Notez de votre côté quel numéro va à qui : le site ne garde aucun nom.</p>
     <div class="actes">${c.code?`<button data-a="sanscode" id="es${i}">${aConfirmer==='sanscode|'+c.id?'Confirmer : couper le code de la classe':'Couper le code de la classe'}</button>`:`<button data-a="code" id="es${i}">Créer aussi un code pour la classe</button>`}</div></div>`:'')}
+/* Une tuile par classe : fermée, elle dit qui, quoi et ce qui demande l'attention ; touchée, elle s'ouvre avec ses gestes. Une seule ouverte à la fois ; une classe seule est déjà ouverte. */
+const tuileOuverte=c=>deplie.has('c|'+c.id)||classes.length===1&&!deplie.has('cf|'+c.id);
+function ouvrirTuile(id){for(const k of[...deplie])if(k.startsWith('c|'))deplie.delete(k);if(id){deplie.add('c|'+id);deplie.delete('cf|'+id)}}
+function montrerMat(id,k){for(const x of[...deplie])if(x.startsWith(`m|${id}|`))deplie.delete(x);if(k)deplie.add(`m|${id}|${k}`)} // une matière dépliée à la fois
+const icone=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const I_VOIT=icone('M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12zM12 9.2a2.8 2.8 0 1 0 0 5.6a2.8 2.8 0 1 0 0-5.6z'), I_SUIVI=icone('M4 20V10M10 20V4M16 20v-7M22 20H2'), I_DIRECT=icone('M13 2L4 14h7l-1 8 9-12h-7z'), I_BILAN=icone('M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3');
 function lesClasses(){
   const act=document.activeElement?.id;
   $('classes').innerHTML=classes.length?classes.map((c,i)=>{
     const [dit,liste]=acces(c,i), kr='g|'+c.id, r=deplie.has(kr), n=c.fin?ecart(c.fin):99, urgent=c.fin&&n<15, ouv=listeOuverte(c);
     const suspect=c.alerte?`<div class="suspect"><p><b>Activité inhabituelle${c.alerte.numero?`, code n° ${c.alerte.numero}`:''}</b>${esc(MOTIFS[c.alerte.motif]||'')} C’était le ${new Date(c.alerte.quand).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})}. Si cela ne vous dit rien, ${c.alerte.numero?'remplacez ce code':'changez le code'} dans les réglages.</p><button data-a="vu" id="y${i}">C’est normal</button></div>`:'';
     const rouvrir=`<button data-a="ouvrir" id="o${i}" class="${c.ouvert?'':'plein'}">${c.ouvert?'Fermer l’accès':'Rouvrir l’accès'}</button>`;
-    return`<section class="classe${c.ouvert?'':' close'}${fini(c)?' expiree':''}" data-i="${i}">
-    <div class="tetec"><div><h2>${esc(c.nom)}</h2><p class="porte">${esc(c.filiere)}</p></div>${c.code?`<div class="lecode">${codeVu(c,c.code)}</div>${voirCodes(c,'v'+i,'le code')}`:'<p class="chacun">Un code par apprenti</p>'}</div>
-    <p class="resume">${dit}${c.fin?urgent?'':` · Valable jusqu’au ${enLettres(c.fin)}`:' · Sans limite de durée'}</p>${suspect}${urgent?duree(c,i):''}
-    <div class="actes"><button class="voit" id="d${i}" data-liste="${c.id}" aria-expanded="${ouv}">Choisir ce que la classe voit</button><button data-va="classe/${c.id}" id="b${i}">Où en est la classe</button><button data-va="classe/${c.id}/direct" id="di${i}">Questionnaire en direct</button><button data-va="synthese/${c.id}" id="q${i}">Bilan de fin de cours</button>${c.ouvert?'':rouvrir}</div>
-    ${liste?`<div class="choixc">${liste}</div>`:''}
-    <button class="reglages" data-plie="${kr}" id="g${i}" aria-expanded="${r}"><b>Réglages</b><small>${r?'':'Codes des apprentis, matières, groupe mélangé, examen, révision, durée, changer le code, fermer, supprimer'}</small></button>
-    ${r?`<div class="regles">${codesDe(c,i)}${matieresDe(c,i)}${lienDe(c,i)}${rayonsAPart(c,i)}${urgent?'':duree(c,i)}<div class="actes">${c.ouvert?rouvrir:''}${c.code?`<button data-a="code" id="k${i}">Changer le code${c.eleves.length?' de la classe':''}</button>`:''}<button data-a="suppr" id="s${i}" class="danger">${aConfirmer==='suppr|'+c.id?'Confirmer la suppression':'Supprimer'}</button></div></div>`:''}</section>`}).join(''):'<p style="padding-block:24px">Aucune classe pour le moment. Donnez un nom à la première : son code apparaît aussitôt.</p>';
+    const ouvre=tuileOuverte(c), amie=liee(c), nb=c.eleves.filter(e=>e.ouvert).length+(c.code?1:0), etats=[c.alerte&&!ouvre?'<span class="signe rouge">Activité inhabituelle</span>':'',c.ouvert?'':'<span class="signe">Accès fermé</span>',urgent&&!ouvre?`<span class="signe ${n<0?'rouge':'or'}">${n<0?'Expiré':n===0?'Expire ce soir':`Expire dans ${n} jour${n>1?'s':''}`}</span>`:'',amie?`<span class="signe lie">avec ${esc(amie.nom)}</span>`:''].join('');
+    const mats=[...new Set(parts(c).map(p=>p.matiere==='Sciences physiques'?'Sciences':p.matiere))].join(' · '), codes=`${nb} code${nb>1?'s':''}`;
+    const tete=`<div class="tetec"><p class="porte">${esc(c.filiere)}</p><h2><button data-classe="${c.id}" id="cl${i}" aria-expanded="${ouvre}">${esc(c.nom)}</button></h2><p class="matc">${esc(mats)}${ouvre?` · <span class="ns">${codes}</span>`:`<br>${codes}`}</p>${etats?`<p class="signes">${etats}</p>`:''}</div>`, classe=`classe${ouvre?' ouverte':''}${c.ouvert?'':' close'}${fini(c)?' expiree':''}`;
+    if(!ouvre)return`<section class="${classe}" data-i="${i}">${tete}</section>`;
+    const vu=montres.has(c.id);
+    return`<section class="${classe}" data-i="${i}">
+    ${tete}
+    ${(l=>l.length?`<p class="resume">${l.join(' · ')}</p>`:'')([dit,c.fin?urgent?'':`Valable jusqu’au ${enLettres(c.fin)}`:'Sans limite de durée'].filter(Boolean))}${suspect}${urgent?duree(c,i):''}
+    ${c.ouvert?'':`<div class="actes">${rouvrir}</div>`}
+    <div class="quatre"><button class="voit" id="d${i}" data-liste="${c.id}" aria-expanded="${ouv}">${I_VOIT}Ce que la classe voit</button><button data-va="classe/${c.id}" id="b${i}">${I_SUIVI}Où en est la classe</button><button data-va="classe/${c.id}/direct" id="di${i}">${I_DIRECT}Questionnaire en direct</button><button data-va="synthese/${c.id}" id="q${i}">${I_BILAN}Bilan de fin de cours</button></div>
+    <div class="petits">${c.code?`${vu?`<div class="lecode">${codeVu(c,c.code)}</div>`:''}${voirCodes(c,'v'+i,'le code')}`:`<button data-a="lescodes" id="v${i}">Codes des apprentis</button>`}<button class="reglages" data-plie="${kr}" id="g${i}" aria-expanded="${r}">Réglages</button></div>
+    ${r?`<div class="regles">${codesDe(c,i)}${matieresDe(c,i)}${lienDe(c,i)}${rayonsAPart(c,i)}${urgent?'':duree(c,i)}<div class="actes">${c.ouvert?rouvrir:''}${c.code?`<button data-a="code" id="k${i}">Changer le code${c.eleves.length?' de la classe':''}</button>`:''}<button data-a="suppr" id="s${i}" class="danger">${aConfirmer==='suppr|'+c.id?'Confirmer la suppression':'Supprimer'}</button></div></div>`:''}${liste?`<div class="choixc">${liste}</div>`:''}</section>`}).join(''):'<p style="padding-block:24px">Aucune classe pour le moment. Donnez un nom à la première : son code apparaît aussitôt.</p>';
   document.querySelectorAll('[data-part]').forEach(x=>x.indeterminate=true);
   if(act&&$(act))$(act).focus({preventScroll:true});
 }
@@ -2409,7 +2491,7 @@ function chargement(){
 function formateur(){
   montres=new Set();
   const tousBts=parBts(new Set(prof.liste.filter(t=>t.type!=='diapos'&&!A_PART[t.type]).flatMap(desBts)));
-  vue.innerHTML=`<div class="tete bord"><h1>Vos classes</h1></div>
+  vue.innerHTML=`${VERSMENU}<div class="tete bord"><h1>Vos classes</h1></div>
   <div class="bord haut3"><a class="plein" href="#voir">Lire et projeter</a><a href="#synthese">Bilans de fin de cours</a>${tousBts.length?`<button id="plusneuf" aria-controls="neuf" aria-expanded="${!classes.length}">Nouvelle classe</button>`:''}</div>
   <div class="bord" id="signales"></div>
   ${tousBts.length?`<form class="neuf bord" id="neuf"${classes.length?' hidden':''}><label for="nom">Nouvelle classe<input id="nom" maxlength="60" placeholder="Par exemple BTS MS 2A" autocomplete="off"></label><label for="nbts">Formation<select id="nbts"><option value="">Choisir</option>${tousBts.map(b=>`<option>${esc(b)}</option>`).join('')}</select></label><fieldset class="mats"><legend>Le code ouvre, une ou plusieurs matières</legend><div id="nquoi"></div></fieldset><fieldset class="mats"><legend>Les codes</legend><div class="pastilles"><label><input type="radio" name="ncode" id="nclasse" checked><span>Un code pour la classe</span></label><label><input type="radio" name="ncode" id="nchacun"><span>Un code par apprenti</span></label></div></fieldset><label for="nombre" id="combien" hidden>Nombre d’apprentis<select id="nombre">${nombres(40)}</select></label><label for="nfin">Durée de validité<select id="nfin">${durees()}</select></label><label for="nlibre" id="libre" hidden>Dernier jour de validité<input type="date" id="nlibre" min="${aujourdhui()}"></label><button class="plein" id="ncreer">Créer le code</button></form>`:'<p class="bord" style="padding-top:20px">Ajoutez d’abord des contenus, en bas de cette page. Vous pourrez ensuite créer un code.</p>'}
@@ -2433,16 +2515,16 @@ function formateur(){
     quoi();$('nbts').onchange=quoi;const chacun=()=>{$('combien').hidden=!$('nchacun').checked;$('ncreer').textContent=$('nchacun').checked?'Créer les codes':'Créer le code'};$('nclasse').onchange=$('nchacun').onchange=chacun;chacun();$('nfin').onchange=()=>{$('libre').hidden=$('nfin').value!=='libre'};
     $('neuf').onsubmit=e=>{e.preventDefault();const nom=$('nom').value.trim();if(!nom){$('nom').focus();return}if(!$('nbts').value){alerte('Choisissez la formation de cette classe.');$('nbts').focus();return}let fin=$('nfin').value||null;if(fin==='libre'){fin=$('nlibre').value;if(!fin||fin<aujourdhui()){alerte('Choisissez une date à partir d’aujourd’hui.');$('nlibre').focus();return}}const p=coches($('nquoi'));if(!p){alerte('Touchez au moins une matière pour ce code.');$('nquoi').querySelector('input').focus();return}
       const n=$('nchacun').checked?+$('nombre').value:0;if($('nchacun').checked&&!n){alerte('Choisissez le nombre d’apprentis.');$('nombre').focus();return}
-      alerte('');$('nom').value='';const c={nom,fin,filiere:$('nbts').value,...p,...(n?{eleves:n}:{})};$('ncreer').disabled=true;if(n)$('ncreer').textContent='Création des codes…';faire(async()=>{try{const r=await SRC.prof.creer(c),id=r?.id||r;deplie.add('o'+id);if(n){deplie.add('g|'+id);deplie.add('e|'+id)}if($('neuf'))montrerNeuf(false);lesClasses();const i=classes.findIndex(c=>c.id===id);if($('d'+i)){$('d'+i).closest('.classe').scrollIntoView({block:'nearest'});$('d'+i).focus({preventScroll:true})}}finally{if($('ncreer')){$('ncreer').disabled=false;chacun()}}})}}
+      alerte('');$('nom').value='';const c={nom,fin,filiere:$('nbts').value,...p,...(n?{eleves:n}:{})};$('ncreer').disabled=true;if(n)$('ncreer').textContent='Création des codes…';faire(async()=>{try{const r=await SRC.prof.creer(c),id=r?.id||r;deplie.add('o'+id);ouvrirTuile(id);if(n){deplie.add('g|'+id);deplie.add('e|'+id)}if($('neuf'))montrerNeuf(false);lesClasses();const i=classes.findIndex(c=>c.id===id);if($('d'+i)){$('d'+i).closest('.classe').scrollIntoView({block:'nearest'});$('d'+i).focus({preventScroll:true})}}finally{if($('ncreer')){$('ncreer').disabled=false;chacun()}}})}}
   if($('fichier'))chargement();
   const de=e=>classes[e.target.closest('.classe').dataset.i], titres=s=>s.split(' ').map(x=>prof.liste.find(t=>t.id===x));
   const dater=(c,fin)=>faire(()=>SRC.prof.modifier(c.id,{fin}));
   $('classes').oninput=e=>{const x=e.target;if(!x.dataset.filtre)return;filtres[x.dataset.filtre]=x.value.trim();const n=x.selectionStart,v=x.value,id=x.id;lesClasses();const y=$(id);y.value=v;y.focus({preventScroll:true});y.setSelectionRange(n,n)};
   $('classes').onchange=e=>{const x=e.target,c=de(e);if(x.dataset.filtre)return;
     if(x.dataset.mat){const p=coches(x.closest('[data-parts]'));if(!p){x.checked=true;alerte('Un code ouvre au moins une matière. Pour tout arrêter, fermez l’accès ou supprimez la classe.');return}
-      alerte('');if(x.checked)deplie.add(`m|${c.id}|${x.dataset.por}~${x.dataset.mat}`);deplie.add('o'+c.id);deplie.delete('f'+c.id);faire(()=>SRC.prof.modifier(c.id,avecRayons(p,rayonsDe(c))));return}
+      alerte('');if(x.checked)montrerMat(c.id,`${x.dataset.por}~${x.dataset.mat}`);deplie.add('o'+c.id);deplie.delete('f'+c.id);faire(()=>SRC.prof.modifier(c.id,avecRayons(p,rayonsDe(c))));return}
     if(x.dataset.pq!==undefined||x.dataset.pn){const z=x.closest('[data-prepa]'),[portee,mat]=z.dataset.prepa.split('~'),v=z.querySelector('[data-pq]:checked').dataset.pq,q=v==='tous'?'tous':[...z.querySelectorAll('[data-pn]:checked')].map(b=>+b.dataset.pn);
-      if(v){deplie.add(`m|${c.id}|${portee}~${mat}`);deplie.add('o'+c.id);deplie.delete('f'+c.id)}alerte('');faire(()=>SRC.prof.modifier(c.id,avecRayons({matiere:c.matiere,portee:c.portee,autres:c.autres},[...rayonsDe(c).filter(p=>p.portee!==portee||p.matiere!==mat),...(v?[{matiere:mat,portee,qui:q}]:[])])));return}
+      if(v){montrerMat(c.id,`${portee}~${mat}`);deplie.add('o'+c.id);deplie.delete('f'+c.id)}alerte('');faire(()=>SRC.prof.modifier(c.id,avecRayons({matiere:c.matiere,portee:c.portee,autres:c.autres},[...rayonsDe(c).filter(p=>p.portee!==portee||p.matiere!==mat),...(v?[{matiere:mat,portee,qui:q}]:[])])));return}
     if(x.dataset.meca!==undefined){faire(()=>SRC.prof.modifier(c.id,{meca:x.dataset.meca||null}));return}
     if(x.dataset.lier){const a=liee(c),b=classes.find(k=>k.id===x.value),lien=b?`g${Date.now().toString(36)}${Math.random().toString(36).slice(2,8)}`:null;faire(async()=>{if(a&&a!==b)await SRC.prof.modifier(a.id,{lien:null});if(b)await SRC.prof.modifier(b.id,{lien});await SRC.prof.modifier(c.id,{lien})});return}
     if(x.dataset.libre){dates[c.id]=x.value;return}
@@ -2450,14 +2532,22 @@ function formateur(){
     if(!x.dataset.ids)return; const l=titres(x.dataset.ids);
     if(x.type==='checkbox')regler(c,l,x.checked?+x.dataset.ouvre||1:0,null); // un titre déjà ouvert garde ses réponses
     else regler(c,l,+x.value)};
-  $('classes').onclick=e=>{const p=e.target.closest('[data-plie],[data-liste]');
-    if(p){const k=p.dataset.plie;if(k)deplie.has(k)?deplie.delete(k):deplie.add(k);else{const c=de(e),o=listeOuverte(c);deplie.delete((o?'o':'f')+c.id);deplie.add((o?'f':'o')+c.id)}lesClasses();return}
+  /* Ouvrir une tuile en referme une autre, parfois plus haut : ce qu'on vient de toucher reste sous le doigt. */
+  const surPlace=(b,f)=>{const id=b.id,y=b.getBoundingClientRect().top;f();lesClasses();const z=$(id);if(z)scrollBy({top:z.getBoundingClientRect().top-y,behavior:'instant'})};
+  $('classes').onclick=e=>{const p=e.target.closest('[data-plie],[data-liste],[data-classe]');
+    if(p){const c=de(e),k=p.dataset.plie;surPlace(p,()=>{
+      if(p.dataset.classe){const o=tuileOuverte(c);ouvrirTuile(o?'':c.id);if(o)deplie.add('cf|'+c.id);montres=new Set()}
+      else if(!k){const o=listeOuverte(c);deplie.delete((o?'o':'f')+c.id);deplie.add((o?'f':'o')+c.id);if(!o)deplie.delete('g|'+c.id)}
+      else if(k.startsWith('m|'))montrerMat(c.id,deplie.has(k)?'':k.slice(3+c.id.length));
+      else if(deplie.has(k))deplie.delete(k);else{deplie.add(k);if(k==='g|'+c.id){deplie.delete('o'+c.id);deplie.add('f'+c.id)}}}); // les réglages et la liste : l'un ou l'autre, sinon le second s'ouvre loin plus bas
+      return}
     const tout=e.target.dataset.tout;if(tout){const c=de(e),[,k,y]=e.target.dataset.cle.split('|'),l=prof.liste.filter(t=>couvre(c,t)&&serieDe(c,t)===k&&(!y||annee(t)===y));deux(`${tout}|${e.target.dataset.cle}`,()=>regler(c,l,tout==='ouvre'?1:0,null));return}
     const pg=e.target.dataset.prog;if(pg){const c=de(e),l=titres(e.target.dataset.ids),j=e.target.parentNode.querySelector('input').value;if(pg==='date'&&(!j||j<demain())){alerte('Choisissez une date à partir de demain. Pour ouvrir aujourd’hui, cochez simplement la case.');return}deplie.delete(e.target.dataset.q);alerte('');regler(c,l,undefined,pg==='date'?j:null);return}
     const qr=e.target.dataset.qr;if(qr){montrerQr(de(e),prof.liste.find(t=>t.id===qr),e.target.dataset.nom);return}
     const a=e.target.dataset.a;if(!a)return;const c=classes[e.target.closest('.classe').dataset.i];
     if(a==='suppr'){deux('suppr|'+c.id,()=>faire(()=>SRC.prof.supprimer(c.id)));return}
     if(a==='prolonger'){dater(c,plusMois(fini(c)?aujourdhui():c.fin,1));return}
+    if(a==='lescodes'){deplie.add('g|'+c.id);deplie.add('e|'+c.id);deplie.delete('o'+c.id);deplie.add('f'+c.id);surPlace(e.target,()=>{});return}
     if(a==='vu'){faire(()=>SRC.prof.modifier(c.id,{alerte:null}));return}
     if(a==='montrer'){montres.has(c.id)?montres.delete(c.id):montres.add(c.id);lesClasses();return}
     if(a==='codes'){const i=classes.indexOf(c),n=+$('en'+i).value,garde=!!document.querySelector(`[name=eg${i}]:checked`).value;if(!n){alerte('Choisissez le nombre d’apprentis.');$('en'+i).focus();return}
@@ -2511,7 +2601,7 @@ async function bilan(id){
     if($('en'+i)&&moi===tour){$('en'+i).innerHTML=q?.matches('p')?q.innerHTML:'';$('en'+i).querySelectorAll('[id]').forEach(z=>z.removeAttribute('id'))}}catch{if($('en'+i))$('en'+i).textContent=''}})}
 
 /* ---------- navigation ---------- */
-const ici=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h==='formateur')return{prof:true};const p=h.split('/'),voir=p[0]==='voir';if(voir)p.shift();if(p[0]==='synthese'&&!voir)return{prof:true,synthese:true,classe:p[1]};if(p[0]==='classe'&&!voir)return p[2]==='codes'?{prof:true,feuille:p[1]}:p[2]==='direct'?{prof:true,direct:p[1]}:{prof:true,bilan:p[1]};if(h==='direct')return{direct:true};if(APPLI.actif&&(h==='reviser'||h==='suivi'))return{onglet:h};const[id='',cle='',zone='']=p;return voir?{prof:true,voir,id,cle,zone}:{id,cle,zone}};
+const ici=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h==='formateur')return{prof:true};const p=h.split('/'),voir=p[0]==='voir';if(voir)p.shift();if(p[0]==='synthese'&&!voir)return{prof:true,synthese:true,classe:p[1]};if(p[0]==='classe'&&!voir)return p[2]==='codes'?{prof:true,feuille:p[1]}:p[2]==='direct'?{prof:true,direct:p[1]}:{prof:true,bilan:p[1]};if(h==='direct')return{direct:true};if(h==='menu')return{menu:true,onglet:'menu'};if(APPLI.actif&&(h==='reviser'||h==='suivi'))return{onglet:h};const[id='',cle='',zone='']=p;return voir?{prof:true,voir,id,cle,zone}:{id,cle,zone}};
 /* Retour à la liste : à la même hauteur qu'en la quittant ; si l'on a changé de chapitre entre-temps, sur le dernier titre lu, son volet déplié. */
 /* La hauteur de lecture est gardée dans l'historique : « Retour » et « Suivant » du navigateur rendent la page où on l'avait laissée. */
 let ouvert='', hauteur=0, rendre=history.state?.y??null, note=0;
@@ -2544,11 +2634,13 @@ function dessiner(garder){
   if(partage()&&eleve&&!h.prof&&!h.id&&!h.direct)$('bascule').style.visibility='hidden'; // sur un ordinateur partagé, on sort par « Quitter »
   $('qui').textContent=h.prof?'Espace formateur':eleve?[eleve.nom,eleve.numero?`apprenti n° ${eleve.numero}`:'',parts(eleve).length>1?'':objet(eleve)].filter(Boolean).join(', '):SRC.enseigne;
   const p=partage()&&(prof||eleve); $('poste').hidden=!p; if(p){actifs();$('postedit').textContent=h.prof||!eleve?'Ordinateur partagé. Quittez avant de laisser la place.':'Ordinateur partagé. Vos réponses s’effacent quand vous quittez.';$('sortie').textContent='Quitter'}
-  $('logo').href=h.prof&&prof?'#formateur':eleve?'#':'https://seitzformation.fr/'; // l'accueil : celui de l'apprenti ou du formateur une fois entré, celui de la vitrine sinon
+  const lu=!!h.id&&(!!eleve||h.prof&&!!prof); document.body.classList.toggle('lit',lu); $('tous').hidden=!lu; if(lu){$('tous').href='#'+(h.voir?'voir':'');$('tous').innerHTML=FLECHE+tousLes((h.voir?prof:eleve)?.liste.find(t=>t.id===h.id)?.type)}
+  if(h.menu)$('bascule').style.visibility='hidden';
   INSTALLER.placer();
   tour++; suivi=null; vue.classList.remove('en-serie'); // posée par les cartes
   const page=()=>h.id==='quiz'?quiz(h.cle):h.id?contenu(h.id,h.cle,h.zone).then(()=>{const z=h.zone&&document.getElementById(h.zone)&&enonceDe(document.getElementById(h.zone))||retour!=null&&reperes()[retour]||h.cle==='exercices'&&vue.querySelector('article .atoi');if(garder!==true&&retour==null&&viser())return;retour=null;rendre=null;scrollTo(0,garder===true?y:z?z.getBoundingClientRect().top+scrollY-70:0)}):h.onglet?APPLI[h.onglet]():accueil();
-  if(h.prof)prof?h.voir?page():h.bilan?bilan(h.bilan):h.direct?direct(h.direct):h.feuille?feuille(h.feuille):h.synthese?synthese(h.classe):formateur():multimetre({titre:'L’espace du formateur',texte:'Vous y créez les classes, vous changez leur code et vous ouvrez les TP et les cours.',label:SRC.prof.label,secret:true,ex:'••••••••',n:12,max:200,aide:SRC.prof.aide,apres:`<details class="plus bord"><summary>Code oublié ?</summary><div><p>${SRC.prof.oubli}</p></div></details>`,bouton:'Entrer',ok:entrerProf});
+  if(h.menu)menuPrincipal();
+  else if(h.prof)prof?h.voir?page():h.bilan?bilan(h.bilan):h.direct?direct(h.direct):h.feuille?feuille(h.feuille):h.synthese?synthese(h.classe):formateur():multimetre({titre:'L’espace du formateur',texte:'Vous y créez les classes, vous changez leur code et vous ouvrez les TP et les cours.',label:SRC.prof.label,secret:true,ex:'••••••••',n:12,max:200,aide:SRC.prof.aide,apres:`<details class="plus bord"><summary>Code oublié ?</summary><div><p>${SRC.prof.oubli}</p></div></details>`,bouton:'Entrer',ok:entrerProf});
   else if(!eleve&&enCoursDEntree){APPLI.ouverture();return}
   else if(!eleve)multimetre({titre:SRC.titre,texte:'Entrez le code donné par votre formateur. Pas de compte à créer, pas de nom à donner.',avant:codes().length?`<section class="bord deja"><h2>Vos codes sur cet appareil</h2><ul>${codes().map(c=>`<li><button data-code="${esc(c.code)}"><b>${esc(c.nom)}</b><span>${esc(c.mats||c.objet)}</span></button><button data-oubli="${esc(c.code)}" aria-label="Oublier le code ${esc(c.nom)}">Oublier</button></li>`).join('')}</ul></section>`:'',label:'Votre code',ex:'•••• ••••',n:8,max:10,aide:'Lettres et chiffres, donnés par votre formateur.',bouton:'Ouvrir',ok:entrer});
   else if(h.direct)repondre();
@@ -2557,6 +2649,20 @@ function dessiner(garder){
   const ou=rendre; if(eleve||h.prof&&prof)rendre=null;
   scrollTo(0,garder===true?y:0); if(garder!==true&&h.onglet)scrollTo(0,ou??0); else if(garder!==true&&avant?.[1]&&avant[0]==='/'&&$('lignes'))scrollTo(0,ou??hauteur); else if(garder!==true&&$('lignes')){if(quitte)retrouver(quitte,ou);else if(ou!=null)scrollTo(0,ou)}
 }
+/* Le menu principal, derrière « SEITZ FORMATION » : revenir à ses cours, changer de code, passer côté formateur, aller aux livres. Changer de code n'efface rien : le code reste proposé sur l'appareil. */
+$('logo').addEventListener('click',()=>{noter();if($('lignes'))hauteur=scrollY});
+const VERSMENU=`<a class="versmenu bord" href="#menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Menu principal</a>`;
+function menuPrincipal(){
+  const commun=partage(), entre=!!mem.get('code')&&!eleve, qui=eleve?[eleve.nom,eleve.numero?`apprenti n° ${eleve.numero}`:''].filter(Boolean).join(', '):'';
+  const I={cours:'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',code:'M14 10a4 4 0 1 0-3.5 4L13 16.5h2.5V19H18v2h3v-3l-7.2-7.200M8.500 9h.01',prof:'M3 4h18v11H3zM12 15v5M8 20h8',projeter:'M3 5h18v12H3zM10 8.500v5l4.500-2.500z',livre:'M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 18a2 2 0 0 1 2-2h12M9 7h5',site:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18c-3-3-3-15 0-18'};
+  const t=(ic,nom,mot,ou,cl='')=>`<${ou?`a href="${ou}"`:'button id="autremenu"'} class="tuilep${cl}">${icone(I[ic])}<b>${nom}</b><span>${esc(mot)}</span></${ou?'a':'button'}>`;
+  vue.innerHTML=`<div class="tete bord"><h1>Menu principal</h1></div><nav class="menup bord" aria-label="Menu principal">${[
+    eleve||entre?t('cours','Mes cours',qui||'Reprendre avec votre code','#',' or'):t('cours','Entrer un code',codes().length?'Vos codes sont gardés sur cet appareil':'Donné par votre formateur ou avec votre achat','#',' or'),
+    eleve&&!commun?t('code','Changer de code','Vos réponses restent ici, votre code aussi'):'',
+    prof?t('prof','Vos classes','Espace formateur','#formateur')+t('projeter','Lire et projeter','Tous les cours, avec les corrections','#voir'):eleve&&commun?'':t('prof','Espace formateur','Avec le code du formateur','#formateur'),
+    SRC.prive?'':t('livre','Livres et PDF','La boutique','https://cours.seitzformation.fr/livres'),
+    t('site','Le site','seitzformation.fr','https://seitzformation.fr/')].join('')}</nav>${eleve&&commun?'<p class="note bord">Pour changer de code sur cet ordinateur partagé, touchez « Quitter », en haut.</p>':''}`;
+  if($('autremenu'))$('autremenu').onclick=()=>sortir('')}
 $('participer').onclick=()=>{location.hash='direct'};
 let surSortie=0;
 $('sortie').onclick=()=>{ // un apprenti perd ses réponses : deux appuis
