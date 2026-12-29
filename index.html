@@ -57,6 +57,7 @@
         <a class="btn btn-plein" href="https://cours.seitzformation.fr/livres">Voir les livres</a>
         <a class="btn btn-trait" href="#cours">Le cours en ligne</a>
       </div>
+      <p class="ouv-guide"><a href="trouver">Je ne sais pas lequel choisir : 3 questions</a></p>
       <!-- REPÈRES : tirés du catalogue de la boutique par rayon.py (nombre de livres, de chapitres, premier prix) -->
       <ul class="chiffres">
         <li><b data-n="23" data-cle="livres">23</b><span>livres en PDF</span></li>
@@ -91,6 +92,7 @@
         <h2>Réussir son BTS</h2>
         <p>Le livre de votre matière, ou tout le cours en ligne avec ses exercices corrigés.</p>
         <ul>
+          <li class="guide"><a href="trouver"><span>Je ne sais pas lequel choisir<small>3 questions pour trouver votre livre ou votre cours</small></span></a></li>
           <li><a href="boutique#diplomes"><span>Les livres de mon diplôme<small>en PDF à garder : livre complet, préparation à l’examen, mémento</small></span></a></li>
           <li><a href="#cours"><span>Le cours en ligne<small>accès personnel pour 1 ou 2 ans, un seul paiement</small></span></a></li>
           <li><a href="https://cours.seitzformation.fr/"><span>J’ai un code<small>ouvrir mes cours et mes TP</small></span></a></li>
@@ -430,6 +432,11 @@
       setTimeout(function () { requestAnimationFrame(pas); }, 450);
     });
   }
+  // téléphone : la bulle « Une question ? » attend que le haut de la page (boutons, repères) soit passé, pour ne pas le recouvrir
+  var haut = document.querySelector('.ouv-texte'), prevu = false;
+  function bulle() { prevu = false; document.documentElement.classList.toggle('bulle-attend', haut.getBoundingClientRect().bottom > window.innerHeight - 64); }
+  function bientot() { if (!prevu) { prevu = true; (window.requestAnimationFrame || setTimeout)(bulle); } }
+  if (haut) { bulle(); addEventListener('scroll', bientot, { passive: true }); addEventListener('resize', bientot); }
   // le rayon défile doucement ; il s'arrête dès qu'on le touche, le survole ou qu'on y entre au clavier
   var e = document.getElementById('etagere'), ul = e && e.querySelector('ul');
   if (ul && !doux && window.requestAnimationFrame) {
