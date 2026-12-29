@@ -324,3 +324,20 @@ ol.parties li,.chs{min-width:0}
   body:not(.large) .pied-cols{grid-template-columns:repeat(5,minmax(0,1fr))}
   body:not(.large) .pied-cols>div:first-child{grid-column:1/-1}
 }
+
+/* ----- Revue du 29/12 : lisibilité sur fond clair et taille des commandes au doigt ----- */
+/* « Niveau 0 guidé » et « Passerelle » gardaient la teinte faite pour l'ancien fond marine : illisibles sur blanc.
+   Dans le bandeau de titre (marine), la teinte claire d'origine reste la bonne. */
+.niv.n0{color:#256b4d} .niv.pass{color:#9a4a08}
+.hero .niv.n0{color:#bfe3c0} .hero .niv.pass{color:#f2b705}
+.hero .mats .niv.n0{color:#256b4d} .hero .mats .niv.pass{color:#9a4a08}
+.exos button[aria-pressed="true"] .niv.n0,.exos button[aria-pressed="true"] .niv.pass{color:#fff}
+/* Sous 16 px, l'iPhone agrandit la page dès qu'on touche une liste déroulante ; boutons à 44 px de haut au moins */
+select,.filtre select{font-size:16px;min-height:44px;padding:6px 10px}
+.jeu label{font-size:15px}
+button.p,button.s,.choix button.c,a.hasard{min-height:44px;font-size:16px}
+a.hasard{display:inline-flex;align-items:center}
+/* Étiquette du chapitre au-dessus de l'énoncé : l'or des supports est trop pâle sur blanc pour un texte de 12 px */
+.carte .chap{color:#7d5a10}
+/* « Voir le corrigé » : un lien de 27 px de haut, trop petit pour le doigt */
+button.lien{min-height:44px;padding:10px 2px;font-size:15px}
