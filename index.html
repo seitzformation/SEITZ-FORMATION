@@ -179,7 +179,21 @@
     <div class="bloc-tete anim">
       <p class="surtitre">Le cours en ligne</p>
       <h2>Tout le cours de votre BTS, dans votre poche</h2>
-      <p>Sur téléphone ou sur ordinateur, sans compte à créer. Voici de vrais écrans du cours de mécanique.</p>
+      <p>Sur téléphone ou sur ordinateur, sans compte à créer. Voici de vrais écrans du cours.</p>
+    </div>
+    <!-- FILM : fait par reseaux/pub_site_2026-12-30/version_site ; à refaire quand l'application change d'allure -->
+    <div class="film anim">
+      <video id="film-cours" src="ecrans/cours-film.mp4" poster="ecrans/cours-film.webp" width="720" height="1280" controls muted playsinline preload="none" aria-label="Film muet de 14 secondes : l’entrée du cours sur un téléphone, un exercice et sa correction, une carte de révision"></video>
+      <div>
+        <h3>L’application en 14 secondes</h3>
+        <ul class="puces">
+          <li><b>Séance ratée ?</b> Le cours complet explique tout en détail.</li>
+          <li><b>Contrôle demain ?</b> L’essentiel : une page par notion.</li>
+          <li><b>Un exercice ?</b> Vous répondez, la correction s’affiche.</li>
+          <li><b>Cinq minutes ?</b> Quelques cartes de révision.</li>
+        </ul>
+        <div class="actions"><a class="btn btn-plein" href="demo">Essayer la démo, sans compte</a></div>
+      </div>
     </div>
     <ol class="etapes">
       <li class="anim"><figure><div class="mini"><img src="ecrans/cours-1.webp" width="540" height="1169" alt="Écran du cours en ligne : l’entrée de la mécanique, une tuile par sorte de cours" loading="lazy" decoding="async"></div><figcaption><b>Vos cours</b>Une tuile par sorte de cours.</figcaption></figure></li>
@@ -442,6 +456,14 @@
   function bulle() { prevu = false; document.documentElement.classList.toggle('bulle-attend', haut.getBoundingClientRect().bottom > window.innerHeight - 64); }
   function bientot() { if (!prevu) { prevu = true; (window.requestAnimationFrame || setTimeout)(bulle); } }
   if (haut) { bulle(); addEventListener('scroll', bientot, { passive: true }); addEventListener('resize', bientot); }
+  // le film de l'application part seul, sans son, une seule fois, quand il est à l'écran
+  var film = document.getElementById('film-cours');
+  if (film && !doux && 'IntersectionObserver' in window) {
+    var guet = new IntersectionObserver(function (l) {
+      if (l[0].isIntersecting) { guet.disconnect(); var p = film.play(); if (p && p.catch) p.catch(function () {}); }
+    }, { threshold: 0.6 });
+    guet.observe(film);
+  }
   // le rayon défile doucement ; il s'arrête dès qu'on le touche, le survole ou qu'on y entre au clavier
   var e = document.getElementById('etagere'), ul = e && e.querySelector('ul');
   if (ul && !doux && window.requestAnimationFrame) {
