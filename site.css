@@ -101,11 +101,6 @@ a{color:inherit}
 .rayon .prix{margin-top:auto;padding-top:6px;font:700 18px/1.3 var(--titre);color:var(--encre);font-variant-numeric:tabular-nums}
 .rayon .prix small{font:400 14px var(--texte);color:var(--gris);margin-left:6px}
 .rayon-suite{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}
-.collections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid var(--trait)}
-.collections div{padding:18px 20px 4px 0}
-.collections div+div{padding-left:20px;border-left:1px solid var(--trait)}
-.collections dt{font:600 17px/1.3 var(--titre);color:var(--marine)}
-.collections dd{color:var(--gris);font-size:15.5px;line-height:1.5;margin-top:4px}
 .a-savoir{margin-top:30px;background:var(--creme);border-left:4px solid var(--ambre);border-radius:0 6px 6px 0;padding:16px 20px;font-size:16px;max-width:56em}
 
 /* Matières : exercices et vidéos au même endroit */
@@ -190,9 +185,6 @@ a{color:inherit}
   .hero-livres img:nth-child(2){left:152px}
   .hero-livres img:nth-child(3){left:68px;width:164px}
   .rayon{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .collections{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .collections div:nth-child(3){padding-left:0;border-left:0}
-  .collections div:nth-child(n+3){border-top:1px solid var(--trait)}
   .matieres{grid-template-columns:repeat(2,minmax(0,1fr))}
   .formateur{grid-template-columns:minmax(0,1fr);gap:34px}
 }
@@ -224,9 +216,6 @@ a{color:inherit}
   .rayon li{flex:0 0 43%;scroll-snap-align:start}
   .rayon-suite{margin-top:18px}
   .rayon-suite .btn{width:100%}
-  .collections{grid-template-columns:minmax(0,1fr);margin-top:30px}
-  .collections div,.collections div+div{padding:12px 0;border-left:0;border-top:1px solid var(--trait)}
-  .collections div:first-child{border-top:0}
   .matieres{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:26px}
   .mat{padding:16px 16px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
   .mat .compte{grid-column:2;grid-row:1/3;margin:0;gap:16px;text-align:right}
@@ -251,6 +240,16 @@ a{color:inherit}
 /* Téléphone dans le bloc de contact (page Formations) */
 .contact p.tel-contact:not(.surtitre){margin-top:14px;font-size:17px;color:var(--craie2)}
 .tel-contact a{font:700 21px/1.2 var(--titre);color:var(--craie);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--ambre);text-decoration-thickness:2px;text-underline-offset:5px;display:inline-block;padding-block:10px}
+
+/* Trois livres, trois usages (30/12) */
+.trois{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.trois a{display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:inherit;height:100%;border-top:4px solid var(--marine);padding-top:16px}
+.trois li:nth-child(2) a{border-color:var(--ambre,#f2b705)}
+.trois img{flex:none;width:92px;height:auto;border:1px solid var(--trait)}
+.trois li:first-child img{width:72px}
+.trois strong{display:block;font:600 20px/1.25 var(--titre);color:var(--marine);margin-bottom:4px}
+.trois b{display:block;margin-top:6px;font:700 20px/1.2 var(--titre);color:var(--marine)}
+.ensus{margin-top:18px;color:var(--gris)}@media(max-width:860px){.trois{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== Pages intérieures : bandeau de titre, cartes, formations, choisir un livre ===== */
 .bandeau{background:var(--nuit);color:var(--craie);position:relative;isolation:isolate}
@@ -391,6 +390,30 @@ a{color:inherit}
   .produit .actions .btn{flex:1 1 auto}
   .prose h2{font-size:20px;margin-top:30px}
 }
+
+/* Trois livres et tableau par matière, /boutique (30/12) */
+.gammes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grille{width:100%;border-collapse:collapse;margin-top:34px;background:#fff;border:1px solid var(--trait)}
+.grille th,.grille td{padding:16px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--trait)}
+.grille thead th{background:var(--marine);color:#fff;font:600 17px/1.3 var(--titre);border:0}
+.grille thead th:nth-child(3){background:#f2b705;color:#0b1f33}
+.grille tbody th{font:600 18px/1.3 var(--titre);color:var(--marine);width:27%}
+.grille tbody th small{display:block;font:400 15px/1.4 var(--texte,inherit);color:var(--gris)}
+.grille a{display:block;min-height:44px;font-weight:600;color:var(--marine)}
+.grille a small{display:block;font-weight:400;color:var(--gris)}
+.grille td:nth-child(3){background:#fff8e6}
+@media(max-width:760px){.gammes{grid-template-columns:minmax(0,1fr)}
+.gamme{flex-direction:row}
+.gamme img{width:96px;aspect-ratio:auto;height:auto;align-self:flex-start;border:0}
+.grille,.grille tbody,.grille tr,.grille th,.grille td{display:block;width:auto}
+.grille{border:0;background:none}
+.grille thead{display:none}
+.grille tr{background:#fff;border:1px solid var(--trait);border-radius:8px;margin-bottom:16px;padding:14px 16px}
+.grille th,.grille td{padding:0;border:0}
+.grille td{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;border-top:1px solid var(--trait);padding:10px 0 2px;background:none}
+.grille td::before{content:attr(data-l);color:var(--gris);font-size:15px}
+.grille td:empty{display:none}
+.grille tbody th{padding-bottom:10px}}
 
 /* ===== Accueil : ouverture, rayon qui défile, écrans du cours, extraits ===== */
 .ouverture{background:var(--nuit);color:var(--craie);position:relative;isolation:isolate;overflow:hidden}
