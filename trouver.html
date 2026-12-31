@@ -149,8 +149,10 @@
   const euros = c => (c / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + '\u00a0€';
   const lien = id => `${BOUTIQUE}#${id}`, val = n => form.elements[n].value, R = {};
   const LEGERS = { preparation: 'Pour toute l’année', essentiel: 'Une notion à la fois', grand_livre: 'Plus complet', memento: 'En complément' };
-  const aussi = P => { // ce que l'accès ouvre en plus du cours
-    const l = [['prepa', 'la préparation à l’examen'], ['revision', 'la révision'], ['tp', 'les TP corrigés']].filter(([k]) => P.includes(k)).map(x => x[1]);
+  const TPS = { crci: 2, cicn: 2, pp: 2, ms: 2, cpi: 'des TP corrigés', ati: 'des TP interactifs à faire à l’écran' }; // sciences seulement, 31/12
+  const aussi = (P, d, m) => { // ce que l'accès ouvre en plus du cours
+    const l = [['prepa', 'la préparation à l’examen'], ['revision', 'la révision']].filter(([k]) => P.includes(k)).map(x => x[1]);
+    if (m === 'pc' && TPS[d]) l.push(...(TPS[d] === 2 ? ['des TP interactifs à faire à l’écran', 'des TP corrigés'] : [TPS[d]]));
     return l.length ? `<li>Aussi : ${l.length > 1 ? l.slice(0, -1).join(', ') + ' et ' + l.at(-1) : l[0]}.</li>` : '';
   };
   const poser = (nom, liste) => {
@@ -166,7 +168,7 @@
     const livre = L && `<div class="voie sombre"><div class="haut"><img src="livres/${ids[0]}.webp" width="360" height="466" alt=""><div><p class="surtitre">Le livre en PDF</p><h2>${esc(L.titre)}</h2></div></div>
       <p class="cote"><b>${euros(L.prix)}</b> ${L.pages} pages, à garder</p><ul>${D.pourquoi[ids[0]].map(x => `<li>${esc(x)}</li>`).join('')}<li>À lire sans réseau, à imprimer pour vous.</li></ul><div class="actions"><a class="btn btn-plein" href="${lien(ids[0])}">Voir ce livre et son extrait</a></div></div>`;
     const cours = P && `<div class="voie sombre"><div class="haut"><img class="ecran" src="ecrans/cours-2.webp" width="540" height="1170" alt=""><div><p class="surtitre">L’accès en ligne</p><h2>${esc('Accès complet en ' + nom)}</h2></div></div>
-      <p class="cote"><b>${euros(D.acces[6])}</b> pour 6 mois ou <b>${euros(D.acces[24])}</b> pour 2 ans</p><ul><li>Tout le cours, une notion à la fois, avec ses exercices et leurs corrections.</li>${aussi(P)}<li>Sur votre téléphone ou votre ordinateur, trois appareils au plus.</li><li>Tout est compris, quelle que soit la durée. Un seul paiement, sans abonnement.</li></ul><div class="actions"><a class="btn btn-plein" href="https://cours.seitzformation.fr/acheter">Choisir cet accès</a><a class="btn btn-trait" href="demo">Essayer sans code</a></div></div>`;
+      <p class="cote"><b>${euros(D.acces[6])}</b> pour 6 mois ou <b>${euros(D.acces[24])}</b> pour 2 ans</p><ul><li>Tout le cours, une notion à la fois, avec ses exercices et leurs corrections.</li>${aussi(P, d, m)}<li>Sur votre téléphone ou votre ordinateur, trois appareils au plus.</li><li>Tout est compris, quelle que soit la durée. Un seul paiement, sans abonnement.</li></ul><div class="actions"><a class="btn btn-plein" href="https://cours.seitzformation.fr/acheter">Choisir cet accès</a><a class="btn btn-trait" href="demo">Essayer sans code</a></div></div>`;
     let h = `<h2 class="titre-conseil" id="titre-conseil">${livre && cours ? 'Le livre ou les cours en ligne, au choix' : livre ? 'Votre livre' : cours ? 'Vos cours en ligne' : 'Rien pour ce choix, pour l’instant'}</h2><div class="voies${livre && cours ? '' : ' une'}">${livre || ''}${cours || ''}</div>`;
     if (note) h += `<p class="a-savoir note"><strong>À savoir.</strong> ${esc(note)}</p>`;
     if (ids.length > 1) h += `<h3>Les autres livres</h3><div class="autres">${ids.slice(1).map(i => { const l = D.rayon[i], t = i === 'tome2' || i === 'meca2' ? 'Pour la 2e année' : LEGERS[l.type]; return `<a href="${lien(i)}"><img src="livres/${i}.webp" width="360" height="466" alt="" loading="lazy"><span><strong>${t}, ${euros(l.prix)}</strong><span>${esc(l.titre)}</span></span></a>` }).join('')}</div>`;
