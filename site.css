@@ -598,6 +598,62 @@ a{color:inherit}
   .bulle-attend #sf-chat-btn{opacity:0;visibility:hidden}
 }
 
+/* ===== Accueil simplifié (31/12) : deux portes, trois raccourcis, une bande ===== */
+.ouv-courte{padding-block:58px 210px;text-align:center}
+.ouv-courte h1{font-size:clamp(31px,4.3vw,54px);max-width:17em;margin:14px auto 0;text-wrap:balance}
+.ouv-courte .chapo{margin:18px auto 0;max-width:36em}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.duo-a{margin-top:-160px;position:relative;z-index:1}
+.gp{position:relative;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--trait);border-radius:14px;box-shadow:0 18px 44px rgba(11,31,51,.16);transition:transform .2s,box-shadow .2s}
+.gp:hover{transform:translateY(-4px);box-shadow:0 26px 56px rgba(11,31,51,.22)}
+.gp-img{position:relative;height:264px;overflow:hidden;background:var(--ciel)}
+.gp-img .couv{position:absolute;width:148px;height:auto;left:50%;border-radius:4px;background:#fff;box-shadow:0 12px 30px rgba(11,31,51,.28)}
+.gp-img .c1{top:52px;margin-left:-190px;rotate:-9deg}
+.gp-img .c2{top:52px;margin-left:42px;rotate:9deg}
+.gp-img .c3{top:30px;width:168px;margin-left:-84px}
+.gp-img .ecr{position:absolute;left:50%;top:30px;width:232px;margin-left:-116px;border:9px solid #060d16;border-bottom:0;border-radius:32px 32px 0 0;box-shadow:0 16px 40px rgba(11,31,51,.3)}
+.gp-txt{display:flex;flex-direction:column;flex:1;padding:24px 28px 20px}
+.gp h2{font-size:clamp(25px,2.6vw,32px);color:var(--marine)}
+.gp-txt>p{margin-top:8px;color:var(--gris);line-height:1.5}
+.gp .repere{margin-top:12px;font:700 21px/1.3 var(--titre);color:var(--encre)}
+.gp .repere small{font:400 16px var(--texte);color:var(--gris)}
+.gp-bas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:auto;padding-top:18px}
+.gp .btn::after{content:"";position:absolute;inset:0}
+.gp-bas .lien{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px}
+.racc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.racc a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:10px 18px;border:1px solid var(--trait);border-radius:10px;background:#fff;color:var(--marine);font-weight:600;line-height:1.3;text-decoration:none}
+.racc a::after{content:"→";color:var(--or)}
+.racc a:hover{border-color:var(--marine)}
+.apres-portes{padding-bottom:64px}
+.avec-moi{padding-block:56px}
+.avec-moi .cadre{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:20px 36px;align-items:center}
+.avec-moi img{width:132px;height:132px;object-fit:cover;border-radius:50%;background:#fff}
+.avec-moi h2{font-size:clamp(25px,2.8vw,34px);color:var(--marine)}
+.avec-moi p{margin-top:8px;color:var(--gris);max-width:36em}
+.avec-moi ul{display:grid;gap:0;min-width:250px}
+.avec-moi li a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:46px;border-top:1px solid var(--trait);font-weight:600;color:var(--marine);text-decoration:none}
+.avec-moi li:first-child a{border:0}
+.avec-moi li a::after{content:"→";color:var(--or)}
+@media(max-width:1000px){.avec-moi .cadre{grid-template-columns:96px minmax(0,1fr)}.avec-moi img{width:96px;height:96px}.avec-moi ul{grid-column:1/-1}}
+@media(max-width:760px){
+  .ouv-courte{padding-block:32px 118px;text-align:left}
+  .ouv-courte h1,.ouv-courte .chapo{margin-inline:0}
+  .ouv-courte .chapo{margin-top:12px}
+  .duo-a{margin-top:-90px}
+  .deux{grid-template-columns:minmax(0,1fr);gap:16px}
+  .gp-img{height:158px}
+  .gp-img .couv{width:104px}.gp-img .c3{width:116px;margin-left:-58px;top:18px}.gp-img .c1{margin-left:-138px;top:34px}.gp-img .c2{margin-left:34px;top:34px}
+  .gp-img .ecr{width:190px;margin-left:-95px;top:18px;border-width:7px;border-radius:26px 26px 0 0}
+  .gp-txt{padding:16px 20px 12px}
+  .gp-txt>p{margin-top:4px}.gp .repere{margin-top:6px}
+  .gp-bas{padding-top:12px;gap:2px 18px}
+  .racc{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:20px}
+  .apres-portes{padding-bottom:40px}
+  .avec-moi{padding-block:40px}
+  .avec-moi .cadre{gap:16px 18px;grid-template-columns:76px minmax(0,1fr)}.avec-moi img{width:76px;height:76px}
+  .avec-moi .mots{display:contents}.avec-moi .mots p{grid-column:1/-1;margin:0}
+}
+
 /* ===== Pages intérieures : même allure que l'accueil (lueur, entrée du titre, visuel à droite, blocs qui apparaissent) ===== */
 .bandeau{overflow:hidden}
 .bandeau::after{content:"";position:absolute;z-index:-1;pointer-events:none;right:-14%;top:-40%;width:66%;height:180%;
